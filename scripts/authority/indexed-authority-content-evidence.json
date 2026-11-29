@@ -352,6 +352,34 @@
       "pendingRelease": true
     },
     {
+      "id": 36,
+      "url": "https://keeptxred.com/texas-government/reference/texas-lobbying-2026",
+      "requiredText": [
+        "Find the lobbyist or client in 2026 public records",
+        "2026 registration thresholds and important exceptions",
+        "Research a bill, agency rule or campaign contribution separately"
+      ],
+      "requiredLinks": [
+        "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "/texas-government/reference/texas-campaign-finance-2026"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 37,
+      "url": "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026",
+      "requiredText": [
+        "Start with the filer, not a headline",
+        "Why the same transaction can appear more than once",
+        "State database coverage stops where local filing begins"
+      ],
+      "requiredLinks": [
+        "https://www.ethics.state.tx.us/search/cf/index.php",
+        "/texas-government/reference/texas-lobbying-2026"
+      ],
+      "pendingRelease": true
+    },
+    {
       "id": 39,
       "url": "https://keeptxred.com/news/school-choice-esa-guide",
       "requiredText": [
@@ -629,6 +657,20 @@
       "requiredLinks": [
         "/texas-government/reference/texas-bill-fiscal-notes"
       ]
+    },
+    {
+      "id": 73,
+      "url": "https://keeptxred.com/texas-government/reference/texas-precinct-chairs-county-parties",
+      "requiredText": [
+        "What a precinct chair is",
+        "How the county executive committee fits together",
+        "Eligibility and filing are party-office rules"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "/county-elections"
+      ],
+      "pendingRelease": true
     },
     {
       "id": 75,
