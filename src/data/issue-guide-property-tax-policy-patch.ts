@@ -24,6 +24,12 @@ export function applyPropertyTaxPolicyOwnershipPatch(guide: IssueGuide): IssueGu
     dek: "How Texas lawmakers, constitutional rules, school-finance policy and local taxing authority shape property-tax relief. Practical homeowner tools and filing guidance live on TexasDefined.",
     quickAnswer: "Keep TX Red tracks Texas property-tax policy: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes and the implementation of state relief. Practical homeowner questions such as exemptions, appraisal protests, calculators, county offices and payment steps belong on TexasDefined so each site serves a distinct search intent.",
     sections: [POLICY_OWNERSHIP_SECTION, ...guide.sections],
-    toolLinks: [...(guide.toolLinks ?? []), ...HOMEOWNER_HANDOFF_LINKS],
+    toolLinks: [
+      ...(guide.toolLinks ?? []),
+      { label: "2026 school-tax burden evidence and TEA rates", href: "/news/isd-tax-burdens" },
+      { label: "How Texas legislative fiscal notes work", href: "/texas-government/reference/texas-bill-fiscal-notes" },
+      { label: "How to read a Texas bill before calling it law", href: "/texas-government/reference/how-to-read-a-texas-bill" },
+      ...HOMEOWNER_HANDOFF_LINKS,
+    ],
   };
 }
