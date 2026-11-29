@@ -47,6 +47,17 @@
       ]
     },
     {
+      "id": 6,
+      "url": "https://keeptxred.com/texas-politics",
+      "requiredText": [
+        "Verify a Texas political claim"
+      ],
+      "requiredLinks": [
+        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "/glossary"
+      ]
+    },
+    {
       "id": 7,
       "url": "https://keeptxred.com/texas-government/agencies/texas-department-public-safety",
       "requiredText": [
@@ -98,6 +109,39 @@
       "pendingRelease": true
     },
     {
+      "id": 11,
+      "url": "https://keeptxred.com/news",
+      "requiredText": [
+        "Find the record behind a Texas headline"
+      ],
+      "requiredLinks": [
+        "/texas-government/reference/how-to-read-a-texas-bill",
+        "/news/texas-open-meetings-public-info"
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://keeptxred.com/texas-economy",
+      "requiredText": [
+        "Texas economic data: which measure answers your question?"
+      ],
+      "requiredLinks": [
+        "https://www.bls.gov/eag/eag.tx.htm",
+        "https://www.bea.gov/data/gdp/gdp-state"
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://keeptxred.com/authors",
+      "requiredText": [
+        "How to evaluate a desk byline"
+      ],
+      "requiredLinks": [
+        "/editorial-standards",
+        "/contact"
+      ]
+    },
+    {
       "id": 15,
       "url": "https://keeptxred.com/news/texas-governor-powers",
       "requiredText": [
@@ -109,6 +153,17 @@
         "/texas-government/reference/how-to-read-a-texas-bill"
       ],
       "pendingRelease": true
+    },
+    {
+      "id": 16,
+      "url": "https://keeptxred.com/texas-government",
+      "requiredText": [
+        "Find the public body responsible for a decision"
+      ],
+      "requiredLinks": [
+        "/texas-government/agencies",
+        "/find-representative"
+      ]
     },
     {
       "id": 17,
@@ -142,6 +197,28 @@
       ]
     },
     {
+      "id": 20,
+      "url": "https://keeptxred.com/",
+      "requiredText": [
+        "Start with the Texas public record"
+      ],
+      "requiredLinks": [
+        "/laws",
+        "/data"
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://keeptxred.com/keep-texas-red",
+      "requiredText": [
+        "Evidence and editorial viewpoint"
+      ],
+      "requiredLinks": [
+        "/editorial-standards",
+        "/texas-legislature"
+      ]
+    },
+    {
       "id": 23,
       "url": "https://keeptxred.com/find-representative",
       "requiredText": [
@@ -166,6 +243,17 @@
       "pendingRelease": true
     },
     {
+      "id": 25,
+      "url": "https://keeptxred.com/representatives",
+      "requiredText": [
+        "Current officeholder versus election winner"
+      ],
+      "requiredLinks": [
+        "https://house.texas.gov/members",
+        "/contact-legislators"
+      ]
+    },
+    {
       "id": 26,
       "url": "https://keeptxred.com/privacy",
       "requiredText": [
@@ -177,6 +265,17 @@
         "https://www.census.gov/about/policies/privacy.html"
       ],
       "pendingRelease": true
+    },
+    {
+      "id": 27,
+      "url": "https://keeptxred.com/laws",
+      "requiredText": [
+        "Check whether a legal rule is still in force"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/",
+        "/texas-government/reference/how-to-read-a-texas-bill"
+      ]
     },
     {
       "id": 28,
@@ -314,6 +413,16 @@
         "/return-refund-policy"
       ],
       "pendingRelease": true
+    },
+    {
+      "id": 44,
+      "url": "https://keeptxred.com/glossary",
+      "requiredText": [
+        "Texas Political Glossary"
+      ],
+      "requiredLinks": [
+        "https://www.sunset.texas.gov/how-sunset-works"
+      ]
     },
     {
       "id": 46,
@@ -454,6 +563,17 @@
       "pendingRelease": true
     },
     {
+      "id": 62,
+      "url": "https://keeptxred.com/policy",
+      "requiredText": [
+        "Read a policy tracker as a dated reference"
+      ],
+      "requiredLinks": [
+        "https://capitol.texas.gov/",
+        "/texas-government/reference/texas-bill-fiscal-notes"
+      ]
+    },
+    {
       "id": 63,
       "url": "https://keeptxred.com/authors/civics-desk",
       "requiredText": [
@@ -521,6 +641,17 @@
       "requiredLinks": [
         "/register-to-vote",
         "/county-elections"
+      ]
+    },
+    {
+      "id": 80,
+      "url": "https://keeptxred.com/contact-legislators",
+      "requiredText": [
+        "Legislative questions versus constituent services"
+      ],
+      "requiredLinks": [
+        "https://capitol.texas.gov/resources/contactText.aspx",
+        "/texas-government"
       ]
     },
     {
