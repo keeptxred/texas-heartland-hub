@@ -476,6 +476,20 @@
       "pendingRelease": true
     },
     {
+      "id": 50,
+      "requiredText": [
+        "Where the Texas–Mexico boundary runs",
+        "Ports of entry are not the same as areas between ports",
+        "Barrier coverage requires a dated definition and map"
+      ],
+      "requiredLinks": [
+        "https://www.ibwc.gov/about-us/",
+        "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors"
+      ],
+      "url": "https://keeptxred.com/news/texas-border-geography-101",
+      "pendingRelease": true
+    },
+    {
       "id": 51,
       "url": "https://keeptxred.com/shop/6a550682b08986747003b066",
       "requiredText": [
@@ -514,6 +528,20 @@
       "pendingRelease": true
     },
     {
+      "id": 54,
+      "requiredText": [
+        "Geography and jurisdiction are different questions",
+        "September 18, 2026 — federal reimbursement approval",
+        "SB 4: April and May 2026 orders"
+      ],
+      "requiredLinks": [
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB4&LegSess=884",
+        "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
+      ],
+      "url": "https://keeptxred.com/news/texas-border-policy-full-guide",
+      "pendingRelease": true
+    },
+    {
       "id": 55,
       "url": "https://keeptxred.com/contact",
       "requiredText": [
@@ -522,6 +550,20 @@
       "requiredLinks": [
         "/privacy"
       ],
+      "pendingRelease": true
+    },
+    {
+      "id": 56,
+      "requiredText": [
+        "The Foundation School Program is a formula entitlement, not a blank check",
+        "Recapture applies to particular property-wealth situations",
+        "2026 final compression rates and actual district tax rates"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm",
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
+      ],
+      "url": "https://keeptxred.com/news/texas-school-finance-explained",
       "pendingRelease": true
     },
     {
@@ -596,6 +638,20 @@
       "requiredLinks": [
         "https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15"
       ]
+    },
+    {
+      "id": 66,
+      "requiredText": [
+        "Filed, referred and reported from committee",
+        "Concurrence, conference committee and enrolled bill",
+        "Worked example: compare the versions of a proposal"
+      ],
+      "requiredLinks": [
+        "https://tlc.texas.gov/glossary",
+        "/glossary"
+      ],
+      "url": "https://keeptxred.com/news/texas-political-terminology",
+      "pendingRelease": true
     },
     {
       "id": 69,
