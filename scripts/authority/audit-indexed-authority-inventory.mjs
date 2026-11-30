@@ -272,10 +272,19 @@ for (let i=0;i<agencyFamily.length;i+=3) {
   const batch=await Promise.all(agencyFamily.slice(i,i+3).map(async ([slug,h1]) => {
     const url=KTR+"/texas-government/agencies"+(slug?"/"+slug:"");
     const row=results.find(r=>r.url===url)??await probe({id:100+i+agencyFamily.slice(i,i+3).findIndex(item=>item[0]===slug),url});
+    const officialSources = row.mainExternalLinks ?? [];
+    const internalLinks = row.mainInternalLinks ?? [];
+    const directoryLinks = slug ? [KTR+"/texas-government/agencies", KTR+"/texas-government"] :
+      [...agencyFamily.filter(([key])=>key).map(([key])=>KTR+"/texas-government/agencies/"+key),
+        KTR+"/news/texas-voter-registration-guide", KTR+"/county-elections"];
+    const missingDirectoryLinks = directoryLinks.filter(link=>!internalLinks.includes(link));
     return {url,status:row.status,finalUrl:row.finalUrl,h1:row.h1,expectedH1:h1,words:row.mainWords,
+      canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,
+      officialSources,internalLinks,missingDirectoryLinks,schemaTypes:row.schemaTypes,
       passed:row.status===200&&row.finalUrl===url&&row.canonicals?.length===1&&row.canonicals[0]===url
         &&row.noindex===false&&row.sitemapSubmitted===true&&row.h1?.length===1&&normalizeMarker(row.h1[0])===normalizeMarker(h1)
-        &&(slug?row.mainWords>=700:row.mainWords>=500)&&row.observations.filter(x=>x!=="pending-release-content-evidence").length===0};
+        &&(slug?row.mainWords>=700:row.mainWords>=500)&&officialSources.length>=2&&missingDirectoryLinks.length===0
+        &&row.observations.filter(x=>x!=="pending-release-content-evidence").length===0};
   }));
   agencyFamilyResults.push(...batch);
 }
