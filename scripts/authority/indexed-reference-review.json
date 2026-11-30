@@ -269,12 +269,13 @@
     },
     {
       "path": "/authors/energy-desk",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
         "https://www.ercot.com/gridinfo",
-        "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/"
+        "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/",
+        "https://www.rrc.texas.gov/resource-center/research/research-queries/"
       ]
     },
     {
@@ -288,12 +289,13 @@
     },
     {
       "path": "/authors/education-desk",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
-        "https://educationfreedom.texas.gov/families/",
-        "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/school-report-cards"
+        "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/a-f-accountability",
+        "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/school-report-cards",
+        "https://educationfreedom.texas.gov/families/"
       ]
     },
     {
@@ -318,11 +320,13 @@
     },
     {
       "path": "/authors/elections-desk",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml"
+        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.votetexas.gov/register-to-vote/"
       ]
     },
     {
@@ -337,10 +341,11 @@
     },
     {
       "path": "/authors/civics-desk",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
+        "https://capitol.texas.gov/",
         "https://statutes.capitol.texas.gov/",
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act"
       ]
@@ -367,12 +372,13 @@
     },
     {
       "path": "/authors/border-bureau",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
-        "https://www.cbp.gov/newsroom/stats",
-        "https://www.dps.texas.gov/section/general-counsel/public-information-requests"
+        "https://www.dps.texas.gov/",
+        "https://www.dps.texas.gov/section/general-counsel/public-information-requests",
+        "https://www.cbp.gov/newsroom/stats"
       ]
     },
     {
@@ -438,12 +444,13 @@
     },
     {
       "path": "/authors",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-disclosure",
       "sources": [
         "https://keeptxred.com/editorial-standards",
-        "https://keeptxred.com/contact"
+        "https://keeptxred.com/contact",
+        "https://keeptxred.com/news"
       ]
     },
     {
