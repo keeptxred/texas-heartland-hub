@@ -32,7 +32,7 @@ jobs:
       - name: Validate fixed recovery inventory
         run: node scripts/authority/audit-indexed-authority-inventory.mjs --validate
       - name: Scan current production cohort
-        run: node scripts/authority/audit-indexed-authority-inventory.mjs
+        run: node scripts/authority/audit-indexed-authority-inventory.mjs ${{ github.event_name != 'pull_request' && '--enforce-released' || '' }}
       - name: Retain per-URL live evidence
         if: always()
         uses: actions/upload-artifact@v4
