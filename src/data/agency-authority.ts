@@ -53,7 +53,7 @@ export const AGENCY_AUTHORITY_PROFILES: AgencyAuthorityProfile[] = [
     related: [
       { label: "Public Education Policy Tracker", href: "/policy/public-education" },
       { label: "School Choice Policy Tracker", href: "/policy/school-choice" },
-      { label: "Parental Rights in Education Law", href: "/laws/topic/parental-rights-education" },
+      { label: "Parental Rights in Education Law", href: "/laws/topic/parental-rights-education-law" },
       { label: "Texas Legislature", href: "/texas-legislature" },
     ],
     keywords: ["TEA", "Texas Education Agency", "public school", "school funding", "accountability", "STAAR", "education", "school district", "curriculum"],
@@ -158,7 +158,7 @@ export const AGENCY_AUTHORITY_PROFILES: AgencyAuthorityProfile[] = [
     related: [
       { label: "Energy & ERCOT Policy Tracker", href: "/policy/energy-ercot" },
       { label: "Public Utility Commission", href: "/texas-government/agencies/public-utility-commission" },
-      { label: "Texas Energy Data", href: "/data/energy-ercot" },
+      { label: "Texas Energy Data", href: "/data/energy-grid" },
       { label: "Texas Energy", href: "/texas-energy" },
     ],
     keywords: ["ERCOT", "grid", "power grid", "electricity", "wholesale market", "transmission", "reliability", "power demand"],
@@ -298,7 +298,7 @@ export const AGENCY_AUTHORITY_PROFILES: AgencyAuthorityProfile[] = [
     related: [
       { label: "Energy & ERCOT Policy Tracker", href: "/policy/energy-ercot" },
       { label: "Texas Energy", href: "/texas-energy" },
-      { label: "Texas Energy Data", href: "/data/energy-ercot" },
+      { label: "Texas Energy Data", href: "/data/energy-grid" },
     ],
     keywords: ["Railroad Commission", "RRC", "oil", "natural gas", "pipeline", "LP gas", "energy", "drilling", "mining"],
   },
