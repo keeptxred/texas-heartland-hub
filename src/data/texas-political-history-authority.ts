@@ -320,7 +320,7 @@ export const TEXAS_VOTING_RIGHTS_HISTORY: PoliticalHistoryAuthorityPage = {
     { href: "https://www.justice.gov/crt/history-federal-voting-rights-laws", label: "U.S. Department of Justice Civil Rights Division: History of federal voting-rights laws" },
     { href: "https://www.tshaonline.org/handbook/entries/white-primary", label: "Handbook of Texas: White Primary" },
     { href: "https://www.tshaonline.org/handbook/entries/poll-tax", label: "Handbook of Texas: Poll Tax" },
-    { href: "https://www.sos.state.tx.us/elections/", label: "Texas Secretary of State: Elections Division" },
+    { href: "https://www.sos.state.tx.us/elections/index.shtml", label: "Texas Secretary of State: Elections Division" },
     { href: "https://www.supremecourt.gov/", label: "Supreme Court of the United States" },
   ],
   relatedLinks: [

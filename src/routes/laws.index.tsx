@@ -182,7 +182,7 @@ function LawsHubPage() {
           <Link to="/laws/topics" className="inline-flex min-h-11 items-center px-2 py-2 font-semibold text-primary underline underline-offset-4">Browse full Texas law-topic library →</Link>
           <Link to="/laws/topic/$slug" params={{ slug: "property-tax-law" }} className="inline-flex min-h-11 items-center px-2 py-2 font-semibold text-primary underline underline-offset-4">Texas property tax law →</Link>
           <a href="https://statutes.capitol.texas.gov/" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 py-2 font-semibold underline underline-offset-4">Official Texas statutes ↗</a>
-          <a href="https://www.sos.state.tx.us/elections/" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 py-2 font-semibold underline underline-offset-4">Official elections and ballot notices ↗</a>
+          <a href="https://www.sos.state.tx.us/elections/index.shtml" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 py-2 font-semibold underline underline-offset-4">Official elections and ballot notices ↗</a>
         </div>
       </nav>
 

@@ -61,7 +61,7 @@ export const TEXAS_DATA_SETS: TexasDataSet[] = [
     methodology: ["Distinguish election-night unofficial returns from canvassed and certified results.", "Texas does not register voters by political party, so modeled party affiliation must never be labeled as official registration data.", "For turnout comparisons, use consistent denominators: registered voters, voting-age population, or citizen voting-age population are different measures."],
     useCases: ["Build permanent election archives after each cycle", "Analyze Republican and Democratic margins over time", "Track turnout and registration changes by geography", "Connect district pages to certified election history"],
     sources: [
-      { label: "Texas Elections", url: "https://www.sos.state.tx.us/elections/", publisher: "Texas Secretary of State", scope: "State election administration, results, registration, dates, and official guidance" },
+      { label: "Texas Elections", url: "https://www.sos.state.tx.us/elections/index.shtml", publisher: "Texas Secretary of State", scope: "State election administration, results, registration, dates, and official guidance" },
       { label: "VoteTexas.gov", url: "https://www.votetexas.gov/", publisher: "Texas Secretary of State", scope: "Voter-facing registration and voting information" },
     ],
     related: [{ label: "Texas Politics", href: "/texas-politics" }, { label: "Election Policy Tracker", href: "/policy/elections" }, { label: "Texas Political Reference", href: "/texas-political-reference" }],

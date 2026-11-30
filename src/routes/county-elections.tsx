@@ -8,7 +8,7 @@ const URL = "https://keeptxred.com/county-elections";
 const COUNTY_DIRECTORY = "https://www.sos.state.tx.us/elections/voter/county.shtml";
 const ELECTION_CALENDAR = "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml";
 const VOTER_PORTAL = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
-const EARLY_VOTING = "https://www.sos.state.tx.us/elections/pamphlets/earlyvote.shtml";
+const EARLY_VOTING = "https://www.votetexas.gov/faq/early-voting";
 const REVIEWED = "2026-11-24";
 
 export const Route = createFileRoute("/county-elections")({

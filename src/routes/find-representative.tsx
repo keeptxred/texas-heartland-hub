@@ -271,7 +271,7 @@ function FindRepPage() {
                             </p>
                           ) : null}
                           <a
-                            href="https://www.sos.state.tx.us/elections/"
+                            href="https://www.sos.state.tx.us/elections/index.shtml"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-4 inline-block text-sm font-bold text-primary hover:underline"
@@ -298,7 +298,7 @@ function FindRepPage() {
 
               <div className="mt-6 border-t border-foreground/10 pt-5">
                 <a
-                  href="https://www.sos.state.tx.us/elections/"
+                  href="https://www.sos.state.tx.us/elections/index.shtml"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm font-bold text-primary hover:underline"
