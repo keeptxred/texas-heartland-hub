@@ -221,10 +221,11 @@
     },
     {
       "path": "/texas-government/agencies/texas-department-public-safety",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "agency-authority",
       "sources": [
+        "https://www.dps.texas.gov/section/about-dps/dps-responsibilities",
         "https://www.dps.texas.gov/section/driver-license",
         "https://www.txdmv.gov/motorists/register-your-vehicle",
         "https://www.dps.texas.gov/section/office-inspector-general/how-file-complaint",
@@ -234,25 +235,29 @@
     },
     {
       "path": "/texas-government/agencies/health-human-services-commission",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "agency-authority",
       "sources": [
         "https://statutes.capitol.texas.gov/Docs/GV/pdf/GV.523.pdf",
+        "https://www.hhs.texas.gov/",
         "https://www.yourtexasbenefits.com/",
         "https://www.hhs.texas.gov/contact/complaints-appeals/fair-fraud-hearings",
+        "https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/health-or-dental-plan-complaint",
         "https://www.hhs.texas.gov/contact/complaints-appeals/complaint-incident-intake/how-do-i-make-a-complaint-about-hhs-service-provider",
         "https://oig.hhs.texas.gov/contact"
       ]
     },
     {
       "path": "/texas-government/agencies/texas-commission-environmental-quality",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "agency-authority",
       "sources": [
+        "https://www.tceq.texas.gov/agency/about-the-tceq",
         "https://www.tceq.texas.gov/permitting/central_registry/",
         "https://www.tceq.texas.gov/permitting/permit_data.html",
+        "https://www.tceq.texas.gov/agency/decisions/participation/permitting-participation/permit-histories",
         "https://www.tceq.texas.gov/compliance/complaints",
         "https://www.tceq.texas.gov/permitting/water_rights",
         "https://www.tceq.texas.gov/agency/decisions/cc/cc_db.html"
