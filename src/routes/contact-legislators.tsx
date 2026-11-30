@@ -38,7 +38,7 @@ function ContactPage() {
   return (
     <>
       <PageHero eyebrow="Texas Legislature" title="CONTACT YOUR" highlight="LEGISLATORS" description="Find the right member or committee, identify the bill or issue, and use an official contact channel. Keep the message specific enough that an office can understand exactly what you are asking for." />
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-14">
+      <div className="mx-auto max-w-5xl space-y-6 px-4 py-14">
         <SectionCard title="Start With the Right Office">
           <p>Texas Legislature Online directs people who want to request legislative action or express an opinion on an issue to identify their representatives and use member contact information. For committee-specific questions, use the House or Senate committee pages.</p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
@@ -120,7 +120,7 @@ function ContactPage() {
           lastVerified="November 25, 2026"
           title="Legislator contact sources and methodology"
         />
-      </main>
+      </div>
     </>
   );
 }
