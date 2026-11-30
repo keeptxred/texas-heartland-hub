@@ -146,6 +146,14 @@ async function probe(record) {
       row.noindex=/\b(?:noindex|none)\b/i.test([row.headerRobots,...row.metaRobots].join(" "));
       row.mainLandmarkCount=[...visible.matchAll(/<main\b/gi)].length;
       row.mainWords=main?text(editorialMarkup).split(/\s+/).filter(Boolean).length:null;
+      if (checkById.has(record.id)) {
+        // Public editorial snapshot for substantive review; never treat text length as certification.
+        row.editorialReviewEvidence = {
+          headings:[...editorialMarkup.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m=>text(m[1])),
+          mainText:text(editorialMarkup),
+          linkLabels:[...editorialMarkup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(m=>({href:canonicalKey(attrs(m[1]).href||"",current),label:text(m[2])})).filter(x=>x.href&&x.label),
+        };
+      }
       if ([7,29,33].includes(record.id)) {
         row.agencyRenderEvidence = {
           headings:[...editorialMarkup.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].map(m=>text(m[1])),
