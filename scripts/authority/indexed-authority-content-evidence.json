@@ -82,7 +82,7 @@
         "https://www.dps.texas.gov/section/office-inspector-general/how-file-complaint",
         "https://www.txdmv.gov/motorists/register-your-vehicle"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 8,
@@ -327,7 +327,7 @@
         "https://www.hhs.texas.gov/contact/complaints-appeals/fair-fraud-hearings",
         "https://www.yourtexasbenefits.com/"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 30,

@@ -144,12 +144,13 @@ async function probe(record) {
       row.description=metas.find(m=>m.name?.toLowerCase()==="description")?.content||"";
       row.metaRobots=metas.filter(m=>/^(robots|googlebot)$/i.test(m.name||"")).map(m=>m.content||"");
       row.noindex=/\b(?:noindex|none)\b/i.test([row.headerRobots,...row.metaRobots].join(" "));
+      row.mainLandmarkCount=[...visible.matchAll(/<main\b/gi)].length;
       row.mainWords=main?text(editorialMarkup).split(/\s+/).filter(Boolean).length:null;
       if ([7,29,33].includes(record.id)) {
         row.agencyRenderEvidence = {
           headings:[...editorialMarkup.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].map(m=>text(m[1])),
           visibleExcerpt:text(editorialMarkup).slice(0,2200),
-          mainCount:[...visible.matchAll(/<main\b/gi)].length,
+          mainCount:row.mainLandmarkCount,
         };
       }
       row.schemaTypes=[];
@@ -280,10 +281,10 @@ for (let i=0;i<agencyFamily.length;i+=3) {
     const missingDirectoryLinks = directoryLinks.filter(link=>!internalLinks.includes(link));
     return {url,status:row.status,finalUrl:row.finalUrl,h1:row.h1,expectedH1:h1,words:row.mainWords,
       canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,
-      officialSources,internalLinks,missingDirectoryLinks,schemaTypes:row.schemaTypes,
+      officialSources,internalLinks,missingDirectoryLinks,schemaTypes:row.schemaTypes,mainLandmarkCount:row.mainLandmarkCount,
       passed:row.status===200&&row.finalUrl===url&&row.canonicals?.length===1&&row.canonicals[0]===url
         &&row.noindex===false&&row.sitemapSubmitted===true&&row.h1?.length===1&&normalizeMarker(row.h1[0])===normalizeMarker(h1)
-        &&(slug?row.mainWords>=700:row.mainWords>=500)&&officialSources.length>=2&&missingDirectoryLinks.length===0
+        &&(slug?row.mainWords>=700:row.mainWords>=500)&&officialSources.length>=2&&missingDirectoryLinks.length===0&&row.mainLandmarkCount===1
         &&row.observations.filter(x=>x!=="pending-release-content-evidence").length===0};
   }));
   agencyFamilyResults.push(...batch);

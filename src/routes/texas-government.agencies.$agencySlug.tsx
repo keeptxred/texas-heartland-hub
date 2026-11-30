@@ -74,7 +74,7 @@ function AgencyAuthorityPage() {
   const supplements = getAgencyAuthoritySupplement(profile.slug);
   const relatedLinks = getAgencyRelatedAuthorityLinks(profile.slug, profile.related);
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <Link to="/">Home</Link> / <Link to="/texas-government">Texas Government</Link> / <Link to="/texas-government/agencies">Agencies</Link> / {profile.shortName}
       </nav>
@@ -136,6 +136,6 @@ function AgencyAuthorityPage() {
       </section>
 
       <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Authority standard:</strong> This page separates statutory or institutional authority from political claims about the agency. Current disputes and proposals belong in linked policy, bill, law and newsroom pages; the controlling official sources remain linked above.</aside>
-    </main>
+    </article>
   );
 }
