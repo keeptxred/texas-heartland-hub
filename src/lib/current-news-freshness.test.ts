@@ -19,6 +19,16 @@ describe("current-news versus recovered-history editorial boundary", () => {
     expect(isCurrentNewsCandidate({ published_at: "2026-11-14T18:00:00Z" }, now)).toBe(false);
   });
 
+  it("rejects newly rewritten old sole SOS press releases without blocking new multi-source reporting", () => {
+    const today = new Date("2026-11-30T20:00:00Z");
+    const source = "https://www.sos.state.tx.us/about/newsreleases/2026/071426.shtml";
+    const old = {published_at: "2026-11-30T15:00:00Z", source_url: source, body_json: {sources: [{url: source}]}};
+    expect(isCurrentNewsCandidate(old, today)).toBe(false);
+    expect(isCurrentNewsCandidate({...old, source_url: "https://www.sos.state.tx.us/about/newsreleases/2026/113026.shtml", body_json: {}}, today)).toBe(true);
+    expect(isCurrentNewsCandidate({...old, body_json: {sources: [{url: source}, {url: "https://www.txdot.gov/new-record"}]}}, today)).toBe(true);
+    expect(isCurrentNewsCandidate({...old, source_url: "https://example.com/about/newsreleases/2026/071426.shtml", body_json: {}}, today)).toBe(true);
+  });
+
   it("guards Facebook ranking against stale news, tampered dates and legacy restorations", () => {
     const ranked = rankFacebookCandidates([
       { title: "New Texas Grid Policy Filing Verified", category: "Energy", kind: "news", published_at: "2026-10-14T18:00:00Z", score: 75, quality_flags: [] },
