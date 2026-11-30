@@ -366,6 +366,34 @@
       "pendingRelease": true
     },
     {
+      "id": 36,
+      "url": "https://keeptxred.com/texas-government/reference/texas-lobbying-2026",
+      "requiredText": [
+        "Find the lobbyist or client in 2026 public records",
+        "2026 registration thresholds and important exceptions",
+        "Research a bill, agency rule or campaign contribution separately"
+      ],
+      "requiredLinks": [
+        "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "/texas-government/reference/texas-campaign-finance-2026"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 37,
+      "url": "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026",
+      "requiredText": [
+        "Start with the filer, not a headline",
+        "Why the same transaction can appear more than once",
+        "State database coverage stops where local filing begins"
+      ],
+      "requiredLinks": [
+        "https://www.ethics.state.tx.us/search/cf/index.php",
+        "/texas-government/reference/texas-lobbying-2026"
+      ],
+      "pendingRelease": true
+    },
+    {
       "id": 39,
       "url": "https://keeptxred.com/news/school-choice-esa-guide",
       "requiredText": [
@@ -504,6 +532,20 @@
       "pendingRelease": true
     },
     {
+      "id": 50,
+      "requiredText": [
+        "Where the Texas–Mexico boundary runs",
+        "Ports of entry are not the same as areas between ports",
+        "Barrier coverage requires a dated definition and map"
+      ],
+      "requiredLinks": [
+        "https://www.ibwc.gov/about-us/",
+        "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors"
+      ],
+      "url": "https://keeptxred.com/news/texas-border-geography-101",
+      "pendingRelease": true
+    },
+    {
       "id": 51,
       "url": "https://keeptxred.com/shop/6a550682b08986747003b066",
       "requiredText": [
@@ -542,6 +584,20 @@
       "pendingRelease": true
     },
     {
+      "id": 54,
+      "requiredText": [
+        "Geography and jurisdiction are different questions",
+        "September 18, 2026 — federal reimbursement approval",
+        "SB 4: April and May 2026 orders"
+      ],
+      "requiredLinks": [
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB4&LegSess=884",
+        "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
+      ],
+      "url": "https://keeptxred.com/news/texas-border-policy-full-guide",
+      "pendingRelease": true
+    },
+    {
       "id": 55,
       "url": "https://keeptxred.com/contact",
       "requiredText": [
@@ -550,6 +606,20 @@
       "requiredLinks": [
         "/privacy"
       ],
+      "pendingRelease": true
+    },
+    {
+      "id": 56,
+      "requiredText": [
+        "The Foundation School Program is a formula entitlement, not a blank check",
+        "Recapture applies to particular property-wealth situations",
+        "2026 final compression rates and actual district tax rates"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm",
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
+      ],
+      "url": "https://keeptxred.com/news/texas-school-finance-explained",
       "pendingRelease": true
     },
     {
@@ -626,6 +696,20 @@
       ]
     },
     {
+      "id": 66,
+      "requiredText": [
+        "Filed, referred and reported from committee",
+        "Concurrence, conference committee and enrolled bill",
+        "Worked example: compare the versions of a proposal"
+      ],
+      "requiredLinks": [
+        "https://tlc.texas.gov/glossary",
+        "/glossary"
+      ],
+      "url": "https://keeptxred.com/news/texas-political-terminology",
+      "pendingRelease": true
+    },
+    {
       "id": 69,
       "url": "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
       "requiredText": [
@@ -657,6 +741,20 @@
       "requiredLinks": [
         "/texas-government/reference/texas-bill-fiscal-notes"
       ]
+    },
+    {
+      "id": 73,
+      "url": "https://keeptxred.com/texas-government/reference/texas-precinct-chairs-county-parties",
+      "requiredText": [
+        "What a precinct chair is",
+        "How the county executive committee fits together",
+        "Eligibility and filing are party-office rules"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "/county-elections"
+      ],
+      "pendingRelease": true
     },
     {
       "id": 74,
