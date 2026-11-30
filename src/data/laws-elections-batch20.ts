@@ -16,7 +16,7 @@ const ch82 = { label: "Texas Election Code Chapter 82 — Eligibility for Early 
 const ch84 = { label: "Texas Election Code Chapter 84 — Application for Ballot by Mail", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.84.htm" };
 const ch85 = { label: "Texas Election Code Chapter 85 — Early Voting by Personal Appearance", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.85.htm" };
 const ch86 = { label: "Texas Election Code Chapter 86 — Conduct of Voting by Mail", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.86.htm" };
-const voteTexas = { label: "Texas Secretary of State — Early Voting FAQs", url: "https://www.sos.state.tx.us/elections/pamphlets/earlyvote.shtml" };
+const voteTexas = { label: "Texas Secretary of State — Early Voting FAQs", url: "https://www.votetexas.gov/faq/early-voting" };
 
 export const ELECTIONS_BATCH20_GUIDES: Record<string, CornerstoneGuide> = {
   "texas-voter-registration-law": {
