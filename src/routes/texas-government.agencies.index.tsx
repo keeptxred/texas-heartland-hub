@@ -48,8 +48,8 @@ const HIGH_DEMAND_REFERENCE_LINKS = [
   { to: '/laws/topic/open-records-public-information', title: 'Texas Public Information Act', description: 'Open-records requests, deadlines, exceptions and Attorney General review.' },
   { to: '/guides/texas-child-custody-conservatorship-law', title: 'Texas child custody and conservatorship', description: 'Conservatorship, possession and access rules under the Texas Family Code.' },
   { to: '/texas-courts', title: 'Texas courts and judicial records', description: 'Texas Supreme Court, Court of Criminal Appeals, appellate courts and official judicial sources.' },
-  { to: '/elections/voting', title: 'Texas voter registration and voting', description: 'Registration, polling places, voter ID and official VoteTexas resources.' },
-  { to: '/elections/2026', title: 'Texas 2026 elections', description: 'Current candidate, race, district and election-reference coverage.' },
+  { to: '/news/texas-voter-registration-guide', title: 'Texas voter registration and voting', description: 'Registration, polling places, voter ID and official VoteTexas resources.' },
+  { to: '/county-elections', title: 'Texas county election offices', description: 'Year-round county election contacts, official local voting resources and election information.' },
 ] as const;
 
 export function texasAgencyDirectoryHead() {

@@ -45,3 +45,13 @@ describe("public evergreen election references", () => {
     }
   });
 });
+
+
+describe("agency directory evergreen election references", () => {
+  it("links to permanent voter guidance and county offices rather than retired routes", () => {
+    const source = readFileSync("src/routes/texas-government.agencies.index.tsx", "utf8");
+    expect(source).toContain("to: '/news/texas-voter-registration-guide'");
+    expect(source).toContain("to: '/county-elections'");
+    expect(source).not.toMatch(/to:\s*['"]\/elections\//);
+  });
+});
