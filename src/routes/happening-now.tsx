@@ -11,6 +11,13 @@ const HAPPENING_NOW_TITLE = "Happening Now — Latest Texas News";
 const HAPPENING_NOW_DESCRIPTION =
   "Happening Now on Keep TX Red: the newest publish-ready Texas politics, elections, government, law, business, and economic-policy stories in one rolling feed.";
 
+export const PUBLIC_RECORD_WATCH = [
+  { name: "Texas Legislature Online", url: "https://capitol.texas.gov/", reference: "/texas-government/reference/how-to-read-a-texas-bill", detail: "Check bill histories, filed and adopted amendments, committee actions and recorded votes. A filed proposal is not an enacted law; confirm its status and effective date." },
+  { name: "Texas governor's official newsroom", url: "https://gov.texas.gov/news", reference: "/news/texas-governor-powers", detail: "Find executive announcements, appointments and directives. Check the underlying order or statutory authority before treating an announcement as a change in law." },
+  { name: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/", reference: "/county-elections", detail: "Use official election calendars, county contacts and results. An unofficial return, canvass and certified result are not interchangeable." },
+  { name: "Texas Comptroller fiscal records", url: "https://comptroller.texas.gov/transparency/reports/cash-report/", reference: "/texas-economy", detail: "Consult actual reported state revenue and expenditures. Distinguish cash collections from budget estimates, forecasts and proposed appropriations." },
+] as const;
+
 function absoluteDate(iso: string) {
   const date = new Date(iso);
   return Number.isFinite(date.getTime()) ? date.toLocaleDateString("en-US", { timeZone: "America/Chicago", year: "numeric", month: "short", day: "numeric" }) : "Date unavailable";
@@ -228,6 +235,14 @@ function HappeningNowPage() {
             ) : null}
           </>
         )}
+        <section aria-labelledby="official-record-watch" className="mt-10 border-t pt-8">
+          <h2 id="official-record-watch" className="font-display text-2xl tracking-tight md:text-3xl">Check the underlying public record</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">When the newsroom has no new verified report, these official destinations let you check developments directly. They are source entry points, not a live headline feed or a claim that a new action has occurred. The linked KTR references explain how to interpret each record.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {PUBLIC_RECORD_WATCH.map((item) => <article key={item.url} className="rounded-lg border p-5"><h3 className="font-semibold">{item.name}</h3><p className="mt-2 text-sm leading-6">{item.detail}</p><div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold"><a className="text-primary underline" href={item.url}>Official record</a><a className="text-primary underline" href={item.reference}>KTR interpretation guide</a></div></article>)}
+          </div>
+          <p className="mt-5 text-sm leading-6 text-muted-foreground">A quiet feed is not evidence that no government action occurred. We publish reporting only after editorial review; older reports retain their original publication dates in the <a href="/news" className="font-semibold text-primary underline">dated archive</a>.</p>
+        </section>
         <nav aria-label="Newsroom references" className="mt-10 flex flex-wrap gap-x-5 gap-y-3 border-t pt-6 text-sm font-semibold"><a className="text-primary underline" href="/news">News archive</a><a className="text-primary underline" href="/editorial-standards">Sourcing and corrections</a><a className="text-primary underline" href="/authors">Editorial desks</a><a className="text-primary underline" href="/texas-government">Texas government reference</a></nav>
       </main>
     </div>

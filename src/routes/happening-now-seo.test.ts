@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { happeningNowHead } from "./happening-now";
+import { happeningNowHead, PUBLIC_RECORD_WATCH } from "./happening-now";
 
 function metaContent(
   meta: Array<Record<string, string>>,
@@ -32,3 +32,13 @@ describe("Happening Now shared SEO", () => {
     expect(structuredData["@graph"].some((node: { "@type": string }) => node["@type"] === "NewsMediaOrganization")).toBe(true);
   });
 });
+
+  it("provides distinct public-record source pathways during a quiet news period", () => {
+    expect(PUBLIC_RECORD_WATCH).toHaveLength(4);
+    expect(new Set(PUBLIC_RECORD_WATCH.map(item => item.url)).size).toBe(4);
+    for (const item of PUBLIC_RECORD_WATCH) {
+      expect(item.url).toMatch(/^https:\/\//);
+      expect(item.reference).toMatch(/^\//);
+      expect(item.detail.length).toBeGreaterThan(80);
+    }
+  });
