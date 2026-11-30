@@ -9,7 +9,7 @@ const policyHub = read("../routes/policy.index.tsx");
 const policyManifest = read("../routes/policy-trackers[.]txt.ts");
 const lawHub = read("../routes/laws_.topics.tsx");
 const dataHub = read("../routes/data.tsx");
-const agencyHub = read("../routes/texas-government.agencies.tsx");
+const agencyHub = read("../routes/texas-government.agencies.index.tsx");
 const graph = read("./government-graph.ts");
 
 describe("reference discovery indexability alignment", () => {

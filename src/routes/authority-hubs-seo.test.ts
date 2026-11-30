@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import { texasLawEnforcementHead } from "./texas-law-enforcement";
-import { texasAgencyDirectoryHead } from "./texas-government.agencies";
+import { texasAgencyDirectoryHead } from "./texas-government.agencies.index";
 
 function metaContent(
   meta: Array<Record<string, string>>,
