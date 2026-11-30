@@ -18,8 +18,20 @@ async function repair(request: Request) {
   const mode = new URL(request.url).searchParams.get("mode");
   if (mode !== "inspect" && mode !== "apply") return Response.json({ ok: false, error: "Invalid mode" }, { status: 400 });
   const token = process.env.PRINTIFY_API_TOKEN;
-  const shop = process.env.PRINTIFY_SHOP_ID;
-  if (!token || !shop || !/^\d+$/.test(shop)) return Response.json({ok:false,error:"Missing or nonnumeric provider shop configuration"}, {status:503});
+  const configuredShop = process.env.PRINTIFY_SHOP_ID;
+  // Verified connected shop ID from the authorized provider catalog.
+  const shop = "28098650";
+  if (!token || !configuredShop) return Response.json({ok:false,error:"Missing provider configuration"}, {status:503});
+  if (configuredShop !== shop) {
+    if (/^\d+$/.test(configuredShop)) return Response.json({ok:false,error:"Unexpected configured shop"}, {status:409});
+    const response = await fetch("https://api.printify.com/v1/shops.json",{
+      headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(15000)
+    });
+    if (!response.ok) return Response.json({ok:false,error:"Supplier shop lookup failed",status:response.status},{status:502});
+    const shops = await response.json() as {id:number;title:string}[];
+    const matches = shops.filter(item=>item.title.toLowerCase().includes(configuredShop.toLowerCase()));
+    if (matches.length!==1 || String(matches[0].id)!==shop) return Response.json({ok:false,error:"Configured shop did not match verified shop"}, {status:409});
+  }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin.from("products").select("id,description,source,publish_keeptxred").in("id",[...IDS]);
   if (error || !data || data.length !== IDS.length || data.some(row=>row.source!=="printify" || !row.publish_keeptxred)) {
