@@ -66,7 +66,7 @@ export const POLICY_TRACKERS_WAVE2: PolicyTracker[] = [
       "Legislation affecting voter ID, mail voting, ballot security, citizenship verification, or election administration",
     ],
     sources: [
-      { label: "Texas Secretary of State — Elections", url: "https://www.sos.state.tx.us/elections/", primary: true },
+      { label: "Texas Secretary of State — Elections", url: "https://www.sos.state.tx.us/elections/index.shtml", primary: true },
       { label: "Texas Election Code", url: "https://statutes.capitol.texas.gov/?link=EL", primary: true },
       { label: "Texas Legislature Online — SJR 37", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR37", primary: true },
     ],
