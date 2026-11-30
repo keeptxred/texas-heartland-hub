@@ -315,6 +315,20 @@
       "pendingRelease": true
     },
     {
+      "id": 32,
+      "url": "https://keeptxred.com/news/texas-gun-laws-explained",
+      "requiredText": [
+        "Separate possession, carrying and transfer rules",
+        "The age rule and subsequent court decision",
+        "How to verify a firearm-law claim"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://sll.texas.gov/faqs/permitless-carry-guns/"
+      ],
+      "pendingRelease": true
+    },
+    {
       "id": 33,
       "url": "https://keeptxred.com/texas-government/agencies/texas-commission-environmental-quality",
       "requiredText": [
@@ -451,6 +465,20 @@
       "requiredLinks": [
         "https://www.sunset.texas.gov/how-sunset-works"
       ]
+    },
+    {
+      "id": 45,
+      "url": "https://keeptxred.com/news/why-texas-has-no-income-tax",
+      "requiredText": [
+        "Why the constitution matters",
+        "What Texas collected in fiscal 2026",
+        "School finance is not a state property tax"
+      ],
+      "requiredLinks": [
+        "https://comptroller.texas.gov/transparency/reports/cash-report/",
+        "/issues/texas-property-tax-relief"
+      ],
+      "pendingRelease": true
     },
     {
       "id": 46,
@@ -725,6 +753,20 @@
       "requiredLinks": [
         "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
         "/county-elections"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 74,
+      "url": "https://keeptxred.com/news/constitutional-carry-one-year-later",
+      "requiredText": [
+        "What changed in September 2021",
+        "Why the 2022 court ruling matters",
+        "How to assess the law's effects"
+      ],
+      "requiredLinks": [
+        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "/laws"
       ],
       "pendingRelease": true
     },
