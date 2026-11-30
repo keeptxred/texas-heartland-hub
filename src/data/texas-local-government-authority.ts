@@ -421,7 +421,7 @@ export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPag
     { href: "https://statutes.capitol.texas.gov/SOTWDocs/CN/pdf/CN.8.pdf", label: "Texas Constitution, Article VIII, Section 14" },
     { href: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.6.htm", label: "Texas Tax Code, local property-tax administration" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: Tax Assessor-Collector duties" },
-    { href: "https://www.sos.state.tx.us/elections/", label: "Texas Secretary of State: Elections and voter registration" },
+    { href: "https://www.sos.state.tx.us/elections/index.shtml", label: "Texas Secretary of State: Elections and voter registration" },
     { href: "https://www.txdmv.gov/", label: "Texas Department of Motor Vehicles" },
   ],
   relatedLinks: [
