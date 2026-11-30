@@ -253,11 +253,38 @@ const evidenceSummary = {
   knownDispositionMismatches: results.filter(row => row.dispositionEvidence?.passed === false).length,
   unresolvedHistorical: results.filter(row => row.dispositionEvidence?.passed === null).length,
 };
+// A parent route previously swallowed all nine individual agency bodies while retaining
+// their unique child metadata. Check the entire affected route family, not just cohort samples.
+const agencyFamily = [
+  ["", "Texas State Agency Directory, Official Services & Authority Profiles"],
+  ["texas-education-agency", "Texas Education Agency"],
+  ["texas-department-public-safety", "Texas Department of Public Safety"],
+  ["public-utility-commission", "Public Utility Commission of Texas"],
+  ["ercot", "Electric Reliability Council of Texas"],
+  ["texas-department-transportation", "Texas Department of Transportation"],
+  ["texas-commission-environmental-quality", "Texas Commission on Environmental Quality"],
+  ["health-human-services-commission", "Texas Health and Human Services Commission"],
+  ["railroad-commission", "Railroad Commission of Texas"],
+  ["texas-water-development-board", "Texas Water Development Board"],
+];
+const agencyFamilyResults=[];
+for (let i=0;i<agencyFamily.length;i+=3) {
+  const batch=await Promise.all(agencyFamily.slice(i,i+3).map(async ([slug,h1]) => {
+    const url=KTR+"/texas-government/agencies"+(slug?"/"+slug:"");
+    const row=results.find(r=>r.url===url)??await probe({id:100+i+agencyFamily.slice(i,i+3).findIndex(item=>item[0]===slug),url});
+    return {url,status:row.status,finalUrl:row.finalUrl,h1:row.h1,expectedH1:h1,words:row.mainWords,
+      passed:row.status===200&&row.finalUrl===url&&row.canonicals?.length===1&&row.canonicals[0]===url
+        &&row.noindex===false&&row.sitemapSubmitted===true&&row.h1?.length===1&&normalizeMarker(row.h1[0])===normalizeMarker(h1)
+        &&(slug?row.mainWords>=700:row.mainWords>=500)&&row.observations.filter(x=>x!=="pending-release-content-evidence").length===0};
+  }));
+  agencyFamilyResults.push(...batch);
+}
+console.log("AGENCY_ROUTE_FAMILY "+JSON.stringify(agencyFamilyResults));
 await mkdir("artifacts",{recursive:true});
 const summary=results.reduce((a,r)=>(a[r.disposition]=(a[r.disposition]||0)+1,a),{});
-await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,results},null,2)+"\n");
+await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,agencyFamilyResults,results},null,2)+"\n");
 console.log("INDEXED_AUTHORITY_INVENTORY "+JSON.stringify({count:results.length,summary,sitemapEntries:sitemap.entries.size,sitemapErrors:sitemap.errors.length,requestCount,evidenceSummary}));
 for(const row of results) console.log("INDEXED_AUTHORITY_ROW "+JSON.stringify({id:row.id,url:row.url,finalUrl:row.finalUrl,status:row.status,disposition:row.disposition,title:row.title,words:row.mainWords,canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,inbound:row.inboundCohortMainLinks?.length,external:row.mainExternalLinks?.length,observations:row.observations,contentEvidence:row.contentEvidence,dispositionEvidence:row.dispositionEvidence,responseEvidence:row.responseEvidence,cacheDiagnostic:row.cacheDiagnostic,agencyRenderEvidence:row.agencyRenderEvidence,error:row.error}));
 console.log("Observations require editorial and disposition review; this scan is not an authority grade or Google inspection.");
 if(sitemap.errors.length||results.some(r=>["transport-error","unexpected-http"].includes(r.disposition)))process.exitCode=1;
-if (process.argv.includes("--enforce-released") && (evidenceSummary.releasedMissing || evidenceSummary.knownDispositionMismatches)) process.exitCode=1;
+if (process.argv.includes("--enforce-released") && (evidenceSummary.releasedMissing || evidenceSummary.knownDispositionMismatches || agencyFamilyResults.some(row=>!row.passed))) process.exitCode=1;
