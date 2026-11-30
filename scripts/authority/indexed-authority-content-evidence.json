@@ -47,6 +47,20 @@
       ]
     },
     {
+      "id": 5,
+      "url": "https://keeptxred.com/news/2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost",
+      "requiredText": [
+        "What has happened since the interim appointment?",
+        "SMART Scheduling"
+      ],
+      "requiredLinks": [
+        "https://president.unt.edu/presidents-executive-leadership.html",
+        "/authors/education-desk",
+        "/news/texas-school-board-powers"
+      ],
+      "pendingRelease": true
+    },
+    {
       "id": 6,
       "url": "https://keeptxred.com/texas-politics",
       "requiredText": [
@@ -390,6 +404,21 @@
       "requiredLinks": [
         "https://www.ethics.state.tx.us/search/cf/index.php",
         "/texas-government/reference/texas-lobbying-2026"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 38,
+      "url": "https://keeptxred.com/issues/texas-property-tax-relief",
+      "requiredText": [
+        "KTR covers policy; TexasDefined covers homeowner tasks",
+        "School-tax compression versus appraisal caps"
+      ],
+      "requiredLinks": [
+        "/news/isd-tax-burdens",
+        "/texas-government/reference/texas-bill-fiscal-notes",
+        "/texas-government/reference/how-to-read-a-texas-bill",
+        "https://texasdefined.com/learn/property-taxes"
       ],
       "pendingRelease": true
     },
