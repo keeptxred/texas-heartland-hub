@@ -36,7 +36,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 4,
@@ -58,7 +58,7 @@
         "/authors/education-desk",
         "/news/texas-school-board-powers"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 6,
@@ -95,7 +95,7 @@
         "https://tea.texas.gov/families-students/resolving-concerns-and-complaints",
         "/news/texas-open-meetings-public-info"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 9,
@@ -108,7 +108,7 @@
       "requiredLinks": [
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 10,
@@ -120,7 +120,7 @@
         "https://www.ercot.com/gridinfo",
         "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 11,
@@ -155,7 +155,7 @@
         "https://gov.texas.gov/news/post/governor-abbott-directs-hhsc-to-investigate-birth-tourism-packages-to-foreign-nationals",
         "https://gov.texas.gov/news/post/governor-abbott-announces-hhsc-referral-in-birth-tourism-investigation"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 14,
@@ -179,7 +179,7 @@
         "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3/CN.3.40.htm",
         "/texas-government/reference/how-to-read-a-texas-bill"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 16,
@@ -199,7 +199,7 @@
         "Browse available made-to-order merchandise"
       ],
       "requiredLinks": [],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 18,
@@ -212,7 +212,7 @@
       "requiredLinks": [
         "https://www.ferc.gov/industries-data/electric/electric-power-markets/ercot"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 19,
@@ -267,7 +267,7 @@
       "requiredLinks": [
         "/privacy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 25,
@@ -291,7 +291,7 @@
       "requiredLinks": [
         "https://www.census.gov/about/policies/privacy.html"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 27,
@@ -314,7 +314,7 @@
         "/authors",
         "/editorial-standards"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 29,
@@ -339,7 +339,7 @@
       "requiredLinks": [
         "/authors"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 31,
@@ -353,7 +353,7 @@
         "https://gov.texas.gov/es/news/post/governor-abbott-appoints-don-huffines-as-comptroller-of-public-accounts",
         "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 32,
@@ -367,7 +367,7 @@
         "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
         "https://sll.texas.gov/faqs/permitless-carry-guns/"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 33,
@@ -404,7 +404,7 @@
         "https://educationfreedom.texas.gov/families/",
         "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/school-report-cards"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 36,
@@ -418,7 +418,7 @@
         "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
         "/texas-government/reference/texas-campaign-finance-2026"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 37,
@@ -432,7 +432,7 @@
         "https://www.ethics.state.tx.us/search/cf/index.php",
         "/texas-government/reference/texas-lobbying-2026"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 38,
@@ -447,7 +447,7 @@
         "/texas-government/reference/how-to-read-a-texas-bill",
         "https://texasdefined.com/learn/property-taxes"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 39,
@@ -462,7 +462,7 @@
       "requiredLinks": [
         "https://educationfreedom.texas.gov/families/"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 40,
@@ -497,7 +497,7 @@
         "https://www.glo.texas.gov/about-glo/about-the-commissioner",
         "https://www.glo.texas.gov/open-government/boards-committees"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 43,
@@ -510,7 +510,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 44,
@@ -534,7 +534,7 @@
         "https://comptroller.texas.gov/transparency/reports/cash-report/",
         "/issues/texas-property-tax-relief"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 46,
@@ -547,7 +547,7 @@
         "https://www.sos.state.tx.us/corp/index.shtml",
         "https://www.sos.state.tx.us/about/sosbio.shtml"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 47,
@@ -572,7 +572,7 @@
       "requiredLinks": [
         "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 49,
@@ -585,7 +585,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 50,
@@ -599,7 +599,7 @@
         "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors"
       ],
       "url": "https://keeptxred.com/news/texas-border-geography-101",
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 51,
@@ -612,7 +612,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 52,
@@ -637,7 +637,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 54,
@@ -651,7 +651,7 @@
         "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
       ],
       "url": "https://keeptxred.com/news/texas-border-policy-full-guide",
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 55,
@@ -662,7 +662,7 @@
       "requiredLinks": [
         "/privacy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 56,
@@ -676,7 +676,7 @@
         "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
       ],
       "url": "https://keeptxred.com/news/texas-school-finance-explained",
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 58,
@@ -688,7 +688,7 @@
         "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
         "/county-elections"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 59,
@@ -701,7 +701,7 @@
         "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint",
         "https://www.texasattorneygeneral.gov/open-government/members-public/what-expect-after-ruling-issued"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 60,
@@ -714,7 +714,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 61,
@@ -727,7 +727,7 @@
         "https://gov.texas.gov/news/post/governor-abbottannounces-axiom-space-redomiciles-in-texas",
         "https://www.axiomspace.com/release/axiom-space-redomiciles-to-texas"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 62,
@@ -750,7 +750,7 @@
         "https://statutes.capitol.texas.gov/",
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 64,
@@ -776,7 +776,7 @@
         "/glossary"
       ],
       "url": "https://keeptxred.com/news/texas-political-terminology",
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 69,
@@ -799,7 +799,7 @@
         "https://www.txdot.gov/data-maps/reference-maps/departmental-map.html",
         "https://www.tceq.texas.gov/gis/iwudview.html"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 72,
@@ -823,7 +823,7 @@
         "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
         "/county-elections"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 74,
@@ -837,7 +837,7 @@
         "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
         "/laws"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 75,
@@ -874,7 +874,7 @@
         "/shipping-policy",
         "/return-refund-policy"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 82,
@@ -887,7 +887,7 @@
         "https://comptroller.texas.gov/transparency/reports/certification-revenue-estimate/",
         "https://comptroller.texas.gov/taxes/property-tax/county-directory/"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 83,
@@ -911,7 +911,7 @@
         "https://www.cbp.gov/newsroom/stats",
         "https://www.dps.texas.gov/section/general-counsel/public-information-requests"
       ],
-      "pendingRelease": true
+      "pendingRelease": false
     },
     {
       "id": 91,
