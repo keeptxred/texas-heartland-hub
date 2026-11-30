@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getAgencyAuthorityProfile } from "@/data/agency-authority";
 import { upgradeAgencyAuthorityProfile } from "@/data/agency-authority-upgrades";
@@ -29,5 +30,22 @@ describe("reviewed agency practical authority", () => {
   it("does not relabel other agencies as newly reviewed", () => {
     expect(upgradeAgencyAuthorityProfile(getAgencyAuthorityProfile("texas-education-agency")!).reviewed).toBe("2026-08-20");
     expect(getAgencyPracticalGuide("texas-education-agency")).toEqual([]);
+  });
+});
+
+// Prevent the directory component from swallowing all nested profile routes.
+describe("agency route layout", () => {
+  it("uses an outlet-only parent and distinct index and detail routes", () => {
+    const read = (name: string) => readFileSync(new URL("../routes/" + name, import.meta.url), "utf8");
+    const parent = read("texas-government.agencies.tsx");
+    const index = read("texas-government.agencies.index.tsx");
+    const detail = read("texas-government.agencies.$agencySlug.tsx");
+    expect(parent).toContain("return <Outlet />");
+    expect(parent).not.toContain("TexasAgencyDirectory");
+    expect(parent).not.toContain("head:");
+    expect(index).toContain("createFileRoute('/texas-government/agencies/')");
+    expect(index).toContain("component: TexasAgencyDirectory");
+    expect(detail).toContain('createFileRoute("/texas-government/agencies/$agencySlug")');
+    expect(detail).toContain("component: AgencyAuthorityPage");
   });
 });
