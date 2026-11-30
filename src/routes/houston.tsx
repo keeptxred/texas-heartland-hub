@@ -63,7 +63,7 @@ function HoustonPage() {
   const articles = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-[1200px] px-6 py-14">
+    <div className="mx-auto max-w-[1200px] px-6 py-14">
       <header className="border-b border-border pb-8 mb-10">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Houston &amp; Gulf Coast</p>
         <h1 className="mt-2 font-display text-4xl md:text-6xl tracking-tight">Houston News, Government &amp; Public Records</h1>
@@ -159,6 +159,6 @@ function HoustonPage() {
           </div>
         )}
       </section>
-    </main>
+    </div>
   );
 }
