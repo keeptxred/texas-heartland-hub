@@ -939,7 +939,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         heading: "What has happened since the interim appointment?",
         paragraphs: [
-          "UNT's current executive leadership directory identifies Bimper as interim provost and vice president for academic affairs. His November 3, 2026 communication announced new leadership for the Colleges of Education and Science; his November 16 message addressed SMART Scheduling. Both are dated official records of administrative work, not evidence that an earlier research topic determines a university policy.",
+          "[UNT's current executive leadership directory](https://president.unt.edu/presidents-executive-leadership.html) identifies Bimper as interim provost and vice president for academic affairs. His [November 3, 2026 communication](https://vpaa.unt.edu/about/communications/deans-named-college-of-education-college-of-science.html) announced new leadership for the Colleges of Education and Science; his [November 16 message](https://vpaa.unt.edu/about/communications/smart-scheduling-a-message-from-the-provost.html) addressed SMART Scheduling. Both are dated official records of administrative work, not evidence that an earlier research topic determines a university policy.",
           "To assess a public university's decisions, distinguish a leadership biography, a published administrative announcement and the actual adopted policy or approved expenditure. The [Education Desk source guide](/authors/education-desk) explains how to trace educational claims to responsible institutions and primary records. For the distinct role of elected local school trustees, consult [Texas school board powers](/news/texas-school-board-powers).",
         ],
       },
