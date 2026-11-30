@@ -432,7 +432,7 @@ export const TEXAS_JUDICIAL_SELECTION_HISTORY: GovernmentHistoryAuthorityPage = 
     { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.5.htm", label: "Texas Constitution, Article V" },
     { href: "https://www.txcourts.gov/supreme/about-the-court/court-history/supreme-court-judicial-election-history.aspx", label: "Supreme Court of Texas: Judicial Election History" },
     { href: "https://www.txcourts.gov/", label: "Texas Judicial Branch" },
-    { href: "https://www.sos.state.tx.us/elections/", label: "Texas Secretary of State: Elections" },
+    { href: "https://www.sos.state.tx.us/elections/index.shtml", label: "Texas Secretary of State: Elections" },
     { href: "https://lrl.texas.gov/", label: "Legislative Reference Library of Texas" },
   ],
   relatedLinks: [
