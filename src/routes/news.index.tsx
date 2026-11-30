@@ -153,7 +153,7 @@ function NewsPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <header className="mb-8 border-b-2 border-foreground pb-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Keep TX Red newsroom</p>
         <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">Texas Political News</h1>
@@ -328,6 +328,6 @@ function NewsPage() {
           <Link to="/contact" className="ml-1 font-semibold text-primary hover:underline">request a correction</Link>.
         </p>
       </aside>
-    </main>
+    </div>
   );
 }
