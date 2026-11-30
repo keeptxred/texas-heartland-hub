@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/authority/indexed-reference-review.json'
+      - 'scripts/authority/indexed-authority-content-evidence.json'
       - 'scripts/authority/review-indexed-reference.mjs'
       - '.github/workflows/review-indexed-reference.yml'
 permissions:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: write

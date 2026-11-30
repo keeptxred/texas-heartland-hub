@@ -3,10 +3,13 @@ const { records } = JSON.parse(await readFile(new URL("./indexed-reference-revie
 const now = new Date();
 const origin = "https://keeptxred.com";
 const allowed = new Set(["www.rrc.texas.gov","www.glo.texas.gov","www.cbp.gov","www.txdot.gov","www.dps.texas.gov","www.txdmv.gov","www.yourtexasbenefits.com","www.hhs.texas.gov","oig.hhs.texas.gov","agenda.harriscountytx.gov","budget.harriscountytx.gov","capitol.texas.gov","comptroller.texas.gov","dev-search.txcourts.gov","educationfreedom.texas.gov","geocoding.geo.census.gov","lbb.texas.gov","porthouston.com","statutes.capitol.texas.gov","tea.texas.gov","tigerweb.geo.census.gov","wrm.capitol.texas.gov","www.ercot.com","www.ferc.gov","www.harrisvotes.com","www.house.gov","www.houstontx.gov","www.ibwc.gov","www.lrl.texas.gov","www.puc.texas.gov","www.sos.state.tx.us","www.tceq.texas.gov","www.texasattorneygeneral.gov","www.twdb.texas.gov","www.votetexas.gov"]);
+// First-party site links are operational review references, not evidence of external facts.
+for (const host of ["keeptxred.com","texasdefined.com","president.unt.edu","www.bls.gov","www.bea.gov","gov.texas.gov","house.texas.gov","www.census.gov","sll.texas.gov","www.ethics.state.tx.us","www.sunset.texas.gov","tea2.tea.texas.gov","www.axiomspace.com","tlc.texas.gov"]) allowed.add(host);
+const { checks } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {
-  if (!/^\/[a-z0-9/-]+$/.test(row.path) || paths.has(row.path) || ![30, 60, 90, 180, 365].includes(row.reviewDays)) throw Error("Invalid or duplicate review record: " + row.path);
+  if (!/^\/[a-z0-9/-]*$/.test(row.path) || paths.has(row.path) || ![30, 60, 90, 180, 365].includes(row.reviewDays)) throw Error("Invalid or duplicate review record: " + row.path);
   paths.add(row.path);
   if (row.reviewed !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(row.reviewed) || !Number.isFinite(Date.parse(row.reviewed)) || Date.parse(row.reviewed) > now.getTime())) throw Error("Invalid review date: " + row.path);
   if (!row.sources.length) throw Error("No source references: " + row.path);
@@ -16,6 +19,8 @@ for (const row of records) {
     urls.add(url);
   }
 }
+const expectedPaths = new Set(checks.map(check => new URL(check.url).pathname));
+if (paths.size !== expectedPaths.size || [...expectedPaths].some(path => !paths.has(path))) throw Error("Refresh inventory must cover every retained indexed authority destination exactly once.");
 if (process.argv.includes("--validate")) {
   console.log("Review inventory validated: " + records.length + " destinations");
   process.exit(0);
@@ -48,7 +53,7 @@ const items = records.map(row => {
 await mkdir("artifacts", { recursive: true });
 await writeFile("artifacts/indexed-reference-review.json", JSON.stringify({ checkedAt: now.toISOString(), items, sourceResults: [...results.values()] }, null, 2) + "\n");
 const actionable = items.filter(row => row.overdue || row.sourceFailures.length);
-const summary = ["## Civic and legislative authority source review", "", "Network availability does not establish factual accuracy or update editorial review dates.", "", ...actionable.map(row => "- " + origin + row.path + ": " + [row.overdue ? "editorial review due" : "", row.sourceFailures.length ? row.sourceFailures.length + " source checks need investigation" : ""].filter(Boolean).join("; "))].join("\n");
+const summary = ["## Civic and legislative authority source review", "", "Network availability does not establish factual accuracy or update editorial review dates. Internal references check navigation and policy consistency; source and editorial reviews remain necessary.", "", ...actionable.map(row => "- " + origin + row.path + ": " + [row.overdue ? "editorial review due" : "", row.sourceFailures.length ? row.sourceFailures.length + " source checks need investigation" : ""].filter(Boolean).join("; "))].join("\n");
 await writeFile("artifacts/indexed-reference-review.md", summary + "\n");
 console.log(summary);
 if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, "actionable=" + actionable.length + "\n", { flag: "a" });
