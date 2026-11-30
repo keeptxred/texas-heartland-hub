@@ -21,7 +21,7 @@
       "sources": [
         "https://www.sos.state.tx.us/elections/voter/county.shtml",
         "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
-        "https://www.sos.state.tx.us/elections/pamphlets/earlyvote.shtml"
+        "https://www.votetexas.gov/faq/early-voting"
       ]
     },
     {
@@ -121,7 +121,7 @@
       "reviewDays": 90,
       "group": "voter-resources",
       "sources": [
-        "https://www.sos.state.tx.us/elections/",
+        "https://www.sos.state.tx.us/elections/index.shtml",
         "https://www.votetexas.gov/faq/"
       ]
     },
