@@ -121,6 +121,7 @@ async function probe(record) {
       row.originalSitemapSubmitted=sitemap.errors.length?null:sitemap.entries.has(record.url);
       row.headerRobots=r.headers.get("x-robots-tag")||"";
       row.contentType=r.headers.get("content-type")||"";
+      row.responseEvidence={cacheStatus:r.headers.get("cf-cache-status"),age:r.headers.get("age"),etag:r.headers.get("etag"),date:r.headers.get("date"),lastModified:r.headers.get("last-modified")};
       if(r.status!==200) {
         await r.body?.cancel();
         row.disposition=[404,410].includes(r.status)?"not-found-observed":"unexpected-http";
@@ -220,6 +221,21 @@ for(const row of results) {
     if (passed === null) row.observations.push("historical-disposition-unresolved");
   }
 }
+// Compare a bounded, cache-busted read only for the unresolved agency rendering checks.
+ // This is diagnostic evidence; only the canonical request can pass content acceptance.
+for (const row of results.filter(row => [7,29,33].includes(row.id) && !row.contentEvidence?.passed && row.status===200)) {
+  try {
+    const u=new URL(row.finalUrl);
+    u.searchParams.set("__authority_audit",String(Date.now()));
+    const r=await request(u.href);
+    const html=await r.text();
+    const main=html.match(/<main(?:\s[^>]*)?>[\s\S]*?<\/main>/i)?.[0]||html.match(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/i)?.[0]||"";
+    const content=normalizeMarker(text(main.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ")));
+    const check=checkById.get(row.id);
+    const observed=new Set([...main.matchAll(/<a\b[^>]*>/gi)].map(m=>canonicalKey(attrs(m[0]).href||"",row.finalUrl)));
+    row.cacheDiagnostic={status:r.status,location:r.headers.get("location"),cacheStatus:r.headers.get("cf-cache-status"),age:r.headers.get("age"),etag:r.headers.get("etag"),missingText:check.requiredText.filter(marker=>!content.includes(normalizeMarker(marker))),missingLinks:check.requiredLinks.filter(href=>!observed.has(canonicalKey(href,row.finalUrl)))};
+  } catch(error) { row.cacheDiagnostic={error:String(error)}; }
+}
 const contentChecks = results.filter(row => row.contentEvidence);
 const evidenceSummary = {
   checked: contentChecks.length,
@@ -233,7 +249,7 @@ await mkdir("artifacts",{recursive:true});
 const summary=results.reduce((a,r)=>(a[r.disposition]=(a[r.disposition]||0)+1,a),{});
 await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,results},null,2)+"\n");
 console.log("INDEXED_AUTHORITY_INVENTORY "+JSON.stringify({count:results.length,summary,sitemapEntries:sitemap.entries.size,sitemapErrors:sitemap.errors.length,requestCount,evidenceSummary}));
-for(const row of results) console.log("INDEXED_AUTHORITY_ROW "+JSON.stringify({id:row.id,url:row.url,finalUrl:row.finalUrl,status:row.status,disposition:row.disposition,title:row.title,words:row.mainWords,canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,inbound:row.inboundCohortMainLinks?.length,external:row.mainExternalLinks?.length,observations:row.observations,contentEvidence:row.contentEvidence,dispositionEvidence:row.dispositionEvidence,error:row.error}));
+for(const row of results) console.log("INDEXED_AUTHORITY_ROW "+JSON.stringify({id:row.id,url:row.url,finalUrl:row.finalUrl,status:row.status,disposition:row.disposition,title:row.title,words:row.mainWords,canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,inbound:row.inboundCohortMainLinks?.length,external:row.mainExternalLinks?.length,observations:row.observations,contentEvidence:row.contentEvidence,dispositionEvidence:row.dispositionEvidence,responseEvidence:row.responseEvidence,cacheDiagnostic:row.cacheDiagnostic,error:row.error}));
 console.log("Observations require editorial and disposition review; this scan is not an authority grade or Google inspection.");
 if(sitemap.errors.length||results.some(r=>["transport-error","unexpected-http"].includes(r.disposition)))process.exitCode=1;
 if (process.argv.includes("--enforce-released") && (evidenceSummary.releasedMissing || evidenceSummary.knownDispositionMismatches)) process.exitCode=1;
