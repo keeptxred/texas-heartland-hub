@@ -177,7 +177,7 @@ function HappeningNowPage() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2 className="font-display text-2xl tracking-tight md:text-3xl">Newest Stories</h2>
           <span className="whitespace-nowrap text-xs text-muted-foreground">
@@ -244,7 +244,7 @@ function HappeningNowPage() {
           <p className="mt-5 text-sm leading-6 text-muted-foreground">A quiet feed is not evidence that no government action occurred. We publish reporting only after editorial review; older reports retain their original publication dates in the <a href="/news" className="font-semibold text-primary underline">dated archive</a>.</p>
         </section>
         <nav aria-label="Newsroom references" className="mt-10 flex flex-wrap gap-x-5 gap-y-3 border-t pt-6 text-sm font-semibold"><a className="text-primary underline" href="/news">News archive</a><a className="text-primary underline" href="/editorial-standards">Sourcing and corrections</a><a className="text-primary underline" href="/authors">Editorial desks</a><a className="text-primary underline" href="/texas-government">Texas government reference</a></nav>
-      </main>
+      </div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ const read = (path: string) => fs.readFileSync(new URL(path, import.meta.url), "
 const policyHub = read("../routes/policy.index.tsx");
 const policyManifest = read("../routes/policy-trackers[.]txt.ts");
 const lawHub = read("../routes/laws_.topics.tsx");
-const dataHub = read("../routes/data.tsx");
+const dataHub = read("../routes/data.index.tsx");
 const agencyHub = read("../routes/texas-government.agencies.index.tsx");
 const graph = read("./government-graph.ts");
 
@@ -47,5 +47,15 @@ describe("reference discovery indexability alignment", () => {
     expect(graph).toContain("LAW_TOPICS\n  .filter(isLawTopicIndexable)");
     expect(graph).toContain("[...TEXAS_DATA_SETS, ...ACCOUNTABILITY_DATA_SETS]\n  .filter(isDataDetailIndexable)");
     expect(graph).toContain("AGENCY_AUTHORITY_PROFILES\n  .filter(isAgencyAuthorityIndexable)");
+  });
+});
+
+
+describe("data route layout", () => {
+  it("renders dataset details independently of the hub", () => {
+    const parent = read("../routes/data.tsx");
+    expect(parent).toContain("return <Outlet />");
+    expect(parent).not.toContain("DataHub");
+    expect(dataHub).toContain('createFileRoute("/data/")');
   });
 });

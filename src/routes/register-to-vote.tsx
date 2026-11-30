@@ -41,7 +41,7 @@ function RegisterPage() {
   return (
     <>
       <PageHero eyebrow="Texas Elections" title="REGISTER" highlight="TO VOTE" description="Use the current Texas Secretary of State rules and official portals below to register, verify your status, and prepare to vote." />
-      <main className="mx-auto max-w-5xl px-4 py-14">
+      <div className="mx-auto max-w-5xl px-4 py-14">
         <section className="mb-8 rounded-2xl border bg-card p-6" aria-labelledby="current-deadline">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Registration deadline rule</p>
           <h2 id="current-deadline" className="mt-2 text-3xl font-bold">Register at least 30 days before the election</h2>
@@ -118,7 +118,7 @@ function RegisterPage() {
           lastVerified="November 24, 2026"
           title="Voter registration sources and verification"
         />
-      </main>
+      </div>
     </>
   );
 }

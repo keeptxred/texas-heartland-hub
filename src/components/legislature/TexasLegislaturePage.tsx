@@ -78,7 +78,7 @@ const pages = {
 export default function TexasLegislaturePage({ page }: { page: LegislaturePageKey }) {
   const content = pages[page];
   return (
-    <main>
+    <div>
       <header className="bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-accent">{content.eyebrow}</p>
@@ -162,6 +162,6 @@ export default function TexasLegislaturePage({ page }: { page: LegislaturePageKe
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-primary"><a href="/texas-government/reference/how-to-read-a-texas-bill">How to read a Texas bill</a><a href="/texas-government/reference/texas-bill-fiscal-notes">Understand fiscal notes</a><Link to="/contact-legislators">Contact Texas lawmakers</Link></div>
         </aside>
       </section>
-    </main>
+    </div>
   );
 }

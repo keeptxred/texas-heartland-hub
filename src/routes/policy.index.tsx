@@ -45,7 +45,7 @@ function PolicyHub() {
   }, [normalizedQuery]);
 
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <section className="border-b bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-[1180px] px-6 py-16 md:py-20">
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Policy Desk</p>
@@ -122,6 +122,6 @@ function PolicyHub() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

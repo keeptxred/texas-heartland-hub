@@ -13,7 +13,7 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-14">
+    <div className="mx-auto max-w-3xl px-4 py-14">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-2">
           <li><Link to="/" className="hover:text-primary">Home</Link></li>
@@ -47,6 +47,6 @@ export function LegalPage({
           Contact Keep TX Red
         </Link>
       </aside>
-    </main>
+    </div>
   );
 }

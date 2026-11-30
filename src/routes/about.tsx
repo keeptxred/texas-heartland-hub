@@ -49,7 +49,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
+    <div className="mx-auto max-w-3xl px-4 py-16">
       <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-primary">★ About</span>
       <h1 className="mt-2 font-display text-5xl leading-none tracking-tight md:text-6xl">ABOUT <br /><span className="text-primary">KEEP TX RED</span></h1>
 
@@ -126,6 +126,6 @@ function AboutPage() {
         <BrandIdentity />
         <SocialLinks />
       </div>
-    </main>
+    </div>
   );
 }

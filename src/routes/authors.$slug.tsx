@@ -182,7 +182,7 @@ function AuthorPage() {
     .slice(0, 20);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-14">
+    <div className="mx-auto max-w-3xl px-4 py-14">
       <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
         <Link to="/news" className="hover:text-primary">Newsroom</Link>
         <span className="mx-2">/</span>
@@ -241,6 +241,6 @@ function AuthorPage() {
       <p className="mt-12 text-xs text-muted-foreground border-t border-border pt-4 leading-5">
         This is an organizational editorial byline, not a personal profile. Source attribution, AI assistance, synthesis, corrections, and other production practices are described in Keep TX Red's <Link to="/editorial-standards" className="text-primary underline underline-offset-2">Editorial Standards</Link>.
       </p>
-    </main>
+    </div>
   );
 }

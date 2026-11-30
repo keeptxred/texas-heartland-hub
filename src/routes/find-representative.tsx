@@ -163,7 +163,7 @@ function FindRepPage() {
           ? "Enter your Texas street address to identify your congressional, Texas House, and Texas Senate districts and connect them to verified election races."
           : "Enter a Texas street address to find your congressional, Texas House, and Texas Senate districts and current representatives."}
       />
-      <main className="mx-auto max-w-5xl px-4 py-14">
+      <div className="mx-auto max-w-5xl px-4 py-14">
         <form onSubmit={submit} className="border-2 border-foreground/10 bg-card p-6 md:p-8">
           <label
             className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
@@ -373,7 +373,7 @@ function FindRepPage() {
             <span className="text-xs text-muted-foreground">Political coverage and policy</span>
           </Link>
         </div>
-      </main>
+      </div>
     </>
   );
 }

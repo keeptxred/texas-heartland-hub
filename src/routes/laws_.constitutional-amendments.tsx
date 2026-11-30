@@ -43,7 +43,7 @@ export const Route = createFileRoute('/laws/constitutional-amendments')({
 
 function ConstitutionalAmendmentsTracker() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to="/laws">Texas Laws</Link> / Constitutional Amendments</nav>
       <header className="mt-6 border-b pb-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Texas Constitution · statewide ballot reference</p>
@@ -162,6 +162,6 @@ function ConstitutionalAmendmentsTracker() {
         lastVerified="November 24, 2026"
         title="Constitutional amendment sources and methodology"
       />
-    </main>
+    </div>
   );
 }

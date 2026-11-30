@@ -3139,7 +3139,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "cta": {
       "label": "Explore Texas Border Policy",
-      "href": "/issues/texas-border-security"
+      "href": "/texas-border-security"
     }
   },
 
