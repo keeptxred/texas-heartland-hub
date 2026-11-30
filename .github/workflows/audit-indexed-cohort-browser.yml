@@ -22,6 +22,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
+      - run: node --check scripts/authority/audit-indexed-cohort-browser.mjs
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
       - name: Measure production mobile rendering and contextual links
