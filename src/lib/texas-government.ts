@@ -34,13 +34,39 @@ const statewideElection = (race: string): GovernmentLink => ({
   description: `Candidates, dates, forecasts and results for the 2026 Texas ${race} race.`,
 });
 
-const executiveFaqs = (office: string, selected: string): GovernmentFaq[] => [
-  { question: `What does the ${office} do?`, answer: selected },
-  { question: `How is the ${office} selected?`, answer: "The officeholder is chosen through the process established by the Texas Constitution and state law, as described on this page." },
-  { question: `How long is the term?`, answer: "Statewide executive officers generally serve four-year terms. The Secretary of State is appointed and serves under the constitutional and statutory appointment process." },
-  { question: `Can the ${office} make laws?`, answer: "No. The Texas Legislature makes state law. Executive officers administer, enforce, interpret or implement authority that the constitution and statutes assign to them." },
-  { question: `Where can Texans verify official actions?`, answer: "Use the official state website linked on this page and the cited Texas constitutional or statutory authority." },
-];
+// Selection and term are specific to the entity; never reuse the statewide
+// four-year executive answer for legislative chambers, courts or commissions.
+const officeSelection: Record<string, [string, string]> = {
+  "Governor of Texas": ["Elected statewide by Texas voters.", "Four years, under Article IV, Section 4 of the Texas Constitution."],
+  "Lieutenant Governor of Texas": ["Elected statewide, separately from the governor.", "Four years, under Article IV, Section 16."],
+  "Texas Attorney General": ["Elected statewide; a vacancy may be filled under the constitutional appointment process.", "Four years, under Article IV, Section 23."],
+  "Texas Comptroller": ["Elected statewide; appointments can fill a vacancy under Article IV, Section 12.", "Four years, under Article IV, Section 23."],
+  "Texas Agriculture Commissioner": ["Elected statewide by Texas voters.", "Four years, as provided for statewide elected statutory officers by Article IV, Section 23."],
+  "Texas Land Commissioner": ["Elected statewide; a vacancy may be filled under the constitutional appointment process.", "Four years, under Article IV, Section 23."],
+  "Texas Secretary of State": ["Appointed by the governor with Senate advice and consent, under Article IV, Section 21.", "The Constitution provides for service during the governor's term; the secretary is not independently elected to a four-year term."],
+  "Railroad Commission of Texas": ["Three commissioners elected statewide, with one regular seat on the ballot every two years.", "Staggered six-year terms."],
+  "Texas State Board of Education": ["Fifteen members elected from separate districts.", "Generally staggered four-year terms, subject to the post-redistricting rule in Education Code Section 7.104."],
+  "Texas House of Representatives": ["Representatives elected from 150 single-member districts.", "Two years, under Article III, Section 4."],
+  "Texas Senate": ["Senators elected from 31 single-member districts.", "Normally four years, staggered; after reapportionment, classes draw two- or four-year terms under Article III, Section 3."],
+  "Speaker of the Texas House": ["Chosen by the elected representatives, not by a separate statewide election.", "Chosen by the House when it organizes; the speakership is not a separate statewide four-year term."],
+  "Supreme Court of Texas": ["Chief justice and justices elected statewide; vacancies may be filled by appointment as provided by law.", "Six years, under Article V, Section 2."],
+  "Texas Court of Criminal Appeals": ["Presiding judge and judges elected statewide; vacancies may be filled by appointment as provided by law.", "Six years, under Article V, Section 4."],
+};
+
+const executiveFaqs = (office: string, selected: string): GovernmentFaq[] => {
+  const selection = officeSelection[office];
+  if (!selection) throw new Error("Missing government selection and term facts: " + office);
+  const legislative = office === "Texas House of Representatives" || office === "Texas Senate";
+  const presiding = office === "Speaker of the Texas House" || office === "Lieutenant Governor of Texas";
+  const judicial = office === "Supreme Court of Texas" || office === "Texas Court of Criminal Appeals";
+  return [
+    { question: `What does the ${office} do?`, answer: selected },
+    { question: `How is the ${office} selected?`, answer: selection[0] },
+    { question: "How long is the term?", answer: selection[1] },
+    { question: `Can the ${office} make laws?`, answer: legislative ? "Yes, the chamber can pass legislation, but both chambers must agree to enact a bill and the constitutional process must be completed." : presiding ? "The presiding officer has procedural and other assigned powers, but cannot enact a statute alone." : judicial ? "Courts decide cases and adopt authorized procedural rules; they do not enact legislative statutes." : "No. The Legislature enacts statutes; this office administers or enforces authority assigned by law." },
+    { question: "Where can Texans verify official actions?", answer: "Use the official state website linked on this page and the cited Texas constitutional or statutory authority." },
+  ];
+};
 
 export const GOVERNMENT_ENTITIES: GovernmentEntity[] = [
   {
