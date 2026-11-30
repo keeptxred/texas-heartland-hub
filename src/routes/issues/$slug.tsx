@@ -135,11 +135,11 @@ export const Route = createFileRoute("/issues/$slug")({
   },
   component: IssueGuidePage,
   notFoundComponent: () => (
-    <main className="mx-auto max-w-3xl px-4 py-20">
+    <div className="mx-auto max-w-3xl px-4 py-20">
       <h1 className="font-display text-5xl">Guide not found</h1>
       <p className="mt-4 text-muted-foreground">This Texas policy guide is not available.</p>
       <a href="/issues" className="mt-6 inline-block font-semibold text-primary underline">Browse Texas issue guides</a>
-    </main>
+    </div>
   ),
 });
 
@@ -153,7 +153,7 @@ function IssueGuidePage() {
   const policyTrackers = relatedPolicyTrackersForIssueGuide(guide);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0">
           <nav className="text-xs font-semibold uppercase tracking-wider text-muted-foreground" aria-label="Breadcrumb">
@@ -273,6 +273,6 @@ function IssueGuidePage() {
           </section>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }
