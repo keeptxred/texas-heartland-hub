@@ -52,7 +52,7 @@ function CountyElectionsPage() {
         highlight="ELECTION RESOURCES"
         description="Texas counties administer elections locally. Find your county and continue to official election-office, ballot, and voter resources."
       />
-      <main className="mx-auto max-w-6xl px-4 py-14">
+      <div className="mx-auto max-w-6xl px-4 py-14">
         <section className="mb-10 rounded-2xl border bg-card p-6" aria-labelledby="which-office">
           <h2 id="which-office" className="text-2xl font-bold">Which election office should you contact?</h2>
           <p className="mt-3 leading-7">Start with your county of residence. The county voter registrar handles registration records and address changes. The office administering the election can answer questions about polling places, sample ballots and election administration. In some local elections, a city, school district or other political subdivision may administer its own election.</p>
@@ -126,7 +126,7 @@ function CountyElectionsPage() {
           { name: "Texas Secretary of State — My Voter Portal", url: VOTER_PORTAL, note: "Registration and election information." },
           { name: "Texas Secretary of State — Early voting FAQ", url: EARLY_VOTING, note: "State guidance for early voting." },
         ]} methodology="County names are drawn from the site’s county inventory. Contact details remain with the official state directory rather than being duplicated and allowed to become outdated. Election-specific information must be confirmed with the administering office." />
-      </main>
+      </div>
     </>
   );
 }
