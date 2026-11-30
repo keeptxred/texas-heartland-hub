@@ -28,7 +28,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-14">
+    <div className="mx-auto max-w-3xl px-4 py-14">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
         <ol className="flex items-center gap-2">
           <li><Link to="/" className="hover:text-primary">Home</Link></li>
@@ -147,7 +147,7 @@ function ContactPage() {
         ]}
       />
       <SocialLinks />
-    </main>
+    </div>
   );
 }
 
