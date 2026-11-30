@@ -208,7 +208,7 @@ function GlossaryPage() {
         highlight="Glossary"
         description="The terms Austin reporters never define — special session, sunset review, recapture, M&O, point of order, and the rest of the Capitol's working vocabulary."
       />
-      <main className="mx-auto max-w-4xl px-4 py-14">
+      <div className="mx-auto max-w-4xl px-4 py-14">
         <aside className="mb-8 rounded-xl border bg-muted/30 p-5 text-sm leading-6 text-muted-foreground">
           <strong className="text-foreground">Reference note:</strong> These are concise plain-English definitions, not substitutes for the governing statute, rule, constitutional provision, agency guidance, or chamber rules. Terms can have exceptions or context-specific meanings; the official source families linked below control when precision matters.
         </aside>
@@ -271,7 +271,7 @@ function GlossaryPage() {
           lastVerified="November 25, 2026"
           title="Glossary sources and verification"
         />
-      </main>
+      </div>
     </>
   );
 }
