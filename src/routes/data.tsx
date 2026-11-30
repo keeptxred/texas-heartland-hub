@@ -27,7 +27,7 @@ export const Route = createFileRoute("/data")({
 });
 
 function DataHub() {
-  return <main className="bg-background">
+  return <div className="bg-background">
     <section className="border-b bg-secondary text-secondary-foreground"><div className="mx-auto max-w-[1180px] px-6 py-16 md:py-20"><p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Data Desk</p><h1 className="mt-4 max-w-5xl font-display text-5xl leading-none tracking-tight md:text-7xl">Texas Data Center</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80 md:text-xl">Find official Texas public records, understand what each dataset measures and check its limitations before drawing conclusions.</p><p className="mt-5 max-w-3xl text-sm leading-7 text-white/65">This directory connects readers to primary public records and separately reviewed reference guides. It does not claim to host a live copy of every underlying dataset.</p></div></section>
     <section className="mx-auto max-w-[1180px] px-6 py-12" aria-labelledby="official-data-start">
       <h2 id="official-data-start" className="font-display text-3xl">Where to find Texas public data</h2>
@@ -44,5 +44,5 @@ function DataHub() {
     </section>
     {INDEXABLE_DATA_SETS.length > 0 ? <section className="mx-auto max-w-[1180px] px-6 py-12"><h2 className="mb-6 font-display text-3xl">Reviewed data guides</h2><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{INDEXABLE_DATA_SETS.map((dataset) => <a key={dataset.slug} href={`/data/${dataset.slug}`} className="group flex h-full flex-col rounded-xl border bg-card p-6 transition hover:border-primary hover:shadow-md"><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">Official-source data map</p><h3 className="mt-2 font-display text-2xl leading-tight tracking-tight group-hover:text-primary">{dataset.title}</h3><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{dataset.dek}</p><span className="mt-5 text-xs font-bold text-primary">Open data guide →</span></a> )}</div></section> : null}
     <section className="border-t bg-muted/25"><div className="mx-auto max-w-[1180px] px-6 py-12"><h2 className="font-display text-3xl tracking-tight">The KTR evidence chain</h2><div className="mt-6 grid gap-4 md:grid-cols-4"><a href="/citation-guide" className="rounded-xl border bg-background p-5"><strong>Data sources</strong><p className="mt-2 text-sm text-muted-foreground">What the records measure.</p></a><a href="/laws/topics" className="rounded-xl border bg-background p-5"><strong>Law</strong><p className="mt-2 text-sm text-muted-foreground">What the statutes authorize.</p></a><a href="/policy" className="rounded-xl border bg-background p-5"><strong>Policy</strong><p className="mt-2 text-sm text-muted-foreground">What government is doing.</p></a><a href="/texas-case" className="rounded-xl border bg-background p-5"><strong>Editorial</strong><p className="mt-2 text-sm text-muted-foreground">What KTR believes Texas should do.</p></a></div></div></section>
-  </main>;
+  </div>;
 }
