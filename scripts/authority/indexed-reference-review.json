@@ -1,5 +1,5 @@
 {
-  "note": "reviewed is a substantiated editorial review date, not an automatic crawl date; null means release/editorial verification pending. Add reviewed destinations as they are verified. Never advance dates solely because a source returns HTTP 200. Unreleased or unverified revisions remain null until release evidence is obtained. Historical election guides are not rewritten as current deadlines.",
+  "note": "reviewed is a substantiated editorial review date, not an automatic crawl date; null means release/editorial verification pending. Add reviewed destinations as they are verified. Never advance dates solely because a source returns HTTP 200. Unreleased or unverified revisions remain null until release evidence is obtained. Historical election guides are not rewritten as current deadlines. Internal links are review references for navigation, operational accuracy and policy consistency; their availability does not substantiate factual claims. The weekly technical audit covers all 92 original records including documented retirements and aliases.",
   "records": [
     {
       "path": "/register-to-vote",
@@ -373,6 +373,414 @@
       "sources": [
         "https://www.cbp.gov/newsroom/stats",
         "https://www.dps.texas.gov/section/general-counsel/public-information-requests"
+      ]
+    },
+    {
+      "path": "/shop/6a45389b4a06e00a2f00683c",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/news/2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "historical-institutional-news",
+      "sources": [
+        "https://president.unt.edu/presidents-executive-leadership.html",
+        "https://keeptxred.com/authors/education-desk",
+        "https://keeptxred.com/news/texas-school-board-powers"
+      ]
+    },
+    {
+      "path": "/texas-politics",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "politics-hub",
+      "sources": [
+        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://keeptxred.com/glossary"
+      ]
+    },
+    {
+      "path": "/news",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "newsroom-discovery",
+      "sources": [
+        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
+        "https://keeptxred.com/news/texas-open-meetings-public-info"
+      ]
+    },
+    {
+      "path": "/texas-economy",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "economic-data",
+      "sources": [
+        "https://www.bls.gov/eag/eag.tx.htm",
+        "https://www.bea.gov/data/gdp/gdp-state"
+      ]
+    },
+    {
+      "path": "/news/live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc",
+      "reviewed": null,
+      "reviewDays": 180,
+      "group": "historical-agency-news",
+      "sources": [
+        "https://gov.texas.gov/news/post/governor-abbott-directs-hhsc-to-investigate-birth-tourism-packages-to-foreign-nationals",
+        "https://gov.texas.gov/news/post/governor-abbott-announces-hhsc-referral-in-birth-tourism-investigation"
+      ]
+    },
+    {
+      "path": "/authors",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-disclosure",
+      "sources": [
+        "https://keeptxred.com/editorial-standards",
+        "https://keeptxred.com/contact"
+      ]
+    },
+    {
+      "path": "/texas-government",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "government-hub",
+      "sources": [
+        "https://keeptxred.com/texas-government/agencies",
+        "https://keeptxred.com/find-representative"
+      ]
+    },
+    {
+      "path": "/shop",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "homepage-discovery",
+      "sources": [
+        "https://keeptxred.com/laws",
+        "https://keeptxred.com/data"
+      ]
+    },
+    {
+      "path": "/keep-texas-red",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-position",
+      "sources": [
+        "https://keeptxred.com/editorial-standards",
+        "https://keeptxred.com/texas-legislature"
+      ]
+    },
+    {
+      "path": "/terms-of-service",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "legal-policy",
+      "sources": [
+        "https://keeptxred.com/privacy"
+      ]
+    },
+    {
+      "path": "/representatives",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "representative-directory",
+      "sources": [
+        "https://house.texas.gov/members",
+        "https://keeptxred.com/contact-legislators"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "legal-policy",
+      "sources": [
+        "https://www.census.gov/about/policies/privacy.html"
+      ]
+    },
+    {
+      "path": "/laws",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "legal-reference",
+      "sources": [
+        "https://statutes.capitol.texas.gov/",
+        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill"
+      ]
+    },
+    {
+      "path": "/about",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-disclosure",
+      "sources": [
+        "https://keeptxred.com/authors",
+        "https://keeptxred.com/editorial-standards"
+      ]
+    },
+    {
+      "path": "/editorial-standards",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-disclosure",
+      "sources": [
+        "https://keeptxred.com/authors"
+      ]
+    },
+    {
+      "path": "/news/live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f",
+      "reviewed": null,
+      "reviewDays": 180,
+      "group": "historical-officeholder-news",
+      "sources": [
+        "https://gov.texas.gov/es/news/post/governor-abbott-appoints-don-huffines-as-comptroller-of-public-accounts",
+        "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796"
+      ]
+    },
+    {
+      "path": "/news/texas-gun-laws-explained",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "legal-reference",
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://sll.texas.gov/faqs/permitless-carry-guns/"
+      ]
+    },
+    {
+      "path": "/texas-government/reference/texas-lobbying-2026",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "lobbying-disclosure",
+      "sources": [
+        "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026"
+      ]
+    },
+    {
+      "path": "/texas-government/reference/texas-campaign-finance-2026",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "campaign-finance-disclosure",
+      "sources": [
+        "https://www.ethics.state.tx.us/search/cf/index.php",
+        "https://keeptxred.com/texas-government/reference/texas-lobbying-2026"
+      ]
+    },
+    {
+      "path": "/issues/texas-property-tax-relief",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "tax-policy",
+      "sources": [
+        "https://keeptxred.com/news/isd-tax-burdens",
+        "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
+        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
+        "https://texasdefined.com/learn/property-taxes"
+      ]
+    },
+    {
+      "path": "/shop/6a442df46ffc0e3b360ce6bd",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/glossary",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "civic-reference",
+      "sources": [
+        "https://www.sunset.texas.gov/how-sunset-works"
+      ]
+    },
+    {
+      "path": "/news/why-texas-has-no-income-tax",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "tax-reference",
+      "sources": [
+        "https://comptroller.texas.gov/transparency/reports/cash-report/",
+        "https://keeptxred.com/issues/texas-property-tax-relief"
+      ]
+    },
+    {
+      "path": "/happening-now",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "newsroom-discovery",
+      "sources": [
+        "https://keeptxred.com/news",
+        "https://keeptxred.com/editorial-standards"
+      ]
+    },
+    {
+      "path": "/shop/6a52e202fd678250810a14fd",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/news/texas-border-geography-101",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "border-geography",
+      "sources": [
+        "https://www.ibwc.gov/about-us/",
+        "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors"
+      ]
+    },
+    {
+      "path": "/shop/6a550682b08986747003b066",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/shop/6a500b2ff2038250b80cad63",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/news/texas-border-policy-full-guide",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "border-policy",
+      "sources": [
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB4&LegSess=884",
+        "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
+      ]
+    },
+    {
+      "path": "/contact",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "contact-disclosure",
+      "sources": [
+        "https://keeptxred.com/privacy"
+      ]
+    },
+    {
+      "path": "/news/texas-school-finance-explained",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "school-finance",
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm",
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
+      ]
+    },
+    {
+      "path": "/shop/6a45407bf91b2ba6ea0c1afc",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/news/live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg",
+      "reviewed": null,
+      "reviewDays": 180,
+      "group": "historical-business-news",
+      "sources": [
+        "https://gov.texas.gov/news/post/governor-abbottannounces-axiom-space-redomiciles-in-texas",
+        "https://www.axiomspace.com/release/axiom-space-redomiciles-to-texas"
+      ]
+    },
+    {
+      "path": "/policy",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "policy-hub",
+      "sources": [
+        "https://capitol.texas.gov/",
+        "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes"
+      ]
+    },
+    {
+      "path": "/news/texas-political-terminology",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "civic-reference",
+      "sources": [
+        "https://tlc.texas.gov/glossary",
+        "https://keeptxred.com/glossary"
+      ]
+    },
+    {
+      "path": "/texas-government/reference/texas-precinct-chairs-county-parties",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "election-party-reference",
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "https://keeptxred.com/county-elections"
+      ]
+    },
+    {
+      "path": "/news/constitutional-carry-one-year-later",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "legal-reference",
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://keeptxred.com/laws"
+      ]
+    },
+    {
+      "path": "/contact-legislators",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "legislator-contact",
+      "sources": [
+        "https://capitol.texas.gov/resources/contactText.aspx",
+        "https://keeptxred.com/texas-government"
+      ]
+    },
+    {
+      "path": "/shop/6a466888b706a0bfc50e0a2e",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
       ]
     }
   ]
