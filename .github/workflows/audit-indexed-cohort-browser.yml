@@ -1,0 +1,54 @@
+name: Indexed authority browser and source diagnostics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 14 * * 4'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/authority/audit-indexed-cohort-browser.mjs'
+      - '.github/workflows/audit-indexed-cohort-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: indexed-cohort-browser-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - name: Measure production mobile rendering and contextual links
+        run: node scripts/authority/audit-indexed-cohort-browser.mjs
+      - name: Retain per-page and link observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexed-cohort-browser
+          path: artifacts/indexed-cohort-browser.json
+          if-no-files-found: error
+          retention-days: 30
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Check scheduled review coverage and source availability
+        run: node scripts/authority/review-indexed-reference.mjs
+      - name: Retain source observations without changing editorial review dates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexed-cohort-source-diagnostics
+          path: artifacts/indexed-reference-review.*
+          if-no-files-found: error
+          retention-days: 30
