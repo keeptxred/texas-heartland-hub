@@ -23,6 +23,11 @@ if (records.length !== 92 || new Set(records.map(r => r.url)).size !== 92 ||
   records.some((r,i) => r.id !== i+1 || !["keeptxred.com","www.keeptxred.com"].includes(new URL(r.url).hostname))) {
   throw Error("The fixed 92-row recovery inventory has changed; reconcile the owner checkpoint before running.");
 }
+const evidenceIds = [...checks, ...dispositions].map(item => item.id);
+if (evidenceIds.length !== records.length || new Set(evidenceIds).size !== records.length ||
+    records.some(record => !checkById.has(record.id) && !dispositionById.has(record.id))) {
+  throw Error("Every original URL must have exactly one evidence check or disposition.");
+}
 if (process.argv.includes("--validate")) {
   console.log("Verified 92 distinct original URL records.");
   process.exit(0);
