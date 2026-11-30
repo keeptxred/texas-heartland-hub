@@ -90,7 +90,7 @@ export const Route = createFileRoute('/texas-government/agencies/')({
 
 function TexasAgencyDirectory() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to="/texas-government">Texas Government</Link> / Agencies</nav>
       <header className="mt-6 border-b pb-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Official agency research</p>
@@ -145,6 +145,6 @@ function TexasAgencyDirectory() {
         lastVerified="September 14, 2026"
         title="Agency directory sources and methodology"
       />
-    </main>
+    </div>
   );
 }
