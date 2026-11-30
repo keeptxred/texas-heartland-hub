@@ -145,6 +145,19 @@
       ]
     },
     {
+      "id": 13,
+      "url": "https://keeptxred.com/news/live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc",
+      "requiredText": [
+        "What the July 7 directive actually said",
+        "What readers can verify and what remains an allegation"
+      ],
+      "requiredLinks": [
+        "https://gov.texas.gov/news/post/governor-abbott-directs-hhsc-to-investigate-birth-tourism-packages-to-foreign-nationals",
+        "https://gov.texas.gov/news/post/governor-abbott-announces-hhsc-referral-in-birth-tourism-investigation"
+      ],
+      "pendingRelease": true
+    },
+    {
       "id": 14,
       "url": "https://keeptxred.com/authors",
       "requiredText": [
@@ -325,6 +338,20 @@
       ],
       "requiredLinks": [
         "/authors"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 31,
+      "url": "https://keeptxred.com/news/live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f",
+      "requiredText": [
+        "What the comptroller actually does",
+        "The transition was confirmed in August",
+        "Historical URL and editorial reconstruction"
+      ],
+      "requiredLinks": [
+        "https://gov.texas.gov/es/news/post/governor-abbott-appoints-don-huffines-as-comptroller-of-public-accounts",
+        "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796"
       ],
       "pendingRelease": true
     },
@@ -686,6 +713,19 @@
       "requiredLinks": [
         "/shipping-policy",
         "/return-refund-policy"
+      ],
+      "pendingRelease": true
+    },
+    {
+      "id": 61,
+      "url": "https://keeptxred.com/news/live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg",
+      "requiredText": [
+        "What redomiciling from Delaware to Texas means",
+        "Preserving the historical record responsibly"
+      ],
+      "requiredLinks": [
+        "https://gov.texas.gov/news/post/governor-abbottannounces-axiom-space-redomiciles-in-texas",
+        "https://www.axiomspace.com/release/axiom-space-redomiciles-to-texas"
       ],
       "pendingRelease": true
     },
