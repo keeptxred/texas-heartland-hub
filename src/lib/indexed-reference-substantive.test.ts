@@ -10,7 +10,7 @@ describe("November 25 civic and policy authority revisions", () => {
     const article = ARTICLES.find(item => item.slug === slug);
     expect(article).toBeDefined();
     expect(isStaticArticleIndexable(article!)).toBe(true);
-    expect(body.updated).toBe("2026-11-25");
+    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-11-30" : "2026-11-25");
     expect(body.sources.length).toBeGreaterThanOrEqual(5);
     expect(body.sections.length).toBeGreaterThanOrEqual(6);
     expect(body.faq.length).toBeGreaterThanOrEqual(5);
@@ -41,6 +41,10 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).toContain("$30,000");
     expect(body).toContain("10%");
     expect(body).not.toContain("zoned to underperforming campuses");
+    expect(body).toContain("2025 or 2026 federal Form 1040");
+    expect(body).toContain("Previously waitlisted students must apply");
+    expect(body).toContain("2027 guidelines");
+    expect(body).toContain("2027-28-TEFA-Webinar.pdf");
   });
   it("distinguishes ERCOT wholesale jurisdiction from reliability and retail bills", () => {
     const body = JSON.stringify(ARTICLE_BODIES["texas-grid-ercot-explained"]);
