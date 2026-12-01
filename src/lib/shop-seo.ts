@@ -91,6 +91,17 @@ export function seoDescription(product: Pick<Product, "title"> & Partial<Pick<Pr
   return `Shop ${title}, made for proud Texans who want to show their Lone Star State spirit. Choose from available colors and sizes, check out securely, and support the independent Keep Texas Red newsroom with every order.`;
 }
 
+/** Concise search/social metadata; preserve complete source copy in the page,
+ * Product structured data, and Merchant Center feed. */
+export function seoSnippetDescription(product: Pick<Product, "title"> & Partial<Pick<Product, "description">>): string {
+  const full = seoDescription(product);
+  if (full.length <= 175) return full;
+  const firstSentence = full.match(/^.{65,171}?[.!?](?=\s|$)/)?.[0];
+  if (firstSentence) return firstSentence;
+  const clipped = full.slice(0, 172).replace(/\s+\S*$/, "").trim();
+  return clipped ? clipped + "…" : full.slice(0, 172) + "…";
+}
+
 export function seoAlt(product: Pick<Product, "title">, color?: string | null): string {
   const t = seoTitle(product);
   return color ? `${t} in ${color} by ${BRAND}` : `${t} by ${BRAND}`;
