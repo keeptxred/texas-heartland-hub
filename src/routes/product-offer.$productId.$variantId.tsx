@@ -6,7 +6,7 @@ import { availableProductVariants, variantPrice } from "@/lib/shop-product-offer
 import { SITE_URL } from "@/lib/seo";
 import { getProducts, type Product, type ProductVariant } from "@/lib/products.functions";
 import { CartProvider, buildAddPayload, parseVariantSize, useCart } from "@/lib/cart-context";
-import { seoAlt, seoDescription, seoTitle } from "@/lib/shop-seo";
+import { seoAlt, seoDescription, seoTitle, seoSnippetDescription } from "@/lib/shop-seo";
 
 const productsQuery = queryOptions({
   queryKey: ["products", "listings"],
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/product-offer/$productId/$variantId")({
 
     const baseTitle = seoTitle(product);
     const title = `${baseTitle} - ${variant.title} | Keep Texas Red Shop`;
-    const description = seoDescription(product);
+    const description = seoSnippetDescription(product);
     const url = offerUrl(product, variant);
     const image = offerImage(product, variant);
 
