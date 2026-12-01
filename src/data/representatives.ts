@@ -46,6 +46,7 @@ export function findRepresentativeBySlug(slug: string) {
     ...TEXAS_SENATE_MEMBERS,
     ...TEXAS_HOUSE_MEMBERS,
     ...FORMER_TEXAS_HOUSE_MEMBERS,
+    ...FORMER_STATE_LEADERSHIP,
   ].find((representative) => representativeSlug(representative.name) === slug);
 }
 
@@ -68,22 +69,23 @@ export const US_SENATORS: Rep[] = [
   },
 ];
 
-const CURRENT_COMPTROLLER: Rep =
-  Date.now() >= Date.parse("2026-08-01T05:00:00.000Z")
-    ? {
-        name: "Don Huffines",
-        office: "Comptroller",
-        party: "R",
-        phoneTX: "(512) 463-4444",
-        website: "https://comptroller.texas.gov",
-      }
-    : {
-        name: "Kelly Hancock",
-        office: "Acting Comptroller",
-        party: "R",
-        phoneTX: "(512) 463-4444",
-        website: "https://comptroller.texas.gov/about/bio.php",
-      };
+// Verified August 1 swearing-in, rechecked November 30. Keep the incumbent
+// deterministic across pre-rendering, build clocks and request runtimes.
+const CURRENT_COMPTROLLER: Rep = {
+  name: "Don Huffines",
+  office: "Comptroller",
+  party: "R",
+  phoneTX: "(512) 463-4444",
+  website: "https://comptroller.texas.gov",
+};
+
+export const FORMER_STATE_LEADERSHIP: Rep[] = [{
+  name: "Kelly Hancock",
+  office: "Former Acting Comptroller",
+  party: "R",
+  website: "https://comptroller.texas.gov",
+  status: "former",
+}];
 
 export const STATE_LEADERSHIP: Rep[] = [
   {
