@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { buildAddPayload, useCart } from "@/lib/cart-context";
 import { availableProductVariants, initialProductVariant, variantPrice, variantOptions, chooseVariant, productOfferImage } from "@/lib/shop-product-offers";
-import { seoTitle, seoDescription, seoAlt } from "@/lib/shop-seo";
+import { seoTitle, seoDescription, seoAlt, seoSnippetDescription } from "@/lib/shop-seo";
 
 const productsQuery = queryOptions({
   queryKey: ["products", "listings"],
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/shop/$productId")({
     }
     const displayTitle = seoTitle(p);
     const title = `${displayTitle} | Keep Texas Red Shop`;
-    const description = seoDescription(p);
+    const description = seoSnippetDescription(p);
     const url = `${SITE_URL}/shop/${p.id}`;
     const images = productImageUrls(p);
     const initial = initialProductVariant(p);
@@ -60,7 +60,7 @@ export const Route = createFileRoute("/shop/$productId")({
       "@context": "https://schema.org",
       "@type": "Product",
       name: displayTitle,
-      description,
+      description: seoDescription(p),
       image: images,
       url,
       brand: { "@type": "Brand", name: "Keep Texas Red" },
