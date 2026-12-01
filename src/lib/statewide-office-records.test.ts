@@ -7,7 +7,7 @@ describe("indexed statewide office records", () => {
     expect(guide.examples.length).toBeGreaterThanOrEqual(5);
     expect(guide.examples.every(record => record.url.startsWith("https://"))).toBe(true);
     expect(guide.related.length).toBeGreaterThanOrEqual(2);
-    expect(governmentReviewedAt(getGovernmentEntity(slug)!)).toBe("2026-11-25");
+    expect(governmentReviewedAt(getGovernmentEntity(slug)!)).toBe("2026-11-30");
   });
   it("distinguishes local property tax and updated business filing services", () => {
     expect(getStatewideOfficeRecords("comptroller")!.distinction).toContain("does not set local property tax rates");
