@@ -173,26 +173,33 @@
     },
     {
       "path": "/news/texas-open-meetings-public-info",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/?chapter=GV.551&code=GV&tab=1",
         "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm",
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act",
-        "https://www.texasattorneygeneral.gov/open-government/members-public/requestors-rights"
+        "https://www.texasattorneygeneral.gov/open-government/members-public/requestors-rights",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm",
+        "https://tcss.legis.texas.gov/resources/gv/htm/gv.552.htm"
       ]
     },
     {
       "path": "/news/texas-water-rights-explained",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=WA&Value=36.351",
         "https://www.tceq.texas.gov/permitting/water_rights/wr-permitting/wr_amiregulated.html",
         "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp",
-        "https://www.ibwc.gov/treaties"
+        "https://www.ibwc.gov/treaties",
+        "https://tcss.legis.texas.gov/resources/wa/htm/wa.36.htm",
+        "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.11.htm",
+        "https://www.twdb.texas.gov/groundwater/conservation_districts/",
+        "https://www.tceq.texas.gov/response/drought/waterrights.html/",
+        "https://www.ibwc.gov/water-data/mexico-deliveries/"
       ]
     },
     {
@@ -208,7 +215,7 @@
     },
     {
       "path": "/news/texas-grid-ercot-explained",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "grid-reference",
       "sources": [
@@ -216,7 +223,8 @@
         "https://www.ercot.com/gridinfo",
         "https://www.ferc.gov/industries-data/electric/electric-power-markets/ercot",
         "https://www.ferc.gov/reliability-explainer",
-        "https://www.puc.texas.gov/"
+        "https://www.puc.texas.gov/",
+        "https://www.puc.texas.gov/agency/resources/reports/TEF.aspx"
       ]
     },
     {
@@ -265,11 +273,15 @@
     },
     {
       "path": "/news/texas-school-board-powers",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "school-governance",
       "sources": [
-        "https://tea.texas.gov/families-students/resolving-concerns-and-complaints"
+        "https://tea.texas.gov/families-students/resolving-concerns-and-complaints",
+        "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm",
+        "https://tea.texas.gov/health-safety-and-discipline/school-boards/school-board-member-training/framework-school-board-development",
+        "https://tea.texas.gov/about-tea/government-relations-and-legal/hearings-and-appeals/texas-education-code-ss-7057-grievance-appeals",
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/hearings-and-appeals/hearings-and-appeals-frequently-asked-questions"
       ]
     },
     {
@@ -305,22 +317,31 @@
     },
     {
       "path": "/texas-government/land-commissioner",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
         "https://www.glo.texas.gov/about-glo/about-the-commissioner",
-        "https://www.glo.texas.gov/open-government/boards-committees"
+        "https://www.glo.texas.gov/open-government/boards-committees",
+        "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
+        "https://www.glo.texas.gov/archives-and-heritage/search-our-collections",
+        "https://www.glo.texas.gov/veterans/loans-veterans",
+        "https://www.glo.texas.gov/disaster-recovery/apply",
+        "https://www.glo.texas.gov/about-glo/press-releases/commissioner-buckingham-applauds-successful-save-texas-history-symposium"
       ]
     },
     {
       "path": "/texas-government/secretary-of-state",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
         "https://www.sos.state.tx.us/corp/index.shtml",
-        "https://www.sos.state.tx.us/about/sosbio.shtml"
+        "https://www.sos.state.tx.us/about/sosbio.shtml",
+        "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
+        "https://www.sos.state.tx.us/elections/index.shtml",
+        "https://www.sos.state.tx.us/texreg/index.shtml",
+        "https://www.sos.state.tx.us/authinfo.shtml"
       ]
     },
     {
@@ -367,12 +388,16 @@
     },
     {
       "path": "/texas-government/comptroller",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
         "https://comptroller.texas.gov/transparency/reports/certification-revenue-estimate/",
-        "https://comptroller.texas.gov/taxes/property-tax/county-directory/"
+        "https://comptroller.texas.gov/taxes/property-tax/county-directory/",
+        "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.403.htm",
+        "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796"
       ]
     },
     {
