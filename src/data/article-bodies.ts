@@ -5519,8 +5519,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "school-choice-esa-guide": {
-    "updated": "2026-11-25",
-    "editorNote": "Revised against the official Texas Education Freedom Accounts family guidance and dated 2026 program releases. Future application dates are not assumed.",
+    "updated": "2026-11-30",
+    "editorNote": "Reviewed the official family guidance and November 18 program webinar for the 2027–28 cycle. First-year figures are retained as historical benchmarks; the next standard private-school amount and application dates are not assumed.",
     "intro": [
       "The Texas Education Freedom Accounts (TEFA) program is the education savings account initiative established by Senate Bill 2 in 2025, with an initial $1 billion appropriation. The Texas Comptroller administers the program. It funds approved educational expenses for selected eligible students rather than paying unrestricted cash to parents.",
       "Applications for the 2026–27 school year are closed. As of this review, the [official TEFA family page](https://educationfreedom.texas.gov/families/) directs families who missed that cycle to the 2027–28 interest list. Joining the interest list is not an application or award. Current families should use their official parent portal to confirm their award and deadlines."
@@ -5541,9 +5541,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
               "Standard amount for a participating private-school student"
             ],
             [
-              "Qualifying student with disability and active IEP",
+              "Qualifying student with current IEP at a participating private school",
               "Up to $30,000",
-              "Amount depends on qualifying documentation and calculation; not a guaranteed flat award"
+              "The IEP must be confirmed on file; amount varies. Proof of disability alone can establish priority but not increased funding."
             ],
             [
               "Homeschool or other eligible nonpublic education",
@@ -5557,7 +5557,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Eligibility and priority are separate",
         "paragraphs": [
           "The official family guidance requires Texas residence, qualifying citizenship or lawful admission status, and eligibility to attend a Texas public or open-enrollment charter school, including applicable pre-K or kindergarten eligibility. Pre-K eligibility has additional criteria; use the official guidance instead of assuming every three- or four-year-old qualifies.",
-          "The first-year program was oversubscribed. The priority scheme gives first preference to eligible children with disabilities in households at or below 500% of the applicable federal poverty guidelines. Subsequent groups are determined by income. Award decisions are not first-come, first-served, and school assignment to an underperforming campus is not the general priority test. Check current priority tables and applicable family-size thresholds at the program site."
+          "For 2026–27, disability and household income determined first-year priority. A child with a qualifying disability in a household at or below 500% of the federal poverty level (FPL) was in tier 1; other applicants fell into income tiers. Priority is not based on attending an underperforming school. A lottery applies if available funding cannot cover eligible applicants."
         ]
       },
       {
@@ -5579,6 +5579,15 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "paragraphs": [
           "The first application window opened February 4, 2026 and was extended through March 31. The Comptroller's August 13 release reported 101,600 funded students and more than 100,000 still on the waitlist; these are dated first-year figures, not a current count or a forecast.",
           "The June 30 funding announcement described standard private-school installments of 25% on July 1, 25% on October 1 and 50% on February 1, 2027, contingent on continued eligible enrollment. It described the homeschool/other category's full annual payment on July 1 for the initial group. Later award or enrollment dates can change an individual schedule; use the parent portal. Check the official 2027–28 announcement before planning around next year's dates."
+        ]
+      },
+      {
+        "heading": "2027–28: what to do before the next application window",
+        "paragraphs": [
+          "Existing participants in good standing do not submit a new application; confirm continued participation through the parent portal. Families can also enter information for siblings who did not participate in year one. Previously waitlisted students must apply in the new cycle rather than assuming the previous position transfers.",
+          "The second-year process first ranks applicants by relationship to existing participation: siblings of participants, new eligible applicants, then former participants who left to attend public or charter school. Within each group, the income and disability tiers apply. Eligible siblings applying in the same period can be accepted together if one child is selected.",
+          "The November webinar described verification using a 2025 or 2026 federal Form 1040. Initial priority uses 2026 FPL thresholds; final awards and priority will use the 2027 guidelines when issued. The highest-income tier retains its public-school priority and 20% funding limit. Upload financial records only through the official application portal.",
+          "The program expects TEA to set the 2027–28 standard private-school amount in early December. The $10,474 figure in this guide is for year one, not a promised year-two amount. As of November 30, the family page offers an interest list, not an announced opening date."
         ]
       },
       {
@@ -5619,6 +5628,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "q": "Will the 2027–28 application open on the same date?",
         "a": "Do not assume that. Follow the official announcement and interest-list updates."
+      },
+      {
+        "q": "Do current participants and waitlisted applicants apply again?",
+        "a": "Participants in good standing confirm continuation through the parent portal. Prior-year waitlisted children are new applicants for the 2027–28 cycle."
       }
     ],
     "sources": [
@@ -5645,6 +5658,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Comptroller — August 13 participation milestone",
         "url": "https://comptroller.texas.gov/about/media-center/news/20260813-comptroller-don-huffines-announces-100000-students-receiving-texas-education-freedom-accounts-1786645098165"
+      },
+      {
+        "label": "Official November 18 webinar — 2027–28 application guidance and funding",
+        "url": "https://educationfreedom.texas.gov/wp-content/uploads/2026/11/2027-28-TEFA-Webinar.pdf"
       }
     ],
     "related": [
@@ -5659,7 +5676,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "keyTakeaways": [
       "The 2026–27 application period is closed; use the official interest list for the next cycle.",
       "Award amounts depend on the student's pathway and eligibility.",
-      "Compare actual expenses and special-education services before changing schools."
+      "Compare actual expenses and special-education services before changing schools.",
+      "The second-year process introduces three applicant groups before applying disability and income tiers; continuing participants recertify rather than reapply."
     ]
   },
 
