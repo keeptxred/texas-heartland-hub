@@ -65,7 +65,7 @@ const TERMS: Term[] = [
   {
     term: "Conference Committee",
     definition:
-      "Joint House-Senate panel that reconciles different versions of the same bill before a final vote.",
+      "Joint House-Senate panel that may reconcile different versions of a measure when the chambers disagree. A conference is not required for every bill.",
   },
   {
     term: "County Appraisal District (CAD)",
@@ -140,7 +140,7 @@ const TERMS: Term[] = [
   {
     term: "Special Session",
     definition:
-      "A 30-day session called by the Governor, limited to subjects the Governor lists in the call.",
+      "A session of no more than 30 days called by the Governor, limited to subjects designated in the call or later presented by the Governor.",
   },
   {
     term: "Sunset Review",

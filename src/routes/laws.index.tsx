@@ -286,8 +286,7 @@ function LawsHubPage() {
         </h2>
         <p>
           The Legislative Reference Library, Texas Legislature Online, and the Texas Register are the
-          primary official sources. Every filed bill is tracked online with committee history, roll-call
-          votes, and the final enrolled text. A proposed constitutional amendment appears on the ballot only when submitted to voters
+          primary official sources. Texas Legislature Online provides filed text, recorded actions and available votes; only measures that reach enrollment have enrolled text. A proposed constitutional amendment appears on the ballot only when submitted to voters
           under the process in Article XVII of the Texas Constitution; check the Secretary of State
           for the actual election date and certified ballot measures. Annual property tax notices provide truth-in-taxation figures for every taxing
           entity that reaches your parcel.

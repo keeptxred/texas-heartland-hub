@@ -504,12 +504,14 @@
     },
     {
       "path": "/texas-government",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "government-hub",
       "sources": [
         "https://keeptxred.com/texas-government/agencies",
-        "https://keeptxred.com/find-representative"
+        "https://keeptxred.com/find-representative",
+        "https://www.txcourts.gov/about-texas-courts/courts-of-appeals/",
+        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
       ]
     },
     {
@@ -577,12 +579,14 @@
     },
     {
       "path": "/laws",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/",
-        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill"
+        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
+        "https://tlc.texas.gov/glossary",
+        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
       ]
     },
     {
@@ -619,12 +623,15 @@
     },
     {
       "path": "/news/texas-gun-laws-explained",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
-        "https://sll.texas.gov/faqs/permitless-carry-guns/"
+        "https://sll.texas.gov/faqs/permitless-carry-guns/",
+        "https://www.sll.texas.gov/faqs/permitless-carry-guns/",
+        "https://www.dps.texas.gov/section/handgun-licensing/faq/eligibility-faqs",
+        "https://capitol.texas.gov/tlodocs/87R/billtext/html/HB01927F.htm"
       ]
     },
     {
@@ -671,11 +678,17 @@
     },
     {
       "path": "/glossary",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "civic-reference",
       "sources": [
-        "https://www.sunset.texas.gov/how-sunset-works"
+        "https://www.sunset.texas.gov/how-sunset-works",
+        "https://tlc.texas.gov/glossary",
+        "https://lrl.texas.gov/sessions/sessionYears.cfm",
+        "https://comptroller.texas.gov/taxes/property-tax/exemptions/",
+        "https://tea.texas.gov/about-tea/state-funding/state-funding-manuals/school-finance-topics-one-page-descriptions",
+        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml",
+        "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp"
       ]
     },
     {
@@ -792,22 +805,26 @@
     },
     {
       "path": "/policy",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "policy-hub",
       "sources": [
         "https://capitol.texas.gov/",
-        "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes"
+        "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
+        "https://statutes.capitol.texas.gov/"
       ]
     },
     {
       "path": "/news/texas-political-terminology",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "civic-reference",
       "sources": [
         "https://tlc.texas.gov/glossary",
-        "https://keeptxred.com/glossary"
+        "https://keeptxred.com/glossary",
+        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm",
+        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml",
+        "https://www.sunset.texas.gov/how-sunset-works"
       ]
     },
     {
@@ -822,12 +839,15 @@
     },
     {
       "path": "/news/constitutional-carry-one-year-later",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
-        "https://keeptxred.com/laws"
+        "https://keeptxred.com/laws",
+        "https://www.sll.texas.gov/faqs/permitless-carry-guns/",
+        "https://www.dps.texas.gov/section/handgun-licensing/faq/eligibility-faqs",
+        "https://capitol.texas.gov/tlodocs/87R/billtext/html/HB01927F.htm"
       ]
     },
     {
