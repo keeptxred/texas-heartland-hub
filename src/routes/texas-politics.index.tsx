@@ -131,16 +131,10 @@ function TexasPoliticsPage() {
           <h2 className="font-display text-2xl tracking-tight mb-3">The Map of Texas Politics</h2>
           <div className="space-y-4 font-serif text-base text-foreground/90 leading-relaxed">
             <p>
-              Texas politics runs on a schedule most voters never see. The real decisions happen in
-              March primaries, not November general elections — that's when the conservative caucus
-              in Austin is actually chosen. By the time the general rolls around, most legislative
-              seats have already been decided in a low-turnout primary or runoff.
+              Texas primary elections and runoffs can be particularly consequential in districts where one party has a durable electoral advantage. However, party nominations are not the same as election to office: general elections determine who wins contested seats. Compare district-level primary and general-election returns in the <a href="https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml" className="font-semibold text-primary underline underline-offset-4">official election results archive</a> before drawing conclusions about turnout or competitiveness.
             </p>
             <p>
-              Statewide, power is split between the Governor, the Lieutenant Governor (who runs the
-              Senate and controls what bills reach the floor), the Attorney General, and the Speaker
-              of the House. Understanding what each office can and can't do explains why some
-              Republican priorities pass in a single session while others stall for years.
+              Texas divides authority among independently elected executive officers, the legislature and the courts. The lieutenant governor presides over the Senate, while the House elects its speaker; both chambers operate under their own rules. The governor has constitutional veto and appointment powers, and the attorney general performs legal duties. Our <a href="/texas-government" className="font-semibold text-primary underline underline-offset-4">government authority directory</a> explains these separate powers and limits.
             </p>
             <p>
               KTR's <a href="/texas-politics/republic-of-texas-government-history" className="font-semibold text-primary underline underline-offset-4">Republic of Texas Government</a> authority cluster goes back to the institutional starting point: the 1836 presidency and Congress, the founding constitution, the capital fight, foreign recognition, national debt, annexation and the 1845–1846 transition from a sovereign republic to a state inside the United States.
