@@ -197,13 +197,14 @@
     },
     {
       "path": "/news/school-choice-esa-guide",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "education-program",
       "sources": [
         "https://educationfreedom.texas.gov/",
         "https://educationfreedom.texas.gov/families/",
-        "https://comptroller.texas.gov/economy/fiscal-notes/government/2026/esa-ftd/"
+        "https://comptroller.texas.gov/economy/fiscal-notes/government/2026/esa-ftd/",
+        "https://educationfreedom.texas.gov/wp-content/uploads/2026/11/2027-28-TEFA-Webinar.pdf"
       ]
     },
     {
