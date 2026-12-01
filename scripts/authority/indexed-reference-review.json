@@ -459,22 +459,25 @@
     },
     {
       "path": "/news",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "newsroom-discovery",
       "sources": [
         "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
-        "https://keeptxred.com/news/texas-open-meetings-public-info"
+        "https://keeptxred.com/news/texas-open-meetings-public-info",
+        "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01284I.htm",
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm"
       ]
     },
     {
       "path": "/texas-economy",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "economic-data",
       "sources": [
         "https://www.bls.gov/eag/eag.tx.htm",
-        "https://www.bea.gov/data/gdp/gdp-state"
+        "https://www.bea.gov/data/gdp/gdp-state",
+        "https://comptroller.texas.gov/transparency/revenue/watch"
       ]
     },
     {
@@ -521,17 +524,19 @@
     },
     {
       "path": "/",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "homepage-discovery",
       "sources": [
         "https://keeptxred.com/laws",
-        "https://keeptxred.com/data"
+        "https://keeptxred.com/data",
+        "https://keeptxred.com/news",
+        "https://keeptxred.com/editorial-standards"
       ]
     },
     {
       "path": "/keep-texas-red",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-position",
       "sources": [
@@ -541,11 +546,13 @@
     },
     {
       "path": "/terms-of-service",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-policy",
       "sources": [
-        "https://keeptxred.com/privacy"
+        "https://keeptxred.com/privacy",
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy"
       ]
     },
     {
@@ -560,11 +567,12 @@
     },
     {
       "path": "/privacy",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "legal-policy",
       "sources": [
-        "https://www.census.gov/about/policies/privacy.html"
+        "https://www.census.gov/about/policies/privacy.html",
+        "https://policies.google.com/privacy"
       ]
     },
     {
@@ -579,21 +587,24 @@
     },
     {
       "path": "/about",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-disclosure",
       "sources": [
         "https://keeptxred.com/authors",
-        "https://keeptxred.com/editorial-standards"
+        "https://keeptxred.com/editorial-standards",
+        "https://keeptxred.com/contact"
       ]
     },
     {
       "path": "/editorial-standards",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "editorial-disclosure",
       "sources": [
-        "https://keeptxred.com/authors"
+        "https://keeptxred.com/authors",
+        "https://keeptxred.com/sources",
+        "https://keeptxred.com/contact"
       ]
     },
     {
@@ -679,12 +690,13 @@
     },
     {
       "path": "/happening-now",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "newsroom-discovery",
       "sources": [
         "https://keeptxred.com/news",
-        "https://keeptxred.com/editorial-standards"
+        "https://keeptxred.com/editorial-standards",
+        "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01284I.htm"
       ]
     },
     {
@@ -739,11 +751,13 @@
     },
     {
       "path": "/contact",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 90,
       "group": "contact-disclosure",
       "sources": [
-        "https://keeptxred.com/privacy"
+        "https://keeptxred.com/privacy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/editorial-standards"
       ]
     },
     {
