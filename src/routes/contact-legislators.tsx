@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contact-legislators")({
         "@type": "WebPage",
         name: "Contact Your Texas Legislators",
         url: "https://keeptxred.com/contact-legislators",
-        dateModified: "2026-08-20",
+        dateModified: "2026-12-02",
         isBasedOn: [TLO_CONTACT, TLO_COMMITTEES, HOUSE_WITNESS],
       }),
     }],
@@ -60,7 +60,7 @@ function ContactPage() {
             <li><strong>Phone:</strong> useful when you want to speak with or leave a concise message for the member&apos;s office.</li>
             <li><strong>Official contact form or email:</strong> useful when you need to include a bill number, supporting details, or a written record of your message.</li>
             <li><strong>Committee:</strong> if the issue is before a committee, use the committee page for hearing notices, clerk information, membership, and related records.</li>
-            <li><strong>House testimony:</strong> the Texas House uses electronic witness registration for committee hearings. Registration rules and availability are controlled by the committee process, so check the hearing information before traveling to the Capitol.</li>
+            <li><strong>House testimony:</strong> the Texas House uses electronic witness registration for committee hearings. Creating an online witness profile in advance does not register you for a specific hearing item. The House instructs witnesses to complete item-specific registration on site using Capitol Extension kiosks or the Capitol public Wi-Fi; availability is controlled by the committee clerk. Check the hearing notice and bring the correct bill number and committee information before traveling.</li>
           </ul>
           <a href={HOUSE_WITNESS} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official House witness-registration guidance →</a>
         </SectionCard>
