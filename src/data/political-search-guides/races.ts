@@ -58,7 +58,7 @@ export const POLITICAL_RACE_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["Cruz won a third Senate term.", "The statewide margin was about 8.5 percentage points.", "Trump's 2024 Texas presidential margin was larger than Cruz's Senate margin.", "Campaign spending and fundraising were exceptionally high, but fundraising alone did not predict the winner."],
     context: ["The 2024 result is frequently used as a benchmark for claims that Texas is becoming more or less competitive. That comparison is useful only when the same geography, office type, turnout environment, and candidate effects are kept in mind.", "KTR should use the 2024 margin as a historical baseline rather than as a prediction for 2026. Midterm turnout, open-seat dynamics, candidate favorability, national conditions, and district maps can all produce different results."],
     watchFor: ["Final certified statewide totals", "County-level comparison with 2018 and 2020", "How 2024 margins compare with 2026 contests"],
-    sources: [{ label: "Texas Secretary of State election archive", url: "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml", primary: true }, { label: "Texas Tribune result summary", url: "https://www.texastribune.org/2024/11/05/ted-cruz-colin-allred-texas-senate-election-2024/" }],
+    sources: [{ label: "Texas Secretary of State election archive", url: "https://www.sos.texas.gov/elections/research-election-data", primary: true }, { label: "Texas Tribune result summary", url: "https://www.texastribune.org/2024/11/05/ted-cruz-colin-allred-texas-senate-election-2024/" }],
     related: [{ label: "Texas election results", href: "/texas-politics" }, { label: "Texas political trends", href: "/texas-politics" }],
   },
   {

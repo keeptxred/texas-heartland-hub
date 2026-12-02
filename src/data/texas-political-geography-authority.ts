@@ -10,7 +10,7 @@ const FIGURES = "/texas-politics/figures";
 const COMPETITIVENESS = "/texas-politics/why-texas-is-politically-competitive";
 const KEEP_TEXAS_RED = "/keep-texas-red";
 
-const SOS_ARCHIVE = { href: "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml", label: "Texas Secretary of State: Election Results Archive" };
+const SOS_ARCHIVE = { href: "https://www.sos.texas.gov/elections/research-election-data", label: "Texas Secretary of State: Election Results Archive" };
 const SOS_PRESIDENTIAL = { href: "https://www.sos.state.tx.us/elections/historical/presidential.shtml", label: "Texas Secretary of State: Presidential Election Results" };
 const UT_GEOGRAPHY = { href: "https://texaspolitics.utexas.edu/blog/some-notes-political-geography-2022-election-texas", label: "University of Texas Texas Politics Project: Political Geography of the 2022 Election" };
 const TSHA_REPUBLICAN = { href: "https://www.tshaonline.org/handbook/entries/republican-party", label: "Handbook of Texas: Republican Party" };

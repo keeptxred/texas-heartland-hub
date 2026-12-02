@@ -231,7 +231,7 @@ function RepresentativeProfile() {
             </a>
           ) : null}
           <a
-            href="https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml"
+            href="https://www.sos.texas.gov/elections/research-election-data"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-md border px-4 py-2.5 text-sm font-bold"
@@ -293,7 +293,7 @@ function RepresentativeProfile() {
                   </ol>
                 ) : null}
                 <a
-                  href="https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml"
+                  href="https://www.sos.texas.gov/elections/research-election-data"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-block font-semibold text-primary hover:underline"

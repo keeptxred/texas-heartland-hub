@@ -11,7 +11,7 @@ const DESCRIPTION =
 
 const SOURCES = [
   {
-    href: "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+    href: "https://www.sos.texas.gov/elections/research-election-data",
     label: "Texas Secretary of State — Election Results Archive",
   },
   {

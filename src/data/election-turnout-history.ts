@@ -10,9 +10,9 @@ export type TexasGeneralElectionTurnout = {
 };
 
 export const ELECTION_TURNOUT_HISTORY_REVIEWED_AT = "2026-09-06";
-export const ELECTION_TURNOUT_HISTORY_SOURCE_URL = "https://www.sos.state.tx.us/elections/historical/70-92.shtml";
-export const ELECTION_RESULTS_ARCHIVE_URL = "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml";
-export const VOTER_REGISTRATION_ARCHIVE_URL = "https://www.sos.state.tx.us/elections/historical/vrfig.shtml";
+export const ELECTION_TURNOUT_HISTORY_SOURCE_URL = "https://www.sos.texas.gov/elections/research-election-data/voter-registration-and-turnout-figures";
+export const ELECTION_RESULTS_ARCHIVE_URL = "https://www.sos.texas.gov/elections/research-election-data";
+export const VOTER_REGISTRATION_ARCHIVE_URL = "https://www.sos.texas.gov/elections/research-election-data/voter-registration-figures";
 
 export const TEXAS_GENERAL_ELECTION_TURNOUT: TexasGeneralElectionTurnout[] = [
   { year: 2024, electionType: "Presidential", registeredVoters: 18_623_931, votingAgePopulation: 22_938_482, percentVapRegistered: 81.19, turnout: 11_388_674, percentTurnoutRegistered: 61.15, percentTurnoutVap: 49.65 },

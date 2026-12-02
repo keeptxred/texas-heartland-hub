@@ -52,7 +52,7 @@ describe("representative authority pages", () => {
 
   it("cross-links official election archives, permanent districts, bills, and legislative resources", () => {
     for (const path of [
-      "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+      "https://www.sos.texas.gov/elections/research-election-data",
       "/districts/texas-house-",
       "/districts/texas-senate-",
       "/bills",

@@ -44,9 +44,9 @@ describe("Texas general-election turnout history", () => {
     expect(csv).toContain("2000,Presidential,12365235");
   });
 
-  it("uses only official Texas Secretary of State archive URLs", () => {
+  it("uses the current official Texas Secretary of State election data URLs", () => {
     for (const url of [ELECTION_TURNOUT_HISTORY_SOURCE_URL, ELECTION_RESULTS_ARCHIVE_URL, VOTER_REGISTRATION_ARCHIVE_URL]) {
-      expect(url).toMatch(/^https:\/\/www\.sos\.state\.tx\.us\/elections\/historical\//);
+      expect(url).toMatch(/^https:\/\/www\.sos\.texas\.gov\/elections\/research-election-data(?:\/|$)/);
     }
   });
 });
