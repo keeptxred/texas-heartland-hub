@@ -14,7 +14,7 @@ const REGISTRATION_UPDATE = "https://www.votetexas.gov/register-to-vote/update-v
 const VOTER_ID = "https://www.votetexas.gov/voting/need-id";
 const MAIL_ELIGIBILITY = "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html";
 const COUNTYWIDE = "https://www.sos.state.tx.us/elections/laws/countywide-polling-place-program.shtml";
-const RESULTS = "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml";
+const RESULTS = "https://www.sos.texas.gov/elections/research-election-data";
 
 export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T): T {
   const isGuide = body.intro?.some(paragraph => paragraph.includes(INTRO_FINGERPRINT))
