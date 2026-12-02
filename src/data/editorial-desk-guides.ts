@@ -23,7 +23,7 @@ const GUIDES: Record<string, DeskGuide> = {
     focus: "Record the election date, jurisdiction and office before comparing returns. Distinguish preliminary results from canvassed or certified totals, a nomination from a general-election victory, and election-night projections from the legal process that determines the result. For a voting deadline, use the current election-specific calendar rather than a previous year's dates.",
     sources: [
       { label: "Secretary of State election calendars", href: "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml", use: "Dates and election-specific official guidance." },
-      { label: "Secretary of State historical results", href: "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml", use: "Historical results; identify the status and scope of the underlying return." },
+      { label: "Secretary of State historical results", href: "https://www.sos.texas.gov/elections/research-election-data", use: "Historical results; identify the status and scope of the underlying return." },
       { label: "VoteTexas registration guidance", href: "https://www.votetexas.gov/register-to-vote/", use: "Current registration instructions and official voter services." },
     ],
     references: [{ label: "County election office directory", href: "/county-elections" }, { label: "Primary versus general elections", href: "/news/primary-vs-general-election" }, { label: "Texas voter registration", href: "/register-to-vote" }],
