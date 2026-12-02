@@ -11,7 +11,7 @@ export type TexasGeneralElectionTurnout = {
 
 export const ELECTION_TURNOUT_HISTORY_REVIEWED_AT = "2026-09-06";
 export const ELECTION_TURNOUT_HISTORY_SOURCE_URL = "https://www.sos.state.tx.us/elections/historical/70-92.shtml";
-export const ELECTION_RESULTS_ARCHIVE_URL = "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml";
+export const ELECTION_RESULTS_ARCHIVE_URL = "https://www.sos.texas.gov/elections/research-election-data";
 export const VOTER_REGISTRATION_ARCHIVE_URL = "https://www.sos.state.tx.us/elections/historical/vrfig.shtml";
 
 export const TEXAS_GENERAL_ELECTION_TURNOUT: TexasGeneralElectionTurnout[] = [
