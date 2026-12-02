@@ -68,7 +68,7 @@ describe("Representative authority: six profile rollout with real official resea
     expect(generic.state).toBe("NOT_READY");
     expect(generic.evidenceCount).toBe(0);
     expect(route).toContain("legislationUnavailable");
-    expect(route).toContain("https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml");
+    expect(route).toContain("https://www.sos.texas.gov/elections/research-election-data");
     expect(route).toContain("/districts/texas-house-");
     expect(route).toContain("/districts/texas-senate-");
     expect(route).not.toContain("/elections/candidates");
