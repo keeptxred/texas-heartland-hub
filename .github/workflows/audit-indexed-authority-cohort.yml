@@ -1,4 +1,5 @@
 name: Audit indexed authority cohort live
+# Operational pull-request checks can independently measure the current production cohort.
 on:
   workflow_dispatch:
   schedule:
