@@ -32,7 +32,7 @@ describe("2026 voting guide reviewed corrections", () => {
     expect(content).toContain("Qualifying DPS online transactions");
     expect(content).toContain("Reasonable Impediment Declaration");
     expect(content).not.toContain("November is the formality");
-    expect(upgraded.sources.some(source => source.url.includes("elections-results-archive"))).toBe(true);
+    expect(upgraded.sources.some(source => source.url.includes("sos.texas.gov/elections/research-election-data"))).toBe(true);
   });
 
   it("records the reviewed correction date after publication", () => {
