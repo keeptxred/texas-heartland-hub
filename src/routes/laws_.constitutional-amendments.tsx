@@ -4,7 +4,7 @@ import { CitationTrustPanel } from '@/components/authority/CitationTrustPanel';
 const SITE_URL = 'https://keeptxred.com';
 const CANONICAL = `${SITE_URL}/laws/constitutional-amendments`;
 const CURRENT_ELECTION_URL = 'https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml';
-const HISTORY_URL = 'https://www.sos.state.tx.us/elections/historical/constitutional-amendment-elections.shtml';
+const HISTORY_URL = 'https://www.sos.texas.gov/resource-hub/document-library?search=constitutional+amendment+election';
 const EFFECTIVE_DATES_URL = 'https://www.sos.state.tx.us/elections/historical/canvasdt.shtml';
 const ARTICLE_XVII_URL = 'https://statutes.capitol.texas.gov/SOTWDocs/CN/pdf/CN.17.pdf';
 const TLC_2025_ANALYSIS_URL = 'https://tlc.texas.gov/docs/amendments/analyses25.pdf';

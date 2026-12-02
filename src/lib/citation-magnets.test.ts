@@ -107,7 +107,7 @@ describe("citation magnet discovery and extraction contracts", () => {
     for (const officialSource of [
       "advisory2026-21-november-3-election-law-calendar.shtml",
       "CN.17.pdf",
-      "constitutional-amendment-elections.shtml",
+      "resource-hub/document-library?search=constitutional+amendment+election",
       "canvasdt.shtml",
       "analyses25.pdf",
       "062525.shtml",

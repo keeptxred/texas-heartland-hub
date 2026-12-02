@@ -6,6 +6,7 @@ const AUTHORITATIVE_SOURCE_HOSTS = new Set([
   "www.justice.gov",
   "www.senate.gov",
   "www.sos.state.tx.us",
+  "www.sos.texas.gov",
   "www.supremecourt.gov",
   "www.tshaonline.org",
   "www.tsl.texas.gov",
