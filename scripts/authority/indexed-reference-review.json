@@ -19,7 +19,7 @@
       "reviewDays": 30,
       "group": "voter-resources",
       "sources": [
-        "https://www.sos.state.tx.us/elections/voter/county.shtml",
+        "https://www.sos.texas.gov/elections/election-officials-and-officeholders",
         "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.votetexas.gov/faq/early-voting"
       ]
