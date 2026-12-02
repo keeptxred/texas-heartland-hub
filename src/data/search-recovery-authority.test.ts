@@ -4,6 +4,7 @@ import { SEARCH_RECOVERY_AUTHORITY_GUIDES, SEARCH_RECOVERY_AUTHORITY_SLUGS } fro
 
 const allowedPrimaryDomains = [
   "ethics.state.tx.us",
+  "www.ethics.texas.gov",
   "www.ethics.state.tx.us",
   "webservices.ethics.state.tx.us",
   "statutes.capitol.texas.gov",
