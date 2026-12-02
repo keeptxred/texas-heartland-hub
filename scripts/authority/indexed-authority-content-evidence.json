@@ -415,7 +415,7 @@
         "Research a bill, agency rule or campaign contribution separately"
       ],
       "requiredLinks": [
-        "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
         "/texas-government/reference/texas-campaign-finance-2026"
       ],
       "pendingRelease": false
@@ -429,7 +429,7 @@
         "State database coverage stops where local filing begins"
       ],
       "requiredLinks": [
-        "https://www.ethics.state.tx.us/search/cf/index.php",
+        "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
         "/texas-government/reference/texas-lobbying-2026"
       ],
       "pendingRelease": false
@@ -898,7 +898,7 @@
       ],
       "requiredLinks": [
         "/county-elections",
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "https://www.sos.texas.gov/elections/important-election-dates"
       ]
     },
     {

@@ -9,7 +9,7 @@ const EFFECTIVE_DATES_URL = 'https://www.sos.state.tx.us/elections/historical/ca
 const ARTICLE_XVII_URL = 'https://statutes.capitol.texas.gov/SOTWDocs/CN/pdf/CN.17.pdf';
 const TLC_2025_ANALYSIS_URL = 'https://tlc.texas.gov/docs/amendments/analyses25.pdf';
 const LAST_BALLOT_URL = 'https://www.sos.state.tx.us/about/newsreleases/2025/062525.shtml';
-const ELECTION_CALENDAR_URL = 'https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml';
+const ELECTION_CALENDAR_URL = 'https://www.sos.texas.gov/elections/important-election-dates';
 const PROP14_RESULT_URL = 'https://www.lrl.texas.gov/legis/billsearch/amendmentdetails.cfm?amendmentID=734&billNumberDetail=3&billSuffixDetail=&billtypeDetail=SJR&legSession=89-0';
 const PROP14_APPEAL_URL = 'https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15';
 const ELECTION_CONTEST_URL = 'https://statutes.capitol.texas.gov/?artSec=233.006&chapter=EL.233&code=EL&tab=1';

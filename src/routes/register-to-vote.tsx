@@ -6,8 +6,8 @@ const VOTE_TEXAS_REGISTER = "https://www.votetexas.gov/register-to-vote/";
 const VOTE_TEXAS_FAQ = "https://www.votetexas.gov/faq/index.html";
 const SOS_ID_GUIDANCE = "https://www.sos.state.tx.us/elections/forms/acceptable-forms-Identification.pdf";
 const SOS_STATUS = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
-const ELECTION_CALENDAR = "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml";
-const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration.html";
+const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
+const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const REGISTRATION_FAQ = "https://www.votetexas.gov/faq/registration";
 const REGISTRATION_REVIEWED = "2026-11-24";
 

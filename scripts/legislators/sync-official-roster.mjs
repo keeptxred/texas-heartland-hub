@@ -7,7 +7,7 @@ const REVIEWED_AT = new Date().toISOString().slice(0, 10);
 const HOUSE_LIST_URL = "https://house.texas.gov/members";
 const SENATE_LIST_URL = "https://senate.texas.gov/members.php";
 const LRL_SEARCH_URL = "https://lrl.texas.gov/legeLeaders/members/membersearch.cfm";
-const TEXAS_ETHICS = "https://www.ethics.state.tx.us/search/cf/";
+const TEXAS_ETHICS = "https://www.ethics.texas.gov/data-reports/campaign-finance/search/";
 const OUTPUT = resolve(process.cwd(), "src/data/texas-legislators.generated.ts");
 
 const entityMap = {
@@ -85,11 +85,16 @@ function reverseHouseName(value) {
   return `${first} ${last}`.replace(/\s+/g, " ").trim();
 }
 
-// The Legislative Reference Library throttles bursts. Serialize calls to that
-// host (including retries) with a minimum inter-request gap. Other official
-// source hosts remain independent; the source roster still fails closed.
+// LRL throttles sustained traffic. Hold the shared queue during a Retry-After
+// cooldown; independent retry loops must not continue submitting other LRL
+// member requests while the server is asking us to slow down. Fail closed on
+// persistent throttling, without publishing a partial or stale roster.
 const sleep = (ms) => new Promise((resolveDelay) => setTimeout(resolveDelay, ms));
 let lrlRequestQueue = Promise.resolve();
+let lrlBlockedError = null;
+const LRL_REQUEST_GAP_MS = 2500;
+const LRL_DEFAULT_COOLDOWN_MS = 60_000;
+const LRL_MAX_COOLDOWN_MS = 120_000;
 
 async function rateLimitedFetch(url, options) {
   if (new URL(url).hostname !== "lrl.texas.gov") return fetch(url, options);
@@ -98,22 +103,40 @@ async function rateLimitedFetch(url, options) {
   lrlRequestQueue = new Promise((resolve) => { release = resolve; });
   await previous;
   try {
-    const response = await fetch(url, options);
-    await sleep(900);
+    if (lrlBlockedError) throw lrlBlockedError;
+    let response = await fetch(url, options);
+    if (response.status === 429) {
+      const requested = retryAfterDelay(response.headers.get("retry-after"), Infinity);
+      const cooldown = Math.max(LRL_DEFAULT_COOLDOWN_MS, requested ?? 0);
+      if (cooldown > LRL_MAX_COOLDOWN_MS) {
+        lrlBlockedError = new Error("LRL requested a cooldown longer than the permitted workflow retry window; roster refresh deferred without publishing: " + url);
+        throw lrlBlockedError;
+      }
+      console.warn("LRL HTTP 429: suspending all LRL requests for " + cooldown + "ms before one retry");
+      await response.body?.cancel();
+      await sleep(cooldown);
+      response = await fetch(url, options);
+      if (response.status === 429) {
+        lrlBlockedError = new Error("LRL remained rate limited after shared cooldown; roster refresh deferred without publishing: " + url);
+        await response.body?.cancel();
+        throw lrlBlockedError;
+      }
+    }
+    await sleep(LRL_REQUEST_GAP_MS);
     return response;
   } finally {
     release();
   }
 }
 
-function retryAfterDelay(header) {
+function retryAfterDelay(header, maxDelay = 60_000) {
   if (!header) return null;
   const seconds = Number(header);
   if (Number.isFinite(seconds) && seconds >= 0)
-    return Math.min(60_000, Math.max(1000, seconds * 1000));
+    return Math.min(maxDelay, Math.max(1000, seconds * 1000));
   const timestamp = Date.parse(header);
   return Number.isFinite(timestamp)
-    ? Math.min(60_000, Math.max(1000, timestamp - Date.now()))
+    ? Math.min(maxDelay, Math.max(1000, timestamp - Date.now()))
     : null;
 }
 
