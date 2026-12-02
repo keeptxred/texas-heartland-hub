@@ -3,6 +3,7 @@ import { TEXAS_POLITICAL_GEOGRAPHY_AUTHORITY_PAGES } from "./texas-political-geo
 
 const allowedHosts = new Set([
   "www.sos.state.tx.us",
+  "www.sos.texas.gov",
   "texaspolitics.utexas.edu",
   "www.tshaonline.org",
   "www.tsl.texas.gov",
