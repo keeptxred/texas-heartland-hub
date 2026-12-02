@@ -2,7 +2,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 const { records } = JSON.parse(await readFile(new URL("./indexed-reference-review.json", import.meta.url), "utf8"));
 const now = new Date();
 const origin = "https://keeptxred.com";
-const allowed = new Set(["www.rrc.texas.gov","www.glo.texas.gov","www.cbp.gov","www.txdot.gov","www.dps.texas.gov","www.txdmv.gov","www.yourtexasbenefits.com","www.hhs.texas.gov","oig.hhs.texas.gov","agenda.harriscountytx.gov","budget.harriscountytx.gov","capitol.texas.gov","comptroller.texas.gov","dev-search.txcourts.gov","educationfreedom.texas.gov","geocoding.geo.census.gov","lbb.texas.gov","porthouston.com","statutes.capitol.texas.gov","tcss.legis.texas.gov","tea.texas.gov","tigerweb.geo.census.gov","wrm.capitol.texas.gov","www.ercot.com","www.ferc.gov","www.harrisvotes.com","www.house.gov","www.houstontx.gov","www.ibwc.gov","www.lrl.texas.gov","www.puc.texas.gov","www.sos.state.tx.us","www.sos.texas.gov","www.tceq.texas.gov","www.texasattorneygeneral.gov","www.twdb.texas.gov","www.votetexas.gov"]);
+const allowed = new Set(["www.rrc.texas.gov","www.glo.texas.gov","www.cbp.gov","www.txdot.gov","www.dps.texas.gov","www.txdmv.gov","www.yourtexasbenefits.com","www.hhs.texas.gov","oig.hhs.texas.gov","agenda.harriscountytx.gov","budget.harriscountytx.gov","capitol.texas.gov","comptroller.texas.gov","dev-search.txcourts.gov","educationfreedom.texas.gov","geocoding.geo.census.gov","lbb.texas.gov","porthouston.com","statutes.capitol.texas.gov","tcss.legis.texas.gov","tea.texas.gov","tigerweb.geo.census.gov","wrm.capitol.texas.gov","www.ercot.com","www.ferc.gov","www.harrisvotes.com","www.house.gov","www.houstontx.gov","www.ibwc.gov","www.lrl.texas.gov","www.puc.texas.gov","www.sos.state.tx.us","www.sos.texas.gov","www.tceq.texas.gov","www.texasattorneygeneral.gov","www.twdb.texas.gov","www.votetexas.gov","www.txenergyfund.texas.gov"]);
 // First-party site links are operational review references, not evidence of external facts.
 for (const host of ["keeptxred.com","texasdefined.com","president.unt.edu","vpaa.unt.edu","www.bloomsbury.com","www.bls.gov","www.bea.gov","gov.texas.gov","house.texas.gov","www.census.gov","sll.texas.gov","www.ethics.state.tx.us","www.ethics.texas.gov","www.sunset.texas.gov","tea2.tea.texas.gov","www.axiomspace.com","tlc.texas.gov","www.txcourts.gov","www.sll.texas.gov","lrl.texas.gov","www.sec.gov","policies.google.com"]) allowed.add(host);
 const { checks } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
@@ -33,7 +33,7 @@ async function probe(url) {
       const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "user-agent": "KTR-Reference-Source-Review/1.0" } });
       const final = new URL(response.url);
       const body = await response.text();
-      const valid = response.ok && final.protocol === "https:" && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
+      const valid = response.ok && final.protocol === "https:" && allowed.has(final.hostname) && !(final.hostname === "www.sos.texas.gov" && final.pathname === "/redirect") && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
       const result = { url, final: response.url, status: response.status, valid };
       if (valid || attempt === 1) return result;
       last = result;
