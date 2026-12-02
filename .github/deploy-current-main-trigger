@@ -1,3 +1,4 @@
 Reconcile protected production after exact-main verification.
 Target main: 05d2a418f657021a27f34ccc2705414d9dbae4db
 Reason: promote merged SOS election source migration #3915 and official witness registration clarification #3916 through protected deployment.
+Verification follow-up: re-evaluate exact-main CI after first protected recovery check reported active verification.
