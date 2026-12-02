@@ -640,7 +640,7 @@
       "reviewDays": 30,
       "group": "lobbying-disclosure",
       "sources": [
-        "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
         "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026"
       ]
     },
