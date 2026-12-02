@@ -233,8 +233,8 @@ export const TEXAS_ELECTION_HISTORY: PoliticalHistoryAuthorityPage = {
     },
   ],
   sources: [
-    { href: "https://www.sos.state.tx.us/elections/historical/index.shtml", label: "Texas Secretary of State: Historical election results and data" },
-    { href: "https://www.sos.state.tx.us/elections/historical/70-92.shtml", label: "Texas Secretary of State: Turnout and voter registration figures, 1970-current" },
+    { href: "https://www.sos.texas.gov/elections/research-election-data", label: "Texas Secretary of State: Historical election results and data" },
+    { href: "https://www.sos.texas.gov/elections/research-election-data/voter-registration-and-turnout-figures", label: "Texas Secretary of State: Turnout and voter registration figures, 1970-current" },
     { href: "https://www.sos.state.tx.us/elections/earlyvoting/index.shtml", label: "Texas Secretary of State: Election results and early-voting data" },
     { href: "https://www.tshaonline.org/handbook/entries/political-parties", label: "Handbook of Texas: Political Parties" },
     { href: "https://www.tshaonline.org/handbook/entries/republican-party", label: "Handbook of Texas: Republican Party" },
