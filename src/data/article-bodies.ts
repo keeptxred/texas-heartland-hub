@@ -3977,7 +3977,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "How sales and franchise taxes work",
         "paragraphs": [
           "Texas's state sales and use tax rate is 6.25%. Local jurisdictions may add up to 2 percentage points, bringing the maximum combined rate to 8.25%. A taxable $100 purchase at the maximum combined rate therefore incurs $8.25 in sales tax. Exemptions and the actual local rate affect individual transactions.",
-          "For the 2026 franchise tax report, the Comptroller lists a no-tax-due threshold of $2.65 million in annualized total revenue. The standard tax rates are 0.375% for qualifying retail or wholesale entities and 0.75% for other taxable entities. These rates apply under the statutory franchise-tax calculation, not simply to all gross receipts; thresholds, exemptions, deductions and reporting obligations depend on the entity and report year."
+          "For the 2026 franchise tax report, the Comptroller lists a no-tax-due threshold of $2.65 million in annualized total revenue. The standard tax rates are 0.375% for qualifying retail or wholesale entities and 0.75% for other taxable entities. These rates apply under the statutory franchise-tax calculation, not simply to all gross receipts. An entity at or below the no-tax-due threshold generally does not file a No Tax Due Report, but may still need to file a Public Information Report or Ownership Information Report. Thresholds, exemptions, deductions and reporting obligations depend on the entity and report year."
         ]
       },
       {
