@@ -9,8 +9,8 @@
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
-        "https://www.votetexas.gov/register-to-vote/update-voter-registration.html",
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "https://www.votetexas.gov/register-to-vote/update-voter-registration",
+        "https://www.sos.texas.gov/elections/important-election-dates"
       ]
     },
     {
@@ -20,7 +20,7 @@
       "group": "voter-resources",
       "sources": [
         "https://www.sos.state.tx.us/elections/voter/county.shtml",
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+        "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.votetexas.gov/faq/early-voting"
       ]
     },
@@ -72,7 +72,7 @@
       "reviewDays": 30,
       "group": "constitutional-reference",
       "sources": [
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+        "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.state.tx.us/texreg/archive/December52025/The%20Governor/The%20Governor.html",
         "https://www.lrl.texas.gov/legis/billsearch/amendmentdetails.cfm?amendmentID=734&billNumberDetail=3&billSuffixDetail=&billtypeDetail=SJR&legSession=89-0",
         "https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15"
@@ -101,7 +101,7 @@
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "https://www.sos.texas.gov/elections/important-election-dates"
       ]
     },
     {
@@ -112,7 +112,7 @@
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "https://www.sos.texas.gov/elections/important-election-dates"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "reviewDays": 180,
       "group": "historical-election-reference",
       "sources": [
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+        "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.texas.gov/elections/research-election-data",
         "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html"
       ]
@@ -354,7 +354,7 @@
       "reviewDays": 90,
       "group": "editorial-source-guide",
       "sources": [
-        "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+        "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.texas.gov/elections/research-election-data",
         "https://www.votetexas.gov/register-to-vote/"
       ]
