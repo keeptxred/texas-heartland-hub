@@ -67,7 +67,7 @@
         "Verify a Texas political claim"
       ],
       "requiredLinks": [
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.sos.texas.gov/elections/research-election-data",
         "/glossary"
       ]
     },
@@ -685,7 +685,7 @@
         "Record the election date, jurisdiction and office"
       ],
       "requiredLinks": [
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.sos.texas.gov/elections/research-election-data",
         "/county-elections"
       ],
       "pendingRelease": false
