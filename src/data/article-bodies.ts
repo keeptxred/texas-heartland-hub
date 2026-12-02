@@ -3108,6 +3108,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "url": "https://www.ibwc.gov/about-us/"
       },
       {
+        "label": "IBWC — official U.S.–Mexico continental boundary map (PDF)",
+        "url": "https://www.ibwc.gov/wp-content/uploads/2023/06/US-Mx_Boundary_Map.pdf"
+      },
+      {
         "label": "International Boundary and Water Commission — Treaties",
         "url": "https://www.ibwc.gov/treaties/"
       },
