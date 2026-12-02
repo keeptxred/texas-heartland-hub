@@ -56,7 +56,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "Start with the searchable 2026 registration source rather than secondary rankings. TEC provides the client-sorted registration list as both PDF and Excel, plus a separate lobbyist-sorted version. The PDF shows registrant IDs, associated client names, reporting status, compensation codes and reported relationship dates. Search the name in the source document; preserve the filer ID and spelling when citing a record. The same client can appear with several registrants, and names can vary in punctuation or legal-entity form.",
           "The official search interface also allows queries by lobbyist name, client name, filer ID, subject matter, location and compensation. A list describes what was disclosed, including records that can be amended or end during the year; it is not a guaranteed real-time roster of everyone actively lobbying today.",
-          "Direct records: 2026 client-sorted PDF — https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.pdf ; 2026 client-sorted Excel — https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.xlsx ; official searchable registrations — https://www.ethics.state.tx.us/search/lobby/LobbySimpleSearch.php ."
+          "Direct records: 2026 client-sorted PDF — https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf ; 2026 client-sorted Excel — https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx ; official searchable registrations — https://www.ethics.texas.gov/data-reports/lobby/registrations/ ."
         ]
       },
       {
@@ -86,7 +86,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "The TEC expenditure-by-category summary separates transportation, food and beverage, entertainment, gifts, awards, events and mass-media spending. TEC says its expenditure summary reports update quarterly. These spending disclosures do not measure all compensation paid to lobbying firms or all political contributions. The by-government-recipient version excludes mass-media spending because it cannot be assigned to a recipient, so do not compare the two reports as identical totals.",
           "The 2025 and 2026 expenditure figures in the table above are taken from the date-stamped official TEC PDF. A scheduled parser checks that the seven category amounts reconcile to each official total. The 2026 row is a partial-year snapshot, NOT a complete annual total. The report's printed timestamp appears with the table. These activity expenditures are not lobbyist compensation or campaign contributions.",
-          "Direct source: expenditure-by-category PDF — https://www.ethics.state.tx.us/data/search/lobby/LobbyExpendituresByCategory.pdf . Report printed/source date must be recorded whenever a figure is reused."
+          "Direct source: expenditure-by-category PDF — https://www.ethics.texas.gov/data/data-reports/lobby/LobbyExpendituresByCategory.pdf . Report printed/source date must be recorded whenever a figure is reused."
         ]
       },
       {
@@ -134,47 +134,47 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "sources": [
       {
         "name": "TEC — 2026 registration lists by client and lobbyist",
-        "url": "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
+        "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
         "note": "Official 2026 PDF/Excel lists with clients, registrants, IDs, compensation codes and subject lists."
       },
       {
         "name": "TEC — 2026 registrants sorted by client (PDF)",
-        "url": "https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
+        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf",
         "note": "Primary source for the specific example relationships reported in this guide; inspect the current file for changes."
       },
       {
         "name": "TEC — 2026 registrants sorted by client (Excel)",
-        "url": "https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
+        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx",
         "note": "Downloadable full client-sorted registry for independent filtering and source checks."
       },
       {
         "name": "TEC — searchable lobbying registration database",
-        "url": "https://www.ethics.state.tx.us/search/lobby/LobbySimpleSearch.php",
+        "url": "https://www.ethics.texas.gov/data-reports/lobby/registrations/",
         "note": "Official lookup by person, client, filer ID, location, subject and compensation."
       },
       {
         "name": "TEC — 2026 activities report list",
-        "url": "https://www.ethics.state.tx.us/search/lobby/2026/LAReportsByYear2026.html",
+        "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-activities-lists/",
         "note": "Current-year registrant activity reports and associated filed PDFs."
       },
       {
         "name": "TEC — 2026 compensation code table",
-        "url": "https://www.ethics.state.tx.us/search/lobby/",
+        "url": "https://www.ethics.texas.gov/data-reports/lobby/",
         "note": "2026 client compensation ranges and differences among quarterly and daily TEC data."
       },
       {
         "name": "TEC — expenditure by category (PDF)",
-        "url": "https://www.ethics.state.tx.us/data/search/lobby/LobbyExpendituresByCategory.pdf",
+        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/LobbyExpendituresByCategory.pdf",
         "note": "Quarterly expenditure-category summary; read year and source PDF's print date before using totals."
       },
       {
         "name": "TEC — 2026 monthly and annual filing schedule",
-        "url": "https://www.ethics.state.tx.us/data/filinginfo/schedules/s26lobby.pdf",
+        "url": "https://www.ethics.texas.gov/filers/state/filing-schedules/",
         "note": "Due dates and periods for monthly and qualifying annual activity filers."
       },
       {
         "name": "TEC — lobbying rules adopted May 2026, effective June 7",
-        "url": "https://www.ethics.state.tx.us/rules/adopted/2026-2030/adopted_May_2026.php",
+        "url": "https://www.ethics.texas.gov/legal/rules/proposed-adopted/",
         "note": "Rules 34.41 and 34.43, including the $650/$1,200 quarterly thresholds and exceptions."
       },
       {
@@ -297,27 +297,27 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "sources": [
       {
         "name": "Texas Ethics Commission — Search Campaign Finance Reports",
-        "url": "https://www.ethics.state.tx.us/search/cf/index.php",
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/",
         "note": "Official campaign-finance search, databases, filer lists and totals."
       },
       {
         "name": "Texas Ethics Commission — Campaign Finance Search Help",
-        "url": "https://www.ethics.state.tx.us/search/cf/search-help.php",
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
         "note": "Official guidance on availability, searches and downloads."
       },
       {
         "name": "Texas Ethics Commission — 2026 Contribution and Expenditure Totals",
-        "url": "https://ethics.state.tx.us/search/cf/cANDelists2026-2022.php",
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/contribution-expenditure-totals/",
         "note": "Official 2026 report-total resources."
       },
       {
         "name": "TEC — filing schedules",
-        "url": "https://www.ethics.state.tx.us/filinginfo/schedules/filing_schedules.php",
+        "url": "https://www.ethics.texas.gov/filers/state/filing-schedules/",
         "note": "Official filer-specific schedules."
       },
       {
         "name": "TEC — advanced search",
-        "url": "https://webservices.ethics.state.tx.us/search/cf/AdvancedSearch.php",
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
         "note": "Detailed campaign-finance transaction research."
       }
     ],

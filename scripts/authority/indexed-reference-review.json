@@ -646,12 +646,14 @@
     },
     {
       "path": "/texas-government/reference/texas-campaign-finance-2026",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "campaign-finance-disclosure",
       "sources": [
-        "https://www.ethics.state.tx.us/search/cf/index.php",
-        "https://keeptxred.com/texas-government/reference/texas-lobbying-2026"
+        "https://keeptxred.com/texas-government/reference/texas-lobbying-2026",
+        "https://www.ethics.texas.gov/data-reports/campaign-finance/",
+        "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
+        "https://www.ethics.texas.gov/data-reports/campaign-finance/contribution-expenditure-totals/"
       ]
     },
     {
@@ -829,12 +831,14 @@
     },
     {
       "path": "/texas-government/reference/texas-precinct-chairs-county-parties",
-      "reviewed": null,
+      "reviewed": "2026-11-30",
       "reviewDays": 30,
       "group": "election-party-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
-        "https://keeptxred.com/county-elections"
+        "https://keeptxred.com/county-elections",
+        "https://www.sos.state.tx.us/elections/candidates/guide/2026/precinct-chair.shtml",
+        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml"
       ]
     },
     {

@@ -11,14 +11,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseTexasLobbyExpenditures } from "./parse-texas-expenditures.mjs";
 
-const base = "https://www.ethics.state.tx.us";
+const base = "https://www.ethics.texas.gov";
 const targets = [
-  { id: "registration-list", url: base + "/search/lobby/loblistsREG2026-2030.php", kind: "html", minimum: 1000 },
-  { id: "2026-client-pdf", url: base + "/data/search/lobby/2026/2026LobbyGroupByClient.pdf", kind: "pdf", minimum: 20000 },
-  { id: "2026-client-excel", url: base + "/data/search/lobby/2026/2026LobbyGroupByClient.xlsx", kind: "xlsx", minimum: 10000 },
-  { id: "compensation-2026", url: base + "/search/lobby/", kind: "html", minimum: 1000 },
-  { id: "quarterly-expenditures", url: base + "/data/search/lobby/LobbyExpendituresByCategory.pdf", kind: "pdf", minimum: 5000 },
-  { id: "adopted-rules", url: base + "/rules/adopted/2026-2030/adopted_May_2026.php", kind: "html", minimum: 1000 },
+  { id: "registration-list", url: base + "/data-reports/lobby/lobby-registration-lists/", kind: "html", minimum: 1000 },
+  { id: "2026-client-pdf", url: base + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf", kind: "pdf", minimum: 20000 },
+  { id: "2026-client-excel", url: base + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx", kind: "xlsx", minimum: 10000 },
+  { id: "compensation-2026", url: base + "/data-reports/lobby/", kind: "html", minimum: 1000 },
+  { id: "quarterly-expenditures", url: base + "/data/data-reports/lobby/LobbyExpendituresByCategory.pdf", kind: "pdf", minimum: 5000 },
+  { id: "adopted-rules", url: base + "/wp-content/uploads/2025/07/Rules.pdf", kind: "pdf", minimum: 20000 },
 ];
 const outputPath = "src/data/lobbying-2026-source-status.json";
 const previous = JSON.parse(readFileSync(outputPath, "utf8"));
@@ -67,9 +67,7 @@ for (const target of targets) {
         if (target.id === "compensation-2026" && !(html.includes("LOBBCOMP02") && html.includes("22,890") && html.includes("57,219"))) {
           throw new Error("2026 compensation codes no longer match verified source");
         }
-        if (target.id === "adopted-rules" && !(html.includes("34.41") && html.includes("34.43") && html.includes("650") && html.includes("1,200"))) {
-          throw new Error("2026 registration thresholds need editorial verification");
-        }
+
       }
       lastError = null;
       break;
@@ -79,6 +77,15 @@ for (const target of targets) {
     }
   }
   if (!payload) throw new Error("Failed TEC source " + target.id + ": " + lastError);
+  if (target.id === "adopted-rules") {
+    const directory = mkdtempSync(join(tmpdir(), "ktr-tec-rules-"));
+    try {
+      const file = join(directory, "rules.pdf");
+      writeFileSync(file, payload);
+      const rules = execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024, timeout: 30000 });
+      if (!/34\.41[\s\S]{0,1500}more than \$650/.test(rules) || !/34\.43[\s\S]{0,1500}more than \$1,200/.test(rules)) throw new Error("2026 registration thresholds need editorial verification");
+    } finally { rmSync(directory, { recursive: true, force: true }); }
+  }
   if (target.id === "quarterly-expenditures") {
     const directory = mkdtempSync(join(tmpdir(), "ktr-tec-pdf-"));
     try {
