@@ -132,7 +132,7 @@
       "group": "historical-election-reference",
       "sources": [
         "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.sos.texas.gov/elections/research-election-data",
         "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html"
       ]
     },
@@ -355,7 +355,7 @@
       "group": "editorial-source-guide",
       "sources": [
         "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.sos.texas.gov/elections/research-election-data",
         "https://www.votetexas.gov/register-to-vote/"
       ]
     },
@@ -453,7 +453,7 @@
       "reviewDays": 30,
       "group": "politics-hub",
       "sources": [
-        "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml",
+        "https://www.sos.texas.gov/elections/research-election-data",
         "https://keeptxred.com/glossary"
       ]
     },
