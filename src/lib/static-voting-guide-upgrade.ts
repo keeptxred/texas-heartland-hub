@@ -7,10 +7,10 @@ type VotingGuideBody = {
 
 const INTRO_FINGERPRINT = "This is the Keep TX Red voter guide for 2026";
 const REVIEWED = "2026-11-24";
-const CALENDAR = "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml";
-const PRIMARY_DATES = "https://www.sos.state.tx.us/elections/candidates/guide/2026/dates2026.shtml";
+const CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
+const PRIMARY_DATES = "https://www.sos.texas.gov/elections/candidates-guide-2026";
 const REGISTRATION = "https://www.votetexas.gov/register-to-vote/";
-const REGISTRATION_UPDATE = "https://www.votetexas.gov/register-to-vote/update-voter-registration.html";
+const REGISTRATION_UPDATE = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const VOTER_ID = "https://www.votetexas.gov/voting/need-id";
 const MAIL_ELIGIBILITY = "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html";
 const COUNTYWIDE = "https://www.sos.state.tx.us/elections/laws/countywide-polling-place-program.shtml";
