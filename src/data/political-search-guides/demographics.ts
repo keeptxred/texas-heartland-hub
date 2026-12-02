@@ -1,6 +1,6 @@
 import type { PoliticalSearchGuide } from "./types";
 
-const SOS_ARCHIVE = "https://www.sos.state.tx.us/elections/historical/elections-results-archive.shtml";
+const SOS_ARCHIVE = "https://www.sos.texas.gov/elections/research-election-data";
 const SOS_VR = "https://www.sos.state.tx.us/elections/historical/vrfig.shtml";
 
 export const POLITICAL_DEMOGRAPHIC_SEARCH_GUIDES: PoliticalSearchGuide[] = [
