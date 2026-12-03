@@ -1,16 +1,18 @@
 {
-  "checkedAt": "2026-11-16T23:26:55.513Z",
+  "checkedAt": "2026-12-03T13:55:32.252Z",
   "explanation": "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
   "sourceChangesSinceLastCheck": [
+    "registration-list",
     "2026-client-pdf",
     "2026-client-excel",
     "compensation-2026",
-    "quarterly-expenditures"
+    "quarterly-expenditures",
+    "adopted-rules"
   ],
   "expenditures": {
-    "reportPrintedAt": "November 16, 2026 3:00:40 AM",
+    "reportPrintedAt": "December 3, 2026 3:00:41 AM",
     "year2025": {
-      "lobbyistCount": 1900,
+      "lobbyistCount": 1901,
       "categories": [
         {
           "category": "Transportation",
@@ -44,23 +46,23 @@
       "total": 19032037.39
     },
     "year2026": {
-      "lobbyistCount": 1603,
+      "lobbyistCount": 1610,
       "categories": [
         {
           "category": "Transportation",
-          "amount": 206895.66
+          "amount": 207895.66
         },
         {
           "category": "Food and beverages",
-          "amount": 1248111.51
+          "amount": 1259294.97
         },
         {
           "category": "Entertainment",
-          "amount": 229359.46
+          "amount": 232464.4
         },
         {
           "category": "Gifts",
-          "amount": 45441.92
+          "amount": 45591.94
         },
         {
           "category": "Awards",
@@ -75,46 +77,46 @@
           "amount": 324417.87
         }
       ],
-      "total": 2123035.1
+      "total": 2138473.52
     }
   },
-  "registrationChangedSinceEditorialReview": true,
+  "registrationChangedSinceEditorialReview": false,
   "sources": [
     {
       "id": "registration-list",
-      "url": "https://www.ethics.state.tx.us/search/lobby/loblistsREG2026-2030.php",
-      "sizeBytes": 33183,
-      "sha256": "13c8ba274d9916f08afb4e1325d1aa1a3dc5492457439e830fba8d6661bc8916"
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
+      "sizeBytes": 160304,
+      "sha256": "dffb2e168d1ab81242e600d97942f8f082328ca0ecdb6101b672c4da574f6ec4"
     },
     {
       "id": "2026-client-pdf",
-      "url": "https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
-      "sizeBytes": 1587686,
-      "sha256": "0b65271f9161a82494444111a4e6c7f66b17623265b39bc7293e379212251594"
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
+      "sizeBytes": 1617974,
+      "sha256": "97393d9709478d359971dbc6fcfdade11752c9a23c13bae63b32b7d414f1e525"
     },
     {
       "id": "2026-client-excel",
-      "url": "https://www.ethics.state.tx.us/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
-      "sizeBytes": 572267,
-      "sha256": "293119cf223fe0024a9167a583db58f4e95ac8a8b483c648167e890c52a62595"
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
+      "sizeBytes": 582698,
+      "sha256": "135617275e197d807d5b77be9e772da80b812a905ce125b7e839bf07d1364502"
     },
     {
       "id": "compensation-2026",
-      "url": "https://www.ethics.state.tx.us/search/lobby/",
-      "sizeBytes": 57696,
-      "sha256": "594103e1ac2a91d75e5ff6fd7e55c72f27c4159c464eff32a62e855350e6a55c"
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/",
+      "sizeBytes": 144986,
+      "sha256": "53849a2dcabd1fcf07880664b95bb5744b7d2f4c522de3ac9554d96ffffaadbb"
     },
     {
       "id": "quarterly-expenditures",
-      "url": "https://www.ethics.state.tx.us/data/search/lobby/LobbyExpendituresByCategory.pdf",
-      "sizeBytes": 6519,
-      "sha256": "f80f3bc5e110b9f26f0009ec1dcc4dee325cc85f3cad9a8989310ffa2fc7a494"
+      "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
+      "sizeBytes": 6515,
+      "sha256": "f93128388399e74b437f40b291131cd1ea956a4a0b7261fcc6efb30c24206214"
     },
     {
       "id": "adopted-rules",
-      "url": "https://www.ethics.state.tx.us/rules/adopted/2026-2030/adopted_May_2026.php",
-      "sizeBytes": 54867,
-      "sha256": "09eb52251fa7059932eca0bb62d8885c67b6f52d72d8d42f229c5f9bc87fe66d"
+      "url": "https://www.ethics.texas.gov/wp-content/uploads/2025/07/Rules.pdf",
+      "sizeBytes": 1010057,
+      "sha256": "acaeb3bf6a6f0bd9a8b1a2b0b2a4659ef3298fc287097605f3839afb5cd184c2"
     }
   ]
 }

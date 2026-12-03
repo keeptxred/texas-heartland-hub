@@ -29,7 +29,7 @@ def visible(markup):
 for suffix in ("", "?acceptance=" + os.environ.get("GITHUB_SHA", "check")[:10]):
     markup = get(path + suffix)
     page = visible(markup)
-    for expected in ("Texas Lobbyists in 2026", "Last verified: October 29, 2026",
+    for expected in ("Texas Lobbyists in 2026", "Last verified: December 3, 2026",
                      "Explore the official 2026 lobbying records", "Coffey, Debra",
                      "Cantella, Richard C.", "Hughs, Ruth R.", amount):
         assert expected in page, (path + suffix, expected)
@@ -46,5 +46,5 @@ for entry in root.iter():
         fields = {x.tag.rsplit("}", 1)[-1]: (x.text or "") for x in entry}
         if fields.get("loc") == canonical:
             dates.append(fields.get("lastmod"))
-assert len(dates) == 1 and dates[0].startswith("2026-10-29"), dates
-print("PASS government sitemap lobbying lastmod 2026-10-29")
+assert len(dates) == 1 and dates[0].startswith("2026-12-03"), dates
+print("PASS government sitemap lobbying lastmod 2026-12-03")
