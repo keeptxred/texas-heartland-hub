@@ -10,6 +10,8 @@ const aliases = [
   "/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families",
   "/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans",
   "/news/2026-07-12-what-we-know-about-the-pasture-mealybug-outbreak-in-texas-today",
+  "/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf",
+  "/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas",
   "/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu",
   "/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents",
   "/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end",
