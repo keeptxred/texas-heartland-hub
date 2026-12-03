@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { installDirectAiFetch } from "./lib/direct-ai-fetch";
 import { buildVehicleHandoffLocation } from "./lib/vehicle-handoff-redirect";
+import { resolveInternalRedirectDestination } from "./lib/canonical-internal-redirects";
 import { shopAnalyticsResponse } from "./lib/shop-analytics.server";
 import { publisherResponse } from "./lib/publisher/mcp.server";
 
@@ -77,6 +78,19 @@ export function canonicalHostRedirect(request: Request): Response | null {
   const isSiteHost = url.hostname === CANONICAL_HOST || url.hostname === WWW_HOST;
   if (!isSiteHost) return null;
   if (url.hostname === CANONICAL_HOST && url.protocol === "https:") return null;
+
+  // These exact dated aliases already have a governed same-origin mapping in
+  // the app's URL cleanup. Let that middleware combine path, host, protocol,
+  // and tracking normalization in one permanent response instead of emitting
+  // a hostname-only 308 followed by a second 301 on the apex.
+  const normalizedPath = url.pathname.replace(/\/+$/, "").toLowerCase();
+  if ((request.method === "GET" || request.method === "HEAD")
+    && /^\/news\/(?:live-)?\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(normalizedPath)) {
+    const destination = resolveInternalRedirectDestination(normalizedPath);
+    if (destination?.startsWith("/") && !destination.startsWith("//") && destination !== normalizedPath) {
+      return null;
+    }
+  }
 
   url.protocol = "https:";
   url.hostname = CANONICAL_HOST;
