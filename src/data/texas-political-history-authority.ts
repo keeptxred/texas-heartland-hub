@@ -406,6 +406,7 @@ export const TEXAS_REDISTRICTING_HISTORY: PoliticalHistoryAuthorityPage = {
     { href: "https://www.supremecourt.gov/", label: "Supreme Court of the United States" },
   ],
   relatedLinks: [
+    { href: "/news/texas-redistricting-explained-history-2026-map", label: "Texas redistricting and the 2026 map", description: "A separately dated explainer of the map cycle and its historical context." },
     { href: "/districts", label: "Texas legislative districts", description: "Current permanent authority pages for all Texas House and Senate districts." },
     { href: "/texas-politics/voting-rights-history", label: "Texas voting-rights history", description: "The federal and state rights framework that constrains district maps." },
     { href: "/texas-politics/texas-election-history", label: "Texas election history", description: "How map changes interact with party realignment and voter behavior." },

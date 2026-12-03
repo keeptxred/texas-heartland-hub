@@ -65,9 +65,10 @@ function EffectiveDatesTracker() {
 
       <section className="mt-8" aria-labelledby="september-2026-laws">
         <div className="rounded-2xl border bg-card p-6">
-          <p className="text-xs font-bold uppercase tracking-wide text-primary">Upcoming reference date</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-primary">Selected effective date</p>
           <h2 id="september-2026-laws" className="mt-2 text-3xl font-bold">September 1, 2026</h2>
           <p className="mt-3 leading-7 text-muted-foreground">The Legislative Reference Library’s 89th Legislature effective-date index currently lists the following bills or specified bill sections for September 1, 2026.</p>
+          <p className="mt-4 text-sm leading-6"><a className="font-semibold text-primary hover:underline" href="/news/texas-gold-silver-legal-tender-hb-1056">Read the separate HB 1056 gold and silver legal-tender law explainer →</a></p>
           <div className="mt-6 divide-y rounded-xl border">
             {SEPTEMBER_2026.map((item) => <article key={item.bill} className="p-5"><h3 className="text-xl font-bold">{item.bill}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.note}</p><BillLink bill={item.bill} /></article>)}
           </div>
