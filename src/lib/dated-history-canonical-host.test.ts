@@ -8,6 +8,7 @@ const httpWww = `http://${wwwHost}`;
 const aliases = [
   "/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn",
   "/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families",
+  "/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans",
   "/news/2026-07-06-texas-dps-at-the-border-the-real-reason-behind-operation-lone-star-enforcement",
   "/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works",
 ];
