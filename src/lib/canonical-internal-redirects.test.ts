@@ -20,6 +20,7 @@ const mappings = [
   ["/elections", "/texas-politics"],
   ["/voting-locations", "/county-elections"],
   ["/texas/no-state-income-tax-2026", "/news/why-texas-has-no-income-tax"],
+  ["/news/2026-06-30-texas-election-audits-and-ballot-security-a-comprehensive-guide", "/laws/topic/election-law"],
   ["/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply", "/news/texas-grid-ercot-explained"],
   ["/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works", "/news/texas-grid-ercot-explained"],
   ["/news/2026-06-29-texas-power-grid-explained-how-ercot-works-and-future-challenges", "/news/texas-grid-ercot-explained"],

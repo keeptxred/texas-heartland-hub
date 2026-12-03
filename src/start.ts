@@ -54,6 +54,7 @@ const LEGACY_CONTENT_PATHS = new Map([
   ["/hubs/texas-politics", "/texas-politics"],
   ["/hubs/texas-economy", "/texas-economy"],
   // Historical evergreen guides with equivalent, verified live reference destinations.
+  ["/news/2026-06-30-texas-election-audits-and-ballot-security-a-comprehensive-guide", "/laws/topic/election-law"],
   ["/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply", "/news/texas-grid-ercot-explained"],
   ["/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works", "/news/texas-grid-ercot-explained"],
   ["/news/2026-06-29-texas-power-grid-explained-how-ercot-works-and-future-challenges", "/news/texas-grid-ercot-explained"],
