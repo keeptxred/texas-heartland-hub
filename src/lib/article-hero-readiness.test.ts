@@ -3,6 +3,7 @@ import {
   buildExhaustedHeroRecoveryNote,
   buildHeroReadinessSubject,
   governedExactEntityGraphicUrl,
+  governedExactEntityGraphicAlt,
   hasHeroVisualReadinessProvenance,
   isAuthoritativeOfficialGraphic,
   isGovernedExactEntityGraphic,
@@ -156,10 +157,13 @@ describe("article hero visual readiness", () => {
       expect(isGovernedExactEntityGraphic(slug, url)).toBe(true);
       expect(isGovernedExactEntityGraphic("unrelated-story", url)).toBe(false);
       expect(isGovernedExactEntityGraphic(slug, url + "?different=1")).toBe(false);
+      expect(governedExactEntityGraphicAlt(slug, url)).toContain("not an event photograph");
+      expect(governedExactEntityGraphicAlt("unrelated-story", url)).toBeNull();
       expect(hasHeroVisualReadinessProvenance("exact-entity-graphic-v1 ok: governed identity graphic", url, slug)).toBe(true);
     }
     expect(isGovernedExactEntityGraphic(cases[0][0], cases[1][1])).toBe(false);
     expect(isGovernedExactEntityGraphic(cases[1][0], cases[0][1])).toBe(false);
+    expect(governedExactEntityGraphicAlt(cases[1][0], cases[0][1])).toBeNull();
   });
 
   it("exempts only tightly scoped authoritative NOAA graphics", () => {

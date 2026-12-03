@@ -58,6 +58,7 @@ describe("stored hero Wikimedia audit derivatives", () => {
 
   it("requires an accessible local editorial graphic even with exact-subject governance", () => {
     const branch = route.slice(route.indexOf("if (isGovernedExactEntityGraphic(row.slug, candidate)) {"));
+    expect(route).toContain("const alt = governedExactEntityGraphicAlt(row.slug, candidate)");
     expect(branch.indexOf('if (candidate.startsWith("/images/news/editorial/"))')).toBeGreaterThan(-1);
     expect(branch.indexOf("await fetchHeroBytes(candidate, request.url)")).toBeGreaterThan(-1);
     expect(branch.indexOf("await fetchHeroBytes(candidate, request.url)")).toBeLessThan(branch.indexOf("await acceptGovernedExactEntityGraphic(db, row, candidate)"));
