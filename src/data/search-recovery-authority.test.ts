@@ -13,6 +13,8 @@ const allowedPrimaryDomains = [
   "www.lbb.texas.gov",
   "comptroller.texas.gov",
   "www.sos.state.tx.us",
+  "www.sos.texas.gov",
+  "tcss.legis.texas.gov",
   "sos.state.tx.us",
   "lrl.texas.gov",
   "www.lrl.texas.gov",
@@ -55,6 +57,22 @@ describe("KTR search-recovery authority guides", () => {
     expect(guide.sources.every((s) => !s.url.includes("webservices.ethics.state.tx.us"))).toBe(true);
   });
 
+  it("rulemaking guide distinguishes statutory timing and links current official sources", () => {
+    const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-rulemaking"];
+    const text = guide.sections.flatMap((section) => section.paragraphs).join(" ");
+    expect(text).toContain("§2001.023");
+    expect(text).toContain("30 days");
+    expect(text).toContain("six months");
+    expect(text).toContain("20 days");
+    expect(text).toContain("120 days");
+    expect(text).toContain("60 days");
+    expect(text).toContain("§2001.037");
+    expect(text).not.toContain("higher-value product");
+    expect(guide.sources.some((source) => source.url === "https://www.sos.texas.gov/rules-and-meetings")).toBe(true);
+    expect(guide.sources.some((source) => source.url === "https://tcss.legis.texas.gov/resources/GV/htm/GV.2001.htm")).toBe(true);
+    expect(guide.sources.every((source) => !source.url.includes("sos.state.tx.us"))).toBe(true);
+  });
+
   it("ships exactly the eight deliberately selected guides", () => {
     expect(SEARCH_RECOVERY_AUTHORITY_SLUGS).toHaveLength(8);
     expect(new Set(SEARCH_RECOVERY_AUTHORITY_SLUGS).size).toBe(8);
@@ -65,6 +83,7 @@ describe("KTR search-recovery authority guides", () => {
       expect(guide.slug).toBe(slug);
       const verifiedReviewDates: Record<string, string> = {
         "texas-lobbying-2026": "2026-12-03",
+        "texas-rulemaking": "2026-12-03",
         "how-to-read-a-texas-bill": "2026-11-24",
         "texas-bill-fiscal-notes": "2026-11-24",
         "texas-campaign-finance-2026": "2026-11-25",
