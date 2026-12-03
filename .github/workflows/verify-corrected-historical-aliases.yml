@@ -1,4 +1,4 @@
-name: Verify two source-matched flood and prosecutor legacy aliases
+name: Verify existing Texas Register historical archive target
 on:
   pull_request:
     paths:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify raw one-hop redirects and intended noindex
+      - name: Verify exact indexable archive source and identity
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
@@ -60,19 +60,19 @@ jobs:
                 assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
-          aliases = [["/news/2026-07-12-report-sparks-reaction-across-texas-regarding-rogue-district-attorneys","/news/2026-07-11-report-some-texas-district-attorneys-refuse-to-enforce-state-laws",True,"july 2026 policy report on texas prosecutorial discretion"],["/news/live-2026-07-02-central-texas-flood-safety-and-infrastructure-evaluation-one-year-afte-1suarf","/news/live-2026-07-02-kerr-county-installs-new-emergency-warning-sirens-following-devastatin-d8gp34",True,"kerr county’s new flood sirens"]]
-          for path, target, expected_noindex, title in aliases:
-            for host in ("keeptxred.com","www.keeptxred.com"):
-              try:
-                status, headers, _ = get(host, path)
-                print("REDIRECT", host, path, status, headers.get("location"), flush=True)
-                assert status == 301 and headers.get("location") == origin+target, (status,headers.get("location"))
-                status, headers, body = get("keeptxred.com", target)
-                html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
-                noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                print("DESTINATION", host, status, parser.canon, parser.h1.strip(), "noindex", noindex, flush=True)
-                assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
-              except Exception as exc:
-                errors.append((host,path,repr(exc)))
+          path = "/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w"
+          for host in ("keeptxred.com","www.keeptxred.com"):
+            try:
+              status, headers, body = get(host, path)
+              if host.startswith("www."):
+                assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
+                status, headers, body = get("keeptxred.com", path)
+              html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
+              noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
+              print("REGISTER",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,flush=True)
+              assert status == 200 and parser.canon == origin+path and "texas register july 3, 2026 issue" in parser.h1.lower() and not noindex
+              assert "texreg/archive/july32026/index.html" in html.lower() and "4283" in html and "4410" in html
+            except Exception as exc:
+              errors.append((host,path,repr(exc)))
           assert not errors, errors
           PY
