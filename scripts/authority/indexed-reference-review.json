@@ -462,7 +462,8 @@
       "group": "politics-hub",
       "sources": [
         "https://www.sos.texas.gov/elections/research-election-data",
-        "https://keeptxred.com/glossary"
+        "https://keeptxred.com/glossary",
+        "https://wrm.capitol.texas.gov/"
       ]
     },
     {
@@ -572,7 +573,10 @@
       "group": "representative-directory",
       "sources": [
         "https://house.texas.gov/members",
-        "https://keeptxred.com/contact-legislators"
+        "https://keeptxred.com/contact-legislators",
+        "https://senate.texas.gov/members.php",
+        "https://wrm.capitol.texas.gov/",
+        "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750"
       ]
     },
     {
@@ -649,7 +653,9 @@
       "group": "lobbying-disclosure",
       "sources": [
         "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
-        "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026"
+        "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026",
+        "https://www.ethics.texas.gov/filers/state/lobby/",
+        "https://www.ethics.texas.gov/calendar/"
       ]
     },
     {
@@ -673,7 +679,9 @@
         "https://keeptxred.com/news/isd-tax-burdens",
         "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
         "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
-        "https://texasdefined.com/learn/property-taxes"
+        "https://texasdefined.com/learn/property-taxes",
+        "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
       ]
     },
     {
@@ -708,7 +716,11 @@
       "group": "tax-reference",
       "sources": [
         "https://comptroller.texas.gov/transparency/reports/cash-report/",
-        "https://keeptxred.com/issues/texas-property-tax-relief"
+        "https://keeptxred.com/issues/texas-property-tax-relief",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.17.htm",
+        "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php",
+        "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074"
       ]
     },
     {
@@ -739,7 +751,9 @@
       "group": "border-geography",
       "sources": [
         "https://www.ibwc.gov/about-us/",
-        "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors"
+        "https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors",
+        "https://www.cbp.gov/sites/default/files/documents/Texas%20TIMR%20Final%20EA%20and%20FONSI.pdf",
+        "https://www.ibwc.gov/wp-content/uploads/2023/06/US-Mx_Boundary_Map.pdf"
       ]
     },
     {
@@ -769,7 +783,10 @@
       "group": "border-policy",
       "sources": [
         "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB4&LegSess=884",
-        "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
+        "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement",
+        "https://www.govinfo.gov/app/details/USCOURTS-ca5-24-50149/USCOURTS-ca5-24-50149-2",
+        "https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf",
+        "https://www.tmcec.com/resources/sb4/"
       ]
     },
     {
@@ -791,7 +808,9 @@
       "sources": [
         "https://tcss.legis.texas.gov/resources/ED/htm/ED.48.htm",
         "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026",
-        "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm"
+        "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm",
+        "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
+        "https://tea.texas.gov/finance-and-grants/state-funding/foundation-school-program/summary-of-finances"
       ]
     },
     {
@@ -874,7 +893,15 @@
         "https://capitol.texas.gov/resources/FAQ.aspx",
         "https://wrm.capitol.texas.gov/",
         "https://www.house.texas.gov/committees/witness-registration",
-        "https://capitol.texas.gov/Committees/Membership.aspx"
+        "https://capitol.texas.gov/Committees/Membership.aspx",
+        "https://www.cornyn.senate.gov/contact-john-cornyn/",
+        "https://www.cruz.senate.gov/contact",
+        "https://gov.texas.gov/contact",
+        "https://www.ltgov.texas.gov/contact/",
+        "https://www.texasattorneygeneral.gov/contact-us",
+        "https://comptroller.texas.gov/about/contact/",
+        "https://texasagriculture.gov/Home/ContactUs.aspx",
+        "https://www.glo.texas.gov/open-government/glo-agency-directory"
       ]
     },
     {
