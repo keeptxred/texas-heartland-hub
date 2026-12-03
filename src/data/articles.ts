@@ -555,7 +555,7 @@ export const ARTICLES: Article[] = [
     slug: "border-security-state-role",
     category: "Border",
     title: "Operation Lone Star: The State's Role in Border Security",
-    dek: "How Texas DPS, the National Guard, and county sheriffs coordinate enforcement along the Rio Grande — and the constitutional case for state action when Washington won't act.",
+    dek: "Trace Operation Lone Star’s launch, state and federal enforcement roles, National Guard duty status, dated SB 4 court orders, and the difference between appropriations and actual spending.",
     author: "Border Bureau",
     date: "May 27, 2026",
     publishedAt: "2026-05-27T13:00:00",
