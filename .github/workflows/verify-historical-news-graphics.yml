@@ -1,0 +1,79 @@
+name: Verify restored historical news graphics on production
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-historical-news-graphics.yml'
+      - 'public/images/news/editorial/subject-identity/texas-classroom-commission-factual.png'
+      - 'public/images/news/editorial/subject-identity/rita-blanca-electric-grant-factual.png'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify exact public HTML, hero provenance and indexability hold
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          import hashlib, json
+
+          root = 'https://keeptxred.com'
+          origins = (root, 'https://www.keeptxred.com')
+          cases = (
+              ('live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7', 'texas-classroom-commission-factual.png', 'Texas Classroom Commission', '969d84ee31ba9740e38fbdbcdf367d261aaa36fdefa83e5774f35537ed81d2c0'),
+              ('live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti', 'rita-blanca-electric-grant-factual.png', 'Rita Blanca', '422927908c43912564eead687e4df1099825c8e41d3acf8dfb260a3008bae2e3'),
+          )
+          class Document(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canon, self.robots, self.h1, self.images, self.og = [], [], [], [], []
+                  self.in_h1 = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'link' and a.get('rel') == 'canonical':
+                      self.canon.append(a.get('href'))
+                  if tag == 'meta' and a.get('name', '').lower() in ('robots', 'googlebot'):
+                      self.robots.append(a.get('content', ''))
+                  if tag == 'meta' and a.get('property') == 'og:image':
+                      self.og.append(a.get('content', ''))
+                  if tag == 'img':
+                      self.images.append(a)
+                  if tag == 'h1':
+                      self.in_h1 = True
+              def handle_endtag(self, tag):
+                  if tag == 'h1':
+                      self.in_h1 = False
+              def handle_data(self, data):
+                  if self.in_h1:
+                      self.h1.append(data)
+          def fetch(url):
+              return urlopen(Request(url, headers={'User-Agent':'Googlebot','Cache-Control':'no-cache'}), timeout=60)
+          def check(pair):
+              origin, (slug, filename, subject, digest) = pair
+              url = origin + '/news/' + slug
+              with fetch(url) as r:
+                  d = Document()
+                  d.feed(r.read().decode('utf-8', 'replace'))
+                  robots = ' '.join(d.robots + [r.headers.get('X-Robots-Tag', '')]).lower()
+                  status, final = r.status, r.url
+              matching = [a for a in d.images if filename in (a.get('src','') + ' ' + a.get('srcset',''))]
+              alt = [a.get('alt', '') for a in matching]
+              asset_url = origin + '/images/news/editorial/subject-identity/' + filename
+              with fetch(asset_url) as a:
+                  asset_ok = a.status == 200 and a.headers.get_content_type() == 'image/png' and hashlib.sha256(a.read()).hexdigest() == digest
+              result = {'url':url,'status':status,'final':final,'canonical':d.canon,'h1':' '.join(d.h1),'noindex':'noindex' in robots,'alt':alt,'og':d.og,'asset_hash_pass':asset_ok}
+              print(json.dumps(result, ensure_ascii=False), flush=True)
+              assert status == 200 and d.canon == [root + '/news/' + slug], result
+              assert subject in result['h1'], result
+              assert any('not an event photograph' in a.lower() for a in alt), result
+              assert any(filename in a for a in d.og), result
+              # Recovery holds are intentionally preserved for these historical news URLs.
+              assert result['noindex'] and asset_ok, result
+          with ThreadPoolExecutor(max_workers=4) as executor:
+              list(executor.map(check, [(o, c) for o in origins for c in cases]))
+          print('PASS: four exact public article responses and image hashes with preserved noindex.')
+          PY
