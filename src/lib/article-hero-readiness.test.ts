@@ -3,6 +3,7 @@ import {
   buildExhaustedHeroRecoveryNote,
   buildHeroReadinessSubject,
   governedExactEntityGraphicUrl,
+  governedExactEntityGraphicAlt,
   hasHeroVisualReadinessProvenance,
   isAuthoritativeOfficialGraphic,
   isGovernedExactEntityGraphic,
@@ -144,6 +145,25 @@ describe("article hero visual readiness", () => {
       lupeUrl,
       "unrelated-story",
     )).toBe(false);
+  });
+
+  it("keeps original historical information graphics scoped to their exact reconstructed URLs", () => {
+    const cases = [
+      ["live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7", "/images/news/editorial/subject-identity/texas-classroom-commission-factual.png"],
+      ["live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti", "/images/news/editorial/subject-identity/rita-blanca-electric-grant-factual.png"],
+    ] as const;
+    for (const [slug, url] of cases) {
+      expect(governedExactEntityGraphicUrl(slug)).toBe(url);
+      expect(isGovernedExactEntityGraphic(slug, url)).toBe(true);
+      expect(isGovernedExactEntityGraphic("unrelated-story", url)).toBe(false);
+      expect(isGovernedExactEntityGraphic(slug, url + "?different=1")).toBe(false);
+      expect(governedExactEntityGraphicAlt(slug, url)).toContain("not an event photograph");
+      expect(governedExactEntityGraphicAlt("unrelated-story", url)).toBeNull();
+      expect(hasHeroVisualReadinessProvenance("exact-entity-graphic-v1 ok: governed identity graphic", url, slug)).toBe(true);
+    }
+    expect(isGovernedExactEntityGraphic(cases[0][0], cases[1][1])).toBe(false);
+    expect(isGovernedExactEntityGraphic(cases[1][0], cases[0][1])).toBe(false);
+    expect(governedExactEntityGraphicAlt(cases[1][0], cases[0][1])).toBeNull();
   });
 
   it("exempts only tightly scoped authoritative NOAA graphics", () => {

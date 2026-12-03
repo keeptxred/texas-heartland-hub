@@ -12,6 +12,16 @@ const AUDITABLE_EXTERNAL_HOSTS = new Set([
 ]);
 
 const GOVERNED_EXACT_ENTITY_GRAPHICS = new Map<string, string>([
+  // Original, date-labeled factual graphics; see docs/newsroom/historical-reconstruction-graphics-2026-12-03.md.
+  [
+    "live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7",
+    "/images/news/editorial/subject-identity/texas-classroom-commission-factual.png",
+  ],
+  [
+    "live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti",
+    "/images/news/editorial/subject-identity/rita-blanca-electric-grant-factual.png",
+  ],
+
   [
     "2026-09-17-more-young-people-are-getting-involved-with-south-texas-civil-rights-group-amid-",
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lupe_logo_jpeg.jpg",
@@ -51,6 +61,19 @@ const GOVERNED_EXACT_ENTITY_GRAPHICS = new Map<string, string>([
   [
     "2026-08-08-the-hop-webster-closes-preslees",
     "/images/news/editorial/subject-identity/the-hop-preslees-webster.png",
+  ],
+]);
+
+// Explicit alt text for original historical information graphics. The queued
+// archive-photo candidate may have a stale photographic caption; never reuse it.
+const GOVERNED_ORIGINAL_GRAPHIC_ALT = new Map<string, string>([
+  [
+    "live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7",
+    "Original Keep TX Red information graphic, not an event photograph: July 7, 2026 Texas Classroom Commission launch and three subsequent TEA focus areas — math and reading, classroom screen use, and attracting and retaining teachers.",
+  ],
+  [
+    "live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti",
+    "Original Keep TX Red information graphic, not an event photograph: June 29, 2026 Rita Blanca Electric Cooperative nearly $30 million announced grant, five service counties, and planned distribution improvements.",
   ],
 ]);
 
@@ -194,6 +217,14 @@ export function isGovernedExactEntityGraphic(
   const url = (value ?? "").trim();
   if (!url) return false;
   return governedExactEntityGraphicUrl(articleSlug) === url;
+}
+
+export function governedExactEntityGraphicAlt(
+  articleSlug: string | null | undefined,
+  value: string | null | undefined,
+): string | null {
+  if (!isGovernedExactEntityGraphic(articleSlug, value)) return null;
+  return GOVERNED_ORIGINAL_GRAPHIC_ALT.get((articleSlug ?? "").trim()) ?? null;
 }
 
 export function isAuthoritativeOfficialGraphic(value: string | null | undefined): boolean {

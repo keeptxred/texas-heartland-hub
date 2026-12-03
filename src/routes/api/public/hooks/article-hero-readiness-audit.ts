@@ -3,6 +3,7 @@ import {
   buildHeroReadinessSubject,
   hasHeroVisualReadinessProvenance,
   governedExactEntityGraphicUrl,
+  governedExactEntityGraphicAlt,
   isAuthoritativeOfficialGraphic,
   isGovernedExactEntityGraphic,
   isHeroReadinessQuarantined,
@@ -362,7 +363,8 @@ async function acceptAuthoritativeGraphic(db: any, row: AuditRow, candidate: str
 
 async function acceptGovernedExactEntityGraphic(db: any, row: AuditRow, candidate: string) {
   const note = "exact-entity-graphic-v1 ok: exact named-entity identity graphic matched by both article slug and allowlisted reusable source URL; used only when a truthful event photograph is unavailable and labeled as a graphic rather than documentary photography.";
-  const alt = row.image_candidate_alt_text?.trim() || row.image_alt_text?.trim() || `Identity graphic for ${row.title}`;
+  const alt = governedExactEntityGraphicAlt(row.slug, candidate)
+    || row.image_candidate_alt_text?.trim() || row.image_alt_text?.trim() || `Identity graphic for ${row.title}`;
   await acceptApprovedHeroUpdate(db, row, candidate, {
     featured_image_url: candidate,
     image_url: candidate,
@@ -487,6 +489,11 @@ async function post({ request }: { request: Request }) {
   const candidate = targetUrl(row);
   try {
     if (isGovernedExactEntityGraphic(row.slug, candidate)) {
+      // A governed local identity graphic still needs a real, reachable image
+      // asset. A deployment race or missing file is not visual-readiness proof.
+      if (candidate.startsWith("/images/news/editorial/")) {
+        await fetchHeroBytes(candidate, request.url);
+      }
       const result = await acceptGovernedExactEntityGraphic(db, row, candidate);
       return Response.json({ ok: true, slug: row.slug, candidate, ...result });
     }

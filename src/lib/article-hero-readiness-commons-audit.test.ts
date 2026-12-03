@@ -56,6 +56,14 @@ describe("stored hero Wikimedia audit derivatives", () => {
     expect(readiness).toContain('"commons.wikimedia.org"');
   });
 
+  it("requires an accessible local editorial graphic even with exact-subject governance", () => {
+    const branch = route.slice(route.indexOf("if (isGovernedExactEntityGraphic(row.slug, candidate)) {"));
+    expect(route).toContain("const alt = governedExactEntityGraphicAlt(row.slug, candidate)");
+    expect(branch.indexOf('if (candidate.startsWith("/images/news/editorial/"))')).toBeGreaterThan(-1);
+    expect(branch.indexOf("await fetchHeroBytes(candidate, request.url)")).toBeGreaterThan(-1);
+    expect(branch.indexOf("await fetchHeroBytes(candidate, request.url)")).toBeLessThan(branch.indexOf("await acceptGovernedExactEntityGraphic(db, row, candidate)"));
+  });
+
   it("audits historical failed rows that still expose an ungoverned canonical hero", () => {
     expect(route).toContain('return (status === "ready" || status === "failed")');
     expect(route).toContain("!hasHeroVisualReadinessProvenance(row.image_validation_note, targetUrl(row), row.slug)");
