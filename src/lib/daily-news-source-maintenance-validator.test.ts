@@ -25,6 +25,7 @@ describe("exact source citation append publication contract", () => {
     ["image target", source.replace("updated_at = now()", "image_alt_text = 'changed', updated_at = now()")],
     ["quality flags", source.replace("updated_at = now()", "quality_flags = ARRAY[]::text[], updated_at = now()")],
     ["wrong predicate", source.replace("WHERE slug=", "WHERE other=")],
+    ["unscoped OR", source.replace("AND NOT", "OR NOT")],
     ["missing guard", source.slice(0, source.indexOf("AND NOT")).trimEnd() + ";"],
     ["extra statement", source + "\nUPDATE public.daily_articles SET title='bad';"],
     ["mismatched guard", source.replace('25a1389.html"}]', 'not-present.html"}]')],
