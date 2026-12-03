@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { canonicalHostRedirect } from "../server";
+
+const aliases = [
+  "/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn",
+  "/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families",
+  "/news/2026-07-06-texas-dps-at-the-border-the-real-reason-behind-operation-lone-star-enforcement",
+  "/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works",
+];
+
+describe("dated historical aliases bypass the hostname-only wrapper", () => {
+  it("passes only governed same-origin dated aliases through to one-hop app cleanup", () => {
+    for (const alias of aliases) {
+      for (const origin of ["https://www.keeptxred.com", "http://keeptxred.com", "http://www.keeptxred.com"]) {
+        for (const method of ["GET", "HEAD"]) {
+          expect(canonicalHostRedirect(new Request(`${origin}${alias}/?utm_source=test&keep=1`, { method }))).toBeNull();
+        }
+      }
+    }
+  });
+
+  it("preserves host and protocol cleanup for unknown paths and non-GET methods", () => {
+    for (const path of ["/", "/about", "/news/2026-07-06-unknown-example", "/news/texas-constitutional-amendments-guide"]) {
+      const response = canonicalHostRedirect(new Request("https://www.keeptxred.com" + path));
+      expect(response?.status).toBe(308);
+      expect(response?.headers.get("location")).toBe("https://keeptxred.com" + path);
+    }
+    const response = canonicalHostRedirect(new Request("https://www.keeptxred.com" + aliases[0], { method: "POST" }));
+    expect(response?.status).toBe(308);
+    expect(response?.headers.get("location")).toBe("https://keeptxred.com" + aliases[0]);
+    expect(canonicalHostRedirect(new Request("https://www.keeptxred.com/ads.txt"))).toBeNull();
+  });
+});
