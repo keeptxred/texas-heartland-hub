@@ -74,6 +74,20 @@ describe('sitewide GSC transport contract', () => {
     expect(script.indexOf('let inspectionsStored = 0')).toBeLessThan(script.indexOf('Full sitemap inspection incomplete:'));
   });
 
+  it('retains the reconstructed historical pages in inspection-only priority without increasing quota', () => {
+    for (const path of [
+      '/texas-government/agencies/texas-department-insurance',
+      '/news/live-2026-07-07-governor-abbott',
+      '/news/live-2026-06-29-governor-abbott-announces-nearly-30-million',
+      '/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources',
+    ]) {
+      expect(script.indexOf(`https://keeptxred.com${path}`)).toBeGreaterThanOrEqual(0);
+      expect(script.indexOf(`https://keeptxred.com${path}`)).toBeLessThan(script.indexOf('const latestMetricUrls'));
+    }
+    const priority = script.match(/const builtInPriority = \[([\s\S]*?)\];/)?.[1] ?? '';
+    expect([...priority.matchAll(/'https:\/\/keeptxred\.com[^']*'/g)].length).toBeLessThanOrEqual(25);
+  });
+
   it('captures sitemap processing and property-level performance with the same read-only credential', () => {
     expect(script).toContain("scope: 'https://www.googleapis.com/auth/webmasters.readonly'");
     expect(script).toContain('fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate: metricDate })');
