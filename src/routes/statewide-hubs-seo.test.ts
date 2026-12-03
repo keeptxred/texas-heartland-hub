@@ -37,7 +37,7 @@ describe("statewide hub shared SEO", () => {
     const head = texasBusinessHead();
 
     expect(head.meta.find((item) => "title" in item)?.title).toBe(
-      "Texas Business: Economy, Jobs & Growth | Keep TX Red",
+      "Texas Business, Regulation & Economic Policy | Keep TX Red",
     );
     expect(head.links).toContainEqual({
       rel: "canonical",

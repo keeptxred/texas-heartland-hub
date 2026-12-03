@@ -3,8 +3,8 @@ import { LeafOnlyHub } from "@/lib/leaf-only-hub";
 import { TexasBusinessView } from "@/components/texas-business-view";
 import { buildSeo } from "@/lib/seo";
 
-const TEXAS_BUSINESS_TITLE = "Texas Business: Economy, Jobs & Growth";
-const TEXAS_BUSINESS_DESCRIPTION = "Texas business news on the state economy, jobs, energy, corporate relocations, and the policy decisions shaping growth across Houston, Dallas, Austin, and San Antonio.";
+const TEXAS_BUSINESS_TITLE = "Texas Business, Regulation & Economic Policy";
+const TEXAS_BUSINESS_DESCRIPTION = "Source-grounded Texas reporting on jobs, energy, business taxes, regulation, state spending and legislation, with official public-record links and economic data.";
 
 export function texasBusinessHead(topic = "") {
   return buildSeo({
