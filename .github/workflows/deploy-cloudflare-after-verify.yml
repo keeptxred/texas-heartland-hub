@@ -277,7 +277,9 @@ jobs:
 
       - name: Certify representative pilot on Worker and public hostname
         if: steps.revision.outputs.deploy == 'true'
-        timeout-minutes: 6
+        # Both hosts must complete the entire 145-profile cohort plus staged checks.
+        # The prior 6-minute step cap expired after the complete Worker pass.
+        timeout-minutes: 12
         shell: bash
         run: |
           set -euo pipefail
