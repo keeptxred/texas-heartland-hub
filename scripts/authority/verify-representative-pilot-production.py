@@ -53,7 +53,7 @@ READY = (
     "carl-tepper", "stan-kitzman", "john-smithee", "caroline-fairly",
     "ken-king", "candy-noble", "ramon-romero",
     "david-lowe", "salman-bhojani", "tony-tinderholt", "nicole-collier",
-    "david-cook", "john-mcqueeney", "giovanni-capriglione", "charlie-geren",
+    "david-cook", "john-mcqueeney", "charlie-geren",
     "venton-jones",
     "chris-turner", "ana-maria-rodriguez-ramos", "rafael-anchia", "jessica-gonzalez",
     "terry-meza", "jared-patterson", "linda-garcia", "morgan-meyer", "aicha-davis",
@@ -66,6 +66,9 @@ READY = (
     "dennis-paul",
 )
 NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry")
+# LRL member 5750 records resignation effective 2026-11-19. The
+# historical source work remains accessible; current certification does not.
+HISTORICAL = ("giovanni-capriglione",)
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -169,7 +172,11 @@ def check_profile(slug: str, expected_index: bool) -> None:
     assert not re.search(r'"@type"\s*:\s*"ProfilePage"', html.unescape(body)), f"{path}: unsupported ProfilePage schema"
     titles = [r.get("title", "") for r in parsed.meta if r.get("name") == "title"]
     assert "<title>" in body.lower() or titles, f"{path}: no title"
-    if expected_index:
+    if slug in HISTORICAL:
+        copy = " ".join(parsed.words)
+        assert "Former officeholder" in copy and "Historical representative record" in copy, f"{path}: missing former-officeholder notice"
+        assert not expected_index, f"{path}: historical profile must not be indexed"
+    if expected_index or slug in HISTORICAL:
         copy = " ".join(parsed.words)
         assert "Coverage and freshness" in copy, f"{path}: missing coverage boundaries"
         if slug == "dustin-burrows":
@@ -197,7 +204,7 @@ def check_profile(slug: str, expected_index: bool) -> None:
 def main() -> None:
     for slug in READY:
         check_profile(slug, True)
-    for slug in NOT_READY:
+    for slug in (*NOT_READY, *HISTORICAL):
         check_profile(slug, False)
 
     status, body = get("/sitemap-representatives.xml")
@@ -211,6 +218,9 @@ def main() -> None:
     parsed = ParsedHtml()
     parsed.feed(directory)
     assert not any("noindex" in meta for meta in robots_tags(parsed)), "directory became noindex"
+    assert not any("/representatives/" + slug in parsed.anchors for slug in HISTORICAL), "former officeholder listed in current directory"
+    copy = " ".join(parsed.words)
+    assert re.search(r"House District 98\s*—\s*Vacant", copy), "House District 98 vacancy missing"
     print(f"PASS representative sitemap: {len(urls)} certified URLs, non-ready excluded; directory indexable")
 
 

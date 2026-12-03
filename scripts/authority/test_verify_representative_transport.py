@@ -34,6 +34,26 @@ class Response:
 
 
 class RepresentativeTransportTests(unittest.TestCase):
+    def test_resigned_representative_is_historical_not_current(self):
+        slug = "giovanni-capriglione"
+        self.assertIn(slug, smoke.HISTORICAL)
+        self.assertNotIn(slug, smoke.READY)
+        # A historical page still must preserve official bill research.
+        links = "".join(f'<a href="https://capitol.texas.gov/BillLookup/History.aspx?Bill=HB{n}">Bill</a>' for n in range(16))
+        page = ('<html><head><title>Former representative</title>'
+                '<link rel="canonical" href="https://keeptxred.com/representatives/giovanni-capriglione">'
+                '<meta name="robots" content="noindex,follow"></head><body><h1>Former representative</h1>'
+                'Former officeholder — not listed as the current representative. Historical representative record '
+                'Coverage and freshness 89th Legislature: official bill-role research' + links + '</body></html>')
+        with patch.object(smoke, "get", return_value=(200, page)):
+            smoke.check_profile(slug, False)
+        with patch.object(smoke, "get", return_value=(200, page.replace("noindex,follow", "index,follow"))):
+            with self.assertRaises(AssertionError):
+                smoke.check_profile(slug, False)
+        with patch.object(smoke, "get", return_value=(200, page.replace(links, ""))):
+            with self.assertRaisesRegex(AssertionError, "linked official bills"):
+                smoke.check_profile(slug, False)
+
     def test_returns_complete_response_unchanged(self):
         with patch.object(smoke.urllib.request, "urlopen", return_value=Response(
             200, b"<html>expected complete page</html>"
