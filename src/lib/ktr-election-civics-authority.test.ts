@@ -21,7 +21,7 @@ describe("Phase 2A Texas election civic reference repairs", () => {
     expect(body.sections.length).toBeGreaterThanOrEqual(8);
     expect(body.sources.length).toBeGreaterThanOrEqual(7);
     expect(body.sources.every(source => source.url.startsWith("https://"))).toBe(true);
-    expect(body.sources.some(source => source.url.includes("sos.state.tx.us"))).toBe(true);
+    expect(body.sources.some(source => ["www.sos.texas.gov", "www.sos.state.tx.us"].includes(new URL(source.url).hostname))).toBe(true);
     expect(body.sources.some(source => source.url.includes("statutes.capitol.texas.gov"))).toBe(true);
   });
 
