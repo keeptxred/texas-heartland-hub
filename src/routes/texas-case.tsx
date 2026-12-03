@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LeafOnlyHub } from "@/lib/leaf-only-hub";
 import { TEXAS_CASE_POSITIONS } from "@/data/texas-case-all";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/texas-case")({
       ],
     };
   },
-  component: TexasCaseHub,
+  component: () => <LeafOnlyHub routeId="/texas-case" hub={TexasCaseHub} />,
 });
 
 function TexasCaseHub() {
