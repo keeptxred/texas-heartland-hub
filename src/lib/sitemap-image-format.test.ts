@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderUrlset, sitemapImageUrl } from "@/lib/sitemap-shared";
+import { BASE_URL, renderUrlset, sitemapImageUrl } from "@/lib/sitemap-shared";
 
 describe("Google image sitemap format and verified asset origin", () => {
   it("uses only the current image:image and image:loc extension tags", () => {
@@ -37,7 +37,7 @@ describe("Google image sitemap format and verified asset origin", () => {
   });
 
   it("canonicalizes owned assets and rejects placeholders, non-http and deceptive hosts", () => {
-    expect(sitemapImageUrl("https://www.keeptxred.com/assets/photo.jpg")).toBe("https://keeptxred.com/assets/photo.jpg");
+    expect(sitemapImageUrl(BASE_URL.replace("https://", "https://www.") + "/assets/photo.jpg")).toBe("https://keeptxred.com/assets/photo.jpg");
     expect(sitemapImageUrl("/assets/placeholder.png")).toBe("");
     expect(sitemapImageUrl("https://keeptxred.com.evil.example/a.jpg")).toBe("");
     expect(sitemapImageUrl("data:image/png;base64,AAAA")).toBe("");
