@@ -487,6 +487,11 @@ async function post({ request }: { request: Request }) {
   const candidate = targetUrl(row);
   try {
     if (isGovernedExactEntityGraphic(row.slug, candidate)) {
+      // A governed local identity graphic still needs a real, reachable image
+      // asset. A deployment race or missing file is not visual-readiness proof.
+      if (candidate.startsWith("/images/news/editorial/")) {
+        await fetchHeroBytes(candidate, request.url);
+      }
       const result = await acceptGovernedExactEntityGraphic(db, row, candidate);
       return Response.json({ ok: true, slug: row.slug, candidate, ...result });
     }

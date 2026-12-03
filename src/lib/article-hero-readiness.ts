@@ -12,6 +12,16 @@ const AUDITABLE_EXTERNAL_HOSTS = new Set([
 ]);
 
 const GOVERNED_EXACT_ENTITY_GRAPHICS = new Map<string, string>([
+  // Original, date-labeled factual graphics; see docs/newsroom/historical-reconstruction-graphics-2026-12-03.md.
+  [
+    "live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7",
+    "/images/news/editorial/subject-identity/texas-classroom-commission-factual.png",
+  ],
+  [
+    "live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti",
+    "/images/news/editorial/subject-identity/rita-blanca-electric-grant-factual.png",
+  ],
+
   [
     "2026-09-17-more-young-people-are-getting-involved-with-south-texas-civil-rights-group-amid-",
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lupe_logo_jpeg.jpg",
