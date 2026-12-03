@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LeafOnlyHub } from "@/lib/leaf-only-hub";
 import { buildSeo } from "@/lib/seo";
 
 const TOOLS = [
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/civic-tools")({
     });
     return { meta: seo.meta, links: seo.links };
   },
-  component: CivicToolsHub,
+  component: () => <LeafOnlyHub routeId="/civic-tools" hub={CivicToolsHub} />,
 });
 
 function CivicToolsHub() {

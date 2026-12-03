@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { appendFile, writeFile } from 'node:fs/promises';
 import { buildGscCtrOpportunityReport, formatGscCtrReportMarkdown } from './gsc-ctr-opportunity-report.mjs';
-import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls } from './gsc-sitewide-utils.mjs';
+import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls, fetchGscPropertyDiagnostics } from './gsc-sitewide-utils.mjs';
 
 const credentialsJson = process.env.GOOGLE_SEARCH_CONSOLE_CREDENTIALS_JSON;
 const siteUrl = process.env.GSC_SITE_URL || 'sc-domain:keeptxred.com';
@@ -244,6 +244,9 @@ async function writeBatch(payload) {
 }
 
 const accessToken = await getAccessToken();
+const diagnostics = await fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate: metricDate });
+if (!dryRun) await writeFile('/tmp/ktr-gsc-property-diagnostics.json', JSON.stringify(diagnostics, null, 2) + '\n');
+console.log('GSC_PROPERTY_DIAGNOSTICS ' + JSON.stringify(diagnostics));
 const metrics = await fetchPageMetrics(accessToken);
 const ctrReport = buildGscCtrOpportunityReport(metrics, metricDate);
 const ctrMarkdown = formatGscCtrReportMarkdown(ctrReport);
@@ -297,6 +300,13 @@ const builtInPriority = [
   'https://keeptxred.com/news/2026-08-15-ercot-says-governor-s-data-center-audit-could-take-months-to-complete',
   'https://keeptxred.com/news/2026-08-19-minnesota-sues-gov-abbott-as-ice-agent-charged-in-shooting-faces-possible-releas',
   'https://keeptxred.com/news/2026-08-20-texas-families-ask-supreme-court-to-review-state-law-requiring-ten-commandments-',
+  // GSC recovery: keep the newly qualified agency and reconstructed/alias
+  // history observable even when the governed search gate excludes them from
+  // sitemap rotation. These are inspection-only, never submitted URLs.
+  'https://keeptxred.com/texas-government/agencies/texas-department-insurance',
+  'https://keeptxred.com/news/live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7',
+  'https://keeptxred.com/news/live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti',
+  'https://keeptxred.com/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources-as-severe-storms-and-flash-i9vy2e',
 ];
 const latestMetricUrls = metrics.filter((row) => row.metricDate === metricDate).map((row) => row.url);
 const priorityUrls = [...builtInPriority, ...latestMetricUrls];

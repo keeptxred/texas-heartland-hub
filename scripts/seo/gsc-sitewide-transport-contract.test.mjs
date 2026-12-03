@@ -74,6 +74,27 @@ describe('sitewide GSC transport contract', () => {
     expect(script.indexOf('let inspectionsStored = 0')).toBeLessThan(script.indexOf('Full sitemap inspection incomplete:'));
   });
 
+  it('retains the reconstructed historical pages in inspection-only priority without increasing quota', () => {
+    for (const path of [
+      '/texas-government/agencies/texas-department-insurance',
+      '/news/live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7',
+      '/news/live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti',
+      '/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources-as-severe-storms-and-flash-i9vy2e',
+    ]) {
+      expect(script.indexOf(`https://keeptxred.com${path}`)).toBeGreaterThanOrEqual(0);
+      expect(script.indexOf(`https://keeptxred.com${path}`)).toBeLessThan(script.indexOf('const latestMetricUrls'));
+    }
+    const priority = script.match(/const builtInPriority = \[([\s\S]*?)\];/)?.[1] ?? '';
+    expect([...priority.matchAll(/'https:\/\/keeptxred\.com[^']*'/g)].length).toBeLessThanOrEqual(25);
+  });
+
+  it('captures sitemap processing and property-level performance with the same read-only credential', () => {
+    expect(script).toContain("scope: 'https://www.googleapis.com/auth/webmasters.readonly'");
+    expect(script).toContain('fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate: metricDate })');
+    expect(workflow).toContain('name: ktr-gsc-property-diagnostics');
+    expect(workflow).toContain('path: /tmp/ktr-gsc-property-diagnostics.json');
+  });
+
   it('keeps the protected write endpoint limited to the canonical workflow on active main runs', () => {
     expect(endpoint).toContain('["schedule", "workflow_dispatch", "push"].includes');
     expect(endpoint).toContain('run?.head_branch !== "main"');
