@@ -1,4 +1,4 @@
-name: Verify corrected Prairieland and recent exact legacy aliases
+name: Verify exact historic guide aliases and Kerr flood restoration
 on:
   pull_request:
     paths:
@@ -18,9 +18,8 @@ jobs:
           from urllib.parse import urlsplit
           origin = "https://keeptxred.com"
           pairs = [
-            ("/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn", "/news/live-2026-07-06-final-defendant-sentenced-in-prairieland-ice-facility-terror-plot-inve-nrcdz6", "prairieland", True),
-            ("/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families", "/news/school-choice-esa-guide", "education freedom accounts", False),
-            ("/news/2026-07-06-texas-dps-at-the-border-the-real-reason-behind-operation-lone-star-enforcement", "/issues/texas-border-security-operation-lone-star", "operation lone star", False),
+            ("/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans", "/news/texas-election-laws-explained", "texas election laws explained", False),
+            ("/news/2026-07-10-texas-ban-on-in-state-tuition-for-illegal-immigrants-upheld-by-court", "/news/live-2026-07-10-fifth-circuit-court-sustains-current-rules-for-non-resident-tuition-st-mlg35f", "fifth circuit rejects intervention", True),
           ]
           class Parser(HTMLParser):
             def __init__(self):
@@ -62,5 +61,19 @@ jobs:
                 assert status == 200 and parser.canon == origin+target and h1 in parser.h1.lower() and noindex == held
               except Exception as exc:
                 errors.append((host,source,repr(exc)))
+          kerr = "/news/live-2026-07-02-kerr-county-installs-new-emergency-warning-sirens-following-devastatin-d8gp34"
+          for host in ("keeptxred.com", "www.keeptxred.com"):
+            try:
+              status, headers, body = get(host, kerr)
+              if host.startswith("www."):
+                assert status == 308 and headers.get("location") == origin+kerr, (status,headers.get("location"))
+                status, headers, body = get("keeptxred.com", kerr)
+              parser = Parser(); html = body.decode("utf-8","replace"); parser.feed(html)
+              noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
+              checks = ["historical reconstruction" in html, "https://www.kut.org/energy-environment/2026-07-02/texas-flood-kerr-county-sirens" in html, "kerr-county-emergency-management-provides-update-on-flood-warning-system" in html, "SB00003F.htm" in html]
+              print("KERR", host, status, parser.canon, parser.h1.strip(), "noindex", noindex, "source and disclosure", checks, flush=True)
+              assert status == 200 and parser.canon == origin+kerr and "flood sirens" in parser.h1.lower() and noindex and all(checks)
+            except Exception as exc:
+              errors.append((host,kerr,repr(exc)))
           assert not errors, errors
           PY
