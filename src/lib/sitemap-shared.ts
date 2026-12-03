@@ -127,7 +127,7 @@ export function isArticleSlugDateConsistent(
 export type UrlEntry = {
   loc: string;
   lastmod?: string;
-  image?: { loc: string; title?: string; caption?: string };
+  image?: { loc: string };
 };
 
 export function renderUrlset(entries: UrlEntry[], opts?: { image?: boolean }): string {
@@ -137,19 +137,14 @@ export function renderUrlset(entries: UrlEntry[], opts?: { image?: boolean }): s
     const loc = canonicalize(entry.loc);
     const lastmod = toIsoDate(entry.lastmod);
     if (!loc || isSearchScopeExcludedUrl(loc) || seen.has(loc)) continue;
+    // Google image sitemap only advertises verified, same-origin assets.
+    // An unverified remote image must not turn this derivative feed into a
+    // duplicate ordinary URL sitemap. The primary page sitemap owns discovery.
+    const imageLoc = opts?.image ? sitemapImageUrl(entry.image?.loc) : "";
+    if (opts?.image && !imageLoc) continue;
     seen.add(loc);
-
-    const imageLoc = opts?.image && isRealImage(entry.image?.loc)
-      ? absUrl(entry.image!.loc)
-      : "";
-    const imageTitle = imageLoc && entry.image?.title
-      ? `<image:title>${xmlEscape(entry.image.title)}</image:title>`
-      : "";
-    const imageCaption = imageLoc && entry.image?.caption
-      ? `<image:caption>${xmlEscape(entry.image.caption)}</image:caption>`
-      : "";
     const image = imageLoc
-      ? `\n    <image:image><image:loc>${xmlEscape(imageLoc)}</image:loc>${imageTitle}${imageCaption}</image:image>`
+      ? `\n    <image:image><image:loc>${xmlEscape(imageLoc)}</image:loc></image:image>`
       : "";
     const lastmodXml = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : "";
 
@@ -184,5 +179,20 @@ export function isRealImage(url: string | null | undefined): url is string {
     return parsed.protocol === "https:" || parsed.protocol === "http:";
   } catch {
     return false;
+  }
+}
+
+/** Only first-party assets are eligible for our verified Google image sitemap.
+ * Embedded CDN/Commons images remain on their pages with normal alt/credit.
+ * Google requires both domains verified for a cross-domain image sitemap. */
+export function sitemapImageUrl(value: string | null | undefined): string {
+  if (!isRealImage(value)) return "";
+  try {
+    const url = new URL(absUrl(value));
+    if (url.protocol !== "https:" || url.hostname !== CANONICAL_HOST || url.username || url.password) return "";
+    url.hash = "";
+    return url.href;
+  } catch {
+    return "";
   }
 }

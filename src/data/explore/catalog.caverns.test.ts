@@ -104,7 +104,7 @@ describe("cavern sitemap fallback", () => {
   it("deduplicates catalog and database copies by canonical URL when rendered", () => {
     const entries = getCavernSitemapEntries(new Date("2026-07-26T12:00:00.000Z"));
     const duplicated = [...entries, { ...entries[1], loc: `${entries[1].loc}/` }];
-    const xml = renderUrlset(duplicated, { image: true });
+    const xml = renderUrlset(duplicated);
     const canonicalLocation = entries[1].loc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
     expect(xml.match(new RegExp(`<loc>${canonicalLocation}</loc>`, "g"))).toHaveLength(1);

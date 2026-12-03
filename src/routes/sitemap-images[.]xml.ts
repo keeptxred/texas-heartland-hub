@@ -6,8 +6,7 @@ import {
   xmlResponse,
   toIsoDate,
   latestIsoDate,
-  absUrl,
-  isRealImage,
+  sitemapImageUrl,
   type UrlEntry,
 } from "@/lib/sitemap-shared";
 import { ARTICLES, isPublished } from "@/data/articles";
@@ -22,7 +21,7 @@ const TOMBSTONED_ARTICLE_SLUGS = new Set([
 ]);
 
 /** Image sitemap: one <image:image> per indexable page with a primary image.
- * Dedupes by image URL so the same asset never appears twice. */
+ * Dedupes by image URL; only verified same-origin image URLs are advertised. */
 export const Route = createFileRoute("/sitemap-images.xml")({
   server: {
     handlers: {
@@ -33,22 +32,15 @@ export const Route = createFileRoute("/sitemap-images.xml")({
         const push = (
           loc: string,
           image: string | null | undefined,
-          title: string,
           lastmod: string,
-          caption?: string | null,
         ) => {
-          if (!isRealImage(image)) return;
-          const abs = absUrl(image);
+          const abs = sitemapImageUrl(image);
           if (!abs || seenImg.has(abs)) return;
           seenImg.add(abs);
           entries.push({
             loc,
             lastmod,
-            image: {
-              loc: abs,
-              title: title.trim(),
-              caption: caption?.trim() || title.trim(),
-            },
+            image: { loc: abs },
           });
         };
 
@@ -59,9 +51,7 @@ export const Route = createFileRoute("/sitemap-images.xml")({
           push(
             `${BASE_URL}/news/${a.slug}`,
             a.image,
-            a.title,
             toIsoDate(a.publishedAt),
-            a.dek,
           );
         }
 
@@ -72,9 +62,7 @@ export const Route = createFileRoute("/sitemap-images.xml")({
             push(
               `${BASE_URL}/news/${a.slug}`,
               a.image_url,
-              a.title,
               latestIsoDate(a.published_at, a.updated_at),
-              a.title,
             );
           }
         } catch (e) {
@@ -92,9 +80,7 @@ export const Route = createFileRoute("/sitemap-images.xml")({
               push(
                 `${BASE_URL}/shop/${encodeURIComponent(id)}`,
                 p.image,
-                p.title,
                 toIsoDate(p.syncedAt) || PRODUCT_CATALOG_LASTMOD,
-                `${p.title} from the Keep TX Red shop`,
               );
             }
           }
