@@ -39,6 +39,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
           fetch-depth: 0
+          token: ${{ github.event_name != 'pull_request' && secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
       - uses: oven-sh/setup-bun@v2
       - name: Generate exhaustive same-gate representative inventory
         run: bun scripts/authority/report-representative-rollout.ts
@@ -77,7 +78,8 @@ jobs:
       - name: Publish changed authoritative inventory through protected PR
         if: ${{ github.event_name != 'pull_request' }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
+          PR_AUTH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN }}
           PR_TITLE: Refresh full representative authority certification inventory
           PR_BODY: Generated from the same strict six-gate source policy as representative detail pages and sitemaps. Complete per-profile disposition; does not claim live Google indexing, ranking or unverified deployment. Master checkpoint #3428 remains open until every profile is verified.
           COMMIT_MESSAGE: "docs(representatives): reconcile full authority certification inventory"
@@ -89,5 +91,9 @@ jobs:
              [[ -z "$(git ls-files --others --exclude-standard -- "${files[@]}")" ]]; then
             echo 'All authority dispositions already match the current source and quality gates.'
             exit 0
+          fi
+          if [[ -z "$PR_AUTH_TOKEN" ]]; then
+            echo "::error title=Bot PR credential missing::A changed inventory requires KTR_AUTOMATION_PR_TOKEN to trigger protected pull_request checks." >&2
+            exit 1
           fi
           bash scripts/ci/publish-automation-pr.sh representative-inventory "${files[@]}"
