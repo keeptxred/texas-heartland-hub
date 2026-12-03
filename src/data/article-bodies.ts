@@ -5959,76 +5959,118 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "border-security-state-role": {
-    updated: "2026-05-27",
-    intro: [
-      "Operation Lone Star has crystallized a constitutional question the country hasn't seriously litigated in more than a century: what authority does a state have to defend its own border when the federal government won't?",
-      "This guide walks through how Texas DPS, the Texas Military Department, and county sheriffs actually coordinate along the Rio Grande — and the constitutional case the state has made for acting when Washington has declined to act.",
+    "updated": "2026-12-03",
+    "editorNote": "Substantive December 3, 2026 source review. Corrected the 2021 launch and disaster dates, distinguished state and federal authority and court procedure, removed unsupported cumulative spending and county-consensus claims, and replaced generalized Guard status claims with duty-status distinctions. This is public-policy reporting, not legal advice.",
+    "intro": [
+      "Operation Lone Star began March 4, 2021 as a Texas-led border-security initiative combining state law enforcement, military support and local agency cooperation, according to the Texas Department of Public Safety. Governor Greg Abbott issued a separate border-related disaster proclamation on May 31, 2021. Those dates describe the launch and subsequent emergency declaration; they are not the legal basis for every later operation.",
+      "The important distinction is between Texas criminal-law enforcement and federal immigration functions. A state police officer, a Guard member and a federal immigration officer may participate in related operations but do not automatically have identical authority. Read the [Texas border-security public-records reference](/texas-border-security) for a broader comparison and budget data."
     ],
-    sections: [
+    "sections": [
       {
-        heading: "Who Does What",
-        bullets: [
-          "Texas Department of Public Safety (DPS): highway interdiction, criminal investigations, arrests under state law.",
-          "Texas Military Department (National Guard + State Guard): observation posts, physical barrier installation, engineering support.",
-          "Texas Parks & Wildlife Game Wardens: river patrol in remote sectors.",
-          "County Sheriffs: local arrests, jail intake, coordination with local judges.",
-          "Texas Rangers: complex criminal cases including smuggling and trafficking prosecutions.",
-        ],
+        "heading": "Who participates, and what their roles mean",
+        "paragraphs": [
+          "The DPS description lists Highway Patrol, special agents, Texas Rangers, aircraft and tactical boat teams working with the National Guard and local law enforcement. State officers may investigate and enforce applicable Texas criminal laws. County and municipal agencies have their own duties, jurisdictions, arrangements and resources; their participation should not be presumed from statewide announcements alone.",
+          "The Texas Military Department includes the Army National Guard, Air National Guard and Texas State Guard. Its mission covers support to state and federal authorities. Operational roles may include logistics, observation or other assigned support; determine the authority from the applicable statute, mission orders and duty status instead of assuming that every uniformed participant exercises arrest powers."
+        ]
       },
       {
-        heading: "The Constitutional Argument",
-        paragraphs: [
-          "Article I, Section 10 of the U.S. Constitution generally prohibits states from engaging in war, but contains an explicit carve-out: states may act 'when actually invaded, or in such imminent Danger as will not admit of delay.' Texas' formal position, reflected in Governor Abbott's 2022 disaster declaration and subsequent statements, is that the scale of unlawful entry over recent years meets that standard.",
-          "Federal courts — particularly the Fifth Circuit — have so far declined to enjoin the state's core border operations. The Supreme Court has weighed in on razor-wire and buoy cases with narrow holdings that have generally preserved state authority pending fuller litigation.",
-        ],
+        "heading": "State criminal law is distinct from federal immigration law",
+        "paragraphs": [
+          "Federal agencies administer immigration admission, removal and border inspections under federal law. Texas can enforce applicable state criminal statutes subject to constitutional and statutory limits. A person being arrested under state law is not the same as a person being placed into federal immigration custody or ordered removed.",
+          "Federal law also permits specific immigration-officer functions to be performed by state or local officers under written agreements under 8 U.S.C. §1357(g), with designated duties, training and supervision. The existence of a cooperative operation alone does not establish who has which federal powers. Read the agreement and applicable legal authority for the particular agency."
+        ]
       },
       {
-        heading: "Cost and Scale",
-        paragraphs: [
-          "Since 2021, Texas has appropriated more than $14 billion cumulatively for border-related operations — a state expenditure with no modern precedent. That funding covers salaries, equipment, barrier construction, jail bed rentals for state charges, and grants to border counties for prosecution and infrastructure.",
-          "The state has also built a network of processing centers and cooperative agreements with roughly two dozen upstream states through the Interstate Compact for Border Security.",
-        ],
+        "heading": "Read the constitutional and court records separately",
+        "paragraphs": [
+          "Texas officials have invoked constitutional arguments about state power in border disputes. The state’s litigating position is not a judicial ruling. The Supremacy Clause, federal statutes and constitutional provisions governing state and federal power are part of the legal analysis, and courts may resolve particular issues differently.",
+          "For example, Texas SB 4 from the 2023 fourth called session added state immigration-related offenses and return-order provisions. On April 24, 2026 the Fifth Circuit in No. 24-50149 vacated a preliminary injunction for lack of standing; the court did not resolve the underlying preemption merits. A later case, No. 26-50418, produced a May 29 stay pending appeal of a separate district court injunction. A stay concerns the effect of relief while an appeal proceeds; it is not a final decision on constitutionality.",
+          "These are dated procedural events, not a claim about which provisions can be enforced today. Check subsequent orders in the relevant docket and the precise statutory section before reporting current legal effect."
+        ]
       },
       {
-        heading: "The Texas Angle",
-        paragraphs: [
-          "The closest historical parallel to Operation Lone Star is not another state's border operation — it is Texas' own frontier era, when Texas Rangers stood up structured defense of the frontier in the absence of federal presence. Whether the modern iteration survives Supreme Court review will define the boundary between state and federal border authority for a generation of Americans.",
-        ],
+        "heading": "How to read funding and performance claims",
+        "paragraphs": [
+          "The Legislative Budget Board’s 2026–27 General Appropriations Act contains an Article IX border-security schedule that identifies funding by agency and compares bienniums. Appropriations authorize spending; actual expenditures are a separate measure. A multi-year total must identify the relevant fiscal period, accounting definition and source, and avoid counting transfers twice. This guide does not repeat an unsupported cumulative dollar figure.",
+          "Agency press releases can document what an agency announced. Arrests, seizures, encounters, detention admissions and removals are different outcomes, and reporting periods may vary. To assess a particular operation, compare the original dated agency report with its methodology, expenditure records and relevant independent records."
+        ]
       },
+      {
+        "heading": "What to verify when a local border story breaks",
+        "paragraphs": [
+          "Identify the agency that conducted the operation, the location and date, and the authority or order cited. Separate an arrest allegation from an adjudicated result, and state custody from federal immigration custody. For military personnel, check whether the mission is state active duty, federally funded Title 32 service or federal Title 10 service; the command and authority differ.",
+          "For public spending and local effects, check the enacted budget, agency reports, court records and county documentation. Do not extrapolate a claim of statewide consensus from a single official statement. The public-records guide on this site provides a starting point for comparing legal authority, geography and budget definitions."
+        ]
+      }
     ],
-    faq: [
+    "faq": [
       {
-        q: "Can Texas arrest people for federal immigration offenses?",
-        a: "Not directly. The state's arrest authority is grounded in Texas criminal statutes — trespass, smuggling, and related offenses — not federal immigration law.",
+        "q": "Can Texas officers exercise federal immigration authority?",
+        "a": "Specific federal functions may be available under federal law, including written §1357(g) arrangements. State criminal-law authority and federal immigration authority are distinct; check the applicable agreement and law."
       },
       {
-        q: "Are National Guard troops federalized?",
-        a: "No. They serve on state active duty under the Governor. The state pays their salaries and directs their deployment.",
+        "q": "Is every Texas National Guard member on state active duty?",
+        "a": "No. Guard personnel can serve under different duty statuses, with different command arrangements and mission orders. Determine the status for the particular deployment."
       },
       {
-        q: "Do border counties agree with Operation Lone Star?",
-        a: "Broadly yes among sheriffs and county leadership on the Texas side; specific tactics (barrier placement, prosecution volume) generate ongoing local debate.",
+        "q": "Did the April 2026 Fifth Circuit ruling decide SB 4’s constitutional merits?",
+        "a": "No. The April 24 ruling addressed standing and vacated the preliminary injunction. A later stay in a separate case also did not settle the underlying merits."
       },
+      {
+        "q": "Does the Texas border budget equal actual spending?",
+        "a": "No. An appropriation is authorization; actual expenditure requires separate accounting records. Compare the same period and category."
+      }
     ],
-    sources: [
+    "sources": [
       {
-        label: "Texas Governor — Operation Lone Star",
-        url: "https://gov.texas.gov/operationlonestar",
+        "label": "Texas DPS — Operation Lone Star mission and launch date",
+        "url": "https://www.dps.texas.gov/operationlonestar"
       },
-      { label: "Texas DPS", url: "https://www.dps.texas.gov/" },
       {
-        label: "U.S. Constitution Article I, Section 10",
-        url: "https://constitution.congress.gov/constitution/article-1/",
+        "label": "Office of the Governor — March 2022 anniversary and 2021 disaster declaration",
+        "url": "https://gov.texas.gov/news/post/governor-abbott-dps-texas-national-guard-mark-one-year-anniversary-of-operation-lone-star"
       },
+      {
+        "label": "Texas Military Department — organization and mission",
+        "url": "https://tmd.texas.gov/about-us"
+      },
+      {
+        "label": "U.S. Code — 8 U.S.C. §1357, including subsection (g)",
+        "url": "https://uscode.house.gov/us/usc/119-124/t8/s1357/"
+      },
+      {
+        "label": "Fifth Circuit — April 24, 2026 opinion, No. 24-50149",
+        "url": "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf"
+      },
+      {
+        "label": "Fifth Circuit — May 29, 2026 order, No. 26-50418 (court order reproduced by TMCEC)",
+        "url": "https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf"
+      },
+      {
+        "label": "Texas Municipal Courts Education Center — SB 4 dated case chronology",
+        "url": "https://www.tmcec.com/resources/sb4/"
+      },
+      {
+        "label": "Legislative Budget Board — enacted 2026–27 General Appropriations Act",
+        "url": "https://www.lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf"
+      }
     ],
-    related: ["operation-lone-star", "how-a-bill-becomes-texas-law", "texas-political-terminology"],
-    cta: { label: "Read Our Border Coverage", href: "/news" },
-    keyTakeaways: [
-      "Texas coordinates DPS, the Guard, game wardens, and sheriffs along the Rio Grande.",
-      "The state's authority rests on the Constitution's 'invasion' clause.",
-      "Cumulative state cost exceeds $14 billion since 2021.",
-      "Supreme Court review will define the modern federal-state border boundary.",
+    "related": [
+      "texas-border-policy-full-guide",
+      "texas-border-geography-101",
+      "how-a-bill-becomes-texas-law"
     ],
+    "cta": {
+      "label": "Compare Texas and federal border authority and budget records",
+      "href": "/texas-border-security"
+    },
+    "keyTakeaways": [
+      "DPS dates the Operation Lone Star launch to March 4, 2021; the border disaster proclamation followed May 31, 2021.",
+      "State criminal enforcement and federal immigration functions are not interchangeable.",
+      "Guard missions depend on duty status and orders.",
+      "The dated 2026 SB 4 procedural rulings do not settle all constitutional merits.",
+      "Budget authorization, actual spending and enforcement outcomes are distinct measures."
+    ]
   },
   "texas-gun-laws-explained": {
     "updated": "2026-11-25",
