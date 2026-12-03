@@ -26,10 +26,14 @@ describe("Google image sitemap format and verified asset origin", () => {
   });
 
   it("does not let an invalid first entry suppress a valid owned image for the same page", () => {
-    expect(renderUrlset([
+    const xml = renderUrlset([
       { loc: "/news/article", image: { loc: "https://third-party.example/image.jpg" } },
       { loc: "/news/article", image: { loc: "/assets/real-image.jpg" } },
-    ], { image: true })).toContain("https://keeptxred.com/assets/real-image.jpg");
+      { loc: "/news/article/", image: { loc: "/assets/duplicate.jpg" } },
+    ], { image: true });
+    expect(xml).toContain("https://keeptxred.com/assets/real-image.jpg");
+    expect(xml.match(/<loc>https:\/\/keeptxred.com\/news\/article<\/loc>/g)).toHaveLength(1);
+    expect(xml).not.toContain("duplicate.jpg");
   });
 
   it("canonicalizes owned assets and rejects placeholders, non-http and deceptive hosts", () => {
