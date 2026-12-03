@@ -1,4 +1,4 @@
-name: Verify pasture, Lackland, faculty and policy historical restorations
+name: Verify historical prosecutor, Irving and Sandy Creek restorations
 on:
   pull_request:
     paths:
@@ -42,7 +42,7 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = [["2026-07-11-experts-warn-of-pasture-mealybug-outbreak-impacting-texas-agriculture","texas pasture mealybug spread","foragefax.tamu.edu/the-pasture-mealybug/","historical reconstruction",None,None],["live-2026-07-01-influenza-outbreak-at-joint-base-san-antonio-leads-to-partial-military-vv0rc2","lackland influenza outbreak","castro-update-on-number-of-flu-cases-at-lackland-air-force-base-in-san-antonio","historical reconstruction",None,None],["2026-07-10-texas-lubbock-based-university-faces-faculty-reaction-to-senate-bill-37","texas tech faculty groups challenged","texas-tech-lawsuit.pdf","historical reconstruction",None,None],["2026-07-09-proposed-municipal-receivership-legislation-sparks-reaction-across-texas","municipal receivership proposal","state-lawmaker-to-propose-municipal-receivership-legislation/","historical reconstruction",None,None],["2026-07-09-breaking-texas-officials-respond-to-new-push-for-closed-primary-system","texas leaders disagreed","common-questions-on-party-affiliation.pdf","historical reconstruction",None,None]]
+          rows = [["2026-07-11-report-some-texas-district-attorneys-refuse-to-enforce-state-laws","july 2026 policy report on texas prosecutorial discretion","going-rogue-how-radical-reformist-prosecutors-are-endangering-public-safety","historical reconstruction",None,None],["2026-07-10-north-texas-police-arrest-suspect-for-recording-victims-in-irving-and-dallas","irving police reported invasive recording arrest","man-irving-recording-women-restroom-dressing-room/4047292/","historical reconstruction",None,None],["live-2026-07-07-central-texas-residents-commemorate-anniversary-of-fatal-travis-county-sebrv5","sandy creek residents remembered nine flood victims","sandy-creek-july-4-flood-anniversary-central-texas/","historical reconstruction",None,None]]
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
