@@ -1,4 +1,4 @@
-name: Verify rulemaking and Operation Lone Star authority revisions
+name: Verify business authority hub and topic canonical contract
 on:
   pull_request:
     paths:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify indexable canonical revised guides and sitemap dates
+      - name: Verify primary-source hub, genuine lastmod and topic exclusions
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
@@ -20,12 +20,15 @@ jobs:
           class Parser(HTMLParser):
             def __init__(self):
               super().__init__()
-              self.canon = ""; self.noindex = False; self.h1 = ""; self.in_h1 = False
+              self.canon = ""; self.noindex = False; self.h1 = ""; self.in_h1 = False; self.review = False; self.hrefs = set(); self.desk = False
             def handle_starttag(self, tag, attrs):
               a = dict(attrs)
               if tag == "link" and a.get("rel") == "canonical": self.canon = a.get("href", "")
               if tag == "meta" and a.get("name", "").lower() == "robots": self.noindex |= "noindex" in a.get("content","").lower()
               if tag == "h1": self.in_h1 = True
+              if tag == "time" and a.get("datetime") == "2026-12-03": self.review = True
+              if tag == "a": self.hrefs.add(a.get("href",""))
+              if a.get("id") == "business-records-title": self.desk = True
             def handle_endtag(self, tag):
               if tag == "h1": self.in_h1 = False
             def handle_data(self, data):
@@ -43,37 +46,33 @@ jobs:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
           import xml.etree.ElementTree as ET
-          rows = [
-            ("/texas-government/reference/texas-rulemaking", "how texas state agencies make rules", ["www.sos.texas.gov/rules-and-meetings", "tcss.legis.texas.gov/resources/gv/htm/gv.2001.htm", "30 days", "six months", "20 days", "120 days", "60 days"], ["higher-value product", "sos.state.tx.us/texreg/guides/complete-liaison-guide.pdf"]),
-            ("/news/border-security-state-role", "operation lone star: the state's role in border security", ["march 4, 2021", "may 31, 2021", "1357(g)", "24-50149", "26-50418", "did not resolve the underlying preemption merits", "dps.texas.gov/operationlonestar", "/texas-border-security"], ["more than $14 billion", "broadly yes among sheriffs", "the state’s authority rests on"]),
-          ]
-          errors=[]
-          for path, title, required, forbidden in rows:
-            for host in ("keeptxred.com","www.keeptxred.com"):
+          sources = ["https://lmi.twc.texas.gov/","https://bea.gov/data/gdp/gdp-state","https://www.bea.gov/data/income-saving/personal-income-by-state","https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/","https://www.rrc.texas.gov/about-us/faqs/oil-gas-faq/production-data-query-system-faqs","https://www.ercot.com/gridmktinfo/dashboards/","https://comptroller.texas.gov/taxes/franchise/","https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074","https://www.sos.texas.gov/rules-and-meetings","https://capitol.texas.gov/"]
+          errors = []
+          for host in ("keeptxred.com","www.keeptxred.com"):
+            for path in ("/texas-business","/texas-business?topic=energy"):
               try:
+                topic = "?" in path
                 status, headers, body = get(host,path)
                 if host.startswith("www."):
                   assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
                   status, headers, body = get("keeptxred.com",path)
-                html = body.decode("utf-8","replace")
-                parser = Parser(); parser.feed(html)
-                lower=html.lower()
+                parser = Parser(); parser.feed(body.decode("utf-8","replace"))
                 noindex=parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                required_results=[x in lower for x in required]
-                forbidden_results=[x in lower for x in forbidden]
-                print("AUTHORITY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"required",required_results,"forbidden",forbidden_results,"review",("december 3, 2026" in lower or "2026-12-03" in lower),flush=True)
-                assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and not noindex
-                assert all(required_results) and not any(forbidden_results)
-                assert "december 3, 2026" in lower or "2026-12-03" in lower
+                print("BUSINESS",host,path,status,parser.canon,parser.h1.strip(),"noindex",noindex,"review",parser.review,"source links",sum(x in parser.hrefs for x in sources),flush=True)
+                assert status == 200 and parser.canon == origin+"/texas-business" and noindex == topic
+                if topic:
+                  assert parser.h1.strip() == "Energy — Texas Business"
+                  assert not parser.desk
+                else:
+                  assert parser.h1.strip() == "Texas Business, Regulation & Economic Policy"
+                  assert parser.desk and parser.review and all(x in parser.hrefs for x in sources)
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
-          for sitemap, page in (("/sitemap-government.xml",rows[0][0]),("/sitemap-evergreen.xml",rows[1][0])):
-            status, headers, body=get("keeptxred.com",sitemap)
-            assert status==200, (sitemap,status)
-            root=ET.fromstring(body)
-            items=[(node.findtext("{*}loc"),node.findtext("{*}lastmod")) for node in root.findall("./{*}url")]
-            hits=[lastmod for loc,lastmod in items if loc==origin+page]
-            print("LASTMOD",sitemap,page,hits,flush=True)
-            assert len(hits)==1 and hits[0] and hits[0].startswith("2026-12-03"),(sitemap,page,hits)
-          assert not errors, errors
+          status, headers, body = get("keeptxred.com","/sitemap-pages.xml")
+          assert status == 200, status
+          root = ET.fromstring(body)
+          hits=[node.findtext("{*}lastmod") for node in root.findall("./{*}url") if node.findtext("{*}loc")==origin+"/texas-business"]
+          print("LASTMOD",hits,flush=True)
+          assert len(hits)==1 and hits[0] and hits[0].startswith("2026-12-03"),hits
+          assert not errors,errors
           PY
