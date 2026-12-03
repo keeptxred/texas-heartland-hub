@@ -1,0 +1,66 @@
+name: Verify corrected Prairieland and recent exact legacy aliases
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-corrected-historical-aliases.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify raw one-hop redirect and destination identity
+        run: |
+          python3 - <<'PY'
+          import http.client, re, time, socket
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          origin = "https://keeptxred.com"
+          pairs = [
+            ("/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn", "/news/live-2026-07-06-final-defendant-sentenced-in-prairieland-ice-facility-terror-plot-inve-nrcdz6", "prairieland", True),
+            ("/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families", "/news/school-choice-esa-guide", "education freedom accounts", False),
+            ("/news/2026-07-06-texas-dps-at-the-border-the-real-reason-behind-operation-lone-star-enforcement", "/issues/texas-border-security-operation-lone-star", "operation lone star", False),
+          ]
+          class Parser(HTMLParser):
+            def __init__(self):
+              super().__init__()
+              self.canon = ""; self.noindex = False; self.h1 = ""; self.in_h1 = False
+            def handle_starttag(self, tag, attrs):
+              a = dict(attrs)
+              if tag == "link" and a.get("rel") == "canonical": self.canon = a.get("href", "")
+              if tag == "meta" and a.get("name", "").lower() == "robots": self.noindex |= "noindex" in a.get("content","").lower()
+              if tag == "h1": self.in_h1 = True
+            def handle_endtag(self, tag):
+              if tag == "h1": self.in_h1 = False
+            def handle_data(self, data):
+              if self.in_h1: self.h1 += data
+          def get(host, path):
+            for attempt in range(3):
+              try:
+                con = http.client.HTTPSConnection(host, timeout=35)
+                con.request("GET", path, headers={"User-Agent":"Googlebot","Cache-Control":"no-cache","Accept":"text/html"})
+                res = con.getresponse()
+                out = (res.status, dict((k.lower(),v) for k,v in res.getheaders()), res.read())
+                con.close()
+                return out
+              except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
+                if attempt == 2: raise
+                time.sleep(2**attempt)
+          errors = []
+          for source, target, h1, held in pairs:
+            for host in ("keeptxred.com", "www.keeptxred.com"):
+              try:
+                status, headers, _ = get(host, source)
+                location = headers.get("location","")
+                print("REDIRECT",host,source,status,location,flush=True)
+                assert status in (301,308) and location == origin+target, (status,location)
+                status, headers, body = get("keeptxred.com", target)
+                parser = Parser(); parser.feed(body.decode("utf-8","replace"))
+                noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
+                print("TARGET", status, parser.canon, parser.h1.strip(), "noindex", noindex, flush=True)
+                assert status == 200 and parser.canon == origin+target and h1 in parser.h1.lower() and noindex == held
+              except Exception as exc:
+                errors.append((host,source,repr(exc)))
+          assert not errors, errors
+          PY
