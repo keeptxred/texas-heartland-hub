@@ -730,13 +730,13 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "How Texas State Agencies Make Rules: The Texas Register, Public Comment and the Administrative Code",
     "dek": "A practical guide to Texas agency rulemaking: proposed rules, emergency rules, public comment, adopted rules, effective dates, rule review, the Texas Register and the Texas Administrative Code.",
     "eyebrow": "Texas rulemaking research guide",
-    "updated": "2026-09-28",
+    "updated": "2026-12-03",
     "keyTakeaways": [
       "The Texas Register is the state’s weekly journal of agency rulemaking and publishes proposed, adopted, withdrawn and emergency rule actions plus other official notices.",
       "After adoption, rules are codified in the Texas Administrative Code, the organized code of state agency rules.",
       "A proposal is not the same thing as an adopted rule, and an adopted rule may have a future effective date.",
       "Public-comment instructions and deadlines are found in the specific notice and can vary by proceeding.",
-      "KTR can turn Register notices into a structured tracker without treating every proposal as though it were already law."
+      "For ordinary rulemaking, notice normally precedes adoption by at least 30 days, and effectiveness generally follows filing by 20 days; statutory exceptions apply."
     ],
     "sections": [
       {
@@ -750,35 +750,36 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "The Texas Administrative Code is the organized rulebook",
         "paragraphs": [
           "After rulemaking is completed, adopted rules are codified in the Texas Administrative Code. The TAC organizes agency rules by title, part, chapter, subchapter and section. When the question is what rule is currently codified, the TAC is generally more useful than an old proposal notice.",
-          "The systems answer different questions: the Register shows rulemaking history and notice, while the TAC presents codified agency rules. KTR should link both for newly adopted rules so readers can see the process and the resulting text."
+          "The Register records the sequence of changes; the Administrative Code is the consolidated rulebook. If the versions conflict, Government Code §2001.037 identifies the rule text filed with the Secretary of State as controlling. Check the effective date and the official filing rather than relying on a search-result excerpt."
         ]
       },
       {
         "heading": "Proposed does not mean effective",
         "paragraphs": [
-          "A proposed rule is a proposal published for the rulemaking process. It may invite comments, identify a deadline, list agency contact information and describe statutory authority. The final action can be adoption as proposed, adoption with changes, withdrawal or another disposition.",
-          "KTR should use proposed, adopted and effective as separate status fields. A proposal should not be described as a new rule already governing Texans unless the official record shows adoption and the applicable effective date."
+          "Government Code §2001.023 generally requires at least 30 days of notice before adoption, with the proposal filed for publication in the Register. Under §2001.027, a proposal ordinarily lapses six months after publication if the agency has not adopted it, adopted it with changes or withdrawn it. Neither interval is a guarantee that a particular proposal will become a rule.",
+          "Under §2001.036, the ordinary effective date is 20 days after filing with the Secretary of State. Exceptions include a later date required by law or stated in the rule, an expedited date supported by the statutory imminent-peril finding, and a prescribed federal implementation date. Read the actual adopted notice for its effective date."
         ]
       },
       {
         "heading": "Public comment is tied to the specific notice",
         "paragraphs": [
-          "Texas Register notices typically explain how and when comments may be submitted, and some proceedings include hearings. The controlling instructions are in the specific notice because methods, contacts and deadlines can vary.",
-          "A useful KTR tracker can extract agency, project or docket identifier, affected TAC sections, publication date, comment deadline, hearing information and official submission method. The source notice should remain one click away."
+          "Government Code §2001.029 requires an opportunity for interested persons to submit information and views and requires the agency to consider those submissions. For a substantive rule, a hearing must be provided if requested by 25 or more people, a governmental subdivision or agency, or an association with at least 25 members. The specific notice identifies how to submit comments and any scheduled hearing.",
+          "Read the proposal before commenting: §2001.024 requires specified information, including the proposed language, its statutory basis, estimated public costs and benefits, fiscal implications and requests for comment. Keep a copy of any submission and use the deadline and contact information in the actual notice."
         ]
       },
       {
-        "heading": "The case for a Texas Rulemaking Tracker",
+        "heading": "Emergency rules and how to trace a rule from proposal to effect",
         "paragraphs": [
-          "KTR already consumes Texas Register material. The higher-value product is a structured tracker that follows important actions from proposal through final disposition. One record can hold the agency, TAC citation, proposal date, comment deadline, adoption date, effective date and official source notices.",
-          "That structure also reduces false urgency. A Register issue contains actions at many stages. A tracker can filter open comment periods, newly adopted rules and emergency rules while preserving withdrawn or completed actions in the history."
+          "Section 2001.034 allows emergency rulemaking with shortened or no advance notice under specified conditions, including a written finding where imminent peril or a legal requirement calls for adoption in under 30 days. An emergency rule under this provision lasts no more than 120 days and can be renewed once for up to 60 days. The agency may separately pursue ordinary rulemaking.",
+          "Start at the SOS Rules & Meetings hub, which links the Register search, issue archives and Administrative Code. Search by the agency and affected TAC citation. Record the filing type, issue date and rule-project identifier; then search later issues for adoption, changes, withdrawal or renewal. Compare the adopted effective date with the current TAC before treating a change as in force.",
+          "Questions about the meaning or applicability of a rule should go to the issuing agency identified in the notice. The Register's publication role does not turn every notice into a binding rule or replace legal advice for a specific dispute."
         ],
         "bullets": [
-          "Track proposal, adoption and effective date separately.",
-          "Preserve agency docket or rule-project identifiers.",
-          "Extract comment instructions directly from the notice.",
-          "Link the final TAC section after codification.",
-          "Keep withdrawn and superseded actions in the history."
+          "Identify the issuing agency and TAC title, chapter and section.",
+          "Separate the proposal date, comment deadline, adoption date and filing/effective dates.",
+          "Check subsequent Register issues for changes, withdrawal or emergency renewal.",
+          "Compare the current TAC text and official filing; retain source links and issue dates.",
+          "Do not assume a proposal or an expired emergency rule remains effective."
         ]
       }
     ],
@@ -798,23 +799,41 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       {
         "q": "Where is the public-comment deadline?",
         "a": "Use the specific proposed-rule notice in the Texas Register. It normally identifies the deadline and submission method for that proceeding."
+      },
+      {
+        "q": "When does an adopted Texas rule take effect?",
+        "a": "The usual interval under Government Code §2001.036 is 20 days after filing with the Secretary of State, subject to the statutory exceptions and the effective date in the adopted notice."
+      },
+      {
+        "q": "How long can an emergency rule last?",
+        "a": "Under §2001.034, up to 120 days, with one renewal of up to 60 days. Check the particular filing and any subsequent ordinary rulemaking."
       }
     ],
     "sources": [
       {
-        "name": "Texas Secretary of State — State Rules and Open Meetings",
-        "url": "https://www.sos.state.tx.us/texreg/index.shtml",
-        "note": "Official Texas Register hub, current issues, archives and rulemaking resources."
+        "name": "Texas Secretary of State — Rules & Meetings",
+        "url": "https://www.sos.texas.gov/rules-and-meetings",
+        "note": "Current official entry point for Register issues, archives, TAC search and meeting records."
       },
       {
-        "name": "Texas Secretary of State — Texas Register Liaison Guide",
-        "url": "https://www.sos.state.tx.us/texreg/guides/complete-liaison-guide.pdf",
-        "note": "Official operational guidance for Texas Register and TAC filings and searches."
+        "name": "Texas Secretary of State — The Texas rulemaking process",
+        "url": "https://www.sos.texas.gov/rules-and-meetings/texas-rulemaking-process",
+        "note": "Official explanation of filing types, contents of Register issues and agency contact guidance."
+      },
+      {
+        "name": "Texas Secretary of State — Information for Agency Liaisons",
+        "url": "https://www.sos.texas.gov/rules-and-meetings/liaison-center",
+        "note": "Current official access to filing guidance and publication deadlines."
+      },
+      {
+        "name": "Texas Secretary of State — Texas Administrative Code",
+        "url": "https://www.sos.texas.gov/rules-and-meetings/learn-about-the-texas-administrative-code",
+        "note": "Official explanation of codified rules and access."
       },
       {
         "name": "Texas Government Code Chapter 2001 — Administrative Procedure",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.2001.htm",
-        "note": "Administrative Procedure Act framework for rulemaking."
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.2001.htm",
+        "note": "Official current statute; §§2001.023–.037 establish notice, comment, withdrawal, emergency provisions, effective dates and authoritative text."
       }
     ],
     "related": [
@@ -831,7 +850,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "href": "/texas-legislature"
       }
     ],
-    "methodology": "KeepTXRed distinguishes proposed, adopted and effective rule status and uses the Texas Register for the chronological rulemaking record, the Texas Administrative Code for codified rules and the underlying agency notice for comment instructions and deadlines."
+    "methodology": "KeepTXRed reviewed the current Secretary of State Rules & Meetings resource and Texas Legislative Council's Government Code Chapter 2001 on December 3, 2026. This guide distinguishes proposal, adoption, filing and effective date; verify the particular notice, any statutory exception and the current official rule before applying it."
   },
   "texas-precinct-chairs-county-parties": {
     "slug": "texas-precinct-chairs-county-parties",
