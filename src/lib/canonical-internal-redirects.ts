@@ -38,6 +38,7 @@ const INTERNAL_REDIRECT_CANONICALS: Readonly<Record<string, string>> = {
   "/vehicles/renewal": "https://texasdefined.com/texas-vehicle-registration-renewal",
   "/vehicles/registration-fees-taxes": "https://texasdefined.com/texas-vehicle-registration-fees-taxes",
   "/property-taxes": "https://texasdefined.com/learn/property-taxes",
+  "/texas/no-state-income-tax-2026": "/news/why-texas-has-no-income-tax",
   "/texas/property-taxes-2026": "https://texasdefined.com/learn/property-taxes",
   "/news/texas-property-tax-guide": "https://texasdefined.com/learn/property-taxes",
   "/news/homestead-exemption-explained": "https://texasdefined.com/do/homestead-exemption",

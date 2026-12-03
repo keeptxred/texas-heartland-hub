@@ -19,6 +19,7 @@ const mappings = [
   ["/texas-news", "/news"],
   ["/elections", "/texas-politics"],
   ["/voting-locations", "/county-elections"],
+  ["/texas/no-state-income-tax-2026", "/news/why-texas-has-no-income-tax"],
   ["/news/texas-constitutional-amendments-guide", "/laws/constitutional-amendments"],
   [
     "/texas-government/texas-court-of-criminal-appeals-history",
