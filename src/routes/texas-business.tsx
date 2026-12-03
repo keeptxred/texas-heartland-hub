@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LeafOnlyHub } from "@/lib/leaf-only-hub";
 import { TexasBusinessView } from "@/components/texas-business-view";
 import { buildSeo } from "@/lib/seo";
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/texas-business")({
     const topic = (match.search as { topic?: string } | undefined)?.topic ?? "";
     return texasBusinessHead(topic);
   },
-  component: BusinessPage,
+  component: () => <LeafOnlyHub routeId="/texas-business" hub={BusinessPage} />,
 });
 
 function BusinessPage() {

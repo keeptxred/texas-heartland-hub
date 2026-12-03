@@ -17,6 +17,7 @@ vi.mock("@tanstack/react-router", async () => {
 const cases = [
   ["civic-tools.tsx", "/civic-tools", "/civic-tools/bill-finder", "CivicToolsHub"],
   ["texas-case.tsx", "/texas-case", "/texas-case/$slug", "TexasCaseHub"],
+  ["texas-business.tsx", "/texas-business", "/texas-business/$topic", "BusinessPage"],
   ["texas-case.facts.tsx", "/texas-case/facts", "/texas-case/facts/$slug", "TexasCaseFactsHub"],
 ] as const;
 

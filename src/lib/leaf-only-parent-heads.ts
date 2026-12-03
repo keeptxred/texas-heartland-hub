@@ -2,6 +2,7 @@ import { Route as civicToolsRoute } from "@/routes/civic-tools";
 import { Route as dataRoute } from "@/routes/data";
 import { Route as texasCaseRoute } from "@/routes/texas-case";
 import { Route as texasCaseFactsRoute } from "@/routes/texas-case.facts";
+import { Route as texasBusinessRoute } from "@/routes/texas-business";
 import { Route as texasGovernmentAgenciesRoute } from "@/routes/texas-government.agencies";
 
 const patchedRoutes = new WeakSet<object>();
@@ -32,6 +33,7 @@ const LEAF_ONLY_PARENT_HEAD_ROUTES = [
   dataRoute,
   texasCaseRoute,
   texasCaseFactsRoute,
+  texasBusinessRoute,
   texasGovernmentAgenciesRoute,
 ] as const;
 
