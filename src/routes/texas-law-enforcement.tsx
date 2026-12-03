@@ -6,6 +6,7 @@ import { buildSeo } from "@/lib/seo";
 
 export const LAW_ENFORCEMENT_SECTIONS = [
   { title: "Texas Policing Agencies Compared", description: "Compare city police, sheriffs, constables, DPS, Texas Rangers, ISD police, university police, game wardens, and other Texas peace officers.", href: "/news/texas-policing-agencies-compared" },
+  { title: "July 2026 Emergency Resource Activation", description: "Historical case study: how state agencies mobilized to support local response ahead of forecast flash flooding on July 12, 2026—not a current alert or damage report.", href: "/news/live-2026-07-12-governor-abbott-deploys-tactical-emergency-resources-as-flash-flood-th-dslu6i" },
   { title: "Public-Safety Agencies & Authority", description: "Start with the state and local institutions responsible for DPS, Highway Patrol, Texas Rangers, licensing, and public-safety authority.", href: "/texas-government" },
   { title: "Texas Laws", description: "Criminal law, public-safety statutes, enforcement authority, and legal changes.", href: "/laws" },
   { title: "Texas Legislature", description: "Bills, committees, hearings, and votes affecting law enforcement and public safety.", href: "/texas-legislature" },
