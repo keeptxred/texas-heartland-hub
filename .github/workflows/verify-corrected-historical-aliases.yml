@@ -1,4 +1,4 @@
-name: Verify five historical archive restorations and updated case chronology
+name: Verify two source-matched flood and prosecutor legacy aliases
 on:
   pull_request:
     paths:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify exact historical page identity and dated source attribution
+      - name: Verify raw one-hop redirects and intended noindex
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
@@ -42,7 +42,7 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = [["live-2026-07-02-hill-country-flood-anniversary-highlights-texas-disaster-recovery-chal-8gesq","july 2026 reporting compared flood recovery","hill-country-floods-july-4-guadalupe-river-sandy-creek/","historical reconstruction",None,None],["live-2026-07-07-kerrville-community-reflects-on-one-year-anniversary-of-destructive-gu-s4ojyj","kerrville residents and volunteers reflected","july-4-floods-texas-hill-country-kerrville-anniversary/","historical reconstruction",None,None],["2026-06-30-texas-democrat-convention-highlights-spark-reaction-across-the-state","june 2026 texas democratic convention","texas-democratic-convention-affordability-corruption-bernie-sanders/","historical reconstruction",None,None],["live-2026-07-08-houston-ice-enforcement-incident-sparks-debate-over-federal-immigratio-4louf3","houston held an east end vigil","texas-houston-ice-shooting-vigil/","historical reconstruction",None,None],["2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction","houston residents gathered at city hall","texas-houston-protest-ice-shooting-lorenzo-salgado-araujo/","historical reconstruction",None,None],["live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3","july 7 houston ice shooting","texas-houston-ice-shooting-mayor-whitmire-investigate/","july 10: the mayor addressed local investigative access",None,None]]
+          rows = []
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
@@ -58,6 +58,20 @@ jobs:
                 checks = [source in lower, disclosure in lower, not hero or hero in html, not alt or alt in lower]
                 print("HISTORY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"source/disclosure/hero/alt",checks,flush=True)
                 assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
+              except Exception as exc:
+                errors.append((host,path,repr(exc)))
+          aliases = [["/news/2026-07-12-report-sparks-reaction-across-texas-regarding-rogue-district-attorneys","/news/2026-07-11-report-some-texas-district-attorneys-refuse-to-enforce-state-laws",True,"july 2026 policy report on texas prosecutorial discretion"],["/news/live-2026-07-02-central-texas-flood-safety-and-infrastructure-evaluation-one-year-afte-1suarf","/news/live-2026-07-02-kerr-county-installs-new-emergency-warning-sirens-following-devastatin-d8gp34",True,"kerr county’s new flood sirens"]]
+          for path, target, expected_noindex, title in aliases:
+            for host in ("keeptxred.com","www.keeptxred.com"):
+              try:
+                status, headers, _ = get(host, path)
+                print("REDIRECT", host, path, status, headers.get("location"), flush=True)
+                assert status == 301 and headers.get("location") == origin+target, (status,headers.get("location"))
+                status, headers, body = get("keeptxred.com", target)
+                html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
+                noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
+                print("DESTINATION", host, status, parser.canon, parser.h1.strip(), "noindex", noindex, flush=True)
+                assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
           assert not errors, errors
