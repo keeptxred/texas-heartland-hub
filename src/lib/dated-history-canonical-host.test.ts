@@ -10,6 +10,8 @@ const aliases = [
   "/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families",
   "/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans",
   "/news/2026-07-12-what-we-know-about-the-pasture-mealybug-outbreak-in-texas-today",
+  "/news/2026-07-12-report-sparks-reaction-across-texas-regarding-rogue-district-attorneys",
+  "/news/live-2026-07-02-central-texas-flood-safety-and-infrastructure-evaluation-one-year-afte-1suarf",
   "/news/2026-07-01-energy-hub-how-the-permian-basin-powers-texas-and-the-united-states",
   "/news/2026-06-30-texas-energy-profile-integrating-wind-and-solar-with-oil-and-gas",
   "/news/2026-06-27-powering-the-nation-how-the-texas-permian-basin-drives-american-energy",
