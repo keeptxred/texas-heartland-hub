@@ -29,6 +29,19 @@ describe("legacy redirect chains", () => {
     expect(texas.indexOf('resolveInternalRedirectDestination("/texas/no-state-income-tax-2026")')).toBeLessThan(texas.indexOf('https://texasdefined.com'));
   });
 
+  it("maps only the verified historical evergreen guides to their matching references", () => {
+    const mappings = [
+      ["/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply", "/news/texas-grid-ercot-explained"],
+      ["/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works", "/news/texas-grid-ercot-explained"],
+      ["/news/2026-06-29-texas-power-grid-explained-how-ercot-works-and-future-challenges", "/news/texas-grid-ercot-explained"],
+      ["/news/2026-07-05-the-real-reason-the-texas-lieutenant-governor-is-so-powerful", "/texas-government/lieutenant-governor"],
+    ];
+    for (const [alias, destination] of mappings) {
+      expect(source).toContain(`["${alias}", "${destination}"]`);
+    }
+    expect(source).not.toContain('["/news/school-board-elections",');
+  });
+
   it("resolves external legacy destinations before KTR host/protocol normalization", () => {
     const externalLookup = source.indexOf("const externalTarget = EXTERNAL_LEGACY_REDIRECTS.get");
     const externalReturn = source.indexOf("location: finalUrl.toString()", externalLookup);
