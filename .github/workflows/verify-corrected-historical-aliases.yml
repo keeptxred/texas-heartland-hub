@@ -1,4 +1,4 @@
-name: Verify exact historic guide aliases and Kerr flood restoration
+name: Verify historic grant, reimbursement and audited hero restorations
 on:
   pull_request:
     paths:
@@ -17,10 +17,6 @@ jobs:
           from html.parser import HTMLParser
           from urllib.parse import urlsplit
           origin = "https://keeptxred.com"
-          pairs = [
-            ("/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans", "/news/texas-election-laws-explained", "texas election laws explained", False),
-            ("/news/2026-07-10-texas-ban-on-in-state-tuition-for-illegal-immigrants-upheld-by-court", "/news/live-2026-07-10-fifth-circuit-court-sustains-current-rules-for-non-resident-tuition-st-mlg35f", "fifth circuit rejects intervention", True),
-          ]
           class Parser(HTMLParser):
             def __init__(self):
               super().__init__()
@@ -46,34 +42,23 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
+          rows = [["live-2026-07-09-texas-instruments-receives-millions-in-grant-funds-to-expand-richardso-1bj2ce","$33.6 million semiconductor grant","governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-texas-instruments","original text and exact publication time were not recovered",None,None],["live-2026-06-28-governor-abbott-announces-2-3-million-in-grant-funding-for-electric-re-ieqj81","$2.3 million greenbelt electric reliability grant","governor-abbott-announces-2.3-million-in-grant-funding-for-electric-reliability-in-the-panhandle","original article, precise posting time and original wording have not been recovered",None,None],["live-2026-06-28-governor-abbott-announces-8-8-million-in-grants-for-electric-reliabili-3dsthx","$8.8 million in lamb county electric reliability grants","governor-abbott-announces-8.8-million-in-grants-for-electric-reliability-in-the-south-plains","original article, precise posting time and original wording have not been recovered",None,None],["live-2026-06-28-governor-abbott-submits-request-for-reimbursement-of-state-border-secu-20xtd","border security reimbursement request to dhs","governor-abbott-submits-request-for-reimbursement-of-state-border-security-costs","original report and precise posting time are unavailable",None,None],["2026-07-10-texas-attorney-aaron-reitz-sworn-in-for-major-federal-position","aaron reitz","justice.gov","historical reconstruction","/images/news/editorial/subject-identity/aaron-reitz-doj-official-portrait.jpeg","official u.s. department of justice portrait"],["live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa","literary works","tea.texas.gov","historical reconstruction","/images/news/editorial/subject-identity/sboe-literary-works-timeline-factual.png","factual graphic"]]
           errors = []
-          for source, target, h1, held in pairs:
-            for host in ("keeptxred.com", "www.keeptxred.com"):
+          for slug, title, source, disclosure, hero, alt in rows:
+            path = "/news/" + slug
+            for host in ("keeptxred.com","www.keeptxred.com"):
               try:
-                status, headers, _ = get(host, source)
-                location = headers.get("location","")
-                print("REDIRECT",host,source,status,location,flush=True)
-                assert status in (301,308) and location == origin+target, (status,location)
-                status, headers, body = get("keeptxred.com", target)
-                parser = Parser(); parser.feed(body.decode("utf-8","replace"))
+                status, headers, body = get(host, path)
+                if host.startswith("www."):
+                  assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
+                  status, headers, body = get("keeptxred.com", path)
+                html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
+                lower = html.lower()
                 noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                print("TARGET", status, parser.canon, parser.h1.strip(), "noindex", noindex, flush=True)
-                assert status == 200 and parser.canon == origin+target and h1 in parser.h1.lower() and noindex == held
+                checks = [source in lower, disclosure in lower, not hero or hero in html, not alt or alt in lower]
+                print("HISTORY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"source/disclosure/hero/alt",checks,flush=True)
+                assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
               except Exception as exc:
-                errors.append((host,source,repr(exc)))
-          kerr = "/news/live-2026-07-02-kerr-county-installs-new-emergency-warning-sirens-following-devastatin-d8gp34"
-          for host in ("keeptxred.com", "www.keeptxred.com"):
-            try:
-              status, headers, body = get(host, kerr)
-              if host.startswith("www."):
-                assert status == 308 and headers.get("location") == origin+kerr, (status,headers.get("location"))
-                status, headers, body = get("keeptxred.com", kerr)
-              parser = Parser(); html = body.decode("utf-8","replace"); parser.feed(html)
-              noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-              checks = ["historical reconstruction" in html, "https://www.kut.org/energy-environment/2026-07-02/texas-flood-kerr-county-sirens" in html, "kerr-county-emergency-management-provides-update-on-flood-warning-system" in html, "SB00003F.htm" in html]
-              print("KERR", host, status, parser.canon, parser.h1.strip(), "noindex", noindex, "source and disclosure", checks, flush=True)
-              assert status == 200 and parser.canon == origin+kerr and "flood sirens" in parser.h1.lower() and noindex and all(checks)
-            except Exception as exc:
-              errors.append((host,kerr,repr(exc)))
+                errors.append((host,path,repr(exc)))
           assert not errors, errors
           PY
