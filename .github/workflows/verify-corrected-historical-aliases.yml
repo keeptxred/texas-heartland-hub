@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify exact indexable archive source and identity
+      - name: Verify exact historical archive source and preserved noindex
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
@@ -70,7 +70,7 @@ jobs:
               html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
               noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
               print("REGISTER",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,flush=True)
-              assert status == 200 and parser.canon == origin+path and "texas register july 3, 2026 issue" in parser.h1.lower() and not noindex
+              assert status == 200 and parser.canon == origin+path and "what changed in the july 3, 2026 texas register" in parser.h1.lower() and noindex
               assert "texreg/archive/july32026/index.html" in html.lower() and "4283" in html and "4410" in html
             except Exception as exc:
               errors.append((host,path,repr(exc)))
