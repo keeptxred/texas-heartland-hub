@@ -1,4 +1,4 @@
-name: Verify historical prosecutor, Irving and Sandy Creek restorations
+name: Verify historical screwworm and immigration data restorations
 on:
   pull_request:
     paths:
@@ -42,7 +42,7 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = [["2026-07-11-report-some-texas-district-attorneys-refuse-to-enforce-state-laws","july 2026 policy report on texas prosecutorial discretion","going-rogue-how-radical-reformist-prosecutors-are-endangering-public-safety","historical reconstruction",None,None],["2026-07-10-north-texas-police-arrest-suspect-for-recording-victims-in-irving-and-dallas","irving police reported invasive recording arrest","man-irving-recording-women-restroom-dressing-room/4047292/","historical reconstruction",None,None],["live-2026-07-07-central-texas-residents-commemorate-anniversary-of-fatal-travis-county-sebrv5","sandy creek residents remembered nine flood victims","sandy-creek-july-4-flood-anniversary-central-texas/","historical reconstruction",None,None]]
+          rows = [["live-2026-07-06-protecting-the-lone-star-state-monitoring-the-new-world-screwworm-surg-7w3n98","july 6, 2026 new world screwworm monitoring in texas","31-confirmed-new-world-screwworm-infestations-texas-tracker-and-what-you-need-to-know","historical reconstruction",None,None],["live-2026-07-01-federal-immigration-enforcement-data-reveals-surge-in-non-criminal-det-7ahjef","july 2026 report examined texas ice arrests by criminal history","today-on-texas-standard-july-1-2026/","historical reconstruction",None,None]]
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
