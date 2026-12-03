@@ -1,4 +1,4 @@
-name: Verify existing Texas Register historical archive target
+name: Verify three additional historical archives and Texas Register
 on:
   pull_request:
     paths:
@@ -42,7 +42,11 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = []
+          rows = [
+            ("live-2026-07-01-texas-cultural-expansion-the-case-for-adopting-the-rabbit-ears-peaks-akoyv2", "a july 2026 essay connected rabbit ears mountain to the texas panhandle", "rabbit-ears-mountain.htm", "historical reconstruction", None, None),
+            ("live-2026-07-02-central-texas-author-highlights-literacy-as-mental-health-tool-for-lon-xn3pc5", "austin author laekan zea kemp discussed reading and friendship in july 2026", "chismosas-only-book-club-kemp/", "historical reconstruction", None, None),
+            ("live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw", "july 6, 2026 reporting documented cyclospora investigations including texas", "texas-among-states-in-cdc-investigation-of-foodborne-parasite-outbreak", "historical reconstruction", None, None),
+          ]
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
