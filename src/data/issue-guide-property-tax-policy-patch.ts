@@ -23,9 +23,21 @@ export function applyPropertyTaxPolicyOwnershipPatch(guide: IssueGuide): IssueGu
     title: "Texas Property Tax Policy & Relief: Legislature, Rates and School Finance",
     dek: "How Texas lawmakers, constitutional rules, school-finance policy and local taxing authority shape property-tax relief. Practical homeowner tools and filing guidance live on TexasDefined.",
     quickAnswer: "Keep TX Red tracks Texas property-tax policy: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes and the implementation of state relief. Practical homeowner questions such as exemptions, appraisal protests, calculators, county offices and payment steps belong on TexasDefined so each site serves a distinct search intent.",
-    sections: [POLICY_OWNERSHIP_SECTION, ...guide.sections],
+    sections: [POLICY_OWNERSHIP_SECTION, ...guide.sections, {
+      heading: "Test a school-tax compression claim",
+      body: [
+        "The June 18, 2026 TEA notice explains that Tier One compression changes how the state and local shares fund a district’s entitlement, rather than changing the overall entitlement itself. The August 27 final notice sets the district-specific maximum compressed rate for the 2026 tax year; it does not apply to open-enrollment charter schools.",
+        "Compare the final maximum compressed rate with the district’s adopted M&O rate, its I&S rate and its Summary of Finances. A lower compressed rate is not the same as a decrease in total school funding or total homeowner tax liability. Follow the adopted rate and formula records before drawing a conclusion about a proposal."
+      ],
+    }],
+    sources: [...guide.sources, {
+      label: "TEA — June 18, 2026 Tier One tax compression guidance",
+      url: "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
+    }],
     toolLinks: [
       ...(guide.toolLinks ?? []),
+      { label: "Texas school finance and local/state funding shares", href: "/news/texas-school-finance-explained" },
+      { label: "Texas tax collections and the income tax prohibition", href: "/news/why-texas-has-no-income-tax" },
       { label: "2026 school-tax burden evidence and TEA rates", href: "/news/isd-tax-burdens" },
       { label: "How Texas legislative fiscal notes work", href: "/texas-government/reference/texas-bill-fiscal-notes" },
       { label: "How to read a Texas bill before calling it law", href: "/texas-government/reference/how-to-read-a-texas-bill" },

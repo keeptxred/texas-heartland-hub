@@ -93,7 +93,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Activity reports, reporting deadlines and public-record limits",
         "paragraphs": [
           "Registration forms identify reported relationships; activity reports capture subsequent reportable activity and expenditures. TEC publishes 2026 lobby activity reports by registrant with links to underlying PDFs and a downloadable activity database. TEC says current-year registration and activity lists update daily, while expenditure summary tables update quarterly. A daily file availability claim should not be confused with a promise that every underlying filing is complete or instantly reviewed.",
-          "For monthly lobby filers, the 2026 TEC filing schedule generally places a report on the tenth day of the following month, subject to weekend/holiday adjustments. For example, the November 10, 2026 monthly activity deadline covers October 2026. Some qualifying lobbyists use a modified annual filing schedule. Verify which schedule and period apply to the registrant rather than assuming every listed lobbyist files every month.",
+          "For monthly lobby filers, the 2026 TEC filing schedule generally places a report on the tenth day of the following month, subject to weekend/holiday adjustments. For example, the November 10, 2026 monthly activity deadline covers October 2026. Some qualifying lobbyists use a modified annual filing schedule. Verify which schedule and period apply to the registrant rather than assuming every listed lobbyist files every month. TEC’s lobby filer page states that 2027 registration opened December 1, 2026; the opening of that filing year does not make the 2026 registration and expenditure series a completed annual dataset. Use the official filing calendar and lobby filer guidance in the source panel to distinguish the reporting year from the due date.",
           "TEC cautions that its registration search does not furnish the physical registration PDF; those copies may need an open-records request. When inspecting activity reports, keep the reported period and corrections alongside the filer ID and exact official report link."
         ]
       },
@@ -171,6 +171,16 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "TEC — 2026 monthly and annual filing schedule",
         "url": "https://www.ethics.texas.gov/filers/state/filing-schedules/",
         "note": "Due dates and periods for monthly and qualifying annual activity filers."
+      },
+      {
+        "name": "TEC — current lobby filer guidance",
+        "url": "https://www.ethics.texas.gov/filers/state/lobby/",
+        "note": "Current registration information, including the December 1 opening of 2027 registration."
+      },
+      {
+        "name": "TEC — filing calendar",
+        "url": "https://www.ethics.texas.gov/calendar/",
+        "note": "Dated filing deadlines and their covered reporting periods."
       },
       {
         "name": "TEC — lobbying rules adopted May 2026, effective June 7",
