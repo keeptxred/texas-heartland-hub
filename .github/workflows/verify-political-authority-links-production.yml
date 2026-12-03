@@ -1,0 +1,78 @@
+name: Verify reciprocal authority links and historical recovery on production
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-political-authority-links-production.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify public SSR anchors, canonical, H1, exact redirect and restored article
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, http.client, json, socket, time
+          from html.parser import HTMLParser
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          root = 'https://keeptxred.com'
+          origins = [root, 'https://www.keeptxred.com']
+          pairs = [["ted-cruz","ted-cruz-texas-senator-profile"],["john-cornyn","john-cornyn-texas-senator-profile"],["greg-abbott","greg-abbott-texas-governor-profile"],["dan-patrick","dan-patrick-texas-lieutenant-governor-profile"],["ken-paxton","ken-paxton-texas-attorney-general-profile"],["tom-craddick","tom-craddick-texas-house-speaker"],["don-huffines","don-huffines-texas-comptroller-profile"],["sid-miller","sid-miller-texas-agriculture-commissioner-profile"],["dawn-buckingham","dawn-buckingham-texas-land-commissioner-profile"],["chip-roy","chip-roy-texas-congressman-profile"],["dan-crenshaw","dan-crenshaw-texas-congressman-profile"],["michael-mccaul","michael-mccaul-texas-congressman-profile"],["jodey-arrington","jodey-arrington-texas-congressman-profile"],["ronny-jackson","ronny-jackson-texas-congressman-profile"],["pete-sessions","pete-sessions-texas-congressman-profile"],["beth-van-duyne","beth-van-duyne-texas-congresswoman-profile"],["monica-de-la-cruz","monica-de-la-cruz-texas-congresswoman-profile"],["troy-nehls","troy-nehls-texas-congressman-profile"],["pat-fallon","pat-fallon-texas-congressman-profile"],["august-pfluger","august-pfluger-texas-congressman-profile"],["lance-gooden","lance-gooden-texas-congressman-profile"],["roger-williams","roger-williams-texas-congressman-profile"],["keith-self","keith-self-texas-congressman-profile"],["nathaniel-moran","nathaniel-moran-texas-congressman-profile"],["morgan-luttrell","morgan-luttrell-texas-congressman-profile"],["jake-ellzey","jake-ellzey-texas-congressman-profile"],["randy-weber","randy-weber-texas-congressman-profile"],["michael-cloud","michael-cloud-texas-congressman-profile"],["john-carter","john-carter-texas-congressman-profile"],["brian-babin","brian-babin-texas-congressman-profile"],["craig-goldman","craig-goldman-texas-congressman-profile"],["brandon-gill","brandon-gill-texas-congressman-profile"],["dade-phelan","dade-phelan-texas-house-speaker-profile"],["bryan-hughes","bryan-hughes-texas-senator-profile"],["bob-hall","bob-hall-texas-senator-profile"],["mayes-middleton","mayes-middleton-texas-senator-profile"],["briscoe-cain","briscoe-cain-texas-house-profile"],["steve-toth","steve-toth-texas-house-profile"],["brian-harrison","brian-harrison-texas-house-profile"],["tony-tinderholt","tony-tinderholt-texas-house-profile"],["joan-huffman","joan-huffman-texas-senator-finance-profile"],["paul-bettencourt","paul-bettencourt-texas-senator-property-tax-profile"]]
+          previous_robots = {"/representatives/bob-hall":False,"/representatives/brian-harrison":False,"/representatives/briscoe-cain":False,"/representatives/bryan-hughes":False,"/representatives/joan-huffman":False,"/representatives/mayes-middleton":False,"/representatives/paul-bettencourt":False,"/representatives/steve-toth":False,"/representatives/tom-craddick":False,"/representatives/tony-tinderholt":False,"/texas-politics/figures/august-pfluger-texas-congressman-profile":False,"/texas-politics/figures/beth-van-duyne-texas-congresswoman-profile":False,"/texas-politics/figures/bob-hall-texas-senator-profile":False,"/texas-politics/figures/brandon-gill-texas-congressman-profile":False,"/texas-politics/figures/brian-babin-texas-congressman-profile":False,"/texas-politics/figures/brian-harrison-texas-house-profile":False,"/texas-politics/figures/briscoe-cain-texas-house-profile":False,"/texas-politics/figures/bryan-hughes-texas-senator-profile":False,"/texas-politics/figures/chip-roy-texas-congressman-profile":False,"/texas-politics/figures/craig-goldman-texas-congressman-profile":False,"/texas-politics/figures/dade-phelan-texas-house-speaker-profile":False,"/texas-politics/figures/dan-crenshaw-texas-congressman-profile":False,"/texas-politics/figures/dan-patrick-texas-lieutenant-governor-profile":False,"/texas-politics/figures/dawn-buckingham-texas-land-commissioner-profile":False,"/texas-politics/figures/don-huffines-texas-comptroller-profile":False,"/texas-politics/figures/greg-abbott-texas-governor-profile":False,"/texas-politics/figures/jake-ellzey-texas-congressman-profile":False,"/texas-politics/figures/joan-huffman-texas-senator-finance-profile":False,"/texas-politics/figures/jodey-arrington-texas-congressman-profile":False,"/texas-politics/figures/john-carter-texas-congressman-profile":False,"/texas-politics/figures/john-cornyn-texas-senator-profile":False,"/texas-politics/figures/keith-self-texas-congressman-profile":False,"/texas-politics/figures/ken-paxton-texas-attorney-general-profile":False,"/texas-politics/figures/lance-gooden-texas-congressman-profile":False,"/texas-politics/figures/mayes-middleton-texas-senator-profile":False,"/texas-politics/figures/michael-cloud-texas-congressman-profile":False,"/texas-politics/figures/michael-mccaul-texas-congressman-profile":False,"/texas-politics/figures/monica-de-la-cruz-texas-congresswoman-profile":False,"/texas-politics/figures/morgan-luttrell-texas-congressman-profile":False,"/texas-politics/figures/nathaniel-moran-texas-congressman-profile":False,"/texas-politics/figures/pat-fallon-texas-congressman-profile":False,"/texas-politics/figures/paul-bettencourt-texas-senator-property-tax-profile":False,"/texas-politics/figures/pete-sessions-texas-congressman-profile":False,"/texas-politics/figures/randy-weber-texas-congressman-profile":False,"/texas-politics/figures/roger-williams-texas-congressman-profile":False,"/texas-politics/figures/ronny-jackson-texas-congressman-profile":False,"/texas-politics/figures/sid-miller-texas-agriculture-commissioner-profile":False,"/texas-politics/figures/steve-toth-texas-house-profile":False,"/texas-politics/figures/ted-cruz-texas-senator-profile":False,"/texas-politics/figures/tom-craddick-texas-house-speaker":False,"/texas-politics/figures/tony-tinderholt-texas-house-profile":False,"/texas-politics/figures/troy-nehls-texas-congressman-profile":False,"/representatives/john-cornyn":True,"/representatives/greg-abbott":True,"/representatives/dan-crenshaw":True}
+          class Doc(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canon, self.robots, self.h1, self.anchors, self.all_text, self.h1_count = [], [], [], [], [], 0
+                  self.in_h1 = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'link' and a.get('rel') == 'canonical': self.canon.append(a.get('href'))
+                  if tag == 'meta' and a.get('name','').lower() in ('robots','googlebot'): self.robots.append(a.get('content',''))
+                  if tag == 'h1': self.in_h1 = True; self.h1_count += 1
+                  if tag == 'a': self.anchors.append(a.get('href',''))
+              def handle_endtag(self, tag):
+                  if tag == 'h1': self.in_h1 = False
+              def handle_data(self, data):
+                  self.all_text.append(data)
+                  if self.in_h1: self.h1.append(data)
+          transient = (TimeoutError, socket.timeout, ConnectionResetError, http.client.IncompleteRead, http.client.RemoteDisconnected)
+          def get(url):
+              for attempt in range(3):
+                  try:
+                      with urlopen(Request(url,headers={'User-Agent':'Googlebot','Cache-Control':'no-cache'}),timeout=60) as r:
+                          data = r.read()
+                          if r.headers.get('Content-Length') and len(data) != int(r.headers['Content-Length']): raise http.client.IncompleteRead(data, int(r.headers['Content-Length'])-len(data))
+                          d=Doc(); d.feed(data.decode('utf-8','replace'))
+                          return r.status, r.url, d, ' '.join(d.robots+[r.headers.get('X-Robots-Tag','')]).lower()
+                  except HTTPError: raise
+                  except transient + (URLError,) as e:
+                      if isinstance(e, URLError) and not isinstance(e.reason, transient): raise
+                      if attempt == 2: raise
+                      time.sleep(attempt+1)
+          def check(case):
+              origin, path, target = case
+              status, final, d, robots = get(origin+path)
+              result = dict(url=origin+path,status=status,final=final,canonical=d.canon,h1=' '.join(d.h1),h1_count=d.h1_count,link=target in d.anchors,noindex='noindex' in robots)
+              print(json.dumps(result),flush=True)
+              assert status==200 and final==root+path and d.canon==[root+path] and d.h1_count==1 and ''.join(d.h1).strip() and target in d.anchors,result
+              if path in previous_robots: assert result['noindex']==previous_robots[path],result
+          cases=[]
+          for rep, fig in pairs:
+              a,b='/representatives/'+rep,'/texas-politics/figures/'+fig
+              for origin in origins: cases.extend([(origin,a,b),(origin,b,a)])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(check,cases))
+          for origin in origins:
+              status, final, d, robots=get(origin+'/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn')
+              result=dict(url=origin+'/news/live-2026-07-06-johnson-county-violence-final-defendants-sentenced-in-deadly-prairiela-h93nhn',status=status,final=final,canonical=d.canon,h1=' '.join(d.h1),noindex='noindex' in robots)
+              print(json.dumps(result),flush=True)
+              assert status==200 and final==root+'/news/live-2026-07-06-final-defendant-sentenced-in-prairieland-ice-facility-teror-plot-inve-nrcdz6' and d.canon==[root+'/news/live-2026-07-06-final-defendant-sentenced-in-prairieland-ice-facility-teror-plot-inve-nrcdz6'] and 'Prairieland' in result['h1'] and result['noindex'], result
+              status, final, d, robots=get(origin+'/news/live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa')
+              result=dict(url=origin+'/news/live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa',status=status,final=final,canonical=d.canon,h1=' '.join(d.h1),noindex='noindex' in robots,source=any('sboe.texas.gov' in x for x in d.anchors),disclosure='historical reconstruction' in ' '.join(d.all_text).lower())
+              print(json.dumps(result),flush=True)
+              assert status==200 and final==root+'/news/live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa' and d.canon==[root+'/news/live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa'] and 'Reading List' in result['h1'] and result['noindex'] and result['source'] and result['disclosure'],result
+          print(f'PASS: {len(cases)} reciprocal SSR document checks and four historical alias/restoration checks.')
+          PY
