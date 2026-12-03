@@ -76,6 +76,10 @@ const probes = [
   ...hubs.map((path) => ({ url: apex + path, kind: "active-hub" })),
   ...["http://keeptxred.com/laws", "https://www.keeptxred.com/laws", "https://keeptxred.com/laws/"].map((url) => ({ url, kind: "historical-redirect", expected: apex + "/laws" })),
   ...["/robots.txt", "/sitemap.xml"].map((path) => ({ url: apex + path, kind: "discovery-file" })),
+  ...[apex, www].flatMap((origin) => [
+    { url: origin + "/sitemap-images.xml", kind: "image-discovery-file", expected: apex + "/sitemap-images.xml" },
+    { url: origin + "/sitemap-news.xml", kind: "news-discovery-file", expected: apex + "/sitemap-news.xml" },
+  ]),
 ];
 
 function attributes(tag) {
@@ -128,6 +132,16 @@ async function check(probe) {
       if (probe.kind === "active-hub" && (res.status !== 200 || noindex || canonical.length !== 1 || canonical[0] !== probe.url)) result.problems.push("Expected active canonical hub is not cleanly indexable");
       if (probe.kind === "discovery-file" && res.status !== 200) result.problems.push("Discovery file unavailable");
       if (probe.kind === "historical-canonical" && res.status === 200 && new URL(current).hostname === "www.keeptxred.com") result.problems.push("WWW URL still serves an independent HTML document");
+      if (probe.kind === "image-discovery-file") {
+        const imageLocs = [...body.matchAll(/<image:loc>([^<]+)<\/image:loc>/gi)].map((m) => m[1]);
+        const pageCount = [...body.matchAll(/<url>/gi)].length;
+        if (res.status !== 200 || !/<urlset\b/i.test(body) || !body.includes('http://www.google.com/schemas/sitemap-image/1.1')) result.problems.push("Image sitemap XML unavailable or invalid");
+        if (/<image:(?:title|caption|geo_location|license)>/i.test(body)) result.problems.push("Deprecated image sitemap extension tags");
+        if (pageCount !== imageLocs.length || imageLocs.some((loc) => { try { return new URL(loc.replace(/&amp;/g, "&")).origin !== apex; } catch { return true; } })) result.problems.push("Image sitemap includes an unverified asset origin or a page without eligible image");
+      }
+      if (probe.kind === "news-discovery-file" && (res.status !== 200 || !/<urlset\b/i.test(body) || !body.includes('http://www.google.com/schemas/sitemap-news/0.9'))) {
+        result.problems.push("News sitemap XML unavailable or invalid; an intentionally empty valid feed is allowed");
+      }
       if (probe.kind === "route-body-owner") {
         if (res.status !== 200 || canonical.length !== 1 || canonical[0] !== probe.expectedCanonical) result.problems.push("Incorrect body-owner canonical or HTTP status");
         if (h1s.length !== 1 || !h1s[0] || (probe.h1 && h1s[0] !== probe.h1)) result.problems.push("Expected distinct child H1/body is missing");
