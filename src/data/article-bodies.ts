@@ -4592,12 +4592,12 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-energy-economy-overview": {
-    updated: "2026-06-27",
+    updated: "2026-12-03",
     editorNote:
-      "This is a Keep TX Red pillar guide — updated June 2026 by our Energy Desk. The Texas energy economy moves fast; we refresh production figures, ERCOT reserve margins, and Railroad Commission rulings as they change.",
+      "Reviewed December 3, 2026. This revision distinguishes Texas statewide production from the two-state Permian region, corrects LNG geography and grid jurisdiction, and separates energy-tax transfers from school-land royalties. Production is dated to the EIA release; forecasts are not actual results.",
     intro: [
-      "If Texas were its own country, it would be the third-largest oil producer in the world, behind only Saudi Arabia and the rest of the United States. The Permian Basin in West Texas pumps more than 6 million barrels of crude per day — more than the entire output of Iraq. Add the Eagle Ford in South Texas, the Haynesville on the Louisiana line, the Barnett under Fort Worth, and the Anadarko in the Panhandle, and Texas accounts for roughly 43% of all U.S. crude production and 25% of U.S. natural gas.",
-      "But the Texas energy economy is bigger than hydrocarbons. Texas is also the largest wind-power state in the country, leads the nation in installed utility-scale solar, runs its own electric grid through ERCOT, and exports liquefied natural gas from Sabine Pass, Corpus Christi, and Freeport to Europe and Asia. This pillar guide is the Keep TX Red overview of how the whole system fits together — and why it matters to every Texan, not just the ones in Midland or Houston.",
+      "Texas produced approximately 5.706 million barrels of crude oil per day in September 2026, according to the U.S. Energy Information Administration (EIA) release of November 30. That is total Texas production across all producing regions. The Permian extends across West Texas and southeastern New Mexico; a Permian regional total is not a Texas-only total.",
+      "The energy economy also includes wind and solar generation, storage, the ERCOT electricity market, refineries, pipelines and LNG terminals. Corpus Christi and Freeport are Texas LNG facilities; Sabine Pass is in Louisiana. These industries have different regulators, geographic boundaries, costs and effects on public revenue.",
     ],
     sections: [
       {
@@ -4607,67 +4607,65 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         ],
         bullets: [
           "Oil — pumped, refined, exported. Centered in the Permian (Midland and Odessa), refined along the Gulf Coast (Houston, Port Arthur, Corpus Christi).",
-          "Natural gas — produced both as associated gas from oil wells and as the primary product of dry-gas fields like the Haynesville. Liquefied for export at Sabine Pass, Corpus Christi, and Freeport.",
+          "Natural gas — produced both as associated gas from oil wells and as the primary product of dry-gas fields like the Haynesville. Processed and transported through regional pipelines, including to Corpus Christi and Freeport for LNG export.",
           "Electricity — generated, transmitted, and sold inside the ERCOT grid. About 90% of Texas load is served by ERCOT; the El Paso area, parts of East Texas, and the Panhandle sit on other grids.",
         ],
       },
       {
         heading: "The Permian Basin: Why It Matters",
         paragraphs: [
-          "The Permian Basin straddles West Texas and southeastern New Mexico and is the most productive oil play in the world. The Texas side — anchored by Midland and the Delaware sub-basin to the west — produces more than 6 million barrels of crude per day plus enormous volumes of associated natural gas. At current prices and production, the Permian generates over $150 billion in annual gross revenue for the Texas economy.",
-          "Permian operators range from supermajors like ExxonMobil and Chevron to independents like Pioneer (now part of Exxon), Diamondback, and EOG, down to hundreds of smaller producers. The Railroad Commission of Texas regulates the wells, well spacing, flaring, and plugging of abandoned wells.",
+          "The Permian Basin straddles West Texas and southeastern New Mexico. EIA’s September 2026 Short-Term Energy Outlook forecast 6.8 million barrels of oil per day for the entire Permian region in 2026, not the Texas portion alone. Its September 10 forecast is different from the November 30 measured statewide production series; neither should be presented as the other. Gross sales, producer profit, state tax receipts and local mineral valuations are also different measures.",
+          "The Midland and Delaware sub-basins contain oil and gas wells. Much of the value chain also occurs beyond the wellhead: pipeline capacity and gas processing influence transportation, Gulf Coast refiners and export terminals serve different markets, and local taxing districts are affected by mineral valuations. The Railroad Commission of Texas has primary oil-and-gas regulatory jurisdiction in Texas, not New Mexico. For a production claim, check reporting geography, month, units and whether the number is a forecast or measured production.",
         ],
       },
       {
         heading: "ERCOT and Why Texas Has Its Own Grid",
         paragraphs: [
-          "The Electric Reliability Council of Texas, or ERCOT, operates the grid that serves roughly 26 million Texans across 90% of the state's geography. Texas deliberately maintained an intrastate grid — separate from the Eastern and Western Interconnections — so that the federal government, through the Federal Energy Regulatory Commission, has no jurisdiction over Texas wholesale power.",
-          "The Public Utility Commission of Texas (PUC) oversees ERCOT, sets the rules of the deregulated retail market, and supervises reliability standards. After Winter Storm Uri in February 2021, the Legislature passed Senate Bill 3, weatherization mandates, and the Texas Energy Fund — a multi-billion-dollar low-interest loan program for new dispatchable generation, principally natural gas.",
+          "ERCOT reports serving more than 27 million Texas customers and roughly 90% of state electric load, across approximately 75% of Texas land area. FERC states that electricity transmission occurring wholly within ERCOT is outside its jurisdiction under sections 203, 205 and 206 of the Federal Power Act. That is not a blanket exemption from every federal energy or reliability requirement.",
+          "The Public Utility Commission of Texas and the Legislature oversee ERCOT. ERCOT operates the wholesale market and balances supply and demand. A monthly resource capacity figure does not tell you how much electricity that resource is producing at a particular moment; the fuel-mix dashboard and resource adequacy outlook answer different questions.",
         ],
         table: {
-          headers: ["Generation Source", "Approx. % of ERCOT Capacity"],
+          headers: ["Question", "Official ERCOT measure to use"],
           rows: [
-            ["Natural gas", "~40%"],
-            ["Wind", "~28%"],
-            ["Solar", "~18%"],
-            ["Coal", "~8%"],
-            ["Nuclear (Comanche Peak + South Texas Project)", "~4%"],
-            ["Battery storage (utility-scale)", "~2% and growing fast"],
+            ["What is generating now?", "Fuel Mix dashboard — current output in MW"],
+            ["How much capacity is installed?", "Monthly resource capacity, in MW"],
+            ["What reliability risks are forecast?", "Monthly Outlook for Resource Adequacy — hour-by-hour scenarios"],
+            ["Is a battery producing or consuming power?", "Storage discharge is positive; charging is negative in Fuel Mix"],
           ],
         },
       },
       {
         heading: "LNG Exports: Texas as Energy Diplomat",
         paragraphs: [
-          "Three Gulf Coast LNG terminals — Cheniere's Sabine Pass and Corpus Christi facilities, plus Freeport LNG — make Texas one of the top liquefied natural gas exporters in the world. After Russia's 2022 invasion of Ukraine, European utilities signed long-term contracts with Texas LNG suppliers that effectively turned the Permian and Haynesville into Europe's strategic gas reserve.",
-          "More export capacity is under construction at Port Arthur, Rio Grande LNG near Brownsville, and additional Cheniere trains. Federal export-permit policy is the single largest variable in how big the Texas LNG industry becomes by the end of the decade.",
+          "Corpus Christi LNG and Freeport LNG are in Texas; Sabine Pass is across the state line in Louisiana. EIA’s September 15, 2026 report identifies Corpus Christi as the second-largest U.S. LNG facility following the completion of Stage 3 on August 28. Its nominal capacity was 3.1 billion cubic feet per day, compared with 3.9 billion cubic feet per day peak capacity. Capacity is not actual export volume.",
+          "The same EIA report identifies two additional Corpus Christi trains under construction with expected operation in 2028 and nominal capacity of 0.4 billion cubic feet per day. That is an announced timetable, not a completed expansion. Construction, pipeline supply, permitting, contracts and foreign demand can affect project outcomes.",
         ],
       },
       {
         heading: "The Railroad Commission of Texas",
         paragraphs: [
-          "Texas's primary oil and gas regulator is the Railroad Commission — three statewide elected commissioners, six-year staggered terms, all currently Republican. The Commission has not regulated railroads since 2005, but the name has stuck since 1891. The Commission regulates drilling permits, well spacing, pipeline safety, surface mining, and the plugging of orphaned wells.",
-          "It is, in practical terms, one of the most consequential elected bodies in the United States — and one of the lowest-turnout statewide races on the Texas ballot.",
+          "The Railroad Commission is Texas’s primary oil and natural gas regulator. Its official jurisdiction guide describes pipeline, natural-gas utility, LPG and certain surface-mining responsibilities. Three statewide elected commissioners serve staggered six-year terms. The agency does not regulate railroads, road traffic, private royalty agreements or pipeline easements.",
+          "A drilling permit does not displace county or municipal authority over roads. For state-owned mineral lease terms, consult the General Land Office; for private royalty disputes, distinguish contractual obligations from the Commission’s regulatory role.",
         ],
       },
       {
         heading: "Property Taxes, Severance Taxes, and the Permanent School Fund",
         paragraphs: [
-          "The Texas energy economy doesn't just employ Texans — it pays for Texas government. The 4.6% oil severance tax and 7.5% natural gas severance tax flow into the General Revenue Fund and, after thresholds, into the Economic Stabilization Fund (the Rainy Day Fund) and the Permanent School Fund.",
-          "The Permanent School Fund — which owns 13 million acres of state lands including major mineral interests across the Permian — is one of the largest sovereign endowments for public education in the world and currently exceeds $55 billion. Every distribution it makes to ISDs is, in effect, a check that the Texas energy economy writes for Texas schoolchildren.",
+          "The Comptroller lists baseline crude-oil production tax of 4.6% and natural-gas production tax of 7.5% of market value; incentives and exemptions can reduce actual liability. Article III, Section 49-g establishes transfers tied to production-tax collections above fiscal 1987 levels, subject to fund rules and caps. The Economic Stabilization Fund and State Highway Fund receive constitutionally directed shares, rather than every production-tax dollar going directly to schools.",
+          "Separate from production taxes, proceeds from General Land Office leasing of state school-land mineral holdings support the Permanent School Fund. Local property taxes on taxable mineral and industrial property are another mechanism. For the school-finance distinction, read [Texas school finance explained](/news/texas-school-finance-explained).",
         ],
       },
       {
         heading: "Renewables Are Texan Too",
         paragraphs: [
-          "Texas leads the United States in installed wind capacity — over 40 gigawatts, more than the next three states combined — and is now the leader in new utility-scale solar deployment. West Texas wind, Panhandle wind, and South Texas solar all feed into ERCOT.",
-          "Conservative energy policy in Texas has generally been 'all of the above with a thumb on dispatchable resources': encourage every form of generation, but make sure firm, dispatchable capacity (natural gas, nuclear, and increasingly batteries) is sized to keep the lights on at peak demand. That is the Texas Energy Fund's core logic.",
+          "Texas is a major wind and solar producer. Some generation is outside ERCOT, and actual output varies by weather, time of day, transmission conditions and curtailment. ERCOT’s resource adequacy reports separate installed capacity and available capability under specified scenarios.",
+          "Gas, coal and nuclear plants can provide dispatchable generation subject to outages and fuel constraints. Wind and solar output varies; batteries can shift energy over their available discharge duration. Compare these attributes rather than equating nameplate megawatts with power available throughout a demand peak.",
         ],
       },
       {
         heading: "Bottom Line for Texans",
         paragraphs: [
-          "If you drive in Houston, run an HVAC in Dallas in August, work in a school in Austin, or own a ranch in the Permian, your daily life is downstream of the Texas energy economy. It funds your kids' classrooms, fuels your truck, heats your home, and is increasingly Europe's hedge against authoritarian energy suppliers.",
+          "For Texans, the practical questions are different by location: household electricity rates and reliability, local property values and budgets, mineral leases, jobs, and state revenue. Use the named regulator or data publisher for each claim rather than relying on one headline figure.",
           "Read our companion guides: the [Texas grid and ERCOT explained](/news/texas-grid-ercot-explained), the [Texas energy policy guide](/news/texas-energy-policy-guide), and the [Texas energy authority hub](/texas-energy).",
         ],
       },
@@ -4675,11 +4673,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     faq: [
       {
         q: "How much oil does Texas produce?",
-        a: "Roughly 5.5 to 6 million barrels per day from the Permian alone, plus material volumes from the Eagle Ford and other plays — about 43% of total U.S. crude production.",
+        a: "EIA reported 5.706 million barrels per day statewide for September 2026, released November 30. Its September forecast of 6.8 million barrels per day for the 2026 Permian region includes New Mexico and must not be labeled Texas-only production.",
       },
       {
         q: "Does Texas really have its own electric grid?",
-        a: "Yes. ERCOT covers about 90% of Texas load and is deliberately separated from the Eastern and Western Interconnections so federal regulators have no jurisdiction.",
+        a: "ERCOT serves roughly 90% of state electric load, not 90% of land area. FERC identifies a limited wholesale-transmission jurisdiction distinction for electricity transmitted wholly within ERCOT; other federal requirements can still apply.",
       },
       {
         q: "Who regulates oil and gas in Texas?",
@@ -4687,16 +4685,26 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         q: "Is Texas pro-renewable?",
-        a: "Texas leads the country in installed wind capacity and is the top state for new utility-scale solar. Conservative policy in Austin favors 'all of the above' generation with firm dispatchable backup.",
+        a: "Texas has extensive wind and solar installations alongside gas, nuclear, coal and storage. Consult the EIA state profile for statewide data or ERCOT Fuel Mix for the grid’s actual output; capacity and generation are not interchangeable.",
       },
       {
         q: "How does energy fund Texas schools?",
-        a: "Severance taxes and the Permanent School Fund — which holds mineral interests across the Permian — generate billions annually for K-12 education and the Rainy Day Fund.",
+        a: "School-land mineral lease proceeds support the Permanent School Fund. Production-tax transfers instead follow constitutional rules for the Rainy Day Fund and State Highway Fund; general revenue appropriations and local property taxes are distinct school-finance mechanisms.",
       },
     ],
     sources: [
-      { label: "Railroad Commission of Texas", url: "https://www.rrc.texas.gov/" },
-      { label: "ERCOT", url: "https://www.ercot.com/" },
+      { label: "Railroad Commission jurisdiction and exclusions", url: "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction" },
+      { label: "ERCOT company profile", url: "https://www.ercot.com/about/profile/" },
+      { label: "ERCOT fuel mix and capacity", url: "https://web.ercot.com/dashboards/fuelmix" },
+      { label: "ERCOT resource adequacy", url: "https://www.ercot.com/gridinfo/resource" },
+      { label: "FERC — ERCOT jurisdiction", url: "https://www.ferc.gov/industries-data/electric/electric-power-markets/ercot" },
+      { label: "EIA — Texas measured crude production (monthly barrels per day)", url: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=m&n=pet&s=mcrfptx2" },
+      { label: "EIA — September 2026 Permian forecast", url: "https://www.eia.gov/TodayinEnergy/detail.php?id=68125" },
+      { label: "EIA — Corpus Christi LNG expansion, September 15, 2026", url: "https://www.eia.gov/todayinenergy/detail.php?id=68144" },
+      { label: "Comptroller crude oil production tax", url: "https://comptroller.texas.gov/taxes/crude-oil/" },
+      { label: "Comptroller natural gas production tax", url: "https://comptroller.texas.gov/taxes/natural-gas/" },
+      { label: "Comptroller — Field Guide to the Taxes of Texas", url: "https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf" },
+      { label: "General Land Office — state mineral leasing and Permanent School Fund", url: "https://www.glo.texas.gov/energy/mineral-leasing-overview" },
       { label: "Public Utility Commission of Texas", url: "https://www.puc.texas.gov/" },
       {
         label: "Texas Comptroller — Energy Industry",
@@ -4707,7 +4715,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         url: "https://www.eia.gov/state/?sid=TX",
       },
     ],
-    related: ["permian-energy", "texas-grid-ercot-explained", "texas-energy-policy-guide"],
+    related: ["texas-grid-ercot-explained", "texas-energy-policy-guide", "texas-school-finance-explained"],
     cta: { label: "Browse Energy Coverage", href: "/news" },
   },
 
