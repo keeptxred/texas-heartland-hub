@@ -27,6 +27,7 @@ const mappings = [
   ["/news/live-2026-07-07-u-s-supreme-court-refuses-to-block-texas-digital-safety-law-requiring--z7nwtb", "/news/2026-07-11-breaking-texas-officials-respond-to-supreme-court-win-for-app-age-verification"],
   ["/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families", "/news/school-choice-esa-guide"],
   ["/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans", "/news/texas-election-laws-explained"],
+  ["/news/2026-07-10-texas-ban-on-in-state-tuition-for-illegal-immigrants-upheld-by-court", "/news/live-2026-07-10-fifth-circuit-court-sustains-current-rules-for-non-resident-tuition-st-mlg35f"],
   ["/news/2026-07-06-texas-dps-at-the-border-the-real-reason-behind-operation-lone-star-enforcement", "/issues/texas-border-security-operation-lone-star"],
   ["/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply", "/news/texas-grid-ercot-explained"],
   ["/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works", "/news/texas-grid-ercot-explained"],
