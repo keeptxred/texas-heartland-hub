@@ -1,4 +1,4 @@
-name: Verify three Houston historical one-hop aliases
+name: Verify final historical archives, exact aliases and sitemap exclusions
 on:
   pull_request:
     paths:
@@ -42,7 +42,10 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = []
+          rows = [
+            ("2026-07-09-breaking-surge-in-federal-deportation-activity-affecting-houston-neighborhoods", "july 9, 2026 reporting distinguished ice arrest trends and houston neighborhood concerns", "trump-deportation-arrests-ice-shooting-houston", "historical reconstruction", None, None),
+            ("2026-07-09-james-talarico-and-beto-o-rourke-launch-new-senate-strategy-across-texas", "july 9, 2026 reporting documented a talarico and o’rourke organizing call", "a09jfdhclss", "historical reconstruction", None, None),
+          ]
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
@@ -64,6 +67,8 @@ jobs:
             ("/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
             ("/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
             ("/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end", "/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction", True, "houston residents gathered at city hall on july 11 after fatal ice shooting"),
+            ("/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf", "/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w", True, "what changed in the july 3, 2026 texas register"),
+            ("/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas", "/news/live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw", True, "july 6, 2026 reporting documented cyclospora investigations including texas"),
           ]
           for path, target, expected_noindex, title in aliases:
             for host in ("keeptxred.com","www.keeptxred.com"):
@@ -78,5 +83,28 @@ jobs:
                 assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
+          import xml.etree.ElementTree as ET
+          excluded = set(["/news/2026-07-03-the-real-reason-behind-where-newcomers-are-actually-settling-in-texas","/news/2026-06-30-recent-policy-shifts-spark-reaction-across-texas-political-circles","/news/2026-07-09-the-real-reason-behind-the-rising-cost-of-living-in-texas-explained-simply","/news/live-2026-07-01-public-discourse-and-cultural-trends-reflecting-modern-texas-values-523n4s","/news/live-2026-07-02-afghan-special-immigrant-visa-holder-dies-in-federal-custody-near-aust-3acg2q","/news/live-2026-07-09-tea-investigations-conclude-for-texas-educators-following-social-media-mozpwr","/news/live-2026-06-30-documenting-life-and-recovery-following-central-texas-flood-disasters-ff749t","/news/2026-07-09-breaking-new-accountability-laws-impact-faculty-at-texas-universities","/news/2026-07-11-breaking-new-texas-accountability-law-sparks-reaction-at-universities-today","/news/2026-07-09-breaking-out-of-state-funding-sparks-reaction-across-texas-political-landscape","/news/2026-06-30-breaking-new-education-standards-spark-reaction-across-texas-today","/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu","/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents","/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end","/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf","/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas","/news/2026-07-09-breaking-surge-in-federal-deportation-activity-affecting-houston-neighborhoods","/news/2026-07-09-james-talarico-and-beto-o-rourke-launch-new-senate-strategy-across-texas","/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3","/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction","/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w","/news/live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw","/news/live-2026-07-01-texas-cultural-expansion-the-case-for-adopting-the-rabbit-ears-peaks-akoyv2","/news/live-2026-07-02-central-texas-author-highlights-literacy-as-mental-health-tool-for-lon-xn3pc5"])
+          visited = set()
+          pending = ["/sitemap.xml"]
+          while pending:
+            item = pending.pop()
+            if item in visited: continue
+            visited.add(item)
+            assert len(visited) <= 40, "Unexpected sitemap recursion"
+            status, headers, body = get("keeptxred.com",item)
+            assert status == 200, (item,status)
+            root = ET.fromstring(body)
+            local = root.tag.split("}")[-1]
+            locations = [element.text for element in root.findall("./{*}sitemap/{*}loc" if local == "sitemapindex" else "./{*}url/{*}loc")]
+            if local == "sitemapindex":
+              for loc in locations:
+                parts=urlsplit(loc)
+                assert parts.netloc == "keeptxred.com", loc
+                pending.append(parts.path)
+            else:
+              found = [loc for loc in locations if urlsplit(loc).path in excluded]
+              print("SITEMAP",item,"entries",len(locations),"excluded leaks",len(found),flush=True)
+              assert not found, found
           assert not errors, errors
           PY
