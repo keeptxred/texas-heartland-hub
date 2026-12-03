@@ -54,6 +54,9 @@ jobs:
                 topic = path != "/texas-business"
                 status, headers, body = get(host,path)
                 if "?" in path:
+                  if host.startswith("www.") and status == 308:
+                    assert headers.get("location") == origin+path, (status,headers.get("location"))
+                    status, headers, body = get("keeptxred.com",path)
                   assert status == 301 and headers.get("location") == origin+"/texas-business/jobs", (status,headers.get("location"))
                   status, headers, body = get("keeptxred.com","/texas-business/jobs")
                 elif host.startswith("www."):
