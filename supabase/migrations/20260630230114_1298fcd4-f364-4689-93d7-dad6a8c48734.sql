@@ -1,1 +1,0 @@
-UPDATE daily_articles SET image_url = '/og/default.jpg' WHERE slug = 'live-2026-06-30-dallas-barbecue-hotspot-sees-record-tourism-numbers-during-world-cup-xexg9e';

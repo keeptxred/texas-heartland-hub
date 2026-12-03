@@ -1,2 +1,0 @@
-// Election data exports.
-export {};

@@ -1,2 +1,0 @@
-// Election utility exports.
-export {};
