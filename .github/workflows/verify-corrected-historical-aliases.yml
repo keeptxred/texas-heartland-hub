@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify raw one-hop redirect and destination identity
+      - name: Verify exact historical page identity and dated source attribution
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
