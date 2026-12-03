@@ -48,7 +48,7 @@ SELECT slug, '/news/' || slug, 'Texas News', 'Dallas Salon Shooting: Fifteen-Yea
   'Dallas Salon Shooting: Fifteen-Year State Sentence Reported in July 2026', 'Texas News', ARRAY['Dallas','Hair World Salon','hate crime','state court sentence']::text[],
   $links$[]$links$::jsonb,
   'The reported June plea and July sentencing coverage concern accountability for the 2022 anti-Asian attack that wounded three people in Dallas.', ARRAY[]::text[],
-  80, ARRAY['legacy_url_restored','official_source_restored','transparent_reconstruction','editorial_reviewed','primary_sources','missing_image','seo_noindex']::text[],
+  75, ARRAY['legacy_url_restored','contemporary_reporting_restored','transparent_reconstruction','editorial_reviewed','missing_image','seo_noindex']::text[],
   NULL::text, NULL::text, NULL::text, NULL::text, NULL::text, NULL::text, 'pending'
 FROM article_identity
 ON CONFLICT (slug) DO UPDATE SET internal_url=EXCLUDED.internal_url
