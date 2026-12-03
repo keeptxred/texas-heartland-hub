@@ -32,6 +32,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -42,7 +43,8 @@ jobs:
 
       - name: Validate and publish refreshed authority data as PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
+          PR_AUTH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN }}
           PR_TITLE: Refresh Texas legislator authority profiles
           PR_BODY: Automated official-roster refresh. The existing protected verify check must pass before the trusted same-repository auto-merge workflow can merge and deploy this data.
           COMMIT_MESSAGE: "data: refresh Texas legislator authority profiles"
@@ -53,6 +55,10 @@ jobs:
           if git diff --quiet -- "$target"; then
             echo 'Texas legislator authority data is already current.'
             exit 0
+          fi
+          if [[ -z "$PR_AUTH_TOKEN" ]]; then
+            echo "::error title=Bot PR credential missing::A changed roster requires KTR_AUTOMATION_PR_TOKEN to trigger protected pull_request checks." >&2
+            exit 1
           fi
           unexpected=$(git status --short | awk '{print $2}' | grep -vxF "$target" || true)
           if [[ -n "$unexpected" ]]; then
