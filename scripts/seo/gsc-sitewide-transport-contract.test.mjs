@@ -77,9 +77,9 @@ describe('sitewide GSC transport contract', () => {
   it('retains the reconstructed historical pages in inspection-only priority without increasing quota', () => {
     for (const path of [
       '/texas-government/agencies/texas-department-insurance',
-      '/news/live-2026-07-07-governor-abbott',
-      '/news/live-2026-06-29-governor-abbott-announces-nearly-30-million',
-      '/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources',
+      '/news/live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7',
+      '/news/live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti',
+      '/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources-as-severe-storms-and-flash-i9vy2e',
     ]) {
       expect(script.indexOf(`https://keeptxred.com${path}`)).toBeGreaterThanOrEqual(0);
       expect(script.indexOf(`https://keeptxred.com${path}`)).toBeLessThan(script.indexOf('const latestMetricUrls'));
