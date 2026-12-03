@@ -1,3 +1,4 @@
+import { politicalBiographyForCurrentRepresentative } from "@/lib/political-figure-representative-links";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { findRepresentativeBySlug, representativeSlug, verifiedOfficialPortraitUrl } from "@/data/representatives";
 import { ARTICLES, isPublished } from "@/data/articles";
@@ -164,6 +165,7 @@ function RepresentativeProfile() {
   const district = rep?.district ?? identity?.district ?? null;
   const party = rep?.party ?? identity?.party ?? null;
   const profileAuthority = authority;
+  const politicalBiography = politicalBiographyForCurrentRepresentative(rep);
   const hasPrimarySourceResearch = primarySourceResearch.length > 0;
   const hasSpeakerActivity = speakerActivityResearch.length > 0;
   const profileEducation = profileAuthority?.education.filter(
@@ -220,6 +222,11 @@ function RepresentativeProfile() {
           {" "}This is a KeepTXRed editorial classification, not an assessment from Google.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
+          {politicalBiography ? (
+            <a href={`/texas-politics/figures/${politicalBiography}`} className="rounded-md border px-4 py-2.5 text-sm font-bold hover:border-primary">
+              Political biography and career context
+            </a>
+          ) : null}
           {rep ? (
             <a
               href={rep.website}
