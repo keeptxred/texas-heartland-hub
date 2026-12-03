@@ -66,6 +66,9 @@ const pages = {
     title: "Past Texas Legislative Sessions",
     intro: "Browse the Texas Legislature by session and use prior regular and special sessions to understand when laws were debated, passed, amended, or revisited.",
     sections: [
+      ["89th Legislature regular session", "Browse the bills and official records of the 89th regular session.", "/texas-legislature/sessions/89r"],
+      ["89th Legislature first called session", "Browse legislation from the first called session of the 89th Legislature.", "/texas-legislature/sessions/891"],
+      ["89th Legislature second called session", "Browse legislation from the second called session of the 89th Legislature.", "/texas-legislature/sessions/892"],
       ["Search Texas bills", "Browse legislation across available Texas legislative sessions and open the complete history for individual bills.", "/bills"],
       ["Current session", "Return to the active Texas legislative session hub.", "/texas-legislature/current-session"],
       ["Texas laws", "Connect legislation from prior sessions with current Texas law explainers.", "/laws"],

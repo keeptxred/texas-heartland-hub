@@ -77,6 +77,8 @@ const DISCOVERY_PRIORITY_GROUPS = [
     links: [
       { title: "Policy trackers", href: "/policy", description: "Current issue pages for taxes, border security, education, energy, elections, crime, water, healthcare, and more." },
       { title: "Texas Data Center", href: "/data", description: "Authoritative source maps for taxes, spending, elections, demographics, energy, water, and public safety." },
+      { title: "Sources and primary records", href: "/sources", description: "Understand which official records and reporting sources support coverage." },
+      { title: "Texas coverage topics", href: "/topics", description: "Browse the site's subject areas and permanent references." },
     ],
   },
 ] as const;
