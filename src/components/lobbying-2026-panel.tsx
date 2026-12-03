@@ -6,15 +6,15 @@ import sourceStatus from "@/data/lobbying-2026-source-status.json";
  */
 const original = "https://www.ethics.texas.gov";
 const registrationList = original + "/data-reports/lobby/lobby-registration-lists/";
-const reportPdf = original + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf";
+const reportPdf = original + "/data/search/lobby/2026/2026LobbyGroupByClient.pdf";
 
 const resources = [
   { label: "Search by lobbyist or client", description: "Name, filer ID, subject, location or compensation", href: original + "/data-reports/lobby/registrations/" },
   { label: "2026 client-sorted registry (PDF)", description: "Client–registrant relationships, report dates and filing codes", href: reportPdf },
-  { label: "2026 client-sorted registry (Excel)", description: "Download the current full TEC list and filter in a spreadsheet", href: original + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx" },
+  { label: "2026 client-sorted registry (Excel)", description: "Download the current full TEC list and filter in a spreadsheet", href: original + "/data/search/lobby/2026/2026LobbyGroupByClient.xlsx" },
   { label: "2026 lobbyist-sorted and other lists", description: "Registrant-sorted records and subject matter lists", href: registrationList },
   { label: "2026 activity filings", description: "Registrants and activity-report PDFs, with current-year updates", href: original + "/data-reports/lobby/lobby-activities-lists/" },
-  { label: "Quarterly expenditure report (PDF)", description: "Transportation, food, entertainment, gifts, events and media", href: original + "/data/data-reports/lobby/LobbyExpendituresByCategory.pdf" },
+  { label: "Quarterly expenditure report (PDF)", description: "Transportation, food, entertainment, gifts, events and media", href: original + "/data/search/lobby/LobbyExpendituresByCategory.pdf" },
 ];
 
 const sample = [
@@ -64,7 +64,7 @@ export function Lobbying2026Panel() {
         </p>
         {registrationChangedSinceReview ? (
           <p role="status" className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-            TEC registration source files changed after the October 29, 2026 editorial review.
+            TEC registration source files changed after the December 3, 2026 editorial review.
             Example names and classifications below may have been amended. Use the current official registry links.
           </p>
         ) : null}
@@ -82,7 +82,7 @@ export function Lobbying2026Panel() {
       <div>
         <h2 className="text-2xl font-bold">Example client–lobbyist registrations</h2>
         <p className="mt-2 leading-7 text-muted-foreground">
-          Three examples from the 2026 TEC client-sorted registry reviewed October 29, 2026.
+          Three examples from the 2026 TEC client-sorted registry reviewed December 3, 2026.
           These are illustrative records, not a complete or ranked directory. PROSPECT is not proof money was paid.
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border">
@@ -158,7 +158,7 @@ export function Lobbying2026Panel() {
           </table>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">
-          <a href={original + "/data/data-reports/lobby/LobbyExpendituresByCategory.pdf"} className="font-semibold text-primary underline underline-offset-2">
+          <a href={original + "/data/search/lobby/LobbyExpendituresByCategory.pdf"} className="font-semibold text-primary underline underline-offset-2">
             View TEC source and verify its print date
           </a>. The same dated report lists <strong>{usd(expenditures.year2025.total)}</strong> for 2025.
           The 2025 and 2026 rows represent different reporting periods. Neither is a client compensation total.

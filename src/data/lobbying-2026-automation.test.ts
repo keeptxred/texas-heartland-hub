@@ -12,6 +12,17 @@ describe("Texas lobbying source refresh protected PR publication", () => {
     expect(workflow.indexOf("if git diff --quiet")).toBeLessThan(workflow.indexOf('if [[ -z "$PR_AUTH_TOKEN" ]]'));
   });
 
+  it("uses the actual TEC directory download paths across monitor and public panel", () => {
+    const monitor = readFileSync("scripts/lobbying/verify-texas-2026-sources.mjs", "utf8");
+    const panel = readFileSync("src/components/lobbying-2026-panel.tsx", "utf8");
+    for (const source of [monitor, panel]) {
+      expect(source).toContain("/data/search/lobby/2026/2026LobbyGroupByClient.pdf");
+      expect(source).toContain("/data/search/lobby/2026/2026LobbyGroupByClient.xlsx");
+      expect(source).toContain("/data/search/lobby/LobbyExpendituresByCategory.pdf");
+      expect(source).not.toContain("/data/data-reports/lobby/");
+    }
+  });
+
   it("preserves weekly TEC checking and protected publication without bypassing required verify", () => {
     expect(workflow).toContain('cron: "23 14 * * 1"');
     expect(workflow).toContain("node scripts/lobbying/verify-texas-2026-sources.mjs");

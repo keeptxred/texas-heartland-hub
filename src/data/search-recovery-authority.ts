@@ -25,7 +25,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "Texas Lobbyists in 2026: Clients, Disclosures, Compensation and Spending",
     "dek": "Search 2026 Texas lobbying clients and registrants, decode compensation ranges, inspect activity and expenditure reports, and follow a reproducible trail to official Texas Ethics Commission records.",
     "eyebrow": "2026 Texas lobbying records and accountability",
-    "updated": "2026-10-29",
+    "updated": "2026-12-03",
     "keyTakeaways": [
       "TEC's 2026 registration lists identify clients and individual lobbyists; the full downloadable client- and lobbyist-sorted files are linked below.",
       "2026 compensation code LOBBCOMP02 means $22,890–$57,219.99, not a known exact payment. Prospective, earned and paid amounts must not be conflated.",
@@ -56,14 +56,14 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "Start with the searchable 2026 registration source rather than secondary rankings. TEC provides the client-sorted registration list as both PDF and Excel, plus a separate lobbyist-sorted version. The PDF shows registrant IDs, associated client names, reporting status, compensation codes and reported relationship dates. Search the name in the source document; preserve the filer ID and spelling when citing a record. The same client can appear with several registrants, and names can vary in punctuation or legal-entity form.",
           "The official search interface also allows queries by lobbyist name, client name, filer ID, subject matter, location and compensation. A list describes what was disclosed, including records that can be amended or end during the year; it is not a guaranteed real-time roster of everyone actively lobbying today.",
-          "Direct records: 2026 client-sorted PDF — https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf ; 2026 client-sorted Excel — https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx ; official searchable registrations — https://www.ethics.texas.gov/data-reports/lobby/registrations/ ."
+          "Direct records: 2026 client-sorted PDF — https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf ; 2026 client-sorted Excel — https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx ; official searchable registrations — https://www.ethics.texas.gov/data-reports/lobby/registrations/ ."
         ]
       },
       {
         "heading": "Real 2026 client–lobbyist disclosure examples",
         "paragraphs": [
           "The TEC's 2026 client-sorted PDF lists 1A Smart Start LLC with lobbyist Debra Coffey (filer ID 65598), category PAID and code LOBBCOMP01; the displayed disclosure period begins January 1, 2026. It also lists A LifeSafer of Texas Interlock, Inc. with Richard C. Cantella (filer ID 54009), category PROSPECT and code LOBBCOMP03, with a period beginning February 16, 2026. Another listed example is 1AU Technologies, Inc. with Ruth R. Hughs (filer ID 70972), PROSPECT, code LOBBCOMP04, starting May 5, 2026. Those entries are illustrations, not a ranking or an exhaustive directory.",
-          "These examples are transcribed from the TEC's 2026 client-sorted report checked for this page on October 29, 2026; use the linked source for any subsequent additions, terminations or amendments. PROSPECT indicates a prospective compensation category in the published list and must not be described as cash already received. No listed relationship, on its own, implies wrongdoing, policy control or a connection to a specific bill."
+          "These examples are transcribed from the TEC's 2026 client-sorted report originally checked October 29, 2026 and rechecked December 3, 2026; use the linked source for any subsequent additions, terminations or amendments. PROSPECT indicates a prospective compensation category in the published list and must not be described as cash already received. No listed relationship, on its own, implies wrongdoing, policy control or a connection to a specific bill."
         ]
       },
       {
@@ -86,7 +86,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "The TEC expenditure-by-category summary separates transportation, food and beverage, entertainment, gifts, awards, events and mass-media spending. TEC says its expenditure summary reports update quarterly. These spending disclosures do not measure all compensation paid to lobbying firms or all political contributions. The by-government-recipient version excludes mass-media spending because it cannot be assigned to a recipient, so do not compare the two reports as identical totals.",
           "The 2025 and 2026 expenditure figures in the table above are taken from the date-stamped official TEC PDF. A scheduled parser checks that the seven category amounts reconcile to each official total. The 2026 row is a partial-year snapshot, NOT a complete annual total. The report's printed timestamp appears with the table. These activity expenditures are not lobbyist compensation or campaign contributions.",
-          "Direct source: expenditure-by-category PDF — https://www.ethics.texas.gov/data/data-reports/lobby/LobbyExpendituresByCategory.pdf . Report printed/source date must be recorded whenever a figure is reused."
+          "Direct source: expenditure-by-category PDF — https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf . Report printed/source date must be recorded whenever a figure is reused."
         ]
       },
       {
@@ -139,12 +139,12 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "name": "TEC — 2026 registrants sorted by client (PDF)",
-        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf",
+        "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
         "note": "Primary source for the specific example relationships reported in this guide; inspect the current file for changes."
       },
       {
         "name": "TEC — 2026 registrants sorted by client (Excel)",
-        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx",
+        "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
         "note": "Downloadable full client-sorted registry for independent filtering and source checks."
       },
       {
@@ -164,7 +164,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "name": "TEC — expenditure by category (PDF)",
-        "url": "https://www.ethics.texas.gov/data/data-reports/lobby/LobbyExpendituresByCategory.pdf",
+        "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
         "note": "Quarterly expenditure-category summary; read year and source PDF's print date before using totals."
       },
       {
@@ -203,7 +203,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "href": "/texas-government/reference/texas-campaign-finance-2026"
       }
     ],
-    "methodology": "Verified October 29, 2026 against primary TEC pages, the 2026 registration list and the official expenditure-category PDF. Filer examples are illustrations, not a comprehensive or ranked database. Code bands reflect TEC's explicit 2026 schedule even if a PDF footer/legend still shows old figures. The expenditure table derives from source-dated TEC PDF rows whose seven categories must reconcile to the reported total. Its 2026 numbers remain partial and separate from client compensation. Subsequent source changes are published through a protected GitHub change rather than silently presented as newly editorially verified. June 7, 2026 registration thresholds are attributed to the adopted rule amendments and may differ from instructions issued earlier in the year. Recheck mutable records and official rules before quoting figures. No filing alone establishes wrongdoing, influence or legislative causation."
+    "methodology": "Originally verified October 29, 2026; reviewed again December 3, 2026 against the current TEC registration directory, the three example rows, compensation codes, effective rules and the date-stamped expenditure PDF. Filer examples are illustrations, not a comprehensive or ranked database. Code bands reflect TEC's explicit 2026 schedule even if a PDF footer/legend still shows old figures. The expenditure table derives from source-dated TEC PDF rows whose seven categories must reconcile to the reported total. Its 2026 numbers remain partial and separate from client compensation. Subsequent source changes are published through a protected GitHub change rather than silently presented as newly editorially verified. June 7, 2026 registration thresholds are attributed to the adopted rule amendments and may differ from instructions issued earlier in the year. Recheck mutable records and official rules before quoting figures. No filing alone establishes wrongdoing, influence or legislative causation."
   },
   "texas-campaign-finance-2026": {
     "slug": "texas-campaign-finance-2026",

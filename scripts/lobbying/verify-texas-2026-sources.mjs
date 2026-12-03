@@ -14,10 +14,10 @@ import { parseTexasLobbyExpenditures } from "./parse-texas-expenditures.mjs";
 const base = "https://www.ethics.texas.gov";
 const targets = [
   { id: "registration-list", url: base + "/data-reports/lobby/lobby-registration-lists/", kind: "html", minimum: 1000 },
-  { id: "2026-client-pdf", url: base + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.pdf", kind: "pdf", minimum: 20000 },
-  { id: "2026-client-excel", url: base + "/data/data-reports/lobby/2026/2026LobbyGroupByClient.xlsx", kind: "xlsx", minimum: 10000 },
+  { id: "2026-client-pdf", url: base + "/data/search/lobby/2026/2026LobbyGroupByClient.pdf", kind: "pdf", minimum: 20000 },
+  { id: "2026-client-excel", url: base + "/data/search/lobby/2026/2026LobbyGroupByClient.xlsx", kind: "xlsx", minimum: 10000 },
   { id: "compensation-2026", url: base + "/data-reports/lobby/", kind: "html", minimum: 1000 },
-  { id: "quarterly-expenditures", url: base + "/data/data-reports/lobby/LobbyExpendituresByCategory.pdf", kind: "pdf", minimum: 5000 },
+  { id: "quarterly-expenditures", url: base + "/data/search/lobby/LobbyExpendituresByCategory.pdf", kind: "pdf", minimum: 5000 },
   { id: "adopted-rules", url: base + "/wp-content/uploads/2025/07/Rules.pdf", kind: "pdf", minimum: 20000 },
 ];
 const outputPath = "src/data/lobbying-2026-source-status.json";
@@ -112,8 +112,9 @@ for (const target of targets) {
   });
 }
 
-const previousById = new Map((previous.sources ?? []).map((entry) => [entry.id, entry.sha256]));
-const changed = rows.filter((entry) => previousById.has(entry.id) && previousById.get(entry.id) !== entry.sha256).map((entry) => entry.id);
+const previousById = new Map((previous.sources ?? []).map((entry) => [entry.id, entry]));
+const unchangedSource = (entry) => previousById.get(entry.id)?.sha256 === entry.sha256 && previousById.get(entry.id)?.url === entry.url;
+const changed = rows.filter((entry) => previousById.has(entry.id) && !unchangedSource(entry)).map((entry) => entry.id);
 const output = {
   checkedAt: new Date().toISOString(),
   explanation: "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
@@ -123,7 +124,7 @@ const output = {
   sources: rows,
 };
 const unchanged = previous.sources?.length === rows.length
-  && rows.every((entry) => previousById.get(entry.id) === entry.sha256)
+  && rows.every(unchangedSource)
   && Boolean(previous.registrationChangedSinceEditorialReview) === output.registrationChangedSinceEditorialReview
   && JSON.stringify(previous.expenditures ?? null) === JSON.stringify(output.expenditures);
 if (!unchanged) {

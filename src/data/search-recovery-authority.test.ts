@@ -34,7 +34,7 @@ describe("KTR search-recovery authority guides", () => {
     const sitemap = readFileSync("src/routes/sitemap-government[.]xml.ts", "utf8");
     expect(sitemap).toContain("toIsoDate(SEARCH_RECOVERY_AUTHORITY_GUIDES[slug].updated)");
     expect(sitemap).not.toContain('lastmod: "2026-09-28"');
-    expect(SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-lobbying-2026"].updated).toBe("2026-10-29");
+    expect(SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-lobbying-2026"].updated).toBe("2026-12-03");
     for (const [slug, guide] of Object.entries(SEARCH_RECOVERY_AUTHORITY_GUIDES)) {
       expect(guide.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(guide.slug).toBe(slug);
@@ -49,7 +49,8 @@ describe("KTR search-recovery authority guides", () => {
     expect(article).toContain("printed timestamp");
     expect(article.toLowerCase()).toContain("not a complete annual total");
     expect(article).not.toContain("The long-term KTR product");
-    expect(guide.sources.some((s) => s.url.endsWith("/2026LobbyGroupByClient.xlsx"))).toBe(true);
+    expect(guide.sources.some((s) => s.url === "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx")).toBe(true);
+    expect(guide.sources.some((s) => s.url === "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf")).toBe(true);
     expect(guide.sources.some((s) => s.url.includes("LobbyExpendituresByCategory.pdf"))).toBe(true);
     expect(guide.sources.every((s) => !s.url.includes("webservices.ethics.state.tx.us"))).toBe(true);
   });
@@ -63,7 +64,7 @@ describe("KTR search-recovery authority guides", () => {
     it(`${slug} clears the authority quality floor`, () => {
       expect(guide.slug).toBe(slug);
       const verifiedReviewDates: Record<string, string> = {
-        "texas-lobbying-2026": "2026-10-29",
+        "texas-lobbying-2026": "2026-12-03",
         "how-to-read-a-texas-bill": "2026-11-24",
         "texas-bill-fiscal-notes": "2026-11-24",
         "texas-campaign-finance-2026": "2026-11-25",
