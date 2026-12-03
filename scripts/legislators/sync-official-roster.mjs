@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { selectLrlSessionParty } from "./select-lrl-session-party.mjs";
 import { normalizeHouseCommitteePayload } from "./normalize-house-committees.mjs";
 import { verifiedSpeakerAssignment, SPEAKER_SOURCE, SPEAKER_LBB_SOURCE } from "./verify-speaker-board.mjs";
 
@@ -205,11 +206,20 @@ function parseLrlRows(html, chamber) {
         row,
       );
     if (!member) return [];
-    const cells = [...row.matchAll(/<td[^>]*class="results"[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) =>
-      cleanText(cell[1]),
-    );
+    const rawCells = [...row.matchAll(/<td[^>]*class="results"[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => cell[1]);
+    const cells = rawCells.map(cleanText);
+    const serviceLines = (cell) => {
+      const lines = cell.split(/<br\s*\/?\s*>/gi).map((line) => cleanText(line).replace(/\s+/g, " "));
+      if (lines.at(-1) === "") lines.pop(); // trailing HTML line break
+      return lines.join("\n");
+    };
     const district = Number(cells.find((value) => /^\d+$/.test(value)));
-    const partyCode = cells.find((value) => value === "R" || value === "D") ?? null;
+    // LRL can display multiple tenures (including future terms and former
+    // party affiliations) as aligned <br> separated rows within each cell.
+    // Select only the matching chamber and 89th session, not the first party.
+    const partyCode = cells.length === 8
+      ? selectLrlSessionParty(serviceLines(rawCells[2]), serviceLines(rawCells[4]), serviceLines(rawCells[5]), chamber, 89)
+      : null;
     const serviceRange =
       cells.find((value) => /^\d{4}\s*-\s*(?:\d{4}|present)$/i.test(value)) ?? "";
     const home = cells.find((value) => value.includes(",")) ?? "";
