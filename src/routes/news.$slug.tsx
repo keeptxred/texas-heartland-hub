@@ -217,8 +217,16 @@ export const Route = createFileRoute("/news/$slug")({
     const articleImageWidth = 1280;
     const articleImageHeight = article.slug === "texas-policing-agencies-compared" ? 672 : 720;
     const imageAlt = article.imageAlt ?? article.title;
+    // Preserve full editorial headlines in the H1 and article schema, but use
+    // complete, intentional search titles for these long indexed references.
+    const indexedGuideTitle: Record<string, string> = {
+      "why-texas-has-no-income-tax": "Why Texas Has No Income Tax: Revenue Sources",
+      "texas-border-geography-101": "Texas Border Geography: Ports & Sectors",
+      "texas-border-policy-full-guide": "Texas Border Policy: Lone Star & SB 4",
+      "texas-school-finance-explained": "Texas School Finance: Recapture & Funding",
+    };
     const seo = buildSeo({
-      title: article.title,
+      title: indexedGuideTitle[article.slug] ?? article.title,
       description: article.dek,
       path,
       image: article.image,

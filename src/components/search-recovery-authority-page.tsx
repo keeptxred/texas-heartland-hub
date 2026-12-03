@@ -14,7 +14,7 @@ export function searchRecoveryAuthorityHead(guide: SearchRecoveryAuthorityGuide)
   const path = searchRecoveryAuthorityPath(guide.slug);
   const canonical = `${SITE_URL}${path}`;
   const seo = buildSeo({
-    title: guide.title,
+    title: guide.slug === "texas-lobbying-2026" ? "Texas Lobbying 2026: Clients & Spending" : guide.title,
     description: guide.dek,
     path,
     type: "article",
