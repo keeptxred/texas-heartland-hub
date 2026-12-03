@@ -95,28 +95,59 @@ export function selectInspectionUrls({ sitemapUrls, priorityUrls, limit, metricD
   const bucketKeys = [...buckets.keys()].sort();
   const bucketStart = bucketKeys.length > 0 ? dayNumber % bucketKeys.length : 0;
   const rotatedKeys = bucketKeys.map((_, index) => bucketKeys[(bucketStart + index) % bucketKeys.length]);
-  const queues = new Map();
-  for (const key of rotatedKeys) {
-    const values = buckets.get(key) ?? [];
-    const start = values.length > 0 ? dayNumber % values.length : 0;
-    queues.set(key, values.map((_, index) => values[(start + index) % values.length]));
+  // Allocate one slot to each family before sharing the remaining budget
+  // in proportion to its remaining inventory. Stable allocations let each
+  // family advance by an entire day's sample instead of just one URL.
+  const target = Math.min(slots, remaining.length);
+  const quotas = new Map();
+  if (target < bucketKeys.length) {
+    for (const key of rotatedKeys.slice(0, target)) quotas.set(key, 1);
+  } else {
+    for (const key of bucketKeys) quotas.set(key, 1);
+    const extra = target - bucketKeys.length;
+    const capacity = remaining.length - bucketKeys.length;
+    if (extra > 0 && capacity > 0) {
+      const shares = bucketKeys.map((key) => {
+        const available = buckets.get(key).length - 1;
+        const exact = (extra * available) / capacity;
+        const base = Math.floor(exact);
+        quotas.set(key, 1 + base);
+        return { key, available, fraction: exact - base };
+      });
+      let distributed = [...quotas.values()].reduce((sum, count) => sum + count, 0);
+      shares.sort((a, b) => b.fraction - a.fraction || a.key.localeCompare(b.key));
+      for (const { key, available } of shares) {
+        if (distributed >= target) break;
+        if (quotas.get(key) >= available + 1) continue;
+        quotas.set(key, quotas.get(key) + 1);
+        distributed += 1;
+      }
+    }
   }
 
   const rotated = [];
-  let cursor = 0;
-  while (rotated.length < Math.min(slots, remaining.length)) {
+  const queues = new Map();
+  for (const key of rotatedKeys) {
+    const values = buckets.get(key);
+    const count = quotas.get(key) || 0;
+    if (!count) continue;
+    // In the unusual case that there are more families than slots, rotate
+    // the family selection itself daily and advance each group's member each
+    // complete family cycle. Otherwise advance by its stable allocated block.
+    const step = bucketKeys.length > target ? Math.floor(dayNumber / bucketKeys.length) : dayNumber * count;
+    const start = ((step % values.length) + values.length) % values.length;
+    queues.set(key, Array.from({ length: count }, (_, index) => values[(start + index) % values.length]));
+  }
+  for (let cursor = 0; rotated.length < target; cursor += 1) {
     let added = false;
     for (const key of rotatedKeys) {
-      const queue = queues.get(key) ?? [];
-      if (cursor >= queue.length) continue;
+      const queue = queues.get(key);
+      if (!queue || cursor >= queue.length) continue;
       rotated.push(queue[cursor]);
       added = true;
-      if (rotated.length >= Math.min(slots, remaining.length)) break;
     }
     if (!added) break;
-    cursor += 1;
   }
-
   return [...priority, ...rotated];
 }
 

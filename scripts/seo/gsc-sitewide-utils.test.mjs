@@ -73,6 +73,48 @@ describe('sitewide GSC URL utilities', () => {
     expect(selected).toHaveLength(9);
     expect(topLevelFamilies).toEqual(new Set(['bills', 'elections', 'texas-politics']));
   });
+  it('advances a whole daily block rather than repeating all but one URL', () => {
+    const sitemapUrls = Array.from({ length: 35 }, (_, i) => `https://keeptxred.com/representatives/member-${i}`);
+    const seen = new Set();
+    for (let day = 1; day <= 7; day += 1) {
+      const selected = selectInspectionUrls({ sitemapUrls, priorityUrls: [], limit: 5, metricDate: `2026-12-0${day}` });
+      expect(selected).toHaveLength(5);
+      for (const url of selected) {
+        expect(seen.has(url)).toBe(false);
+        seen.add(url);
+      }
+    }
+    expect(seen).toEqual(new Set(sitemapUrls));
+  });
+
+  it('preserves small route families while allocating the rest by inventory and covering large families rapidly', () => {
+    const sitemapUrls = [
+      ...Array.from({ length: 160 }, (_, i) => `https://keeptxred.com/texas-politics/figures/person-${i}`),
+      ...Array.from({ length: 120 }, (_, i) => `https://keeptxred.com/representatives/member-${i}`),
+      ...Array.from({ length: 8 }, (_, i) => `https://keeptxred.com/small-${i}`),
+    ];
+    const observed = new Set();
+    for (let day = 1; day <= 7; day += 1) {
+      const selected = selectInspectionUrls({ sitemapUrls, priorityUrls: [], limit: 50, metricDate: `2026-12-0${day}` });
+      expect(selected).toHaveLength(50);
+      expect(new Set(selected).size).toBe(50);
+      for (const small of sitemapUrls.slice(-8)) expect(selected).toContain(small);
+      for (const url of selected) observed.add(url);
+    }
+    expect(observed).toEqual(new Set(sitemapUrls));
+  });
+
+  it('still rotates the selected families when there are fewer slots than families', () => {
+    const sitemapUrls = Array.from({ length: 10 }, (_, i) => `https://keeptxred.com/family-${i}/page`);
+    const seen = new Set();
+    for (let day = 1; day <= 10; day += 1) {
+      const selected = selectInspectionUrls({ sitemapUrls, priorityUrls: [], limit: 3, metricDate: `2026-11-${String(day).padStart(2, '0')}` });
+      expect(selected).toHaveLength(3);
+      selected.forEach((url) => seen.add(url));
+    }
+    expect(seen).toEqual(new Set(sitemapUrls));
+  });
+
 });
 
 
