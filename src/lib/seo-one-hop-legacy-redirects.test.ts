@@ -38,6 +38,7 @@ describe("legacy redirect chains", () => {
       ["/news/live-2026-07-07-u-s-supreme-court-refuses-to-block-texas-digital-safety-law-requiring--z7nwtb", "/news/2026-07-11-breaking-texas-officials-respond-to-supreme-court-win-for-app-age-verification"],
       ["/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families", "/news/school-choice-esa-guide"],
       ["/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans", "/news/texas-election-laws-explained"],
+      ["/news/2026-07-12-what-we-know-about-the-pasture-mealybug-outbreak-in-texas-today", "/news/2026-07-11-experts-warn-of-pasture-mealybug-outbreak-impacting-texas-agriculture"],
       ["/news/2026-07-01-energy-hub-how-the-permian-basin-powers-texas-and-the-united-states", "/news/texas-energy-economy-overview"],
       ["/news/2026-06-30-texas-energy-profile-integrating-wind-and-solar-with-oil-and-gas", "/news/texas-energy-economy-overview"],
       ["/news/2026-06-27-powering-the-nation-how-the-texas-permian-basin-drives-american-energy", "/news/texas-energy-economy-overview"],
