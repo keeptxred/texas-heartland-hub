@@ -45,8 +45,14 @@ describe("representative Script 2 source-first certification", () => {
         "https://capitol.texas.gov/BillLookup/History.aspx?"
       )), slug + " official source links").toBe(true);
       const report = certificationFor(slug);
-      expect(report.state, slug + ": " + report.reasons.join("; ")).toBe("AUTHORITY_READY");
-      expect(Object.values(report.gates).every(Boolean), slug).toBe(true);
+      if (slug === "giovanni-capriglione") {
+        expect(findRepresentativeBySlug(slug)?.status).toBe("former");
+        expect(report.gates.A).toBe(false);
+        expect(report.state).not.toBe("AUTHORITY_READY");
+      } else {
+        expect(report.state, slug + ": " + report.reasons.join("; ")).toBe("AUTHORITY_READY");
+        expect(Object.values(report.gates).every(Boolean), slug).toBe(true);
+      }
     }
   });
 
@@ -163,7 +169,7 @@ describe("representative Script 2 source-first certification", () => {
       ["david-lowe", "4643"], ["salman-bhojani", "4115"],
       ["tony-tinderholt", "3065"], ["nicole-collier", "2360"],
       ["david-cook", "3960"], ["john-mcqueeney", "4665"],
-      ["giovanni-capriglione", "2345"], ["charlie-geren", "2945"],
+      ["charlie-geren", "2945"],
       ["venton-jones", "4275"],
     ];
     const originalBios = new Set<string>();
@@ -194,6 +200,10 @@ describe("representative Script 2 source-first certification", () => {
     expect(EDITORIAL_REVIEWS["tony-tinderholt"].biography).toContain("older committee appointments");
     expect(EDITORIAL_REVIEWS["charlie-geren"].biography).toContain("dated roster differs");
     expect(SCRIPT2_REVIEWED_SLUGS).not.toContain("nate-schatzline");
+    expect(SCRIPT2_REVIEWED_SLUGS).toContain("giovanni-capriglione");
+    expect(findRepresentativeBySlug("giovanni-capriglione")?.status).toBe("former");
+    expect(certificationFor("giovanni-capriglione").state).not.toBe("AUTHORITY_READY");
+    expect(pilotResearchFor("giovanni-capriglione").length).toBeGreaterThanOrEqual(16);
   });
 
   it("requires truthful HD101–112 person-specific biography, 89R sources, exact House IDs and genuine A-F evidence", () => {

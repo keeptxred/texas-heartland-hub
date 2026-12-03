@@ -118,7 +118,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "cecil-bell",
-    name: "Cecil Bell Jr.",
+    name: "Cecil Bell",
     chamber: "house",
     district: 3,
     party: "R",
@@ -1381,8 +1381,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "terry-m-wilson",
-    name: "Terry M. Wilson",
+    slug: "terry-wilson",
+    name: "Terry Wilson",
     chamber: "house",
     district: 20,
     party: "R",
@@ -1395,7 +1395,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "terry-m-wilson",
+      slug: "terry-wilson",
       reviewedAt: "2026-12-03",
       biography: "Colonel Terry Wilson, US Army (Ret.), was born in Odessa, Texas. He is a committed husband and father, and a decorated combat veteran. He holds a BS in Business Administration from Texas A&M University and an MS in Strategic Logistics Plans and Management from the Air War University.",
       career: [
@@ -1614,7 +1614,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "terri-leo-wilson",
-    name: "Terri Leo Wilson",
+    name: "Terri Leo-Wilson",
     chamber: "house",
     district: 23,
     party: "R",
@@ -2140,8 +2140,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "aj-louderback",
-    name: "AJ Louderback",
+    slug: "a-j-louderback",
+    name: "A.J. Louderback",
     chamber: "house",
     district: 30,
     party: "R",
@@ -2154,7 +2154,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "aj-louderback",
+      slug: "a-j-louderback",
       reviewedAt: "2026-12-03",
       biography: "AJ Louderback represents Texas House District 30 in the 89th Texas Legislature. This profile connects official biography, committee, legislative, campaign-finance and district sources.",
       career: [
@@ -2602,7 +2602,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "sergio-munoz",
-    name: "Sergio Muñoz Jr.",
+    name: "Sergio Muñoz",
     chamber: "house",
     district: 36,
     party: "D",
@@ -2828,8 +2828,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "armando-mando-martinez",
-    name: "Armando \"Mando\" Martinez",
+    slug: "mando-martinez",
+    name: "Mando Martinez",
     chamber: "house",
     district: 39,
     party: "D",
@@ -2842,7 +2842,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "armando-mando-martinez",
+      slug: "mando-martinez",
       reviewedAt: "2026-12-03",
       biography: "Occupation: Firefighter, Licensed Paramedic, Critical Care Flight Paramedic, Texas Department of Health Instructor and Coordinator, Small-Business Owner and Contractor, Private Pilot Education: University of Texas-Pan American, B.S. University of Texas Rio Grande Valley, M.P.A. Hometown: Weslaco Party: Democrat First elected to the Texas House of Representatives in 2004, Armando \"Mando\" Martinez serves House District 39 in Hidalgo County, which encompasses Weslaco, Mercedes, Donna, San Juan, Alamo, Progreso, and Progreso Lakes.",
       career: [
@@ -2982,8 +2982,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "r-d-bobby-guerra",
-    name: "R.D. \"Bobby\" Guerra",
+    slug: "bobby-guerra",
+    name: "Bobby Guerra",
     chamber: "house",
     district: 41,
     party: "D",
@@ -2996,7 +2996,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "r-d-bobby-guerra",
+      slug: "bobby-guerra",
       reviewedAt: "2026-12-03",
       biography: "Bobby Guerra comes from old South Texas ranching families who helped settle the Valley in the 1700’s. “Bobby” Guerra was born in Edinburg, Texas in 1953. The Guerra family, both paternal and maternal, has been South Texas ranchers since the 1700’s.",
       career: [
@@ -3061,8 +3061,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "richard-pena-raymond",
-    name: "Richard Peña Raymond",
+    slug: "richard-raymond",
+    name: "Richard Raymond",
     chamber: "house",
     district: 42,
     party: "D",
@@ -3075,7 +3075,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "richard-pena-raymond",
+      slug: "richard-raymond",
       reviewedAt: "2026-12-03",
       biography: "Richard Peña Raymond was born in Alice, Texas and raised in Benavides, Texas (population 1,900) graduating from the high school there. He got involved in politics as a very young man fighting political corruption in his home county of Duval. Representative Raymond received a B.A. from the University of Texas at Austin, majoring in Government and minoring in History.",
       career: [
@@ -3137,7 +3137,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "j-m-lozano",
-    name: "J. M. Lozano",
+    name: "J.M. Lozano",
     chamber: "house",
     district: 43,
     party: "R",
@@ -4611,8 +4611,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "benjamin-bumgarner",
-    name: "Benjamin Bumgarner",
+    slug: "ben-bumgarner",
+    name: "Ben Bumgarner",
     chamber: "house",
     district: 63,
     party: "R",
@@ -4625,7 +4625,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "benjamin-bumgarner",
+      slug: "ben-bumgarner",
       reviewedAt: "2026-12-03",
       biography: "State Representative Ben Bumgarner represents House District 63, covering the southern portion of Denton County, which includes parts of Flower Mound, Lewisville, Carrollton, Coppell, Trophy Club, Fort Worth, Southlake, and Roanoke. Ben serves on the Environmental Regulation and Pensions, Investments & Financial Services Committees for the 89th Legislative Session. Ben is a North Texas native and a proud resident of the Town of Flower Mound, where he served on Town Council and as Mayor Pro Tem before running for the State Legislature.",
       career: [
@@ -5134,7 +5134,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "mihaela-plesa",
-    name: "Mihaela Plesa",
+    name: "Mihaela Pleșa",
     chamber: "house",
     district: 70,
     party: "D",
@@ -5515,8 +5515,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "mary-e-gonzalez",
-    name: "Mary E. González",
+    slug: "mary-gonzalez",
+    name: "Mary González",
     chamber: "house",
     district: 75,
     party: "D",
@@ -5529,7 +5529,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "mary-e-gonzalez",
+      slug: "mary-gonzalez",
       reviewedAt: "2026-12-03",
       biography: "González was raised in Clint, Texas and graduated from Clint High School. Currently serving her seventh term in the Texas House of Representatives, Mary was elected in November 2012, to represent House District 75 — an area that encompasses much of eastern El Paso County. During her time as a state representative, Mary has authored numerous bills to improve public schools, increase economic development, and support agriculture in District 75 and throughout Texas.",
       career: [
@@ -5665,8 +5665,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "vincent-perez",
-    name: "Vincent Perez",
+    slug: "vince-perez",
+    name: "Vince Perez",
     chamber: "house",
     district: 77,
     party: "D",
@@ -5679,7 +5679,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "vincent-perez",
+      slug: "vince-perez",
       reviewedAt: "2026-12-03",
       biography: "State Representative Vince Perez represents Texas House District 77 in El Paso, which sits at the heart of the El Paso–Ciudad Juárez region, one of the largest binational metro areas in the world. The district includes the University of Texas at El Paso (UTEP), Texas Tech University Health Sciences Center El Paso, downtown El Paso, and natural landmarks such as Franklin Mountains State Park and the Wyler Aerial Tramway. Known as a data-driven reformer, Perez focuses on expanding access to healthcare and education, voting rights and fair representation, property tax reform, technology policy, and improving everyday quality of life for working families in the El Paso region.",
       career: [
@@ -6197,8 +6197,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "carl-h-tepper",
-    name: "Carl H. Tepper",
+    slug: "carl-tepper",
+    name: "Carl Tepper",
     chamber: "house",
     district: 84,
     party: "R",
@@ -6211,7 +6211,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "carl-h-tepper",
+      slug: "carl-tepper",
       reviewedAt: "2026-12-03",
       biography: "Carl Tepper represents House District 84, which is entirely within Lubbock County, Texas. He serves on the House Committees on Appropriations, Calendars, Redistricting, and Intergovernmental Affairs, including on the Permanent Subcommittee on County and Regional Government and as Chairman of the Permanent Subcommittee on State-Federal Relations. Carl is a father, Air Force veteran, and commercial real estate professional.",
       career: [
@@ -6355,8 +6355,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "john-t-smithee",
-    name: "John T. Smithee",
+    slug: "john-smithee",
+    name: "John Smithee",
     chamber: "house",
     district: 86,
     party: "R",
@@ -6369,7 +6369,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "john-t-smithee",
+      slug: "john-smithee",
       reviewedAt: "2026-12-03",
       biography: "John T. Smithee represents Texas House District 86 in the 89th Texas Legislature. This profile connects official biography, committee, legislative, campaign-finance and district sources.",
       career: [
@@ -6652,7 +6652,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "ramon-romero",
-    name: "Ramon Romero Jr.",
+    name: "Ramon Romero",
     chamber: "house",
     district: 90,
     party: "D",
@@ -7436,7 +7436,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
   },
   {
     slug: "ana-maria-rodriguez-ramos",
-    name: "Ana-María Rodríguez Ramos",
+    name: "Ana-Maria Rodriguez Ramos",
     chamber: "house",
     district: 102,
     party: "D",
@@ -8177,8 +8177,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "angie-chen-button",
-    name: "Angie Chen Button",
+    slug: "angie-button",
+    name: "Angie Button",
     chamber: "house",
     district: 112,
     party: "R",
@@ -8191,7 +8191,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "angie-chen-button",
+      slug: "angie-button",
       reviewedAt: "2026-12-03",
       biography: "Angie Chen Button is currently serving as State Representative for House District 112 which includes portions of Garland, Richardson, Rowlett, Sachse, and Dallas in Dallas County. She currently serves as Chair of the Trade, Workforce, and Economic Development Committee and sits on the Ways and Means Committee and House Administration Committee. Before her election to the Texas House, Rep.",
       career: [
@@ -8251,8 +8251,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "rhetta-andrews-bowers",
-    name: "Rhetta Andrews Bowers",
+    slug: "rhetta-bowers",
+    name: "Rhetta Bowers",
     chamber: "house",
     district: 113,
     party: "D",
@@ -8265,7 +8265,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "rhetta-andrews-bowers",
+      slug: "rhetta-bowers",
       reviewedAt: "2026-12-03",
       biography: "Representative Bowers was elected to serve House District 113 in the Texas House of Representatives on November 8, 2018. She made history as the first African American of Caribbean descent elected to represent this district. Her mother was a native Texan and father was from St.",
       career: [
@@ -8397,8 +8397,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "cassandra-garcia-hernandez",
-    name: "Cassandra Garcia Hernandez",
+    slug: "cas-garcia-hernandez",
+    name: "Cas Garcia Hernandez",
     chamber: "house",
     district: 115,
     party: "D",
@@ -8411,7 +8411,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "cassandra-garcia-hernandez",
+      slug: "cas-garcia-hernandez",
       reviewedAt: "2026-12-03",
       biography: "Cassandra Garcia Hernandez represents Texas House District 115 in the 89th Texas Legislature. This profile connects official biography, committee, legislative, campaign-finance and district sources.",
       career: [
@@ -8701,8 +8701,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "elizabeth-liz-campos",
-    name: "Elizabeth \"Liz\" Campos",
+    slug: "liz-campos",
+    name: "Liz Campos",
     chamber: "house",
     district: 119,
     party: "D",
@@ -8715,7 +8715,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "elizabeth-liz-campos",
+      slug: "liz-campos",
       reviewedAt: "2026-12-03",
       biography: "Representative Elizabeth “Liz” Campos of House District 119 is serving her third term in the Texas House of Representatives. As a lifelong resident of District 119, she represents the cities of San Antonio, Converse, Live Oak, Schertz, St. Hedwig, and Universal City.",
       career: [
@@ -9000,8 +9000,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "diego-m-bernal",
-    name: "Diego M. Bernal",
+    slug: "diego-bernal",
+    name: "Diego Bernal",
     chamber: "house",
     district: 123,
     party: "D",
@@ -9014,7 +9014,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "diego-m-bernal",
+      slug: "diego-bernal",
       reviewedAt: "2026-12-03",
       biography: "Representative Diego Bernal was born in South Texas and raised in San Antonio. After graduating from Thomas Jefferson High School, he attended the University of Michigan, where he earned his undergraduate degree, Master's in Social Work, and law degree. As a social worker, he helped young gang members in Detroit transition out of a rough life and into school or the workforce.",
       career: [
@@ -9608,8 +9608,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "alma-a-allen",
-    name: "Alma A. Allen",
+    slug: "alma-allen",
+    name: "Alma Allen",
     chamber: "house",
     district: 131,
     party: "D",
@@ -9622,7 +9622,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "alma-a-allen",
+      slug: "alma-allen",
       reviewedAt: "2026-12-03",
       biography: "Prior to being elected to the Texas House of Representatives, State Representative Dr. Allen was elected to, and served on, the State Board of Education for over 10 years. Beginning her career in education as a teacher at Parker Elementary School and Grimes Elementary School, Rep.",
       career: [
@@ -9908,8 +9908,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "jon-e-rosenthal",
-    name: "Jon E. Rosenthal",
+    slug: "jon-rosenthal",
+    name: "Jon Rosenthal",
     chamber: "house",
     district: 135,
     party: "D",
@@ -9922,7 +9922,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "jon-e-rosenthal",
+      slug: "jon-rosenthal",
       reviewedAt: "2026-12-03",
       biography: "Rosenthal has been in Texas since 1979 after being born in the prestigious Stanford University Hospital in 1963. His father Haskell was the John T. Stuart III Centennial Professor of Mathematics at the University of Texas at Austin for over 25 years and his mother Maryon was a Cosmetics Sales Director.",
       career: [
@@ -9986,8 +9986,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "john-h-bucy-lll",
-    name: "John H. Bucy lll",
+    slug: "john-bucy",
+    name: "John Bucy",
     chamber: "house",
     district: 136,
     party: "D",
@@ -10000,7 +10000,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "john-h-bucy-lll",
+      slug: "john-bucy",
       reviewedAt: "2026-12-03",
       biography: "Bucy III is a native Texan and small business owner serving District 136 in the Texas House of Representatives. First elected in 2018, John represents part of Williamson County, including Northwest Austin, Cedar Park, Pflugerville, Round Rock, and the Brushy Creek area. John was named Vice Chair of the House Committee on Elections and Vice Chair of the Subcommittee on Disease Prevention and Women’s and Children’s Health for the 89th Legislative Session.",
       career: [
@@ -10437,8 +10437,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "harold-v-dutton",
-    name: "Harold V. Dutton Jr.",
+    slug: "harold-dutton",
+    name: "Harold Dutton",
     chamber: "house",
     district: 142,
     party: "D",
@@ -10451,7 +10451,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "harold-v-dutton",
+      slug: "harold-dutton",
       reviewedAt: "2026-12-03",
       biography: "A native of Fifth Ward, Texas, and a life long Democrat, Harold Dutton’s roots began in the Kelly Courts. After graduating from Phillis Wheatley High School, Dutton attended Texas Southern University (“TSU”), where he earned a BBA in Accounting. His academic and professional achievements resulted in Dutton’ designation as a “Distinguished Alumnus” by the TSU School of Business.",
       career: [
@@ -10742,8 +10742,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "lauren-ashley-simmons",
-    name: "Lauren Ashley Simmons",
+    slug: "lauren-simmons",
+    name: "Lauren Simmons",
     chamber: "house",
     district: 146,
     party: "D",
@@ -10756,7 +10756,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "lauren-ashley-simmons",
+      slug: "lauren-simmons",
       reviewedAt: "2026-12-03",
       biography: "State Representative Lauren Ashley Simmons (Houston) is currently serving her first term in the Texas House of Representatives. District 146 serves parts of Southwest Houston which includes the historic Sunnyside neighborhood. Representative Simmons is a mom and a union organizer who has spent her entire professional career in the labor movement, starting at the Texas State Employees Union and spending almost five years with the American Federation of Teachers.",
       career: [
@@ -10815,8 +10815,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "jolanda-jo-jones",
-    name: "Jolanda \"Jo\" Jones",
+    slug: "jo-jones",
+    name: "Jo Jones",
     chamber: "house",
     district: 147,
     party: "D",
@@ -10829,7 +10829,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "jolanda-jo-jones",
+      slug: "jo-jones",
       reviewedAt: "2026-12-03",
       biography: "JOLANDA \"JO\" JONES rose from a childhood of poverty and tragedy to membership in numerous Halls of Fame, a CNN Hero, a 4-time national track and field champion, a basketball All-American, a Rhodes Scholar nominee, a successful businesswoman, author, and an unapologetic human rights activist, a Houston City Council member and school board Trustee. This respected analyst has interviewed with Roland Martin, Tom Joyner, and Jacque Reid and is on the cover of Curve Magazine. Today, Jolanda serves as a Texas State Representative for House District 147.",
       career: [
@@ -12435,8 +12435,8 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "juan-chuy-hinojosa",
-    name: "Juan \"Chuy\" Hinojosa",
+    slug: "chuy-hinojosa",
+    name: "Chuy Hinojosa",
     chamber: "senate",
     district: 20,
     party: "D",
@@ -12449,7 +12449,7 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     districtAddress: null,
     vacant: false,
     authority: {
-      slug: "juan-chuy-hinojosa",
+      slug: "chuy-hinojosa",
       reviewedAt: "2026-12-03",
       biography: "State Senator Juan \"Chuy\" Hinojosa proudly represents the people of District 20. Born in McAllen, Texas, Hinojosa is the eldest of eight children. He attended Mission Independent School District schools as a child, and worked as a farm worker during his teen years.",
       career: [

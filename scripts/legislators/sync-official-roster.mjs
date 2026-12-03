@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { preserveLegislatorProfileIdentity } from "./preserve-legislator-profile-identity.mjs";
 import { selectLrlSessionParty } from "./select-lrl-session-party.mjs";
 import { normalizeHouseCommitteePayload } from "./normalize-house-committees.mjs";
 import { verifiedSpeakerAssignment, SPEAKER_SOURCE, SPEAKER_LBB_SOURCE } from "./verify-speaker-board.mjs";
@@ -624,7 +625,7 @@ async function main() {
     };
   });
 
-  const seats = [...houseProfiles, ...houseVacancies, ...senateProfiles]
+  const seats = [...houseProfiles, ...houseVacancies, ...senateProfiles].map(preserveLegislatorProfileIdentity)
     .sort((a, b) => a.chamber.localeCompare(b.chamber) || a.district - b.district);
   const seated = seats.filter((seat) => !seat.vacant);
   const duplicateSlugs = seated

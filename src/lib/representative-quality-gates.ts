@@ -577,7 +577,7 @@ export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
   },
   "brent-money": {
     name: "Brent Money", office: "Texas House", district: "House District 2", party: "R",
-    officialUrl: "https://house.texas.gov/members/2",
+    officialUrl: "https://house.texas.gov/members/4670",
     biography: "Brent Money represents House District 2, covering Hunt, Hopkins, and Van Zandt counties. His official Texas House biography describes his work as an attorney and business owner. His House member record lists his capitol and district offices and links directly to authored and sponsored legislation; the separate research table on this page distinguishes his different legislative roles and recorded bill outcomes.",
     identityChecked: "2026-11-04", source: "https://house.texas.gov/members/4670/biography",
   },
