@@ -29,9 +29,10 @@ describe("legacy redirect chains", () => {
     expect(texas.indexOf('resolveInternalRedirectDestination("/texas/no-state-income-tax-2026")')).toBeLessThan(texas.indexOf('https://texasdefined.com'));
   });
 
-  it("maps only the verified historical evergreen guides to their matching references", () => {
+  it("maps only verified historical guides and same-event aliases to matching references", () => {
     const mappings = [
       ["/news/2026-06-30-texas-election-audits-and-ballot-security-a-comprehensive-guide", "/laws/topic/election-law"],
+      ["/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources-as-severe-storms-and-flash-i9vy2e", "/news/live-2026-07-12-governor-abbott-deploys-tactical-emergency-resources-as-flash-flood-th-dslu6i"],
       ["/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply", "/news/texas-grid-ercot-explained"],
       ["/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works", "/news/texas-grid-ercot-explained"],
       ["/news/2026-06-29-texas-power-grid-explained-how-ercot-works-and-future-challenges", "/news/texas-grid-ercot-explained"],
