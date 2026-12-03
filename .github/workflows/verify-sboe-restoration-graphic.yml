@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: 8eeb0177772b5985a3279762d7010bb126569365
           persist-credentials: false
@@ -43,50 +43,46 @@ jobs:
                   print(json.dumps(result),flush=True)
                   assert r.status==200 and r.url==root+path and d.canon==[root+path] and 'Reading List' in result['h1'] and result['noindex'] and result['disclosure'] and result['source'],result
           PY
-      - name: Render source-backed original factual graphic and record actual bytes
+      - name: Render original timeline with Pillow and record exact bytes
         run: |
           git rev-parse HEAD^{tree} | sed 's/^/BASE_TREE /'
-          cat > /tmp/sboe-graphic.svg <<'SVG'
-          <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-          <rect width="1200" height="675" fill="#f8f5ed"/>
-          <rect width="1200" height="226" fill="#122942"/>
-          <rect x="0" y="0" width="16" height="226" fill="#a72b34"/>
-          <g font-family="DejaVu Sans, sans-serif">
-          <text x="60" y="54" fill="#e7c186" font-size="25" font-weight="bold" letter-spacing="2">TEXAS EDUCATION · OFFICIAL RECORD</text>
-          <text x="60" y="115" fill="#ffffff" font-size="49" font-weight="bold">Required literary works</text>
-          <text x="60" y="172" fill="#ffffff" font-size="43" font-weight="bold">Classroom implementation</text>
-          <text x="60" y="205" fill="#d4e0ec" font-size="22">State Board of Education action · June 26, 2026</text>
-          <text x="60" y="269" fill="#334b60" font-size="20" font-weight="bold">SCHEDULE AS PUBLISHED BY THE TEXAS EDUCATION AGENCY</text>
-          <g fill="#ffffff" stroke="#d7cdbc" stroke-width="2">
-          <rect x="60" y="295" width="252" height="192" rx="12"/><rect x="336" y="295" width="252" height="192" rx="12"/>
-          <rect x="612" y="295" width="252" height="192" rx="12"/><rect x="888" y="295" width="252" height="192" rx="12"/>
-          </g>
-          <g fill="#a72b34"><rect x="60" y="295" width="252" height="9" rx="4"/><rect x="336" y="295" width="252" height="9" rx="4"/><rect x="612" y="295" width="252" height="9" rx="4"/><rect x="888" y="295" width="252" height="9" rx="4"/></g>
-          <g font-weight="bold" font-size="27" fill="#142c44" text-anchor="middle">
-          <text x="186" y="352">K–Grade 5</text><text x="462" y="352">Grade 6</text><text x="738" y="352">Grades 7–8</text><text x="1014" y="352">High school</text>
-          </g>
-          <g font-weight="bold" font-size="39" fill="#a72b34" text-anchor="middle">
-          <text x="186" y="418">2030–31</text><text x="462" y="418">2031–32</text><text x="738" y="418">2032–33</text><text x="1014" y="418">2033–34</text>
-          </g>
-          <text x="1014" y="455" text-anchor="middle" fill="#334b60" font-size="15">English I–IV · ESOL I–II</text>
-          <rect x="60" y="526" width="1080" height="2" fill="#d7cdbc"/>
-          <text x="60" y="569" fill="#142c44" font-size="24" font-weight="bold">Adoption is not the classroom start date.</text>
-          <text x="60" y="607" fill="#334b60" font-size="18">Source: Texas Education Agency · literary works implementation guidance</text>
-          <text x="60" y="645" fill="#a72b34" font-size="18" font-weight="bold">KEEP TX RED · ORIGINAL FACTUAL GRAPHIC · NOT AN EVENT PHOTOGRAPH</text>
-          </g></svg>
-          SVG
-          if command -v magick >/dev/null; then
-            magick -background '#f8f5ed' /tmp/sboe-graphic.svg -strip -define png:compression-level=9 /tmp/sboe-graphic.png
-          else
-            convert -background '#f8f5ed' /tmp/sboe-graphic.svg -strip -define png:compression-level=9 /tmp/sboe-graphic.png
-          fi
-          identify /tmp/sboe-graphic.png
-          sha256sum /tmp/sboe-graphic.png
-          python3 - <<'PY'
-          import base64,pathlib
-          b=pathlib.Path('/tmp/sboe-graphic.png').read_bytes()
+          python3 -m venv /tmp/graphic-venv
+          /tmp/graphic-venv/bin/python -m pip install --disable-pip-version-check Pillow==12.0.0
+          /tmp/graphic-venv/bin/python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import base64, hashlib, pathlib, subprocess
+          def font(style, size):
+              path=subprocess.check_output(['fc-match','-f','%{file}',f'DejaVu Sans:style={style}'],text=True).strip()
+              return ImageFont.truetype(path,size)
+          im=Image.new('RGB',(1200,675),'#f8f5ed'); d=ImageDraw.Draw(im)
+          def t(x,y,s,size,color,bold=False,anchor='lt'):
+              f=font('Bold' if bold else 'Book',size)
+              d.text((x,y),s,font=f,fill=color,anchor=anchor)
+              box=d.textbbox((x,y),s,font=f,anchor=anchor)
+              assert 0<=box[0] and box[2]<=1200 and 0<=box[1] and box[3]<=675,box
+          d.rectangle((0,0,1199,225),fill='#122942')
+          d.rectangle((0,0,15,225),fill='#a72b34')
+          t(60,31,'TEXAS EDUCATION  /  OFFICIAL RECORD',24,'#e7c186',True)
+          t(60,83,'Required literary works',51,'#ffffff',True)
+          t(60,141,'Classroom implementation',43,'#ffffff',True)
+          t(60,193,'State Board of Education action  ·  June 26, 2026',21,'#d4e0ec')
+          t(60,251,'SCHEDULE AS PUBLISHED BY THE TEXAS EDUCATION AGENCY',20,'#334b60',True)
+          for i,(label,year,sub) in enumerate([('K–Grade 5','2030–31',''),('Grade 6','2031–32',''),('Grades 7–8','2032–33',''),('High school','2033–34','English I–IV  ·  ESOL I–II')]):
+              x=60+276*i
+              d.rounded_rectangle((x,295,x+252,487),radius=12,fill='white',outline='#d7cdbc',width=2)
+              d.rounded_rectangle((x,295,x+252,304),radius=4,fill='#a72b34')
+              t(x+126,351,label,26,'#142c44',True,'mm')
+              t(x+126,412,year,39,'#a72b34',True,'mm')
+              if sub: t(x+126,455,sub,14,'#334b60',False,'mm')
+          d.rectangle((60,525,1140,527),fill='#d7cdbc')
+          t(60,551,'Adoption is not the classroom start date.',26,'#142c44',True)
+          t(60,593,'Source: Texas Education Agency  ·  literary works implementation guidance',18,'#334b60')
+          t(60,632,'KEEP TX RED  ·  ORIGINAL FACTUAL GRAPHIC  ·  NOT AN EVENT PHOTOGRAPH',18,'#a72b34',True)
+          out=pathlib.Path('/tmp/sboe-graphic.png')
+          im.save(out,optimize=True)
+          b=out.read_bytes(); assert Image.open(out).size==(1200,675)
+          print('PNG_SHA256',hashlib.sha256(b).hexdigest())
           z=base64.b64encode(b).decode()
           print('PNG_LENGTH',len(b))
-          for i in range(0,len(z),2000):
-              print(f'PNG_CHUNK {i//2000:04} {z[i:i+2000]}')
+          for i in range(0,len(z),2000): print(f'PNG_CHUNK {i//2000:04} {z[i:i+2000]}')
           PY
