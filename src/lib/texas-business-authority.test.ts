@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf
 describe("Texas business authority hub", () => {
   it("provides five distinct source groups and ten primary source links", () => {
     expect(TEXAS_BUSINESS_PRIMARY_SOURCES).toHaveLength(5);
-    const urls = TEXAS_BUSINESS_PRIMARY_SOURCES.flatMap((group) => group.sources.map((source) => source.url));
+    const urls = TEXAS_BUSINESS_PRIMARY_SOURCES.flatMap<string>((group) => group.sources.map((source) => source.url));
     expect(new Set(urls).size).toBe(10);
     expect(urls.every((url) => url.startsWith("https://"))).toBe(true);
     expect(TEXAS_BUSINESS_SOURCE_REVIEWED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
