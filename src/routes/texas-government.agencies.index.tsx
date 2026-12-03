@@ -69,7 +69,7 @@ export function texasAgencyDirectoryHead() {
       '@type': 'CollectionPage',
       name: 'Texas State Agency Directory, Official Services & Authority Profiles',
       url: CANONICAL,
-      dateModified: '2026-09-14',
+      dateModified: '2026-12-03',
       isBasedOn: [TEXAS_GOV_DIRECTORY, TSL_DIRECTORY],
       mainEntity: {
         '@type': 'ItemList',
