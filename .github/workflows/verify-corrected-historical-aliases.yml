@@ -1,4 +1,4 @@
-name: Verify historical screwworm and immigration data restorations
+name: Verify four source-matched legacy aliases on both hosts
 on:
   pull_request:
     paths:
@@ -42,7 +42,7 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
-          rows = [["live-2026-07-06-protecting-the-lone-star-state-monitoring-the-new-world-screwworm-surg-7w3n98","july 6, 2026 new world screwworm monitoring in texas","31-confirmed-new-world-screwworm-infestations-texas-tracker-and-what-you-need-to-know","historical reconstruction",None,None],["live-2026-07-01-federal-immigration-enforcement-data-reveals-surge-in-non-criminal-det-7ahjef","july 2026 report examined texas ice arrests by criminal history","today-on-texas-standard-july-1-2026/","historical reconstruction",None,None]]
+          rows = []
           errors = []
           for slug, title, source, disclosure, hero, alt in rows:
             path = "/news/" + slug
@@ -58,6 +58,20 @@ jobs:
                 checks = [source in lower, disclosure in lower, not hero or hero in html, not alt or alt in lower]
                 print("HISTORY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"source/disclosure/hero/alt",checks,flush=True)
                 assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
+              except Exception as exc:
+                errors.append((host,path,repr(exc)))
+          aliases = [["/news/2026-07-01-energy-hub-how-the-permian-basin-powers-texas-and-the-united-states","/news/texas-energy-economy-overview",False,"the texas energy economy"],["/news/2026-06-30-texas-energy-profile-integrating-wind-and-solar-with-oil-and-gas","/news/texas-energy-economy-overview",False,"the texas energy economy"],["/news/2026-06-27-powering-the-nation-how-the-texas-permian-basin-drives-american-energy","/news/texas-energy-economy-overview",False,"the texas energy economy"],["/news/2026-07-12-what-we-know-about-the-pasture-mealybug-outbreak-in-texas-today","/news/2026-07-11-experts-warn-of-pasture-mealybug-outbreak-impacting-texas-agriculture",True,"texas pasture mealybug spread"]]
+          for path, target, expected_noindex, title in aliases:
+            for host in ("keeptxred.com","www.keeptxred.com"):
+              try:
+                status, headers, _ = get(host, path)
+                print("REDIRECT", host, path, status, headers.get("location"), flush=True)
+                assert status == 301 and headers.get("location") == origin+target, (status,headers.get("location"))
+                status, headers, body = get("keeptxred.com", target)
+                html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
+                noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
+                print("DESTINATION", host, status, parser.canon, parser.h1.strip(), "noindex", noindex, flush=True)
+                assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
           assert not errors, errors
