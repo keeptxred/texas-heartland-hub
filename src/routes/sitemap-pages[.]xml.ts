@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { BASE_URL, renderUrlset, xmlResponse, toIsoDate, type UrlEntry } from "@/lib/sitemap-shared";
+import { TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
 import { ALL_GUIDES } from "@/data/all-guides";
 import { isSupportingGuideIndexable } from "@/lib/supporting-guide-indexability";
 import { TEXAS_CASE_POSITIONS } from "@/data/texas-case-all";
@@ -66,6 +67,7 @@ const AGENCY_LASTMOD = Object.fromEntries(INDEXABLE_AGENCY_AUTHORITY_PROFILES.ma
 const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide) => [`/issues/${guide.slug}`, toIsoDate(issueGuideContentLastModified(guide))]));
 
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
+  "/texas-business": toIsoDate(TEXAS_BUSINESS_SOURCE_REVIEWED_AT),
   "/news": toIsoDate("2026-08-07T00:00:00-05:00"),
   "/houston": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/keep-texas-red": GSC_CANONICAL_REFRESH,
