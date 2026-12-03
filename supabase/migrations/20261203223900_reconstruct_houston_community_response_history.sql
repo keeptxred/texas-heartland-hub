@@ -32,3 +32,22 @@ FROM article_identity
 ON CONFLICT (slug) DO UPDATE SET internal_url=EXCLUDED.internal_url
 WHERE public.daily_articles.source_url=EXCLUDED.source_url AND public.daily_articles.body_json=EXCLUDED.body_json
   AND public.daily_articles.internal_url IS DISTINCT FROM EXCLUDED.internal_url;
+
+-- Extend the existing July 7 archive chronology, preserving the original noindex and all prior records.
+UPDATE public.daily_articles
+SET body_json = jsonb_set(
+  jsonb_set(
+    jsonb_set(
+      jsonb_insert(body_json, '{sections,3}', $section${"heading":"July 10: the mayor addressed local investigative access","paragraphs":["At a July 10 press conference, Mayor John Whitmire said the city would seek a local investigation and that federal authorities retained control over evidence needed for the effort. The Texas Tribune reported that Whitmire had instructed Houston Police Chief Noe Diaz to seek cooperation from federal investigators.","The Houston Chronicle's July 10 reporting described concerns voiced by officials and advocates about the federal investigation's independence. The mayor's statements and those public concerns are distinct from a finding that any investigator obstructed the case. The city's later July 14 statement describes material it had supplied to the county prosecutor."]}$section$::jsonb, false),
+      '{sources}', (body_json->'sources') || $sources$[{"label":"Texas Tribune — July 10 mayor's press conference and investigative access","url":"https://www.texastribune.org/2026/07/10/texas-houston-ice-shooting-mayor-whitmire-investigate/"},{"label":"Houston Chronicle — July 10 account of federal investigative oversight questions","url":"https://www.houstonchronicle.com/news/houston-texas/immigration/article/houston-ice-shooting-federal-investigation-22340181.php/"}]$sources$::jsonb
+    ),
+    '{intro,1}', to_jsonb('This is a December 3 historical reconstruction of the event associated with this former July 7 URL. The original article is unavailable; the original wording and precise posting time have not been recovered. The July 9, 10, 14 and 16 developments below are explicitly retrospective, rather than information presented as known on July 7.'::text)
+  ),
+  '{updated}', to_jsonb('2026-12-03T22:40:00Z'::text)
+)
+WHERE slug = 'live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3'
+  AND source_url = 'https://houstontx.gov/moc/2026/addresses-ice-shooting.html'
+  AND body_json->>'updated' = '2026-12-03T19:37:21Z'
+  AND body_json#>>'{sections,2,heading}' = 'July 9: questions about evidence access'
+  AND body_json#>>'{sections,3,heading}' = 'July 14: the city identifies evidence it supplied'
+  AND quality_flags @> ARRAY['legacy_url_restored','transparent_reconstruction','seo_noindex']::text[];
