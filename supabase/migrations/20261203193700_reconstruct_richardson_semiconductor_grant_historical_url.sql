@@ -1,3 +1,4 @@
+-- Unique version 20261203193700; unrelated 193000 timestamp conflict resolved by #3999.
 -- Reconstruct exact historical Richardson semiconductor grant route from the state issuer and city record.
 -- Award vs projected investment explicit; no claim of payout, completion, original body or image.
 WITH article_identity AS (SELECT 'live-2026-07-09-texas-instruments-receives-millions-in-grant-funds-to-expand-richardso-1bj2ce'::text slug)
