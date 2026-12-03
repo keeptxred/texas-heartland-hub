@@ -29,8 +29,9 @@ const INTERNAL_REDIRECT_CANONICALS: Readonly<Record<string, string>> = {
   "/texas-law-policy": "/laws",
   "/texas-news": "/news",
   "/voting-locations": "/county-elections",
-  // Exact historical evergreen guide intents, consolidated into current source-backed references.
+  // Exact historical guide and same-event intents, consolidated into current source-backed references.
   "/news/2026-06-30-texas-election-audits-and-ballot-security-a-comprehensive-guide": "/laws/topic/election-law",
+  "/news/live-2026-07-12-texas-gov-abbott-deploys-disaster-resources-as-severe-storms-and-flash-i9vy2e": "/news/live-2026-07-12-governor-abbott-deploys-tactical-emergency-resources-as-flash-flood-th-dslu6i",
   "/news/2026-07-06-the-real-reason-behind-texas-grid-management-ercot-explained-simply": "/news/texas-grid-ercot-explained",
   "/news/2026-06-29-understanding-ercot-how-the-texas-power-grid-works": "/news/texas-grid-ercot-explained",
   "/news/2026-06-29-texas-power-grid-explained-how-ercot-works-and-future-challenges": "/news/texas-grid-ercot-explained",
