@@ -3,6 +3,7 @@ import { createCsrfMiddleware, createStart, createMiddleware } from "@tanstack/r
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 import { isExplicitlyRetiredStaticNewsPath } from "@/lib/retired-static-news";
+import { resolveInternalRedirectDestination } from "@/lib/canonical-internal-redirects";
 import { isRetiredElectionCentralPath } from "@/lib/retired-election-central";
 import { isRetiredBillDocumentPath } from "@/lib/retired-bill-documents";
 import { hasUnresolvedPublicRouteParameter } from "@/lib/unresolved-route-parameter";
@@ -163,6 +164,10 @@ function normalizePagePath(pathname: string): string {
 function resolveLegacyPath(pathname: string): string {
   const normalized = normalizePagePath(pathname);
   const lower = normalized.toLowerCase();
+  // Resolve these historically public aliases to the actual owning resource.
+  if (lower === "/voting-locations" || lower === "/texas/no-state-income-tax-2026") {
+    return resolveInternalRedirectDestination(lower) ?? normalized;
+  }
   const newsMatch = normalized.match(/^\/news\/([^/]+)$/);
   if (newsMatch) {
     const replacement = BAD_YEAR_NEWS_REDIRECTS.get(newsMatch[1]);

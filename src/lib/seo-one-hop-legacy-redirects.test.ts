@@ -19,6 +19,16 @@ describe("legacy redirect chains", () => {
     expect(source).toContain('["/candidate-guides", "/elections/2026"]');
   });
 
+  it("shares seasonal voting and income-tax legacy destinations with route fallbacks", () => {
+    const voting = readFileSync("src/routes/voting-locations.tsx", "utf8");
+    const texas = readFileSync("src/routes/texas.tsx", "utf8");
+    expect(source).toContain('lower === "/voting-locations" || lower === "/texas/no-state-income-tax-2026"');
+    expect(source).toContain("resolveInternalRedirectDestination(lower)");
+    expect(voting).toContain('resolveInternalRedirectDestination("/voting-locations")');
+    expect(texas).toContain('resolveInternalRedirectDestination("/texas/no-state-income-tax-2026")');
+    expect(texas.indexOf('resolveInternalRedirectDestination("/texas/no-state-income-tax-2026")')).toBeLessThan(texas.indexOf('https://texasdefined.com'));
+  });
+
   it("resolves external legacy destinations before KTR host/protocol normalization", () => {
     const externalLookup = source.indexOf("const externalTarget = EXTERNAL_LEGACY_REDIRECTS.get");
     const externalReturn = source.indexOf("location: finalUrl.toString()", externalLookup);

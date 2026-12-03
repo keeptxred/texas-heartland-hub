@@ -1,7 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { resolveInternalRedirectDestination } from "@/lib/canonical-internal-redirects";
 
 export const Route = createFileRoute("/voting-locations")({
-  beforeLoad: () => {
-    throw redirect({ href: "/elections/voting", statusCode: 301 });
+  beforeLoad: ({ location }) => {
+    const destination = resolveInternalRedirectDestination("/voting-locations") ?? "/county-elections";
+    throw redirect({ href: destination + (location.searchStr || ""), statusCode: 301 });
   },
 });
