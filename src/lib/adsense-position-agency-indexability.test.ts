@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TEXAS_CASE_POSITIONS } from "@/data/texas-case-all";
 import { AGENCY_AUTHORITY_PROFILES } from "@/data/agency-authority";
+import { EXTRA_AGENCY_AUTHORITY_PROFILES } from "@/data/agency-authority-extra";
+import { getAgencyPracticalGuide } from "@/data/agency-practical-guides";
 import { upgradeAgencyAuthorityProfiles } from "@/data/agency-authority-upgrades";
 import { isTexasCasePositionIndexable, MIN_TEXAS_CASE_POSITION_WORDS } from "@/lib/texas-case-position-indexability";
 import { agencyAuthorityWordCount, isAgencyAuthorityIndexable, MIN_AGENCY_AUTHORITY_WORDS } from "@/lib/agency-authority-indexability";
@@ -26,6 +28,7 @@ const EXPECTED_AGENCY_SLUGS = [
   "health-human-services-commission",
   "railroad-commission",
   "texas-water-development-board",
+  "texas-department-insurance",
 ];
 
 describe("AdSense Texas Case position and agency authority indexability", () => {
@@ -49,6 +52,15 @@ describe("AdSense Texas Case position and agency authority indexability", () => 
       expect(profile.sources.filter((source) => source.primary).length, `${profile.slug}: primary source count`).toBeGreaterThanOrEqual(2);
       expect(isAgencyAuthorityIndexable(profile), `${profile.slug}: readiness`).toBe(true);
     }
+  });
+
+  it("promotes only the reviewed TDI profile and keeps the remaining staged cohort unchanged", () => {
+    const tdi = AGENCY_AUTHORITY_PROFILES.find((profile) => profile.slug === "texas-department-insurance");
+    expect(tdi?.reviewed).toBe("2026-12-03");
+    expect(isAgencyAuthorityIndexable(tdi)).toBe(true);
+    expect(getAgencyPracticalGuide("texas-department-insurance")).toHaveLength(5);
+    expect(EXTRA_AGENCY_AUTHORITY_PROFILES.some((profile) => profile.slug === "texas-department-insurance")).toBe(false);
+    expect(EXTRA_AGENCY_AUTHORITY_PROFILES.filter(isAgencyAuthorityIndexable)).toEqual([]);
   });
 
   it("uses the same expanded readiness for robots and sitemap discovery", () => {

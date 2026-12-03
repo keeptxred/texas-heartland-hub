@@ -4,45 +4,6 @@ const reviewed = "2026-08-20";
 
 export const EXTRA_AGENCY_AUTHORITY_PROFILES: AgencyAuthorityProfile[] = [
   {
-    slug: "texas-department-insurance",
-    name: "Texas Department of Insurance",
-    shortName: "TDI",
-    entityType: "state-agency",
-    reviewed,
-    dek: "What the Texas Department of Insurance regulates, how its consumer and workers' compensation roles work, and where insurer, agent, fire-safety and complaint authority begins and ends.",
-    quickAnswer: "The Texas Department of Insurance is the state's primary insurance regulator. It licenses insurers and insurance professionals, reviews and enforces insurance requirements, assists consumers, oversees the workers' compensation system through its Division of Workers' Compensation, and houses the State Fire Marshal's Office.",
-    authority: "TDI operates under the Texas Insurance Code, Texas Labor Code provisions governing workers' compensation, legislative appropriations and rules adopted within delegated authority. Its jurisdiction depends on the insurance product, entity and statutory program involved, so not every coverage dispute or health-plan question is controlled by the same Texas regulator.",
-    responsibilities: [
-      "License and regulate insurers, agents and other insurance professionals where Texas law assigns TDI jurisdiction.",
-      "Review insurance forms, rates and market conduct under the standards applicable to each line of insurance.",
-      "Provide consumer information and complaint assistance for insurance matters within state jurisdiction.",
-      "Administer the Texas workers' compensation system through the Division of Workers' Compensation.",
-      "Carry out state fire-safety, fire-investigation and related regulatory functions through the State Fire Marshal's Office."
-    ],
-    notResponsibleFor: [
-      "TDI does not regulate every health plan. Some employer-sponsored plans are governed primarily by federal law, and other programs may fall under separate state or federal agencies.",
-      "TDI does not decide every private coverage lawsuit. Courts may ultimately determine contractual or legal disputes that cannot be resolved through the agency's administrative processes.",
-      "TDI cannot create insurance statutes or appropriate public money; those are legislative functions."
-    ],
-    accountability: [
-      "Texas Legislature, appropriations and statutory oversight.",
-      "Commissioner of Insurance, administrative rulemaking and public records required by law.",
-      "Judicial review and other legal remedies where Texas law authorizes review of agency action."
-    ],
-    programs: ["Insurance company and professional licensing", "Consumer protection and complaint assistance", "Insurance regulation within state jurisdiction", "Division of Workers' Compensation", "State Fire Marshal's Office"],
-    sources: [
-      { label: "Texas Department of Insurance", url: "https://www.tdi.texas.gov/", primary: true },
-      { label: "TDI — About the agency", url: "https://www.tdi.texas.gov/general/index.html", primary: true },
-      { label: "Texas Insurance Code", url: "https://statutes.capitol.texas.gov/?link=IN", primary: true }
-    ],
-    related: [
-      { label: "Texas Government Agency Directory", href: "/texas-government/agencies" },
-      { label: "Texas Laws", href: "/laws" },
-      { label: "Texas Economy", href: "/texas-economy" }
-    ],
-    keywords: ["TDI", "Texas Department of Insurance", "insurance", "home insurance", "auto insurance", "workers compensation", "insurance complaints", "State Fire Marshal"]
-  },
-  {
     slug: "texas-parks-wildlife",
     name: "Texas Parks and Wildlife Department",
     shortName: "TPWD",
