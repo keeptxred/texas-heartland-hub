@@ -12,6 +12,10 @@ const AUDITABLE_EXTERNAL_HOSTS = new Set([
 ]);
 
 const GOVERNED_EXACT_ENTITY_GRAPHICS = new Map<string, string>([
+  [
+    "live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa",
+    "/images/news/editorial/subject-identity/sboe-literary-works-timeline-factual.png",
+  ],
   // Original, date-labeled factual graphics; see docs/newsroom/historical-reconstruction-graphics-2026-12-03.md.
   [
     "live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7",
@@ -67,6 +71,10 @@ const GOVERNED_EXACT_ENTITY_GRAPHICS = new Map<string, string>([
 // Explicit alt text for original historical information graphics. The queued
 // archive-photo candidate may have a stale photographic caption; never reuse it.
 const GOVERNED_ORIGINAL_GRAPHIC_ALT = new Map<string, string>([
+  [
+    "live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa",
+    "Original Keep TX Red factual graphic, not an event photograph: Texas SBOE June 26, 2026 required literary works classroom implementation, K–grade 5 in 2030–31, grade 6 in 2031–32, grades 7–8 in 2032–33, high school in 2033–34.",
+  ],
   [
     "live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7",
     "Original Keep TX Red information graphic, not an event photograph: July 7, 2026 Texas Classroom Commission launch and three subsequent TEA focus areas — math and reading, classroom screen use, and attracting and retaining teachers.",

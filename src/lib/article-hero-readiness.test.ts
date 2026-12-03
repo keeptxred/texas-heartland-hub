@@ -149,6 +149,7 @@ describe("article hero visual readiness", () => {
 
   it("keeps original historical information graphics scoped to their exact reconstructed URLs", () => {
     const cases = [
+      ["live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa", "/images/news/editorial/subject-identity/sboe-literary-works-timeline-factual.png"],
       ["live-2026-07-07-governor-greg-abbott-establishes-new-teacher-led-texas-classroom-commi-9bnnp7", "/images/news/editorial/subject-identity/texas-classroom-commission-factual.png"],
       ["live-2026-06-29-governor-abbott-announces-nearly-30-million-in-grants-for-electric-rel-ttx5ti", "/images/news/editorial/subject-identity/rita-blanca-electric-grant-factual.png"],
     ] as const;
@@ -164,6 +165,9 @@ describe("article hero visual readiness", () => {
     expect(isGovernedExactEntityGraphic(cases[0][0], cases[1][1])).toBe(false);
     expect(isGovernedExactEntityGraphic(cases[1][0], cases[0][1])).toBe(false);
     expect(governedExactEntityGraphicAlt(cases[1][0], cases[0][1])).toBeNull();
+    expect(governedExactEntityGraphicAlt("live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa", "/images/news/editorial/subject-identity/sboe-literary-works-timeline-factual.png")).toBe("Original Keep TX Red factual graphic, not an event photograph: Texas SBOE June 26, 2026 required literary works classroom implementation, K–grade 5 in 2030–31, grade 6 in 2031–32, grades 7–8 in 2032–33, high school in 2033–34.");
+    expect(hasHeroVisualReadinessProvenance("hero-readiness hold", "/images/news/editorial/subject-identity/sboe-literary-works-timeline-factual.png", "live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa")).toBe(false);
+    expect(isGovernedExactEntityGraphic("live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa", cases[2][1])).toBe(false);
   });
 
   it("exempts only tightly scoped authoritative NOAA graphics", () => {
