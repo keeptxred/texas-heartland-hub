@@ -1,4 +1,4 @@
-name: Verify unresolved historical records remain genuine noindex 404s
+name: Verify three Houston historical one-hop aliases
 on:
   pull_request:
     paths:
@@ -60,30 +60,22 @@ jobs:
                 assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
-          missing = [
-            "/news/2026-07-03-the-real-reason-behind-where-newcomers-are-actually-settling-in-texas",
-            "/news/2026-06-30-recent-policy-shifts-spark-reaction-across-texas-political-circles",
-            "/news/2026-07-09-the-real-reason-behind-the-rising-cost-of-living-in-texas-explained-simply",
-            "/news/live-2026-07-01-public-discourse-and-cultural-trends-reflecting-modern-texas-values-523n4s",
-            "/news/live-2026-07-02-afghan-special-immigrant-visa-holder-dies-in-federal-custody-near-aust-3acg2q",
-            "/news/live-2026-07-09-tea-investigations-conclude-for-texas-educators-following-social-media-mozpwr",
-            "/news/live-2026-06-30-documenting-life-and-recovery-following-central-texas-flood-disasters-ff749t",
-            "/news/2026-07-09-breaking-new-accountability-laws-impact-faculty-at-texas-universities",
-            "/news/2026-07-11-breaking-new-texas-accountability-law-sparks-reaction-at-universities-today",
-            "/news/2026-07-09-breaking-out-of-state-funding-sparks-reaction-across-texas-political-landscape",
-            "/news/2026-06-30-breaking-new-education-standards-spark-reaction-across-texas-today",
+          aliases = [
+            ("/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
+            ("/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
+            ("/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end", "/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction", True, "houston residents gathered at city hall on july 11 after fatal ice shooting"),
           ]
-          for path in missing:
+          for path, target, expected_noindex, title in aliases:
             for host in ("keeptxred.com","www.keeptxred.com"):
               try:
                 status, headers, body = get(host, path)
-                if host.startswith("www."):
-                  assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
-                  status, headers, body = get("keeptxred.com", path)
+                print("ALIAS",host,path,status,headers.get("location"),flush=True)
+                assert status == 301 and headers.get("location") == origin+target, (status,headers.get("location"))
+                status, headers, body = get("keeptxred.com", target)
                 parser=Parser(); parser.feed(body.decode("utf-8","replace"))
                 noindex=parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                print("UNRECOVERED",host,path,status,"noindex",noindex,flush=True)
-                assert status == 404 and noindex, (status,noindex)
+                print("TARGET",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,flush=True)
+                assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
           assert not errors, errors
