@@ -172,8 +172,8 @@ export const issueGuides: IssueGuide[] = [
   },
   {
     slug: "texas-property-tax-relief",
-    reviewedAt: "2026-11-25",
-    reviewSourceUrls: ["https://comptroller.texas.gov/taxes/property-tax/","https://comptroller.texas.gov/taxes/property-tax/exemptions/","https://statutes.capitol.texas.gov/Docs/TX/htm/TX.1.htm","https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm","https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"],
+    reviewedAt: "2026-12-03",
+    reviewSourceUrls: ["https://comptroller.texas.gov/taxes/property-tax/","https://comptroller.texas.gov/taxes/property-tax/exemptions/","https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm","https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm","https://tcss.legis.texas.gov/resources/TX/htm/TX.26.htm","https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm","https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026","https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates"],
     category: "Economy & Fiscal Policy",
     title: "Texas Property Tax Relief: Appraisals, Rates, Homesteads and School Taxes",
     dek: "How Texas property taxes are calculated, which government bodies control the moving pieces, and what lawmakers mean when they promise appraisal limits or tax relief.",
@@ -189,8 +189,10 @@ export const issueGuides: IssueGuide[] = [
     ],
     sources: [
       { label: "Texas Comptroller — Property Tax Assistance", url: "https://comptroller.texas.gov/taxes/property-tax/" },
-      { label: "Texas Tax Code", url: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.1.htm" },
-      { label: "Texas Constitution, Article VIII", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm" },
+      { label: "Texas Tax Code Chapter 11 — exemptions", url: "https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm" },
+      { label: "Texas Tax Code Chapter 23 — appraisal", url: "https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm" },
+      { label: "Texas Tax Code Chapter 26 — assessment and rates", url: "https://tcss.legis.texas.gov/resources/TX/htm/TX.26.htm" },
+      { label: "Texas Constitution, Article VIII", url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm" },
       { label: "Comptroller — property tax exemptions", url: "https://comptroller.texas.gov/taxes/property-tax/exemptions/" },
       { label: "TEA — final 2026 maximum compressed rates", url: "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026" },
     ],

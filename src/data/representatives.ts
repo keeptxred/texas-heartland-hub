@@ -75,8 +75,7 @@ const CURRENT_COMPTROLLER: Rep = {
   name: "Don Huffines",
   office: "Comptroller",
   party: "R",
-  phoneTX: "(512) 463-4444",
-  website: "https://comptroller.texas.gov",
+  website: "https://comptroller.texas.gov/about/contact/",
 };
 
 export const FORMER_STATE_LEADERSHIP: Rep[] = [{
@@ -121,8 +120,8 @@ export const STATE_LEADERSHIP: Rep[] = [
     name: "Dawn Buckingham",
     office: "Land Commissioner",
     party: "R",
-    phoneTX: "(512) 463-5256",
-    website: "https://www.glo.texas.gov",
+    phoneTX: "(800) 998-4456",
+    website: "https://www.glo.texas.gov/open-government/glo-agency-directory",
   },
 ];
 

@@ -116,6 +116,15 @@ describe("representative authority pages", () => {
     expect(enrichedRepresentatives).toHaveLength(45);
   });
 
+  it("uses verified official statewide public contact channels", () => {
+    const comptroller = STATE_LEADERSHIP.find(rep => rep.office === "Comptroller");
+    const land = STATE_LEADERSHIP.find(rep => rep.office === "Land Commissioner");
+    expect(comptroller?.phoneTX).toBeUndefined();
+    expect(comptroller?.website).toBe("https://comptroller.texas.gov/about/contact/");
+    expect(land?.phoneTX).toBe("(800) 998-4456");
+    expect(land?.website).toBe("https://www.glo.texas.gov/open-government/glo-agency-directory");
+  });
+
   it("publishes the complete current Texas House delegation and vacancy status", () => {
     expect(US_HOUSE_DELEGATION).toHaveLength(37);
     expect(US_HOUSE_VACANCIES).toEqual([

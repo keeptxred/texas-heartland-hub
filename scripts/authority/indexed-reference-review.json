@@ -457,7 +457,7 @@
     },
     {
       "path": "/texas-politics",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "politics-hub",
       "sources": [
@@ -568,7 +568,7 @@
     },
     {
       "path": "/representatives",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "representative-directory",
       "sources": [
@@ -576,7 +576,9 @@
         "https://keeptxred.com/contact-legislators",
         "https://senate.texas.gov/members.php",
         "https://wrm.capitol.texas.gov/",
-        "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750"
+        "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",
+        "https://comptroller.texas.gov/about/contact/",
+        "https://www.glo.texas.gov/open-government/glo-agency-directory"
       ]
     },
     {
@@ -648,7 +650,7 @@
     },
     {
       "path": "/texas-government/reference/texas-lobbying-2026",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "lobbying-disclosure",
       "sources": [
@@ -676,7 +678,7 @@
     },
     {
       "path": "/issues/texas-property-tax-relief",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "tax-policy",
       "sources": [
@@ -685,7 +687,13 @@
         "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
         "https://texasdefined.com/learn/property-taxes",
         "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
-        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+        "https://comptroller.texas.gov/taxes/property-tax/",
+        "https://comptroller.texas.gov/taxes/property-tax/exemptions/",
+        "https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm",
+        "https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm",
+        "https://tcss.legis.texas.gov/resources/TX/htm/TX.26.htm"
       ]
     },
     {
@@ -715,7 +723,7 @@
     },
     {
       "path": "/news/why-texas-has-no-income-tax",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 90,
       "group": "tax-reference",
       "sources": [
@@ -750,7 +758,7 @@
     },
     {
       "path": "/news/texas-border-geography-101",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 90,
       "group": "border-geography",
       "sources": [
@@ -782,7 +790,7 @@
     },
     {
       "path": "/news/texas-border-policy-full-guide",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "border-policy",
       "sources": [
@@ -806,7 +814,7 @@
     },
     {
       "path": "/news/texas-school-finance-explained",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "school-finance",
       "sources": [
@@ -888,7 +896,7 @@
     },
     {
       "path": "/contact-legislators",
-      "reviewed": null,
+      "reviewed": "2026-12-03",
       "reviewDays": 30,
       "group": "legislator-contact",
       "sources": [
