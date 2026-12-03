@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ARTICLES, isPublished, sortByDateDesc } from "@/data/articles";
+import { TEXAS_BUSINESS_PRIMARY_SOURCES, TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
 import { assignUniqueImages } from "@/lib/dedupe-images";
 import { filterArticlesByCategory } from "@/lib/article-filters";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
@@ -62,7 +63,7 @@ export const BUSINESS_SECTIONS = [
 ];
 
 export function TexasBusinessView({ topic }: { topic: string }) {
-  const lastUpdated = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const sourceReviewed = new Date(`${TEXAS_BUSINESS_SOURCE_REVIEWED_AT}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const curated = topic && BUSINESS_SLUGS[topic] ? BUSINESS_SLUGS[topic] : ALL_BUSINESS_SLUGS;
   const curatedArticles = curated
     .map((s) => ARTICLES.find((a) => a.slug === s))
@@ -95,7 +96,7 @@ export function TexasBusinessView({ topic }: { topic: string }) {
                 ? activeSection.description
                 : "Reporting on Texas energy, jobs, regulation, taxation, state spending, and legislation affecting employers and workers. TexasDefined separately owns household calculators, relocation guidance, real-estate planning, and cost-of-living tools."}
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">Last updated: {lastUpdated}</p>
+            <p className="mt-3 text-xs text-muted-foreground">Primary sources reviewed: <time dateTime={TEXAS_BUSINESS_SOURCE_REVIEWED_AT}>{sourceReviewed}</time></p>
           </div>
           <div className="shrink-0 lg:max-w-xs">
             <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">Government resources</h2>
@@ -108,6 +109,33 @@ export function TexasBusinessView({ topic }: { topic: string }) {
           </div>
         </div>
       </header>
+
+      {!topic && (
+        <section className="mb-10 border-b border-border pb-10" aria-labelledby="business-records-title">
+          <h2 id="business-records-title" className="font-sans text-2xl font-semibold tracking-tight text-foreground">How to verify Texas business and economic policy</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+            Economic headlines often combine data from different periods or mistake proposed policy for enacted law. Start with the responsible public agency and record the date, definition and geography of the measure. These links take you to the official records, not a claim that every figure was updated today.
+          </p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {TEXAS_BUSINESS_PRIMARY_SOURCES.map((record) => (
+              <article key={record.topic} className="rounded-lg border border-border bg-card p-5">
+                <h3 className="font-sans text-lg font-semibold text-foreground">{record.topic}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{record.description}</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {record.sources.map((source) => (
+                    <li key={source.url}><a href={source.url} className="block min-h-11 py-2 text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-7">
+            <Link to="/texas-government/reference/$slug" params={{ slug: "texas-rulemaking" }} className="font-semibold text-primary underline underline-offset-4">How Texas agency rules become effective</Link>
+            {" · "}
+            <Link to="/texas-economy" className="font-semibold text-primary underline underline-offset-4">Texas economic policy reference</Link>
+          </p>
+        </section>
+      )}
 
       <section className="mb-10">
         <h2 className="font-sans text-2xl font-semibold tracking-tight text-foreground mb-4">What we cover</h2>
