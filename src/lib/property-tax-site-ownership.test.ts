@@ -155,7 +155,11 @@ describe("property-tax site ownership", () => {
     expect(guide.dek).toContain("Practical homeowner tools and filing guidance live on TexasDefined");
     expect(guide.quickAnswer).toContain("Practical homeowner questions");
     expect(guide.sections[0]?.heading).toBe("KTR covers policy; TexasDefined covers homeowner tasks");
-    expect(issueGuideContentLastModified(guide).slice(0, 10)).toBe("2026-09-17");
+    expect(issueGuideContentLastModified(guide).slice(0, 10)).toBe("2026-12-03");
+    expect(guide.reviewedAt).toBe("2026-12-03");
+    for (const chapter of [11, 23, 26]) {
+      expect(guide.sources.some(source => source.url.endsWith(`/TX.${chapter}.htm`))).toBe(true);
+    }
   });
   it("keeps active KTR property-tax authority surfaces policy-scoped", () => {
     const policyBody = ARTICLE_BODIES["texas-property-tax-laws-explained"];
