@@ -49,11 +49,14 @@ jobs:
           sources = ["https://lmi.twc.texas.gov/","https://bea.gov/data/gdp/gdp-state","https://www.bea.gov/data/income-saving/personal-income-by-state","https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/","https://www.rrc.texas.gov/about-us/faqs/oil-gas-faq/production-data-query-system-faqs","https://www.ercot.com/gridmktinfo/dashboards/","https://comptroller.texas.gov/taxes/franchise/","https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074","https://www.sos.texas.gov/rules-and-meetings","https://capitol.texas.gov/"]
           errors = []
           for host in ("keeptxred.com","www.keeptxred.com"):
-            for path in ("/texas-business","/texas-business?topic=energy"):
+            for path in ("/texas-business","/texas-business/jobs","/texas-business?topic=jobs"):
               try:
-                topic = "?" in path
+                topic = path != "/texas-business"
                 status, headers, body = get(host,path)
-                if host.startswith("www."):
+                if "?" in path:
+                  assert status == 301 and headers.get("location") == origin+"/texas-business/jobs", (status,headers.get("location"))
+                  status, headers, body = get("keeptxred.com","/texas-business/jobs")
+                elif host.startswith("www."):
                   assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
                   status, headers, body = get("keeptxred.com",path)
                 parser = Parser(); parser.feed(body.decode("utf-8","replace"))
@@ -61,7 +64,7 @@ jobs:
                 print("BUSINESS",host,path,status,parser.canon,parser.h1.strip(),"noindex",noindex,"review",parser.review,"source links",sum(x in parser.hrefs for x in sources),flush=True)
                 assert status == 200 and parser.canon == origin+"/texas-business" and noindex == topic
                 if topic:
-                  assert parser.h1.strip() == "Energy — Texas Business"
+                  assert parser.h1.strip() == "Jobs & Workforce — Texas Business"
                   assert not parser.desk
                 else:
                   assert parser.h1.strip() == "Texas Business, Regulation & Economic Policy"
