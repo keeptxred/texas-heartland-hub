@@ -1,0 +1,9 @@
+# Aaron Reitz historical reconstruction — official identity portrait
+
+Exact article: `2026-07-10-texas-attorney-aaron-reitz-sworn-in-for-major-federal-position`.
+
+- [DOJ official biography](https://www.justice.gov/usao-sdtx/meet-us-attorney) labels the image as the U.S. Attorney Aaron Reitz portrait. The biography was updated July 16, 2026, after the July 9 oath. It is not a photograph of the oath and is not represented as one.
+- The official page uses a 240×300 styled derivative of [the original JPEG](https://www.justice.gov/sites/default/files/2026-07/reitz_headshot.jpeg). The original returned HTTP 200 image/jpeg, native 1290×1614, 239010 bytes, SHA-256 `4a0b270427a8662a6b90ed0ca15c8db5556bcc01b38ef37b895f5e8592194722`. The unmodified image is stored at `public/images/news/editorial/subject-identity/aaron-reitz-doj-official-portrait.jpeg`.
+- [DOJ legal policy](https://www.justice.gov/legalpolicies) permits reuse of material on its own website absent an indicated external source or restriction. The staff-profile image has no third-party source attribution or protected agency seal visible. The image was actually reviewed: official head-and-shoulders portrait against a U.S. flag, no claimed event or oath scene. Credit the U.S. Department of Justice; no endorsement is implied.
+- After exact protected deployment, verify public bytes against that digest, then queue **only this exact article** with caption/alt: “Official U.S. Department of Justice portrait of Aaron Reitz, U.S. attorney for the Southern District of Texas (not a photograph of the July 9 oath).”
+- Keep the existing governed stored-hero visual match and quality audit. Do not grant an exemption, override a failed visual result, mark a candidate accepted manually, or change the historical article’s explicit noindex hold.
