@@ -1,9 +1,6 @@
 name: Verify reciprocal authority links and historical recovery on production
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - '.github/workflows/verify-political-authority-links-production.yml'
 permissions:
   contents: read
 jobs:
