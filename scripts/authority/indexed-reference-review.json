@@ -101,7 +101,10 @@
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
-        "https://www.sos.texas.gov/elections/important-election-dates"
+        "https://www.sos.texas.gov/elections/important-election-dates",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-02",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-27"
       ]
     },
     {
@@ -112,7 +115,10 @@
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
-        "https://www.sos.texas.gov/elections/important-election-dates"
+        "https://www.sos.texas.gov/elections/important-election-dates",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
+        "https://www.votetexas.gov/register-to-vote/update-voter-registration"
       ]
     },
     {
@@ -122,7 +128,10 @@
       "group": "voter-resources",
       "sources": [
         "https://www.sos.state.tx.us/elections/index.shtml",
-        "https://www.votetexas.gov/faq/"
+        "https://www.votetexas.gov/faq/",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
+        "https://www.sos.texas.gov/elections/candidates-guide-2026",
+        "https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office"
       ]
     },
     {
@@ -191,12 +200,11 @@
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
-        "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=WA&Value=36.351",
+        "https://tcss.legis.texas.gov/resources/wa/htm/wa.36.htm",
         "https://www.tceq.texas.gov/permitting/water_rights/wr-permitting/wr_amiregulated.html",
         "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp",
         "https://www.ibwc.gov/treaties",
-        "https://tcss.legis.texas.gov/resources/wa/htm/wa.36.htm",
-        "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.11.htm",
+        "https://tcss.legis.texas.gov/resources/WA/htm/WA.11.htm",
         "https://www.twdb.texas.gov/groundwater/conservation_districts/",
         "https://www.tceq.texas.gov/response/drought/waterrights.html/",
         "https://www.ibwc.gov/water-data/mexico-deliveries/"
@@ -781,8 +789,9 @@
       "reviewDays": 30,
       "group": "school-finance",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm",
-        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026"
+        "https://tcss.legis.texas.gov/resources/ED/htm/ED.48.htm",
+        "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026",
+        "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm"
       ]
     },
     {
@@ -861,7 +870,11 @@
       "group": "legislator-contact",
       "sources": [
         "https://capitol.texas.gov/resources/contactText.aspx",
-        "https://keeptxred.com/texas-government"
+        "https://keeptxred.com/texas-government",
+        "https://capitol.texas.gov/resources/FAQ.aspx",
+        "https://wrm.capitol.texas.gov/",
+        "https://www.house.texas.gov/committees/witness-registration",
+        "https://capitol.texas.gov/Committees/Membership.aspx"
       ]
     },
     {

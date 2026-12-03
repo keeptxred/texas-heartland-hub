@@ -2077,7 +2077,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "editorNote": "Source-checked against Texas Secretary of State 2026 primary guidance and Election Code Chapters 162 and 172 on November 5, 2026. This guide distinguishes party nominations from holding office and does not infer a statewide competitiveness or turnout rate from an individual race.",
     "intro": [
       "A Texas party primary selects a party's nominee; the later general election determines who holds the office. Those are different decisions. A contested primary can be highly consequential, especially when the eventual nominee has no November opponent, but calling the entire November election a formality is inaccurate and obscures genuinely contested races.",
-      "The most useful way to compare the elections is to examine **the particular office and district**, its candidate list and ballot rules, and certified results. The [Secretary of State's primary affiliation guidance](https://www.sos.state.tx.us/elections/candidates/guide/2026/faqs.shtml) and [Election Code Chapter 172](https://statutes.capitol.texas.gov/Docs/EL/htm/EL.172.htm) define the nomination rules; they do not guarantee a party any seat."
+      "The most useful way to compare the elections is to examine **the particular office and district**, its candidate list and ballot rules, and certified results. The [Secretary of State's primary affiliation guidance](https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office) and [Election Code Chapter 172](https://statutes.capitol.texas.gov/Docs/EL/htm/EL.172.htm) define the nomination rules; they do not guarantee a party any seat."
     ],
     "sections": [
       {
@@ -2165,7 +2165,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Secretary of State — 2026 party affiliation and primary FAQs",
-        "url": "https://www.sos.state.tx.us/elections/candidates/guide/2026/faqs.shtml"
+        "url": "https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office"
       },
       {
         "label": "Texas Election Code Chapter 162 — party affiliation",
@@ -2177,15 +2177,15 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — 2026 primary and general election dates",
-        "url": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "url": "https://www.sos.texas.gov/elections/important-election-dates"
       },
       {
         "label": "Texas Secretary of State — 2026 candidate and party election timeline",
-        "url": "https://www.sos.state.tx.us/elections/candidates/guide/2026/dates2026.shtml"
+        "url": "https://www.sos.texas.gov/elections/candidates-guide-2026"
       },
       {
         "label": "Texas Secretary of State — November 2026 state and local election law calendar",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21"
       },
       {
         "label": "Texas Election Code Chapter 41 — election dates",
@@ -2199,7 +2199,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "cta": {
       "label": "Check Texas's official election calendar",
-      "href": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+      "href": "https://www.sos.texas.gov/elections/important-election-dates"
     }
   },
 
@@ -2310,7 +2310,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — 2026 election dates",
-        "url": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+        "url": "https://www.sos.texas.gov/elections/important-election-dates"
       },
       {
         "label": "Texas Election Code Chapter 41 — election dates and exceptions",
@@ -2318,15 +2318,15 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — May 2, 2026 local uniform-date calendar",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-02-may-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-02"
       },
       {
         "label": "Texas Secretary of State — November 3, 2026 law calendar",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21"
       },
       {
         "label": "Texas Secretary of State — December 12, 2026 local runoff guidance",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-27-dec-12-runoff-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-27"
       },
       {
         "label": "Texas Legislative Council — district maps and redistricting tools",
@@ -2344,7 +2344,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "cta": {
       "label": "Find current Texas election dates",
-      "href": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+      "href": "https://www.sos.texas.gov/elections/important-election-dates"
     }
   },
 
@@ -2366,7 +2366,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "2. Start a new registration: paper form and limited online pathways",
         "paragraphs": [
-          "For an ordinary new application, the [Secretary of State's online form](https://www.sos.state.tx.us/elections/voter/reqvr.shtml) is a form-preparation tool: fill it out, print, sign, and mail it to the county voter registrar, or request a paper application from the registrar. Merely filling in a web form is not the same as submitting a new voter registration.",
+          "For an ordinary new application, the [Secretary of State's application instructions](https://www.votetexas.gov/register-to-vote/update-voter-registration) link to the online application form: complete it, print and sign it, then mail it to the county voter registrar, or request a paper application. Merely filling in a web form is not the same as submitting a new voter registration.",
           "A separate exception exists for eligible users completing a Texas Department of Public Safety driver-license or state-ID renewal, replacement, or qualifying update: DPS offers a voter-registration option in that transaction. Existing registered voters can also update their name or address through the official Texas.gov service. Do not confuse those services with blanket online registration for any new applicant."
         ]
       },
@@ -2374,7 +2374,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "3. Calculate the effective date, not just a slogan about 30 days",
         "paragraphs": [
           "Under Election Code §13.143, an approved registration generally takes effect on the 30th day after the application is submitted. A properly addressed, postage-paid application mailed to the registrar is treated as submitted when placed in U.S. mail; the postmark is evidence of that date. An application handed over in person uses the delivery date. A mailed application is not categorically required to arrive 30 days before the election.",
-          "If the ordinary 30-day deadline falls on a Saturday, Sunday, or legal holiday, Texas law can extend it to the next regular business day. As a concrete example, the deadline for the November 3, 2026 general election was **Monday, October 5, 2026**, because the 30th day fell on Sunday. That date is historical, not the deadline for every future election. Use the [Secretary of State's election calendars](https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml) for the next contest.",
+          "If the ordinary 30-day deadline falls on a Saturday, Sunday, or legal holiday, Texas law can extend it to the next regular business day. As a concrete example, the deadline for the November 3, 2026 general election was **Monday, October 5, 2026**, because the 30th day fell on Sunday. That date is historical, not the deadline for every future election. Use the [Secretary of State's election calendars](https://www.sos.texas.gov/elections/important-election-dates) for the next contest.",
           "Because USPS collection and postmark dates can differ, the Secretary of State recommends taking a mailed application to a USPS retail counter and requesting a free manual postmark. Keep a copy or submission details and check your registration status afterward."
         ]
       },
@@ -2459,7 +2459,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — application and submission methods",
-        "url": "https://www.sos.state.tx.us/elections/voter/reqvr.shtml"
+        "url": "https://www.votetexas.gov/register-to-vote/update-voter-registration"
       },
       {
         "label": "Texas.gov — update existing voter information",
@@ -2471,11 +2471,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — 2026 November election law calendar",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21"
       },
       {
         "label": "Texas Secretary of State — moved voter fail-safe guidance",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2025-16.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16"
       },
       {
         "label": "Texas Election Code, Chapter 11 — qualifications to vote",
@@ -2618,7 +2618,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — 2026 Uniform Election Calendar",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21"
       },
       {
         "label": "Texas Government Code Chapter 551 — Open Meetings",
@@ -3263,11 +3263,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Education Code Chapter 48 — Foundation School Program",
-        "url": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm"
+        "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.48.htm"
       },
       {
         "label": "Texas Education Code Chapter 49 — Local Revenue Equalization",
-        "url": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.49.htm"
+        "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm"
       },
       {
         "label": "Texas Education Agency — Foundation School Program",
@@ -3699,11 +3699,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Water Code Chapter 36",
-        "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=WA&Value=36.351"
+        "url": "https://tcss.legis.texas.gov/resources/wa/htm/wa.36.htm"
       },
       {
         "label": "Texas Water Code Chapter 11",
-        "url": "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.11.htm"
+        "url": "https://tcss.legis.texas.gov/resources/WA/htm/WA.11.htm"
       },
       {
         "label": "TCEQ — Am I regulated?",

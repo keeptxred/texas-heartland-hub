@@ -105,7 +105,7 @@ describe("citation magnet discovery and extraction contracts", () => {
       expect(amendments).toContain(`to=\"${path}\"`);
     }
     for (const officialSource of [
-      "advisory2026-21-november-3-election-law-calendar.shtml",
+      "election-advisory-no-2026-21",
       "CN.17.pdf",
       "resource-hub/document-library?search=constitutional+amendment+election",
       "canvasdt.shtml",
