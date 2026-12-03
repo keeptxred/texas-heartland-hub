@@ -447,6 +447,11 @@ function legislativeRepresentative(chamber: "house" | "senate") {
 
 /** Historical profiles only. These people must not appear in the sitting-member directory. */
 export const FORMER_TEXAS_HOUSE_MEMBERS: Rep[] = [
+  // LRL member 5750 records resignation effective November 19, 2026.
+  {
+    name: "Giovanni Capriglione", office: "Former Texas House representative", party: "R",
+    district: "House District 98", website: "https://house.texas.gov/members", status: "former",
+  },
   {
     name: "Gary VanDeaver", office: "Former Texas House representative", party: "R",
     district: "House District 1", website: "https://house.texas.gov/members", status: "former",
