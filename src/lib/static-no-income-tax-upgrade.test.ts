@@ -38,7 +38,7 @@ function visibleWords(body: ArticleBodyShape): number {
 describe("Texas no-income-tax static authority upgrade", () => {
   it("turns the short legacy explainer into a substantive current guide", () => {
     const body = renderedBody();
-    expect(body.updated).toBe("2026-11-25");
+    expect(body.updated).toBe("2026-12-03");
     expect(visibleWords(body)).toBeGreaterThanOrEqual(1400);
     expect(body.sections?.length).toBeGreaterThanOrEqual(9);
     expect(body.faq?.length).toBeGreaterThanOrEqual(8);

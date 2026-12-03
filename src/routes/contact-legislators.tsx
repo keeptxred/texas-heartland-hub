@@ -11,10 +11,23 @@ const TLO_COMMITTEES = "https://capitol.texas.gov/Committees/Membership.aspx";
 const HOUSE_WITNESS = "https://www.house.texas.gov/committees/witness-registration";
 const TLO_HOME = "https://capitol.texas.gov/Home.aspx";
 
+// Only publish phone channels verified on current official contact pages.
+// The Comptroller has service-specific lines, so link its directory instead.
+const OFFICE_CONTACTS: Record<string, { url: string; phone?: string }> = {
+  "John Cornyn": { url: "https://www.cornyn.senate.gov/contact-john-cornyn/", phone: "(202) 224-2934" },
+  "Ted Cruz": { url: "https://www.cruz.senate.gov/contact", phone: "(202) 224-5922" },
+  Governor: { url: "https://gov.texas.gov/contact", phone: "(512) 463-2000" },
+  "Lieutenant Governor": { url: "https://www.ltgov.texas.gov/contact/", phone: "(512) 463-0001" },
+  "Attorney General": { url: "https://www.texasattorneygeneral.gov/contact-us", phone: "(512) 463-2100" },
+  Comptroller: { url: "https://comptroller.texas.gov/about/contact/" },
+  "Agriculture Commissioner": { url: "https://texasagriculture.gov/Home/ContactUs.aspx", phone: "(512) 463-7476" },
+  "Land Commissioner": { url: "https://www.glo.texas.gov/open-government/glo-agency-directory", phone: "(800) 998-4456" },
+};
+
 export const Route = createFileRoute("/contact-legislators")({
   head: () => ({
     meta: [
-      { title: "Contact Your Texas Legislators — Official Links & Practical Script | Keep TX Red" },
+      { title: "Contact Texas Legislators: Official Channels | Keep TX Red" },
       { name: "description", content: "Find your Texas lawmakers, use official Legislature contact channels, prepare a concise bill-specific message, and locate House committee witness-registration guidance." },
       { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" },
       { property: "og:title", content: "Contact Your Texas Legislators" },
@@ -70,17 +83,19 @@ function ContactPage() {
 
         <section className="border-2 border-foreground/10 bg-card p-6 md:p-7" aria-labelledby="direct-lines">
           <h2 id="direct-lines" className="mb-4 font-display text-3xl tracking-tight">Other Statewide and Federal Offices</h2>
-          <p className="mb-5 text-sm leading-6 text-muted-foreground">These are selected statewide and federal offices, not your local state House or Senate member. Contact details come from KTR&apos;s maintained directory; confirm the current number and preferred channel on the official office website before calling. Use the full directory to find the lawmaker for your district.</p>
+          <p className="mb-5 text-sm leading-6 text-muted-foreground">These are selected statewide and federal offices, not your local state House or Senate member. The linked official contact pages list available contact channels. Confirm the appropriate department and current number before calling; where an agency has service-specific phone numbers, use its contact directory. Use the full directory to find the lawmaker for your district.</p>
           <div className="grid gap-4 text-sm md:grid-cols-2">
-            {[...US_SENATORS, ...STATE_LEADERSHIP].map((r) => (
+            {[...US_SENATORS, ...STATE_LEADERSHIP].map((r) => {
+              const contact = OFFICE_CONTACTS[r.office] ?? OFFICE_CONTACTS[r.name];
+              return (
               <div key={r.name} className="flex justify-between gap-4 border-b border-foreground/10 pb-2">
                 <div>
-                  <a href={r.website} className="font-semibold text-primary underline underline-offset-4">{r.name} — official office</a>
+                  <a href={contact?.url ?? r.website} className="font-semibold text-primary underline underline-offset-4">{r.name} — official contact</a>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">{r.office}</p>
                 </div>
-                {(r.phoneDC || r.phoneTX) && <a href={`tel:+1${(r.phoneDC || r.phoneTX || "").replace(/\D/g, "")}`} aria-label={`Call ${r.name}’s office`} className="whitespace-nowrap font-mono text-sm text-primary underline">{r.phoneDC || r.phoneTX}</a>}
+                {contact?.phone && <a href={`tel:+1${contact.phone.replace(/\D/g, "")}`} aria-label={`Call ${r.name}’s office`} className="whitespace-nowrap font-mono text-sm text-primary underline">{contact.phone}</a>}
               </div>
-            ))}
+            ); })}
           </div>
           <Link to="/representatives" className="mt-5 inline-block text-xs font-bold uppercase tracking-widest text-primary hover:underline">Full Directory →</Link>
         </section>

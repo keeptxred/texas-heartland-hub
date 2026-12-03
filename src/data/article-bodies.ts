@@ -2997,8 +2997,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-border-geography-101": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026 against IBWC treaty and boundary material, CBP Border Patrol sector information, and Texas Comptroller ports data. Prior unsupported barrier percentages and river-depth claims were removed.",
+    "updated": "2026-12-03",
+    "editorNote": "December 3 review clarifies the El Paso sector geography against the CBP infrastructure assessment. Substantively revised November 2026 against IBWC treaty and boundary material, CBP Border Patrol sector information, and Texas Comptroller ports data. Prior unsupported barrier percentages and river-depth claims were removed.",
     "intro": [
       "Texas's boundary with Mexico is a river boundary, a network of communities and crossings, and a collection of different federal and state jurisdictions—not a single uninterrupted fence or one Border Patrol office. The International Boundary and Water Commission (IBWC) describes the international line along the Rio Grande from the Gulf of Mexico to El Paso and explains how treaties address the river's shifting channel.",
       "Knowing the geography changes how to interpret a claim about border security or trade. A report about a bridge in Laredo involves a designated port of entry; a report about an area between crossings concerns a different federal operating mission. Likewise, the Rio Grande's depth, accessibility, flood risk and ownership conditions differ by reach and season. This guide shows which official maps and records can answer those location-specific questions."
@@ -3014,7 +3014,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "The five Border Patrol sectors associated with Texas",
         "paragraphs": [
-          "U.S. Customs and Border Protection identifies five southwest Border Patrol sectors serving parts of Texas: El Paso, Big Bend, Del Rio, Laredo and Rio Grande Valley. The El Paso Sector also covers a significant part of New Mexico; it is not entirely contained in Texas. Sector boundaries describe operational responsibilities and may not match counties, congressional districts, or municipal boundaries.",
+          "U.S. Customs and Border Protection identifies five southwest Border Patrol sectors serving parts of Texas: El Paso, Big Bend, Del Rio, Laredo and Rio Grande Valley. The CBP Texas tactical-infrastructure assessment describes the majority of the El Paso Sector as lying in New Mexico; the other four named sectors are entirely in Texas. The sector is not a synonym for the city of El Paso. Sector boundaries describe operational responsibilities and may not match counties, congressional districts, or municipal boundaries.",
           "El Paso and its neighboring New Mexico region form a major binational metropolitan area. Big Bend covers sparsely populated stretches of West Texas, including remote desert and mountain regions. Del Rio includes border areas around Del Rio and Eagle Pass. The Laredo Sector covers the corridor around Laredo and adjacent communities, and the Rio Grande Valley Sector covers southeastern Texas border areas. Official sector pages and maps give more precise boundaries and station assignments than these regional descriptions."
         ]
       },
@@ -3148,8 +3148,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-school-finance-explained": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026 to reflect the current Education Code Chapter 48 funding framework, TEA Summary of Finances and the distinction between formula entitlement, local tax collections and recapture. Unsupported statewide recapture-dollar claims removed.",
+    "updated": "2026-12-03",
+    "editorNote": "December 3 revision distinguishes compression effects on funding shares and charter applicability. Substantively revised November 2026 to reflect the current Education Code Chapter 48 funding framework, TEA Summary of Finances and the distinction between formula entitlement, local tax collections and recapture. Unsupported statewide recapture-dollar claims removed.",
     "intro": [
       "Texas public-school finance combines state funding formulas, local property taxes and different program allotments. Two districts can adopt similar tax rates yet receive different revenue per student because their enrollment, attendance, student needs, property wealth, debt and statutory formula entitlements differ. A single statewide spending-per-pupil number does not explain a district's actual finances.",
       "The Foundation School Program (FSP), established in Texas Education Code Chapter 48, is a central mechanism for calculating many school districts' operating resources. The Texas Education Agency publishes district-specific Summary of Finances (SOF) reports showing the figures behind those calculations. A credible comparison starts with a district's own year and report rather than the slogan 'Robin Hood' or an unexplained statewide dollar total."
@@ -3233,7 +3233,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "2026 final compression rates and actual district tax rates",
         "paragraphs": [
-          "TEA issued final 2026 maximum compressed rates, superseding the preliminary August 5 figures, and described updating Summary of Finances calculations before September FSP payments. An MCR is a formula-related rate, not the district's complete adopted tax rate or a particular taxpayer's bill.",
+          "TEA issued final 2026 maximum compressed rates, superseding the preliminary August 5 figures, and described updating Summary of Finances calculations before September FSP payments. An MCR is a formula-related rate, not the district's complete adopted tax rate or a particular taxpayer's bill. TEA’s June 18 guidance explains that Tier One compression shifts the balance between state and local funding shares without changing the total Tier One entitlement. Its August 27 final rate notice does not apply to open-enrollment charter schools.",
           "Compare the final MCR notice, the district's adopted M&O and I&S rates, the relevant year's SOF and financial reports. Separate projected entitlements from actual collections. See the [school tax data guide](/news/isd-tax-burdens) and [property tax policy guide](/issues/texas-property-tax-relief) for related context."
         ]
       }
@@ -3284,6 +3284,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Comptroller — Property Tax Basics",
         "url": "https://comptroller.texas.gov/taxes/property-tax/basics.php"
+      },
+      {
+        "label": "TEA — June 18, 2026 funding implications of compression",
+        "url": "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates"
       },
       {
         "label": "TEA — Final 2026 maximum compressed tax rates",
@@ -3920,8 +3924,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "why-texas-has-no-income-tax": {
-    "updated": "2026-11-25",
-    "editorNote": "Updated with official fiscal 2026 state tax collections and the current franchise tax threshold. State and local revenue bases are separated; unsupported causal and percentage claims removed.",
+    "updated": "2026-12-03",
+    "editorNote": "December 3 revision adds the separate 2025 capital-gains provision and direct constitutional text. Updated with official fiscal 2026 state tax collections and the current franchise tax threshold. State and local revenue bases are separated; unsupported causal and percentage claims removed.",
     "intro": [
       "Texas does not impose a state personal income tax. Article VIII, Section 24-a of the Texas Constitution prohibits a tax on the net incomes of individuals, including their shares of partnership and unincorporated association income. Voters adopted that prohibition in 2019 through Proposition 4.",
       "That does not mean Texans pay no taxes. State sales taxes, business franchise taxes and other state revenue sources help finance state services. Local property taxes support local governments and schools. Federal income tax obligations are separate."
@@ -3931,7 +3935,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Why the constitution matters",
         "paragraphs": [
           "The earlier 1993 constitutional arrangement required voter approval for a personal income tax. The 2019 amendment went further by prohibiting it. Reversing that constitutional prohibition would require another constitutional amendment, proposed with the required two-thirds vote of elected members of each legislative chamber and approved by a majority of participating voters under Article XVII.",
-          "A proposed bill or campaign statement alone cannot change that rule. Read the [constitutional amendments guide](/news/texas-constitutional-amendments-guide) for the separate stages of constitutional change."
+          "Article VIII, Section 24-b, adopted November 4, 2025, separately bars taxes on realized or unrealized capital gains of individuals, families, estates and trusts, subject to its stated exceptions. It does not remove authority to impose or change property, sales or use taxes. A proposed bill or campaign statement alone cannot change these constitutional rules. Read the [constitutional amendments guide](/news/texas-constitutional-amendments-guide) for the separate stages of constitutional change."
         ]
       },
       {
@@ -4096,12 +4100,12 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "url": "https://comptroller.texas.gov/taxes/crude-oil/oil-gas-faq.php"
       },
       {
-        "label": "Texas Constitution Article VIII",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm"
+        "label": "Texas Constitution Article VIII — Sections 24-a and 24-b",
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm"
       },
       {
         "label": "Texas Constitution Article XVII",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.17.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.17.htm"
       }
     ],
     "related": [
@@ -4425,8 +4429,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-border-policy-full-guide": {
-    "updated": "2026-11-25",
-    "editorNote": "Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged.",
+    "updated": "2026-12-03",
+    "editorNote": "December 3 revision adds the direct appellate opinion and stay order, and distinguishes later docket events from merits rulings. Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged.",
     "intro": [
       "Texas border policy combines federal immigration and customs authority, state public-safety operations, local government responsibilities, appropriations and judicial review. Those responsibilities overlap geographically but do not constitute a single legal authority.",
       "Operation Lone Star began in March 2021. Since then, state appropriations, federal reimbursement decisions and litigation have changed. This guide identifies the underlying official records rather than treating an undated cumulative statistic or political claim as a current measurement."
@@ -4457,7 +4461,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "SB 4: April and May 2026 orders",
         "paragraphs": [
           "The border-enforcement measure addressed here is Senate Bill 4 of the 88th Legislature's fourth called session, not the regular-session bill bearing the same number. Its official history identifies the enacted text and legislative actions. The litigation concerns the interaction of state criminal provisions and federal immigration authority.",
-          "On April 24, 2026, the en banc Fifth Circuit vacated a preliminary injunction in case 24-50149 on standing grounds. That procedural decision was not a final merits determination upholding every provision. A separate case, L.M.L. and K.G.S. v. Martin (1:26-cv-01170-DAE), produced a May 14 preliminary order concerning certain reentry and removal provisions. On May 29 the Fifth Circuit stayed that order pending appeal. The September 25 district-court docket entry is a later procedural filing, not by itself a final judgment.",
+          "On April 24, 2026, the en banc Fifth Circuit vacated a preliminary injunction in case 24-50149 on standing grounds. That procedural decision was not a final merits determination upholding every provision. A separate case, L.M.L. and K.G.S. v. Martin (1:26-cv-01170-DAE), produced a May 14 preliminary order concerning certain reentry and removal provisions. On May 29 the Fifth Circuit stayed that order pending appeal. On June 12 the district court stayed its proceedings pending appeal. The September 25 motion and September 28 order concern withdrawal of counsel, not a merits ruling. The [May 29 stay order](https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf) is in Fifth Circuit case 26-50418; the [April 24 en banc opinion](https://www.govinfo.gov/app/details/USCOURTS-ca5-24-50149/USCOURTS-ca5-24-50149-2) is separately available through GovInfo. These are docketed events, not a claim that no later proceedings exist.",
           "These dates describe documented procedural events, not a guarantee about the enforceability of any provision today. Consult the latest orders, the particular provision and competent legal advice for a specific matter. The Municipal Courts Education Center maintains resources identifying the legislation and court chronology."
         ]
       },
@@ -4544,6 +4548,14 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Legislature Online — SB 4 (88(4))",
         "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB4&LegSess=884"
+      },
+      {
+        "label": "Fifth Circuit — April 24, 2026 opinion, GovInfo court record",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-ca5-24-50149/USCOURTS-ca5-24-50149-2"
+      },
+      {
+        "label": "Fifth Circuit — May 29, 2026 stay order (court document via TMCEC)",
+        "url": "https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf"
       },
       {
         "label": "Texas Municipal Courts Education Center — SB 4 resources",
