@@ -104,6 +104,7 @@ export const POLICY_TRACKERS: PolicyTracker[] = [
       { label: "Legislative Budget Board — Public Education", url: "https://www.lbb.texas.gov/", primary: true },
     ],
     related: [
+      { label: "2026 Texas school accountability ratings and how to find campus grades", href: "/news/2026-08-14-texas-school-districts-show-improvement-in-tea-a-f-ratings-gbezru", kind: "reference" },
       { label: "The Texas Case for Parental Rights and School Choice", href: "/texas-case/parental-rights-school-choice", kind: "editorial" },
       { label: "Education facts & framework", href: "/texas-case/facts/parental-rights-school-choice", kind: "facts" },
       { label: "Texas bills", href: "/bills", kind: "bill" },
@@ -223,6 +224,7 @@ export const POLICY_TRACKERS: PolicyTracker[] = [
       { label: "U.S. Department of Homeland Security", url: "https://www.dhs.gov/", primary: true },
     ],
     related: [
+      { label: "October 14, 2026 reporting: San Antonio detention-warehouse environmental-review lawsuit", href: "/news/2026-10-14-san-antonio-files-federal-suit-over-ice-facility-environmental-review", kind: "reference" },
       { label: "The Texas Case for a Secure Border", href: "/texas-case/secure-border", kind: "editorial" },
       { label: "Border Security tracker", href: "/policy/border-security", kind: "reference" },
       { label: "Texas Political Reference", href: "/texas-political-reference", kind: "reference" },
