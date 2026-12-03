@@ -1,0 +1,92 @@
+name: Verify SBOE restored historical report and render original factual graphic
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-sboe-restoration-graphic.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8eeb0177772b5985a3279762d7010bb126569365
+          persist-credentials: false
+      - name: Verify exact public historical restoration and noindex
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request,urlopen
+          from html.parser import HTMLParser
+          import json
+          root='https://keeptxred.com'
+          path='/news/live-2026-06-27-texas-education-board-integrates-biblical-concepts-into-state-curricul-nqcloa'
+          class D(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.canon=[]; self.robots=[]; self.h1=[]; self.links=[]; self.words=[]; self.heading=False
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='link' and a.get('rel')=='canonical': self.canon.append(a.get('href'))
+                  if tag=='meta' and a.get('name','').lower() in ('robots','googlebot'): self.robots.append(a.get('content',''))
+                  if tag=='h1': self.heading=True
+                  if tag=='a': self.links.append(a.get('href',''))
+              def handle_endtag(self,tag):
+                  if tag=='h1': self.heading=False
+              def handle_data(self,data):
+                  self.words.append(data)
+                  if self.heading: self.h1.append(data)
+          for origin in [root,'https://www.keeptxred.com']:
+              with urlopen(Request(origin+path,headers={'User-Agent':'Googlebot','Cache-Control':'no-cache'}),timeout=60) as r:
+                  d=D(); d.feed(r.read().decode('utf-8','replace'))
+                  result=dict(url=origin+path,status=r.status,final=r.url,canonical=d.canon,h1=' '.join(d.h1),noindex='noindex' in ' '.join(d.robots+[r.headers.get('X-Robots-Tag','')]).lower(),disclosure='historical reconstruction' in ' '.join(d.words).lower(),source=any('sboe.texas.gov' in x for x in d.links))
+                  print(json.dumps(result),flush=True)
+                  assert r.status==200 and r.url==root+path and d.canon==[root+path] and 'Reading List' in result['h1'] and result['noindex'] and result['disclosure'] and result['source'],result
+          PY
+      - name: Render source-backed original factual graphic and record actual bytes
+        run: |
+          git rev-parse HEAD^{tree} | sed 's/^/BASE_TREE /'
+          cat > /tmp/sboe-graphic.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+          <rect width="1200" height="675" fill="#f8f5ed"/>
+          <rect width="1200" height="226" fill="#122942"/>
+          <rect x="0" y="0" width="16" height="226" fill="#a72b34"/>
+          <g font-family="DejaVu Sans, sans-serif">
+          <text x="60" y="54" fill="#e7c186" font-size="25" font-weight="bold" letter-spacing="2">TEXAS EDUCATION · OFFICIAL RECORD</text>
+          <text x="60" y="115" fill="#ffffff" font-size="49" font-weight="bold">Required literary works</text>
+          <text x="60" y="172" fill="#ffffff" font-size="43" font-weight="bold">Classroom implementation</text>
+          <text x="60" y="205" fill="#d4e0ec" font-size="22">State Board of Education action · June 26, 2026</text>
+          <text x="60" y="269" fill="#334b60" font-size="20" font-weight="bold">SCHEDULE AS PUBLISHED BY THE TEXAS EDUCATION AGENCY</text>
+          <g fill="#ffffff" stroke="#d7cdbc" stroke-width="2">
+          <rect x="60" y="295" width="252" height="192" rx="12"/><rect x="336" y="295" width="252" height="192" rx="12"/>
+          <rect x="612" y="295" width="252" height="192" rx="12"/><rect x="888" y="295" width="252" height="192" rx="12"/>
+          </g>
+          <g fill="#a72b34"><rect x="60" y="295" width="252" height="9" rx="4"/><rect x="336" y="295" width="252" height="9" rx="4"/><rect x="612" y="295" width="252" height="9" rx="4"/><rect x="888" y="295" width="252" height="9" rx="4"/></g>
+          <g font-weight="bold" font-size="27" fill="#142c44" text-anchor="middle">
+          <text x="186" y="352">K–Grade 5</text><text x="462" y="352">Grade 6</text><text x="738" y="352">Grades 7–8</text><text x="1014" y="352">High school</text>
+          </g>
+          <g font-weight="bold" font-size="39" fill="#a72b34" text-anchor="middle">
+          <text x="186" y="418">2030–31</text><text x="462" y="418">2031–32</text><text x="738" y="418">2032–33</text><text x="1014" y="418">2033–34</text>
+          </g>
+          <text x="1014" y="455" text-anchor="middle" fill="#334b60" font-size="15">English I–IV · ESOL I–II</text>
+          <rect x="60" y="526" width="1080" height="2" fill="#d7cdbc"/>
+          <text x="60" y="569" fill="#142c44" font-size="24" font-weight="bold">Adoption is not the classroom start date.</text>
+          <text x="60" y="607" fill="#334b60" font-size="18">Source: Texas Education Agency · literary works implementation guidance</text>
+          <text x="60" y="645" fill="#a72b34" font-size="18" font-weight="bold">KEEP TX RED · ORIGINAL FACTUAL GRAPHIC · NOT AN EVENT PHOTOGRAPH</text>
+          </g></svg>
+          SVG
+          if command -v magick >/dev/null; then
+            magick -background '#f8f5ed' /tmp/sboe-graphic.svg -strip -define png:compression-level=9 /tmp/sboe-graphic.png
+          else
+            convert -background '#f8f5ed' /tmp/sboe-graphic.svg -strip -define png:compression-level=9 /tmp/sboe-graphic.png
+          fi
+          identify /tmp/sboe-graphic.png
+          sha256sum /tmp/sboe-graphic.png
+          python3 - <<'PY'
+          import base64,pathlib
+          b=pathlib.Path('/tmp/sboe-graphic.png').read_bytes()
+          z=base64.b64encode(b).decode()
+          print('PNG_LENGTH',len(b))
+          for i in range(0,len(z),2000):
+              print(f'PNG_CHUNK {i//2000:04} {z[i:i+2000]}')
+          PY
