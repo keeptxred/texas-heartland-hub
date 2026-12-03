@@ -6321,168 +6321,180 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
   },
   "texas-election-laws-explained": {
-    updated: "2026-07-15",
-    intro: [
-      "Texas election law lives principally in the Texas Election Code, a document that runs to hundreds of chapters and governs everything from voter registration to how a ballot is counted after the polls close. This guide summarizes the practical rules that actually affect a Texas voter: who can register, what identification is accepted, when and how to vote early or by mail, what happens at the polling place, and the enforcement provisions added by Senate Bill 1 in 2021.",
-      "Whether you are a first-time voter, a new Texas resident, or a longtime resident brushing up before the March primary, the framework below covers what the law requires and what your rights are. For a broader walkthrough written for civic education, see [A Beginner's Guide to Texas Elections](/news/beginners-guide-texas-elections) and [The Texas Voting Guide for 2026](/news/texas-voting-guide-2026).",
+    "updated": "2026-12-03",
+    "editorNote": "Substantive source review December 3, 2026. Corrects the former early-voting date ranges, statewide-hours and countywide-polling conflation, mail-ballot eligibility, registration submission rule, and overbroad election administration claims. The original July 15 publication date is retained. This is a nonpartisan description of election law, not a substitute for the current official calendar, county instructions, or legal advice.",
+    "intro": [
+      "Texas voting procedures come from the Election Code, federal voting-rights law, and instructions issued by the officials conducting each election. This guide separates statewide rules from county implementation and distinguishes early voting in person, Election Day voting and voting by mail. Election dates, locations and applicable legal provisions can change, so use the Secretary of State's current calendar and your county election office for a specific election.",
+      "The November 3, 2026 general election has already taken place. Its official deadlines below are retrospective examples, not deadlines for a future election. Texas enacted SB 2753 in 2025, but its changes to voting periods are tied to a separate implementation report; readers should not use its effective date alone to infer which rules govern their next ballot."
     ],
-    sections: [
+    "sections": [
       {
-        heading: "Who Runs Elections in Texas",
-        paragraphs: [
-          "The Texas Secretary of State is the chief election officer of the state, responsible for uniform interpretation of the Election Code and for certifying voting equipment. Actual administration happens county by county — 254 counties, each with an elections administrator or a combination of county clerk and voter registrar handling registration, polling places, ballots, and results reporting.",
-          "This decentralization is a feature. The Legislature sets the statewide floor; counties implement within that floor. Local nuances — where polling places are, whether countywide voting is offered, how many voting machines each precinct receives — vary considerably between Harris, Dallas, Travis, Tarrant, Bexar, and the smaller counties.",
-        ],
+        "heading": "Who administers Texas elections",
+        "paragraphs": [
+          "The Texas secretary of state is the state's chief election officer. Local administration involves county voter registrars, county clerks or election administrators and, for some local elections, the political subdivision conducting the election. State law sets rules for registration, ballot access and voting; local officials publish the actual locations, hours, sample ballots and other arrangements for the particular election. Those responsibilities are not interchangeable.",
+          "Use [Keep TX Red's county election office directory](/county-elections) to locate the relevant official office and the [Secretary of State's election calendar](https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml) to identify statewide dates. A local school, city or special election may have a different calendar."
+        ]
       },
       {
-        heading: "Voter Registration: Deadlines and Requirements",
-        paragraphs: [
-          "To vote in Texas, you must be a U.S. citizen, at least 18 years old on election day (17 years, 10 months to register), a resident of the Texas county where you're registering, not a convicted felon (unless the sentence has been fully discharged), and not declared mentally incapacitated by a court.",
-          "Registration must be received by the county voter registrar at least 30 days before an election in which you want to vote. Texas does not offer same-day registration, and does not offer online voter registration in the way most other states do — the application must be printed and mailed, or handed in in person, though you can update an existing registration online through the Secretary of State's site if you have a Texas driver license.",
-          "Registration is permanent within a county but does not transfer automatically across county lines. Any Texan who moves to a new county must submit a new application. See [The Texas Voter Registration Guide](/news/texas-voter-registration-guide) for the full walkthrough.",
-        ],
+        "heading": "Registration: eligibility, submission and effective date",
+        "paragraphs": [
+          "Texas eligibility generally requires U.S. citizenship, residence in the county of registration, and age 18 by Election Day; a person may submit an application at 17 years and ten months. Restrictions apply to a felony conviction unless the applicable sentence, supervision or other legal restoration requirements have been satisfied, and to certain probate-court incapacity determinations. A partial incapacity determination that preserves voting rights is not the same as loss of the right to vote. The official registration FAQ explains the applicable conditions.",
+          "Under Election Code section 13.143, an approved registration generally takes effect on the 30th day after submission or upon reaching age 18, whichever is later. A properly addressed, prepaid application sent by mail is treated as submitted when placed in the mail; the postmark normally establishes that date. If the regular deadline falls on a weekend or legal holiday, the statute provides a next-business-day rule. This is not a blanket requirement that a mailed registration be physically received by the 30th day.",
+          "Texas does not offer general same-day registration. The official online application form generally must be printed and returned; check the state portal for methods available for updating an existing registration or registering in connection with an eligible driver-license transaction. An approved registration can remain effective while the voter continues to qualify. Movers should verify registration and the county of record; suspense, address changes and limited ballots have specific procedures rather than a universal rule that every move invalidates registration."
+        ]
       },
       {
-        heading: "Photo ID Requirements at the Polls",
-        paragraphs: [
-          "Texas requires voters to present one of seven forms of acceptable photo identification at the polling place. The accepted list is: Texas driver license, Texas Election Identification Certificate, Texas personal ID card, Texas concealed handgun license or License to Carry, U.S. military ID with photo, U.S. citizenship certificate with photo, and U.S. passport (book or card). IDs may be expired by up to four years (no expiration limit for voters 70 and over).",
-          "Voters without an acceptable photo ID may still vote by presenting a supporting document (voter registration certificate, utility bill, bank statement, government check, or paycheck) and signing a Reasonable Impediment Declaration. The ballot is counted as a regular ballot.",
-          "The Texas Election Identification Certificate is issued free by DPS specifically to satisfy voter ID and requires the same base documentation as a driver license (proof of identity, citizenship, and Texas residency).",
-        ],
+        "heading": "Photo identification and reasonable impediment procedures",
+        "paragraphs": [
+          "The Secretary of State identifies seven generally accepted forms of photo ID for in-person voting. They include Texas-issued driver's license, election identification certificate, personal ID and handgun license, plus a U.S. military photo ID, citizenship certificate with photo or passport. Except for the citizenship certificate that does not expire, applicable expiration allowances differ by age: a voter under 70 generally may use an otherwise valid form expired within four years; voters at least 70 may use an otherwise valid form regardless of the length of expiration.",
+          "An eligible voter who neither possesses one of the accepted photo IDs nor can reasonably obtain one may use the statutory reasonable-impediment procedure with an accepted supporting document. Merely forgetting an ID that the voter possesses is not the same situation. Separate permanent or temporary exceptions and provisional-ballot cure procedures may apply. Consult the official voter-ID and voter-rights guidance instead of assuming a utility bill is an unconditional replacement for photo identification."
+        ]
       },
       {
-        heading: "Early Voting: The Way Most Texans Actually Vote",
-        paragraphs: [
-          "Texas offers a robust early voting period — typically 17 to 12 days before election day for a general election, and 10 to 4 days before a primary. During early voting, any registered voter in the county may vote at any designated early voting location in most participating counties (Harris, Dallas, Tarrant, Travis, Bexar, and most large counties all use countywide voting).",
-          "Turnout during early voting typically exceeds election-day turnout for major statewide contests. It is the recommended way to vote for most Texans — shorter lines, more flexible hours, and no need to identify a specific precinct polling place.",
+        "heading": "Early voting in person: calendar and access",
+        "paragraphs": [
+          "Under the earlier version of Election Code section 85.001, the ordinary in-person early voting period begins on the 17th day preceding Election Day and runs through the fourth day before it, subject to holiday, weekend and election-specific exceptions. A separate 10th-day start applies to specified runoff elections. The regular primary is not automatically a runoff; its timing must be confirmed using the official calendar.",
+          "The enrolled 2025 SB 2753 changes the ordinary period to the 12th day preceding Election Day through the day before Election Day, with a separate May schedule. Sections 32 and 33 require an implementation report from the secretary of state and apply the changes to elections ordered on or after publication of that report. The law's September 1, 2025 effective date is therefore not by itself proof that a particular election is using the new schedule. Verify the applicable election order and current official calendar.",
+          "These are the official published dates for two completed 2026 elections. They demonstrate why the former generic early-voting ranges were incorrect. Do not use these past examples as the calendar for the next election."
         ],
+        "table": {
+          "headers": [
+            "2026 election (completed)",
+            "In-person early voting",
+            "Election Day"
+          ],
+          "rows": [
+            [
+              "March regular primary",
+              "February 17–27",
+              "March 3"
+            ],
+            [
+              "November general",
+              "October 19–30",
+              "November 3"
+            ]
+          ]
+        },
+        "bullets": [
+          "Eligible registered voters may use any designated early voting site within their county for the election, subject to applicable territory-specific rules. This does not depend on Election Day participation in the countywide polling program.",
+          "Early voting locations and hours are not universally identical. Verify the county's published schedule and any election-specific exceptions before traveling."
+        ]
       },
       {
-        heading: "Vote by Mail: Narrow Eligibility, Strict Rules",
-        paragraphs: [
-          "Texas is a limited excuse mail ballot state. To vote by mail, you must be at least 65 years old, disabled, out of the county during the entire early voting period and on election day, expected to give birth within three weeks before or after election day, or confined in jail but otherwise eligible to vote.",
-          "The application for a Ballot by Mail must be received by the early voting clerk by the 11th day before the election. Voters must include the same identification number they used to register (Texas driver license, personal ID, or last four SSN) on both the application and the ballot return carrier envelope. Mismatches trigger a curative process — the county must notify the voter and allow correction — but this rule tightened materially under SB 1 in 2021 and is a common cause of rejection for first-time mail voters.",
-          "Ballots must be received by 7:00 PM on election day or postmarked by 7:00 PM on election day and received by 5:00 PM the next day.",
-        ],
+        "heading": "Election Day voting and provisional ballots",
+        "paragraphs": [
+          "Ordinary Election Day polling hours are 7 a.m. to 7 p.m. statewide. Check the official county lookup to determine whether your election uses countywide vote centers or precinct-based locations. A county participating in the Countywide Polling Place Program may allow eligible voters to vote at a designated vote center countywide on Election Day; other elections use assigned precinct locations. That distinction differs from ordinary in-person early voting access.",
+          "A voter whose name is missing from the registration list or who has an unresolved identification issue may be entitled to a provisional ballot. The actual disposition depends on statutory eligibility and verification; a provisional ballot at the wrong location is not a promise that any particular contest will count. For certain photo-ID problems, the Secretary of State describes a six-calendar-day period following Election Day to present qualifying ID, supporting documentation and declaration where applicable, or an applicable exemption to the voter registrar."
+        ]
       },
       {
-        heading: "Election Day: Polling Places, Countywide Voting, and Provisional Ballots",
-        paragraphs: [
-          "Election-day polling places are open 7:00 AM to 7:00 PM. Anyone in line at 7:00 PM must be allowed to vote. In counties using countywide voting on election day (a majority of Texas voters live in one), any voter may cast a ballot at any of the county's polling locations. In counties that maintain traditional precinct voting, you must vote at your assigned precinct.",
-          "Provisional ballots are available when a voter's eligibility is questioned at the polls — for example, if they appear to be at the wrong precinct or their name isn't found on the rolls. Provisional ballots are counted only after the county verifies eligibility, which happens during canvass in the following week.",
-        ],
+        "heading": "Voting by mail: eligibility and deadlines",
+        "paragraphs": [
+          "Texas limits regular voting by mail to specified categories. They include voters at least age 65 on Election Day, people who meet the statutory sickness or disability criteria, qualifying absence from the county during voting and on Election Day, expected childbirth within the statutory time window, certain eligible confined voters, and civil commitment under Health and Safety Code Chapter 841. Eligibility is not simply a preference to avoid a polling place.",
+          "An Application for Ballot by Mail generally must reach the early voting clerk no later than the statutory deadline; the official calendar distinguishes receipt from postmark. Ballot application and return-envelope identifying information are subject to verification and correction processes. The ordinary domestic return deadline is distinct from application receipt, and the official calendar lists exceptions for qualifying postmarked ballots and military or overseas voters. Consult the exact election's official instructions, rather than relying on a single generic deadline."
+        ]
       },
       {
-        heading: "Primaries, Runoffs, and How Texas Nominates",
-        paragraphs: [
-          "Texas holds open primaries, meaning a voter chooses which party's primary to vote in on primary day (typically the first Tuesday in March) without prior party registration. The party you vote in that year becomes your party affiliation for the remainder of that cycle for purposes such as county-convention delegate participation.",
-          "If no candidate wins more than 50% of the vote in a primary, the top two candidates advance to a runoff — typically held on a Tuesday in late May. Runoffs are famously low-turnout, which is why organized primary voters have outsized influence in the resulting nomination.",
-          "For most Texas districts drawn since the last redistricting, the Republican primary is where the seat is actually decided. See [Primary vs. General](/news/primary-vs-general-election) for why that matters.",
-        ],
+        "heading": "Primaries, runoffs and separate elections",
+        "paragraphs": [
+          "Texas does not register voters by political party. A voter who participates in a party primary establishes an affiliation under the Election Code for that calendar year and generally may not switch to another party's primary runoff in that year. General elections are different; the primary choice does not compel a voter to vote for a particular party at the general election.",
+          "A primary runoff is a separate election when no candidate meets the relevant nomination threshold. Statewide general elections, May uniform elections and special elections may have distinct schedules and eligibility rules. The official calendar and sample ballot identify the actual office or measure to be decided; not every election includes every office, bond or constitutional amendment."
+        ]
       },
       {
-        heading: "General Elections, Constitutional Amendments, and Special Elections",
-        paragraphs: [
-          "The general election is the first Tuesday after the first Monday in November. Every partisan office, every constitutional amendment referred by the Legislature, and every county rollback election appears on the November ballot.",
-          "Constitutional amendments in Texas require a two-thirds vote of each chamber of the Legislature to be placed on the ballot, then a simple majority of voters statewide to be adopted. Texas has amended its 1876 constitution more than 500 times. For more, see [A Guide to Texas Constitutional Amendments](/news/texas-constitutional-amendments-guide).",
-          "Special elections fill vacancies and are held on uniform election dates — the first Saturday in May and the November general election date — with specific exceptions the governor may call.",
-        ],
-      },
-      {
-        heading: "Senate Bill 1 (2021) and Enforcement Provisions",
-        paragraphs: [
-          "SB 1 in 2021 rewrote large portions of election administration. Key provisions include: uniform statewide early voting hours (6:00 AM to 10:00 PM at most), a ban on drive-thru voting and 24-hour voting, the ID requirement on mail-ballot applications and return envelopes described above, new criminal penalties for election-worker conduct that improperly obstructs poll watchers, and enhanced authority for poll watchers to move freely inside polling places.",
-          "The law also created new civil and criminal enforcement mechanisms for the Attorney General and Secretary of State, and empowered private-citizen election integrity officers within each county party.",
-        ],
-      },
-      {
-        heading: "Poll Watchers, Election Workers, and What You Can and Cannot Do at the Polls",
-        paragraphs: [
-          "Each candidate, party, and specific-purpose PAC on the ballot may appoint poll watchers who may observe the entire voting and counting process. SB 1 clarified that watchers must be permitted 'free movement' inside the polling place, though not close enough to see how a specific voter marks a ballot.",
-          "Voters may not electioneer within 100 feet of a polling place entrance and may not wear campaign apparel, buttons, or hats inside that zone. Photography of ballots (ballot selfies) remains prohibited in Texas.",
-        ],
-      },
-      {
-        heading: "Rights of Voters With Disabilities and Limited English",
-        paragraphs: [
-          "Voters with disabilities have the right to curbside voting at any polling place, the right to an assistant of their choice (excluding an employer or union agent), and the right to accessible voting equipment. Signage and accessible parking are required.",
-          "Texas provides Spanish-language ballots and materials in every county under federal law, and provides materials in additional languages (Vietnamese, Chinese, Korean) in counties that meet Section 203 thresholds. Voters may bring an interpreter of their choice, subject to the same limitations as any voter-assistant.",
-        ],
-      },
-      {
-        heading: "Contest, Recount, and Post-Election Rights",
-        paragraphs: [
-          "Candidates and, in some cases, voters may contest election results in court under specified grounds. Recounts are available under Chapter 212 of the Election Code — automatic in ties, on request in close races, with the requesting party bearing the cost unless the recount reverses the result.",
-          "County canvassing occurs within a set number of days after election day; statewide canvassing happens on the second Tuesday after election day for general elections. Results are unofficial until canvass is complete.",
-        ],
-      },
-      {
-        heading: "Practical Advice for First-Time and New-Resident Voters",
-        paragraphs: [
-          "New arrivals to Texas from states with same-day registration, automatic registration, or all-mail voting often assume similar rules apply here. They do not. The single most important date on a new Texan's calendar is the 30-day registration deadline before each election — miss it and there is no cure. Download the application from the Secretary of State site, mail it or drop it off in person with the county voter registrar, and confirm receipt through the online lookup after two weeks.",
-          "Sample ballots are published online by every county elections office roughly two weeks before early voting begins. Studying the sample ballot before you arrive is the single largest quality-of-vote improvement most voters can make — a Texas ballot typically contains 40 to 90 individual contests including judicial races, school board races, constitutional amendments, and local bond propositions that receive little media coverage.",
-          "Down-ballot judicial races are decided almost entirely on party affiliation in most Texas jurisdictions. Voters who care about specific judicial philosophy should study the State Bar of Texas judicial evaluation polls and the Texans for Lawsuit Reform PAC endorsements, which publish detailed race-by-race information ahead of primary and general elections.",
-          "For voters new to the concept of a runoff, note that runoffs are separate elections requiring a separate trip to the polls — they are not automatic. Turnout in primary runoffs is often in the single-digit percentages, which means an organized voter's ballot is disproportionately powerful in choosing the eventual nominee.",
-        ],
-      },
+        "heading": "Privacy, assistance, language access and complaints",
+        "paragraphs": [
+          "Voters are entitled to cast a private ballot without intimidation. Election Code Chapter 61 sets restrictions on electioneering and use of communication or recording devices in and near polling places, with defined exceptions. Poll watchers, election officials and members of the public have different authorized roles; access does not include permission to view how someone marks a secret ballot.",
+          "Voters needing assistance because of disability, inability to read the ballot or a language barrier should consult official instructions for accessible equipment, curbside voting, interpreters and assistance. Federal Voting Rights Act section 203 applies to covered jurisdictions and applicable language groups determined under the law; state bilingual-election requirements may also apply. It is inaccurate to describe federal law as requiring an identical set of languages in every Texas county.",
+          "The official voter-rights page describes procedures for raising concerns with election officials or submitting an administrative complaint to the secretary of state. Recounts, election contests and canvasses are governed by separate chapters and election-specific deadlines; neither unofficial returns nor a requested recount alone determines a final certified outcome."
+        ]
+      }
     ],
-    faq: [
+    "faq": [
       {
-        q: "What is the deadline to register to vote in Texas?",
-        a: "Registration must be received by your county voter registrar at least 30 days before the election. There is no same-day registration in Texas.",
+        "q": "When did early voting occur for the November 2026 Texas election?",
+        "a": "The official calendar listed October 19–30, 2026, for the November 3 general election. This is a completed election, not a future voting schedule."
       },
       {
-        q: "What forms of ID does Texas accept at the polls?",
-        a: "Texas driver license, Election ID Certificate, personal ID, License to Carry, military ID with photo, U.S. passport, or U.S. citizenship certificate with photo. Voters without ID can use a supporting document and sign a Reasonable Impediment Declaration.",
+        "q": "Does SB 2753 automatically change the next election's early voting dates?",
+        "a": "No. Sections 32–33 tie implementation to the Secretary of State's readiness report and the date the election was ordered. Check the current official calendar and instructions."
       },
       {
-        q: "Can I vote by mail in Texas?",
-        a: "Only if you are 65 or older, disabled, out of the county during the entire early voting period and election day, expecting to give birth, or confined in jail but eligible.",
+        "q": "Can I vote at any polling location in my county?",
+        "a": "Ordinary in-person early voting permits eligible registered voters to use designated sites in their county for that election. Election Day countywide vote-center access depends on the applicable program and election."
       },
       {
-        q: "When is early voting in Texas?",
-        a: "Early voting is typically 17 to 12 days before a general election and 10 to 4 days before a primary. Most large counties allow countywide voting during early voting.",
+        "q": "Does my registration have to be physically received 30 days before every election?",
+        "a": "The ordinary effective-date rule uses submission, and a properly addressed mailed application is generally treated as submitted when mailed, as shown by the postmark unless proven otherwise. Statutory exceptions apply."
       },
       {
-        q: "What is an open primary and can I switch parties?",
-        a: "Texas has open primaries — you choose which party's primary to vote in on primary day without registering by party. Your choice binds you to that party for the remainder of the primary cycle.",
+        "q": "Can I use a supporting document instead of photo ID?",
+        "a": "The reasonable-impediment procedure is for voters who lack an accepted photo ID and cannot reasonably obtain one. Separate exemptions and provisional-ballot procedures may apply."
       },
       {
-        q: "What happens if I vote at the wrong precinct?",
-        a: "In most large counties Texas allows countywide voting on election day, so any polling place counts. In smaller counties that still use precinct voting, you can cast a provisional ballot, which will be counted only for races you are eligible to vote in from your correct precinct.",
-      },
+        "q": "Can anyone vote by mail in Texas?",
+        "a": "No. State law identifies specific eligibility categories. Use the official election instructions to confirm eligibility, application receipt and ballot-return deadlines."
+      }
     ],
-    sources: [
-      { label: "Texas Election Code", url: "https://statutes.capitol.texas.gov/?link=EL" },
+    "sources": [
       {
-        label: "Texas Secretary of State — Voting",
-        url: "https://www.sos.state.tx.us/elections/voter/",
+        "label": "Texas Election Code — Chapter 13 registration effective date",
+        "url": "https://statutes.capitol.texas.gov/?artSec=13.143&chapter=EL.13&code=EL&tab=1"
       },
       {
-        label: "Senate Bill 1 (2021) Bill Text",
-        url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=872&Bill=SB1",
+        "label": "Texas Election Code — Chapter 85 early voting",
+        "url": "https://statutes.capitol.texas.gov/?artSec=85.002&chapter=EL.85&code=EL&tab=1"
       },
-      { label: "VoteTexas.gov", url: "https://www.votetexas.gov/" },
       {
-        label: "Federal Voting Rights Act Section 203",
-        url: "https://www.justice.gov/crt/language-minority-provisions",
+        "label": "Texas Legislature — enrolled SB 2753, especially sections 32–33",
+        "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02753F.HTM"
       },
+      {
+        "label": "Texas Secretary of State — official 2026 election dates",
+        "url": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+      },
+      {
+        "label": "VoteTexas.gov — registration and early voting FAQ",
+        "url": "https://www.votetexas.gov/faq/registration"
+      },
+      {
+        "label": "VoteTexas.gov — identification and voting FAQ",
+        "url": "https://www.votetexas.gov/faq/"
+      },
+      {
+        "label": "VoteTexas.gov — voter rights and provisional procedures",
+        "url": "https://www.votetexas.gov/your-rights/"
+      },
+      {
+        "label": "Texas Election Code — Chapter 61 polling-place conduct",
+        "url": "https://statutes.capitol.texas.gov/?artSec=61.010&chapter=EL.61&code=EL&tab=1"
+      },
+      {
+        "label": "Texas Election Code — current statutes",
+        "url": "https://statutes.capitol.texas.gov/?link=EL"
+      },
+      {
+        "label": "U.S. DOJ Civil Rights Division — Section 203 language-minority requirements",
+        "url": "https://www.justice.gov/crt/language-minority-citizens"
+      }
     ],
-    related: [
-      "texas-voting-guide-2026",
+    "related": [
       "texas-voter-registration-guide",
-      "beginners-guide-texas-elections",
       "primary-vs-general-election",
-      "texas-new-laws-2026",
+      "texas-new-laws-2026"
     ],
-    cta: { label: "Register or Update Your Registration", href: "/register-to-vote" },
-    keyTakeaways: [
-      "You must register at least 30 days before an election; Texas has no same-day registration.",
-      "Seven forms of photo ID are accepted; a Reasonable Impediment Declaration is available without ID.",
-      "Vote by mail is limited to 65+, disabled, out-of-county, expecting, or lawfully confined voters.",
-      "SB 1 (2021) tightened mail-ballot ID matching and standardized early-voting hours statewide.",
-      "Most large counties allow countywide voting during early voting and often on election day.",
-    ],
+    "cta": {
+      "label": "Find your county election office",
+      "href": "/county-elections"
+    },
+    "keyTakeaways": [
+      "Check the current official election-specific calendar; the November 2026 dates are retrospective.",
+      "The SB 2753 change is contingent on an implementation report and election order, not just the statute's effective date.",
+      "Registration submission and mail-ballot application receipt are different legal deadlines.",
+      "Early voting and Election Day countywide program rules are different.",
+      "Use the official registration, identification, accessibility and ballot instructions for the particular election."
+    ]
   },
   "texas-new-laws-2026": {
     "updated": "2026-11-05",
