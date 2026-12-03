@@ -601,7 +601,7 @@ export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
   },
   "joanne-shofner": {
     name: "Joanne Shofner", office: "Texas House", district: "House District 11", party: "R",
-    officialUrl: "https://house.texas.gov/members/11",
+    officialUrl: "https://house.texas.gov/members/4755",
     biography: "Joanne Shofner represents House District 11, including Nacogdoches, Newton, Panola, Rusk, Shelby, and Sabine counties. Her official Texas House biography identifies her 89th Legislature committee appointments to Higher Education and Public Health, and describes work on House Bill 25. The accompanying bill-research records use the original Texas Legislature histories to distinguish individual bill roles and outcomes from statements about votes or overall legislative totals.",
     identityChecked: "2026-11-04", source: "https://house.texas.gov/members/4755/biography",
   },
@@ -745,7 +745,7 @@ export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
   },
   "brent-hagenbuch": {
     name: "Brent Hagenbuch", office: "Texas Senate", district: "Senate District 30", party: "R",
-    officialUrl: "https://www.senate.texas.gov/member.php?d=30",
+    officialUrl: "https://senate.texas.gov/member.php?d=30",
     biography: "Brent Hagenbuch represents Texas Senate District 30 and began Senate service in 2025. The official member biography identifies him as chairman of a transportation and logistics company, a former U.S. Navy Civil Engineer Corps officer, and a graduate of the U.S. Naval Academy, Stanford University and UCLA. His business career includes transport operations and management roles. This page presents historical 89th Legislature authored and sponsored bill examples separately from coauthor and cosponsor records.",
     identityChecked: "2026-11-04", source: "https://senate.texas.gov/member.php?d=30",
   },
@@ -823,7 +823,7 @@ export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
   },
   "ellen-troxclair": {
     name: "Ellen Troxclair", office: "Texas House", district: "House District 19", party: "R",
-    officialUrl: "https://house.texas.gov/members/19",
+    officialUrl: "https://house.texas.gov/members/4385",
     biography: "Ellen Troxclair represents House District 19 across Blanco, Burnet, Gillespie, Kendall and western Travis counties. Elected to the Texas House in 2022, she previously served on Austin City Council and worked in residential real estate. The official House biography identifies past committee responsibilities in Homeland Security, Culture and Recreation, community safety and property-tax relief. The searchable official bill histories below document particular legislative roles rather than asserting complete voting or sponsorship totals.",
     identityChecked: "2026-11-04", source: "https://house.texas.gov/members/4385/biography",
   },
