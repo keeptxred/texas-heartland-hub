@@ -1,4 +1,4 @@
-name: Verify final historical archives, exact aliases and sitemap exclusions
+name: Verify rulemaking and Operation Lone Star authority revisions
 on:
   pull_request:
     paths:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify exact historical archive source and preserved noindex
+      - name: Verify indexable canonical revised guides and sitemap dates
         run: |
           python3 - <<'PY'
           import http.client, re, time, socket
@@ -42,69 +42,38 @@ jobs:
               except (TimeoutError, socket.timeout, ConnectionResetError) as exc:
                 if attempt == 2: raise
                 time.sleep(2**attempt)
+          import xml.etree.ElementTree as ET
           rows = [
-            ("2026-07-09-breaking-surge-in-federal-deportation-activity-affecting-houston-neighborhoods", "july 9, 2026 reporting distinguished ice arrest trends and houston neighborhood concerns", "trump-deportation-arrests-ice-shooting-houston", "historical reconstruction", None, None),
-            ("2026-07-09-james-talarico-and-beto-o-rourke-launch-new-senate-strategy-across-texas", "july 9, 2026 reporting documented a talarico and o’rourke organizing call", "a09jfdhclss", "historical reconstruction", None, None),
+            ("/texas-government/reference/texas-rulemaking", "how texas state agencies make rules", ["www.sos.texas.gov/rules-and-meetings", "tcss.legis.texas.gov/resources/gv/htm/gv.2001.htm", "30 days", "six months", "20 days", "120 days", "60 days"], ["higher-value product", "sos.state.tx.us/texreg/guides/complete-liaison-guide.pdf"]),
+            ("/news/border-security-state-role", "operation lone star: the state's role in border security", ["march 4, 2021", "may 31, 2021", "1357(g)", "24-50149", "26-50418", "did not resolve the underlying preemption merits", "dps.texas.gov/operationlonestar", "/texas-border-security"], ["more than $14 billion", "broadly yes among sheriffs", "the state’s authority rests on"]),
           ]
-          errors = []
-          for slug, title, source, disclosure, hero, alt in rows:
-            path = "/news/" + slug
+          errors=[]
+          for path, title, required, forbidden in rows:
             for host in ("keeptxred.com","www.keeptxred.com"):
               try:
-                status, headers, body = get(host, path)
+                status, headers, body = get(host,path)
                 if host.startswith("www."):
                   assert status == 308 and headers.get("location") == origin+path, (status,headers.get("location"))
-                  status, headers, body = get("keeptxred.com", path)
-                html = body.decode("utf-8","replace"); parser = Parser(); parser.feed(html)
-                lower = html.lower()
-                noindex = parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                checks = [source in lower, disclosure in lower, not hero or hero in html, not alt or alt in lower]
-                print("HISTORY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"source/disclosure/hero/alt",checks,flush=True)
-                assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and noindex and all(checks)
-              except Exception as exc:
-                errors.append((host,path,repr(exc)))
-          aliases = [
-            ("/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
-            ("/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3", True, "july 7 houston ice shooting and the subsequent investigation"),
-            ("/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end", "/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction", True, "houston residents gathered at city hall on july 11 after fatal ice shooting"),
-            ("/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf", "/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w", True, "what changed in the july 3, 2026 texas register"),
-            ("/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas", "/news/live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw", True, "july 6, 2026 reporting documented cyclospora investigations including texas"),
-          ]
-          for path, target, expected_noindex, title in aliases:
-            for host in ("keeptxred.com","www.keeptxred.com"):
-              try:
-                status, headers, body = get(host, path)
-                print("ALIAS",host,path,status,headers.get("location"),flush=True)
-                assert status == 301 and headers.get("location") == origin+target, (status,headers.get("location"))
-                status, headers, body = get("keeptxred.com", target)
-                parser=Parser(); parser.feed(body.decode("utf-8","replace"))
+                  status, headers, body = get("keeptxred.com",path)
+                html = body.decode("utf-8","replace")
+                parser = Parser(); parser.feed(html)
+                lower=html.lower()
                 noindex=parser.noindex or "noindex" in headers.get("x-robots-tag","").lower()
-                print("TARGET",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,flush=True)
-                assert status == 200 and parser.canon == origin+target and title in parser.h1.lower() and noindex == expected_noindex
+                required_results=[x in lower for x in required]
+                forbidden_results=[x in lower for x in forbidden]
+                print("AUTHORITY",host,status,parser.canon,parser.h1.strip(),"noindex",noindex,"required",required_results,"forbidden",forbidden_results,"review",("december 3, 2026" in lower or "2026-12-03" in lower),flush=True)
+                assert status == 200 and parser.canon == origin+path and title in parser.h1.lower() and not noindex
+                assert all(required_results) and not any(forbidden_results)
+                assert "december 3, 2026" in lower or "2026-12-03" in lower
               except Exception as exc:
                 errors.append((host,path,repr(exc)))
-          import xml.etree.ElementTree as ET
-          excluded = set(["/news/2026-07-03-the-real-reason-behind-where-newcomers-are-actually-settling-in-texas","/news/2026-06-30-recent-policy-shifts-spark-reaction-across-texas-political-circles","/news/2026-07-09-the-real-reason-behind-the-rising-cost-of-living-in-texas-explained-simply","/news/live-2026-07-01-public-discourse-and-cultural-trends-reflecting-modern-texas-values-523n4s","/news/live-2026-07-02-afghan-special-immigrant-visa-holder-dies-in-federal-custody-near-aust-3acg2q","/news/live-2026-07-09-tea-investigations-conclude-for-texas-educators-following-social-media-mozpwr","/news/live-2026-06-30-documenting-life-and-recovery-following-central-texas-flood-disasters-ff749t","/news/2026-07-09-breaking-new-accountability-laws-impact-faculty-at-texas-universities","/news/2026-07-11-breaking-new-texas-accountability-law-sparks-reaction-at-universities-today","/news/2026-07-09-breaking-out-of-state-funding-sparks-reaction-across-texas-political-landscape","/news/2026-06-30-breaking-new-education-standards-spark-reaction-across-texas-today","/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu","/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents","/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end","/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf","/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas","/news/2026-07-09-breaking-surge-in-federal-deportation-activity-affecting-houston-neighborhoods","/news/2026-07-09-james-talarico-and-beto-o-rourke-launch-new-senate-strategy-across-texas","/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3","/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction","/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w","/news/live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw","/news/live-2026-07-01-texas-cultural-expansion-the-case-for-adopting-the-rabbit-ears-peaks-akoyv2","/news/live-2026-07-02-central-texas-author-highlights-literacy-as-mental-health-tool-for-lon-xn3pc5"])
-          visited = set()
-          pending = ["/sitemap.xml"]
-          while pending:
-            item = pending.pop()
-            if item in visited: continue
-            visited.add(item)
-            assert len(visited) <= 40, "Unexpected sitemap recursion"
-            status, headers, body = get("keeptxred.com",item)
-            assert status == 200, (item,status)
-            root = ET.fromstring(body)
-            local = root.tag.split("}")[-1]
-            locations = [element.text for element in root.findall("./{*}sitemap/{*}loc" if local == "sitemapindex" else "./{*}url/{*}loc")]
-            if local == "sitemapindex":
-              for loc in locations:
-                parts=urlsplit(loc)
-                assert parts.netloc == "keeptxred.com", loc
-                pending.append(parts.path)
-            else:
-              found = [loc for loc in locations if urlsplit(loc).path in excluded]
-              print("SITEMAP",item,"entries",len(locations),"excluded leaks",len(found),flush=True)
-              assert not found, found
+          for sitemap, page in (("/sitemap-government.xml",rows[0][0]),("/sitemap-evergreen.xml",rows[1][0])):
+            status, headers, body=get("keeptxred.com",sitemap)
+            assert status==200, (sitemap,status)
+            root=ET.fromstring(body)
+            items=[(node.findtext("{*}loc"),node.findtext("{*}lastmod")) for node in root.findall("./{*}url")]
+            hits=[lastmod for loc,lastmod in items if loc==origin+page]
+            print("LASTMOD",sitemap,page,hits,flush=True)
+            assert len(hits)==1 and hits[0] and hits[0].startswith("2026-12-03"),(sitemap,page,hits)
           assert not errors, errors
           PY
