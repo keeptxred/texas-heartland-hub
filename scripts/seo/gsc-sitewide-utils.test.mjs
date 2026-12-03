@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls } from './gsc-sitewide-utils.mjs';
+import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls, fetchGscPropertyDiagnostics } from './gsc-sitewide-utils.mjs';
 
 const legacyWwwOrigin = `https://${['www', 'keeptxred', 'com'].join('.')}`;
 
@@ -72,5 +72,45 @@ describe('sitewide GSC URL utilities', () => {
     const topLevelFamilies = new Set(selected.map((url) => new URL(url).pathname.split('/').filter(Boolean)[0]));
     expect(selected).toHaveLength(9);
     expect(topLevelFamilies).toEqual(new Set(['bills', 'elections', 'texas-politics']));
+  });
+});
+
+
+describe('read-only Google property diagnostics', () => {
+  it('requests exact property aggregation and sitemap processing, never submits a sitemap or counts deprecated indexed values', async () => {
+    const calls = [];
+    const fetchImpl = async (url, init) => {
+      calls.push([url, init]);
+      if (url.endsWith('/searchAnalytics/query')) return Response.json({ responseAggregationType: 'byProperty', rows: [
+        { keys: ['2026-11-30'], clicks: 2, impressions: 50 },
+        { keys: ['2026-11-18'], clicks: 1, impressions: 20 },
+        { keys: ['2026-10-25'], clicks: 4, impressions: 100 },
+      ] });
+      return Response.json({ sitemap: [{ path: 'https://keeptxred.com/sitemap.xml', isPending: false, lastDownloaded: '2026-11-30T10:00:00Z', errors: '0', warnings: '0', contents: [{ type: 'web', submitted: '617', indexed: '500' }] }] });
+    };
+    const result = await fetchGscPropertyDiagnostics({ accessToken: 'test-only', siteUrl: 'sc-domain:keeptxred.com', endDate: '2026-11-30', fetchImpl });
+    expect(calls).toHaveLength(3);
+    expect(calls.every(([url, init]) => url.startsWith('https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Akeeptxred.com/') && init.headers.Authorization === 'Bearer test-only')).toBe(true);
+    const query = calls.find(([url]) => url.endsWith('/searchAnalytics/query'));
+    expect(JSON.parse(query[1].body)).toMatchObject({ startDate: '2026-10-06', endDate: '2026-11-30', dimensions: ['date'], type: 'web', aggregationType: 'byProperty', dataState: 'final' });
+    const sitemapRequests = calls.filter(([url]) => url.includes('/sitemaps'));
+    expect(sitemapRequests.every(([, init]) => init.method === 'GET' && !init.body)).toBe(true);
+    expect(sitemapRequests.some(([url]) => url.includes('sitemapIndex=https%3A%2F%2Fkeeptxred.com%2Fsitemap.xml'))).toBe(true);
+    expect(result.submitted.sitemaps[0].contents).toEqual([{ type: 'web', submitted: '617' }]);
+    expect(result.performance.windows.map(({ label, clicks, impressions, observedDates }) => [label, clicks, impressions, observedDates])).toEqual([
+      ['latest_7', 2, 50, 1], ['prior_7', 1, 20, 1], ['latest_28', 3, 70, 2], ['prior_28', 4, 100, 1],
+    ]);
+    expect(JSON.stringify(result)).not.toContain('test-only');
+  });
+
+  it('isolates permission errors and refuses to present page aggregation as property totals', async () => {
+    const result = await fetchGscPropertyDiagnostics({ accessToken: 'test-only', siteUrl: 'sc-domain:keeptxred.com', endDate: '2026-11-30', fetchImpl: async (url) => {
+      if (url.endsWith('/searchAnalytics/query')) return Response.json({ responseAggregationType: 'byPage', rows: [] });
+      if (url.includes('?sitemapIndex=')) return new Response('not authorized', { status: 403 });
+      return Response.json({ sitemap: [] });
+    } });
+    expect(result.submitted).toEqual({ ok: true, count: 0, sitemaps: [] });
+    expect(result.indexChildren).toEqual({ ok: false, httpStatus: 403 });
+    expect(result.performance).toEqual({ ok: false, error: 'request_or_response_error' });
   });
 });

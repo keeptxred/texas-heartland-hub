@@ -119,3 +119,62 @@ export function selectInspectionUrls({ sitemapUrls, priorityUrls, limit, metricD
 
   return [...priority, ...rotated];
 }
+
+// These read-only reports use the same Search Console property credential as
+// the daily URL Inspection sync. Sitemap submission counts are not indexing
+// counts; deprecated Google sitemap `indexed` values are deliberately ignored.
+export async function fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate, fetchImpl = fetch }) {
+  const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}`;
+  const auth = { Authorization: `Bearer ${accessToken}` };
+  const dateBefore = (days) => new Date(Date.parse(`${endDate}T00:00:00Z`) - days * 86400000).toISOString().slice(0, 10);
+  const startDate = dateBefore(55);
+  const index = 'https://keeptxred.com/sitemap.xml';
+  const read = async (url, init, shape) => {
+    try {
+      const response = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(15000) });
+      if (!response.ok) return { ok: false, httpStatus: response.status };
+      return { ok: true, ...shape(await response.json()) };
+    } catch (error) {
+      // Never echo response bodies, credential claims or headers into logs.
+      return { ok: false, error: error?.name === 'TimeoutError' ? 'timeout' : 'request_or_response_error' };
+    }
+  };
+  const summarizeSitemaps = (payload) => {
+    const rows = payload?.sitemap ?? [];
+    if (!Array.isArray(rows)) throw new Error('invalid sitemap response');
+    return { count: rows.length, sitemaps: rows.map((row) => ({
+      path: String(row.path || ''), lastSubmitted: row.lastSubmitted ?? null,
+      lastDownloaded: row.lastDownloaded ?? null, isPending: row.isPending ?? null,
+      isSitemapsIndex: row.isSitemapsIndex ?? null, warnings: row.warnings ?? null,
+      errors: row.errors ?? null, type: row.type ?? null,
+      contents: (Array.isArray(row.contents) ? row.contents : []).map(({ type, submitted }) => ({ type, submitted })),
+    })) };
+  };
+  const summarizePerformance = (payload) => {
+    if (payload?.responseAggregationType !== 'byProperty') throw new Error('unexpected aggregation');
+    const rows = payload?.rows ?? [];
+    if (!Array.isArray(rows)) throw new Error('invalid performance response');
+    const days = new Map();
+    for (const row of rows) {
+      const date = row?.keys?.[0];
+      const clicks = row.clicks, impressions = row.impressions;
+      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < startDate || date > endDate || days.has(date) || !Number.isFinite(clicks) || clicks < 0 || !Number.isFinite(impressions) || impressions < 0) throw new Error('invalid property day');
+      days.set(date, { clicks, impressions });
+    }
+    const windows = [['latest_7', 6, 0], ['prior_7', 13, 7], ['latest_28', 27, 0], ['prior_28', 55, 28]].map(([label, from, to]) => {
+      const start = dateBefore(from), end = dateBefore(to);
+      const values = [...days].filter(([date]) => date >= start && date <= end).map(([, value]) => value);
+      return { label, start, end, observedDates: values.length, clicks: values.reduce((sum, row) => sum + row.clicks, 0), impressions: values.reduce((sum, row) => sum + row.impressions, 0) };
+    });
+    return { aggregationType: 'byProperty', searchType: 'web', dataState: 'final', startDate, endDate, observedDates: days.size, windows };
+  };
+  const [submitted, indexChildren, performance] = await Promise.all([
+    read(`${base}/sitemaps`, { method: 'GET', headers: auth }, summarizeSitemaps),
+    read(`${base}/sitemaps?sitemapIndex=${encodeURIComponent(index)}`, { method: 'GET', headers: auth }, summarizeSitemaps),
+    read(`${base}/searchAnalytics/query`, {
+      method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ startDate, endDate, dimensions: ['date'], type: 'web', aggregationType: 'byProperty', rowLimit: 100, dataState: 'final' }),
+    }, summarizePerformance),
+  ]);
+  return { siteUrl, observedAt: new Date().toISOString(), sitemapIndex: index, submitted, indexChildren, performance };
+}

@@ -93,3 +93,11 @@ jobs:
           path: /tmp/ktr-gsc-ctr-opportunities.json
           retention-days: 30
           if-no-files-found: error
+      - name: Retain read-only Google property and sitemap diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktr-gsc-property-diagnostics
+          path: /tmp/ktr-gsc-property-diagnostics.json
+          retention-days: 30
+          if-no-files-found: warn

@@ -74,6 +74,13 @@ describe('sitewide GSC transport contract', () => {
     expect(script.indexOf('let inspectionsStored = 0')).toBeLessThan(script.indexOf('Full sitemap inspection incomplete:'));
   });
 
+  it('captures sitemap processing and property-level performance with the same read-only credential', () => {
+    expect(script).toContain("scope: 'https://www.googleapis.com/auth/webmasters.readonly'");
+    expect(script).toContain('fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate: metricDate })');
+    expect(workflow).toContain('name: ktr-gsc-property-diagnostics');
+    expect(workflow).toContain('path: /tmp/ktr-gsc-property-diagnostics.json');
+  });
+
   it('keeps the protected write endpoint limited to the canonical workflow on active main runs', () => {
     expect(endpoint).toContain('["schedule", "workflow_dispatch", "push"].includes');
     expect(endpoint).toContain('run?.head_branch !== "main"');

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { appendFile, writeFile } from 'node:fs/promises';
 import { buildGscCtrOpportunityReport, formatGscCtrReportMarkdown } from './gsc-ctr-opportunity-report.mjs';
-import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls } from './gsc-sitewide-utils.mjs';
+import { extractSitemapLocs, normalizeSiteUrl, selectInspectionUrls, fetchGscPropertyDiagnostics } from './gsc-sitewide-utils.mjs';
 
 const credentialsJson = process.env.GOOGLE_SEARCH_CONSOLE_CREDENTIALS_JSON;
 const siteUrl = process.env.GSC_SITE_URL || 'sc-domain:keeptxred.com';
@@ -244,6 +244,9 @@ async function writeBatch(payload) {
 }
 
 const accessToken = await getAccessToken();
+const diagnostics = await fetchGscPropertyDiagnostics({ accessToken, siteUrl, endDate: metricDate });
+if (!dryRun) await writeFile('/tmp/ktr-gsc-property-diagnostics.json', JSON.stringify(diagnostics, null, 2) + '\n');
+console.log('GSC_PROPERTY_DIAGNOSTICS ' + JSON.stringify(diagnostics));
 const metrics = await fetchPageMetrics(accessToken);
 const ctrReport = buildGscCtrOpportunityReport(metrics, metricDate);
 const ctrMarkdown = formatGscCtrReportMarkdown(ctrReport);
