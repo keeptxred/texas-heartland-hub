@@ -22,7 +22,7 @@ describe("Phase 2A Texas voter registration authority", () => {
     expect(body.sources.length).toBeGreaterThanOrEqual(7);
     expect(body.sources.some(source => source.url.includes("EL.13.htm"))).toBe(true);
     expect(body.sources.some(source => source.url.includes("/voting/need-id"))).toBe(true);
-    expect(body.sources.some(source => source.url.includes("advisory2026-21"))).toBe(true);
+    expect(body.sources.some(source => source.url.includes("election-advisory-no-2026-21"))).toBe(true);
   });
 
   it("does not misstate the mail deadline, online registration, county moves or photo ID", () => {

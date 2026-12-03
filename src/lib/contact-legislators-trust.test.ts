@@ -6,10 +6,13 @@ const source = readFileSync(new URL("../routes/contact-legislators.tsx", import.
 describe("legislator contact trust contract", () => {
   it("grounds process guidance in official Legislature sources", () => {
     expect(source).toContain("TLO_CONTACT");
+    expect(source).toContain("WHO_REPRESENTS_ME");
+    expect(source).toContain("TLO_FAQ");
+    expect(source).toContain("does not deliver a constituent message");
     expect(source).toContain("TLO_COMMITTEES");
     expect(source).toContain("HOUSE_WITNESS");
     expect(source).toContain("CitationTrustPanel");
-    expect(source).toContain('lastVerified="November 25, 2026"');
+    expect(source).toContain('lastVerified="December 3, 2026"');
   });
 
   it("does not revive undocumented persuasion claims", () => {

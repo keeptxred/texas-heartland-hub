@@ -4,7 +4,9 @@ import { US_SENATORS, STATE_LEADERSHIP } from "@/data/representatives";
 import { PageExpansion } from "@/components/page-expansion";
 import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 
-const TLO_CONTACT = "https://capitol.texas.gov/Resources/contactText.aspx";
+const TLO_CONTACT = "https://capitol.texas.gov/resources/contactText.aspx";
+const TLO_FAQ = "https://capitol.texas.gov/resources/FAQ.aspx";
+const WHO_REPRESENTS_ME = "https://wrm.capitol.texas.gov/";
 const TLO_COMMITTEES = "https://capitol.texas.gov/Committees/Membership.aspx";
 const HOUSE_WITNESS = "https://www.house.texas.gov/committees/witness-registration";
 const TLO_HOME = "https://capitol.texas.gov/Home.aspx";
@@ -26,8 +28,8 @@ export const Route = createFileRoute("/contact-legislators")({
         "@type": "WebPage",
         name: "Contact Your Texas Legislators",
         url: "https://keeptxred.com/contact-legislators",
-        dateModified: "2026-12-02",
-        isBasedOn: [TLO_CONTACT, TLO_COMMITTEES, HOUSE_WITNESS],
+        dateModified: "2026-12-03",
+        isBasedOn: [TLO_CONTACT, TLO_FAQ, WHO_REPRESENTS_ME, TLO_COMMITTEES, HOUSE_WITNESS],
       }),
     }],
   }),
@@ -40,9 +42,10 @@ function ContactPage() {
       <PageHero eyebrow="Texas Legislature" title="CONTACT YOUR" highlight="LEGISLATORS" description="Find the right member or committee, identify the bill or issue, and use an official contact channel. Keep the message specific enough that an office can understand exactly what you are asking for." />
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-14">
         <SectionCard title="Start With the Right Office">
-          <p>Texas Legislature Online directs people who want to request legislative action or express an opinion on an issue to identify their representatives and use member contact information. For committee-specific questions, use the House or Senate committee pages.</p>
+          <p>Texas Legislature Online directs people who want to request legislative action or express an opinion on an issue to identify their representatives and use member contact information. For committee-specific questions, use the House or Senate committee pages. Use your street address in the official lookup to resolve a district when a ZIP code crosses district boundaries. The Legislature Online website feedback form is for website issues; it does not deliver a constituent message to legislators or committees.</p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
             <a href="/find-representative" className="text-primary underline underline-offset-4">Find who represents you →</a>
+            <a href={WHO_REPRESENTS_ME} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Official address-based district lookup ↗</a>
             <a href={TLO_CONTACT} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Official TLO contact guidance ↗</a>
             <a href={TLO_COMMITTEES} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Official committee directory ↗</a>
           </div>
@@ -58,7 +61,7 @@ function ContactPage() {
         <SectionCard title="Phone, Written Message, or Committee Hearing?">
           <ul className="list-disc space-y-2 pl-5">
             <li><strong>Phone:</strong> useful when you want to speak with or leave a concise message for the member&apos;s office.</li>
-            <li><strong>Official contact form or email:</strong> useful when you need to include a bill number, supporting details, or a written record of your message.</li>
+            <li><strong>Official contact form or email:</strong> useful when you need to include a bill number, supporting details, or a written record of your message. Not every legislator accepts email feedback; check the member’s official page for the available method. See the <a href={TLO_FAQ} className="text-primary underline">Legislature FAQ</a>.</li>
             <li><strong>Committee:</strong> if the issue is before a committee, use the committee page for hearing notices, clerk information, membership, and related records.</li>
             <li><strong>House testimony:</strong> the Texas House uses electronic witness registration for committee hearings. Creating an online witness profile in advance does not register you for a specific hearing item. The House instructs witnesses to complete item-specific registration on site using Capitol Extension kiosks or the Capitol public Wi-Fi; availability is controlled by the committee clerk. Check the hearing notice and bring the correct bill number and committee information before traveling.</li>
           </ul>
@@ -66,16 +69,16 @@ function ContactPage() {
         </SectionCard>
 
         <section className="border-2 border-foreground/10 bg-card p-6 md:p-7" aria-labelledby="direct-lines">
-          <h2 id="direct-lines" className="mb-4 font-display text-3xl tracking-tight">Selected Direct Lines</h2>
-          <p className="mb-5 text-sm leading-6 text-muted-foreground">These contacts come from KTR&apos;s maintained representative dataset. Use the full directory for your own House, Senate, and congressional delegation.</p>
+          <h2 id="direct-lines" className="mb-4 font-display text-3xl tracking-tight">Other Statewide and Federal Offices</h2>
+          <p className="mb-5 text-sm leading-6 text-muted-foreground">These are selected statewide and federal offices, not your local state House or Senate member. Contact details come from KTR&apos;s maintained directory; confirm the current number and preferred channel on the official office website before calling. Use the full directory to find the lawmaker for your district.</p>
           <div className="grid gap-4 text-sm md:grid-cols-2">
             {[...US_SENATORS, ...STATE_LEADERSHIP].map((r) => (
               <div key={r.name} className="flex justify-between gap-4 border-b border-foreground/10 pb-2">
                 <div>
-                  <p className="font-semibold">{r.name}</p>
+                  <a href={r.website} className="font-semibold text-primary underline underline-offset-4">{r.name} — official office</a>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">{r.office}</p>
                 </div>
-                <p className="whitespace-nowrap font-mono text-sm">{r.phoneDC || r.phoneTX}</p>
+                {(r.phoneDC || r.phoneTX) && <a href={`tel:+1${(r.phoneDC || r.phoneTX || "").replace(/\D/g, "")}`} aria-label={`Call ${r.name}’s office`} className="whitespace-nowrap font-mono text-sm text-primary underline">{r.phoneDC || r.phoneTX}</a>}
               </div>
             ))}
           </div>
@@ -112,12 +115,14 @@ function ContactPage() {
         <CitationTrustPanel
           sources={[
             { name: "Texas Legislature Online — Contact", url: TLO_CONTACT, note: "Official guidance for contacting members or committees about legislative issues." },
+            { name: "Texas Legislature Online — Frequently asked questions", url: TLO_FAQ, note: "Official guidance on district lookup and which legislators provide email feedback." },
+            { name: "Texas Legislative Council — Who Represents Me?", url: WHO_REPRESENTS_ME, note: "Official address-based district and officeholder lookup." },
             { name: "Texas Legislature Online — Committees", url: TLO_COMMITTEES, note: "Official committee membership, meetings, notices and records." },
             { name: "Texas House — Witness Registration", url: HOUSE_WITNESS, note: "Official House committee witness-registration process." },
             { name: "Texas Legislature Online", url: TLO_HOME, note: "Official bills, calendars, committees, journals and legislative records." },
           ]}
           methodology="Keep TX Red uses official Legislature sources for contact, committee and witness-registration process claims. The sample script is practical editorial guidance, not a claim that any particular method, timing or volume of contacts will produce a legislative outcome."
-          lastVerified="November 25, 2026"
+          lastVerified="December 3, 2026"
           title="Legislator contact sources and methodology"
         />
       </div>

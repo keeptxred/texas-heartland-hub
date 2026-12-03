@@ -22,7 +22,7 @@ describe("November 2026 Texas mail-ballot deadlines in election law guide", () =
       rule.includes("October 23 ABBM") && rule.includes("November 4 at 5:00 p.m."),
     )).toBe(true);
     expect(electionLaw.sources.some((source) =>
-      source.url === "https://www.sos.state.tx.us/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      source.url === "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
     )).toBe(true);
   });
   it("preserves the original publication and pre-existing full-guide review provenance", () => {

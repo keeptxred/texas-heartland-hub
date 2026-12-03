@@ -30,8 +30,8 @@ describe("Phase 2A — school-finance and legislative-term source recovery", () 
     expect(text).toContain("summary of finances");
     expect(text).toContain("average daily attendance");
     expect(text).toContain("recapture");
-    expect(body.sources.some(source => source.url === "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.48.htm")).toBe(true);
-    expect(body.sources.some(source => source.url === "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.49.htm")).toBe(true);
+    expect(body.sources.some(source => source.url === "https://tcss.legis.texas.gov/resources/ED/htm/ED.48.htm")).toBe(true);
+    expect(body.sources.some(source => source.url === "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm")).toBe(true);
   });
 
   it("distinguishes committee action from enactment and election-night reporting from canvass", () => {
