@@ -62,6 +62,8 @@ const LEGACY_CONTENT_PATHS = new Map([
   ["/news/2026-07-07-school-choice-explained-what-this-actually-means-for-texas-families", "/news/school-choice-esa-guide"],
   ["/news/2026-07-05-early-voting-in-texas-explained-simply-what-this-means-for-texans", "/news/texas-election-laws-explained"],
   ["/news/2026-07-12-what-we-know-about-the-pasture-mealybug-outbreak-in-texas-today", "/news/2026-07-11-experts-warn-of-pasture-mealybug-outbreak-impacting-texas-agriculture"],
+  ["/news/live-2026-07-02-secretary-of-state-releases-july-2026-texas-register-detailing-new-age-div1nf", "/news/live-2026-07-02-secretary-of-state-releases-july-3-texas-register-detailing-new-state--m0th5w"],
+  ["/news/2026-07-07-what-we-know-about-the-cdc-intestinal-illness-warning-affecting-texas", "/news/live-2026-07-06-cyclosporiasis-alert-texas-health-officials-monitor-rising-parasite-in-si03mw"],
   ["/news/live-2026-07-10-federal-oversight-questioned-after-fatal-enforcement-operation-in-hous-hblfxu", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3"],
   ["/news/2026-07-09-breaking-investigation-into-houston-ice-shooting-impacts-texas-residents", "/news/live-2026-07-07-houston-enforcement-operation-ends-in-fatal-officer-involved-shooting-m0aja3"],
   ["/news/2026-07-12-breaking-houston-residents-react-to-fatal-ice-shooting-in-east-end", "/news/2026-07-11-breaking-fatal-ice-shooting-in-houston-sparks-community-reaction"],
