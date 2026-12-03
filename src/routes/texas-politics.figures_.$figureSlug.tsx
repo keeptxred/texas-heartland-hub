@@ -1,3 +1,4 @@
+import { currentRepresentativeForPoliticalFigure } from "@/lib/political-figure-representative-links";
 import { availableElectionReferences, publicElectionReference } from "@/lib/public-election-reference";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import {
@@ -137,6 +138,7 @@ function PoliticalFigurePage() {
   const hero = politicalFigureHeroBySlug(figure.slug);
   const sources = sourcesForFigure(figure);
   const category = categoryForFigure(figure);
+  const currentRepresentative = currentRepresentativeForPoliticalFigure(figure);
 
   const linkedPeerSlugs = new Set(relatedFigureSlugsForFigure(figure));
   const linkedPeers = ALL_TEXAS_POLITICAL_FIGURES.filter(
@@ -179,6 +181,7 @@ function PoliticalFigurePage() {
           </figure>
         ) : null}
         <div className="mt-6 flex flex-wrap gap-3">
+          {currentRepresentative ? <a href={`/representatives/${currentRepresentative}`} className="rounded-md border px-4 py-2 text-sm font-bold hover:border-primary">Current public office and records</a> : null}
           {availableElectionReferences(figure.relatedLinks).map((link) => <a key={link.href} href={link.href} className="rounded-md border px-4 py-2 text-sm font-bold hover:border-primary">{link.label}</a>)}
         </div>
       </header>

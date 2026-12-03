@@ -131,7 +131,11 @@ def get(path: str) -> tuple[int, str]:
         except urllib.error.HTTPError as error:
             # A bad status is a page/deployment failure; never hide it by retrying.
             return error.code, error.read().decode("utf-8", errors="replace")
-        except INTERRUPTED_TRANSFER_ERRORS as error:
+        except INTERRUPTED_TRANSFER_ERRORS + (urllib.error.URLError,) as error:
+            # urllib wraps connect and TLS handshake timeouts in URLError.
+            # Certificate failures and other non-transient URL errors still fail immediately.
+            if isinstance(error, urllib.error.URLError) and not isinstance(error.reason, INTERRUPTED_TRANSFER_ERRORS):
+                raise
             if attempt == MAX_INTERRUPTED_READ_ATTEMPTS:
                 raise AssertionError(
                     f"{SITE_URL}{path}: interrupted HTTP response after "
