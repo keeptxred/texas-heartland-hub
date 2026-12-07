@@ -35,8 +35,8 @@ describe("homepage editorial presentation", () => {
       expect(visual?.kind).toBe("archive");
       if (visual?.kind !== "archive") throw new Error("Expected archive photograph");
       expect(visual.alt).toContain("archive photograph");
-      expect(visual.license).toBe("CC BY-SA 3.0");
-      expect(visual.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/3.0/");
+      expect(visual.license).toBe("CC BY-SA 4.0");
+      expect(visual.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/4.0/");
       expect(visual.creditUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(existsSync(`public${visual.src}`)).toBe(true);
     }
@@ -59,7 +59,7 @@ describe("homepage editorial presentation", () => {
     const actual = selectHomepageStories([newest, school, amendment, leave, oldAlert], asOf);
     expect(actual.lead.article.slug).toBe("leave");
     expect(actual.supporting.map(x => x.article.slug)).toEqual(["school", "amendment"]);
-    expect(actual.latest.map(x => x.slug)).toEqual(["latest", "school", "amendment", "leave", "weather"]);
+    expect(actual.latest.map(x => x.slug)).toEqual(["latest", "weather"]);
     const visuals = [actual.lead, ...actual.supporting].flatMap(x => x.visual ? [x.visual] : []);
     expect(visuals).toHaveLength(3);
     expect(new Set(visuals.map(x => x.src)).size).toBe(3);
@@ -76,7 +76,7 @@ describe("homepage editorial presentation", () => {
     const single = selectHomepageStories([standard], asOf);
     expect(single.lead.article).toBe(standard);
     expect(single.supporting).toEqual([]);
-    expect(single.latest).toEqual([standard]);
+    expect(single.latest).toEqual([]);
   });
 
   it("considers significant reports beyond the nine newest without changing chronological order", () => {
@@ -84,7 +84,7 @@ describe("homepage editorial presentation", () => {
     many.push(report("important", 95, "2026-12-06T10:00:00Z"));
     const actual = selectHomepageStories(many, asOf);
     expect(actual.lead.article.slug).toBe("important");
-    expect(actual.latest.map(x => x.slug)).toEqual(many.slice(0, 9).map(x => x.slug));
+    expect(actual.latest.map(x => x.slug)).toEqual(many.filter(x => !actual.supporting.some(s => s.article.slug === x.slug)).slice(0, 9).map(x => x.slug));
   });
 
   it("does not repeat contextual or approved photographs", () => {

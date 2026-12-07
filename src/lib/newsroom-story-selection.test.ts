@@ -86,3 +86,12 @@ describe("rankNewsroomStorySelection", () => {
     expect(officialResult.redundancyPenalty).toBeGreaterThan(0);
   });
 });
+
+it("prefers a comparable verified non-filing development over repetitive routine filings without boosting scores", () => {
+  const filings = [1, 2, 3].map(i => candidate({ id: `bill-${i}`, canonicalSubject: `Texas lawmaker introduces bill to revise policy topic ${i}`, editorialScore: 73, primarySourceCount: 1 }));
+  const other = candidate({ id: "agency", canonicalSubject: "Texas agency publishes audited statewide transportation figures", editorialScore: 72, primarySourceCount: 1 });
+  const rows = rankNewsroomStorySelection([...filings, other], NOW);
+  expect(rows.findIndex(row => row.id === "agency")).toBeLessThan(rows.findIndex(row => row.id === "bill-3"));
+  expect(rows.some(row => row.reasons.some(x => x.includes("routine filing mix adjustment")))).toBe(true);
+  expect(rankNewsroomStorySelection(filings, NOW).every(row => !row.reasons.some(x => x.includes("routine filing mix adjustment")))).toBe(true);
+});

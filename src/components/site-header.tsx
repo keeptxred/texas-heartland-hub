@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
@@ -68,7 +69,7 @@ export function SiteHeader() {
         </div>
       </div>}
 
-      <div className={`mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-1.5" : "py-3"}`}>
+      <div className={`mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 sm:gap-5 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-1.5" : "py-3"}`}>
         <Link to="/" className="group flex min-h-11 shrink-0 flex-col justify-center">
           <span className="flex items-baseline gap-1.5 font-display text-2xl leading-none tracking-tight">
             Keep <span className="text-primary">TX</span> Red
@@ -137,6 +138,7 @@ export function SiteHeader() {
               </DropdownMenu.Root>
             );
           })}
+          <a href="/search" aria-label="Search Keep TX Red" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-white"><Search aria-hidden size={18} /> Search</a>
           <Link
             to={SHOP_LINK.to}
             search={SHOP_LINK.search}
@@ -147,6 +149,7 @@ export function SiteHeader() {
           </Link>
         </nav>
 
+        <a href="/search" aria-label="Search Keep TX Red" className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:outline-white lg:hidden"><Search aria-hidden size={20} /></a>
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}

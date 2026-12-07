@@ -33,21 +33,21 @@ type ArchivePhoto = {
 // These never change an article's own approved-image or publication status.
 const CHAMBER_ARCHIVES = {
   Senate: {
-    src: "/images/news/editorial/context/magazine-senate.webp",
-    subject: "Texas Senate chamber (2013)",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Texas_State_Capitol,_Senate_chamber.jpg",
-    author: "Niagara",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    src: "/images/news/editorial/context/magazine-senate-2025.webp",
+    subject: "Texas Senate chamber (July 2025)",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:2025_Texas_Senate_01.jpg",
+    author: "Farragutful",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     alt: "Texas Senate chamber (archive photograph)",
   },
   House: {
-    src: "/images/news/editorial/context/magazine-house.webp",
-    subject: "Texas House chamber (2013)",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Texas_State_Capitol,_House_chamber.jpg",
-    author: "Niagara",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    src: "/images/news/editorial/context/magazine-house-2025.webp",
+    subject: "Texas House chamber (July 2025)",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:2025_Texas_House_chambers_01.jpg",
+    author: "Farragutful",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     alt: "Texas House chamber (archive photograph)",
   },
 } satisfies Record<"Senate" | "House", ArchivePhoto>;
@@ -122,14 +122,14 @@ function featureScore(story: Story, now: number): number {
   // Use the newsroom's existing published editorial score, not invented
   // popularity. A modest filing penalty favors substantive developments.
   const raw = typeof story.score === "number" && Number.isFinite(story.score) ? Math.max(0, Math.min(100, story.score)) : 50;
-  const filingPenalty = legislativeRecordContext(story) ? 6 : 0;
+  const filingPenalty = legislativeRecordContext(story) ? 10 : 0;
   const oldHazard = !story.is_breaking && ageHours > 48 && TIMELY_HAZARD.test(story.title ?? "");
   // Time-limited warnings remain in dated latest news, not today's lead.
   return raw - Math.min(28, ageHours / 6) - filingPenalty - (oldHazard ? 65 : 0) + (story.is_breaking && ageHours <= 24 ? 35 : 0);
 }
 
 /** Presentation-only ranking of already eligible, current news. Keep a separate
- * nine-story chronological rail, including featured stories when recent, and never use a photo
+ * chronological archive rail excluding the featured cards, and never use a photo
  * or political viewpoint as evidence of public significance. The loader's
  * serialized as-of time guarantees stable server/client ordering. */
 export function selectHomepageStories<T extends Story>(articles: readonly T[], asOf: string) {
@@ -158,5 +158,34 @@ export function selectHomepageStories<T extends Story>(articles: readonly T[], a
     if (visual) used.add(visual.src);
     return { article, visual };
   });
-  return { lead: visuals[0], supporting: visuals.slice(1), latest: eligible.slice(0, 9) };
+  return { lead: visuals[0], supporting: visuals.slice(1), latest: eligible.filter(article => !featured.includes(article)).slice(0, 9) };
+}
+
+/** Preserve the actual action and named subject. Never infer passage, cost,
+ * dates or scope from a headline. Article canonical title/slug remain intact. */
+export function homepageDisplayHeadline(article: EditorialItem): string {
+  const title = article.title?.trim() ?? "";
+  if (!legislativeRecordContext(article)) return title;
+  return title
+    .replace(/^Texas Representative ([A-Za-z][A-Za-z .'-]+?) introduces bill to /, "Texas Rep. $1 proposes legislation to ")
+    .replace(/^Texas Representative introduces bill to /, "Texas lawmaker proposes legislation to ")
+     .replace(/^Senate Bill \d+ proposes /, "Texas Senate proposal: ")
+    .replace(/^Texas bill proposes adding /, "Texas bill would add ")
+    .replace(/^(?:HB|SB) \d+ introduced to /, "Texas bill would ");
+}
+
+export const HOMEPAGE_BEATS = [
+  { label: "Legislature", topics: ["Legislature", "Government", "Politics", "Local Government", "Laws"], href: "/texas-legislature", description: "Votes, bills, executive actions and public accountability.", caseSlug: "law-order-public-safety" },
+  { label: "Taxes & spending", topics: ["Tax & Spending"], href: "/policy/property-taxes", description: "State spending, budgets, property taxes and public finance.", caseSlug: "lower-taxes-limited-government" },
+  { label: "Border security", topics: ["Border"], href: "/policy/border-security", description: "State and federal authority, border enforcement and expenditures.", caseSlug: "secure-texas-border" },
+  { label: "Education", topics: ["Education"], href: "/issues", description: "Schools, universities, student outcomes and education policy.", caseSlug: "parental-rights-school-choice" },
+  { label: "Energy & economy", topics: ["Energy", "Economy", "Business"], href: "/texas-economy", description: "Jobs, business, energy reliability and economic policy.", caseSlug: "reliable-affordable-energy" },
+  { label: "Elections", topics: ["Elections"], href: "/policy/elections", description: "Election rules, voting, redistricting and official records.", caseSlug: "election-integrity" },
+] as const;
+
+export function homepageBeatStories<T extends Story>(articles: readonly T[], excluded: ReadonlySet<string>) {
+  return HOMEPAGE_BEATS.map(beat => ({
+    ...beat,
+    story: articles.find(article => !excluded.has(article.slug) && (beat.topics as readonly string[]).includes(homepageStoryTopic(article))),
+  }));
 }

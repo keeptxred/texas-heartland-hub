@@ -23,6 +23,8 @@ export type StorySelectionResult = StorySelectionInput & {
   reasons: string[];
 };
 
+const ROUTINE_FILING_RE = /\b(?:introduc(?:es?|ed|tion)|files?|filed|proposes?|proposed)\b.{0,90}\b(?:bill|legislation|resolution)\b|\b(?:bill|resolution|HB\s*\d+|SB\s*\d+|HJR\s*\d+|SJR\s*\d+)\b.{0,90}\b(?:introduc(?:es?|ed|tion)|files?|filed|proposes?|proposed)\b/i;
+
 const EMERGENCY_RE = /\b(breaking|emergency|evacuat(?:e|ed|ion)|tornado|hurricane|wildfire|flash flood|amber alert|active shooter|shooting|explosion|earthquake|major outage|grid emergency|declared disaster|shelter in place|missing child|boil water|hazmat|chemical spill)\b/i;
 
 function clamp(value: number, min = 0, max = 100): number {
@@ -110,6 +112,12 @@ export function rankNewsroomStorySelection(
     a.input.id.localeCompare(b.input.id),
   );
 
+  // Deprioritize repetitive routine filings only when a comparably strong, sourced
+  // non-filing development is available. This never grants evidence eligibility or
+  // relaxes the downstream publication gates; urgent stories remain untouched.
+  const strongestAlternative = prepared.find(entry => !ROUTINE_FILING_RE.test(entry.input.canonicalSubject)
+    && (entry.input.primarySourceCount > 0 || entry.input.sourceCount >= 2) && entry.score >= 55);
+  let routineFilings = 0;
   const adjusted = prepared.map((entry, index) => {
     let redundancyPenalty = 0;
     let redundancyOf: string | null = null;
@@ -128,8 +136,13 @@ export function rankNewsroomStorySelection(
       }
     }
 
-    const score = clamp(entry.score - redundancyPenalty);
+    const routineFiling = ROUTINE_FILING_RE.test(entry.input.canonicalSubject) && !entry.breakingOverride;
+    if (routineFiling) routineFilings += 1;
+    const diversityPenalty = routineFiling && routineFilings > 1 && strongestAlternative
+      && strongestAlternative.score >= entry.score - 12 ? Math.min(8, (routineFilings - 1) * 3) : 0;
+    const score = clamp(entry.score - redundancyPenalty - diversityPenalty);
     const reasons = [...entry.reasons];
+    if (diversityPenalty) reasons.push(`routine filing mix adjustment -${diversityPenalty}; comparable sourced non-filing coverage available`);
     if (redundancyPenalty > 0 && redundancyOf) {
       reasons.push(`weaker near-duplicate of ${redundancyOf} -${redundancyPenalty}`);
     }
