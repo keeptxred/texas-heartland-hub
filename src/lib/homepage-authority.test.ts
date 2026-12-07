@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { homepageDisplayHeadline, HOMEPAGE_BEATS, homepageBeatStories } from "./homepage-editorial";
-import { matchesNewsSearch, normalizeHomeSearch, matchesHomeSearch } from "./homepage-search";
+import { matchesNewsSearch, normalizeHomeSearch, matchesHomeSearch, billSearchSession } from "./homepage-search";
 import { briefingRss } from "./briefing-rss";
 import { getTexasCasePosition } from "@/data/texas-case-all";
 import { getTexasCaseFacts } from "@/data/texas-case-facts";
@@ -12,6 +12,12 @@ describe("homepage authority and engagement", () => {
     expect(homepageDisplayHeadline(article)).toBe("Texas bill would add UTRGV School of Podiatric Medicine to medical program");
     expect(matchesNewsSearch("Education", article)).toBe(true);
     expect(matchesNewsSearch("Border security", article)).toBe(false);
+    expect(matchesNewsSearch("SB 487", article)).toBe(true);
+    expect(matchesNewsSearch("SB487", article)).toBe(true);
+    expect(matchesNewsSearch("HB 487", article)).toBe(false);
+    expect(matchesNewsSearch("SB 487", { ...article, source_url: "https://example.com/SB00487I.htm" })).toBe(false);
+    expect(billSearchSession(90, "R")).toBe("Legislature 90 · regular session");
+    expect(billSearchSession(89, "2")).toBe("Legislature 89 · called session 2");
     expect(matchesHomeSearch("UTRGV medical", article.title)).toBe(true);
     expect(normalizeHomeSearch(" a ".repeat(200)).length).toBeLessThanOrEqual(100);
     expect(homepageBeatStories([article], new Set([article.slug])).every(beat => !beat.story)).toBe(true);
