@@ -17,3 +17,10 @@ export function isRetiredElectionCentralPath(pathname: string, enabled = ELECTIO
     || normalized.startsWith("/elections/")
     || LEGACY_ELECTION_CENTRAL_PATHS.has(normalized);
 }
+
+/** Keep evergreen navigation useful while cycle-specific pages are unavailable. */
+export function getPublicElectionDirectoryLink(enabled = ELECTION_FEATURE_FLAGS.homepagePromotion) {
+  return enabled
+    ? { href: "/elections/2026", label: "Election Central" }
+    : { href: "/county-elections", label: "County election offices" };
+}
