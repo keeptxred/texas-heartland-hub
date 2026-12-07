@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroFlag from "@/assets/hero-flag.jpg";
 import { getDailyArticles, type DailyArticle } from "@/lib/daily-news.functions";
-import { assignUniqueImages } from "@/lib/dedupe-images";
+import { homepageNewsReports, newsroomPublicationDate, verifiedNewsroomImage } from "@/lib/newsroom-presentation";
 import { AdSlot } from "@/components/ad-slot";
 import { ELECTION_FEATURE_FLAGS } from "@/lib/elections/featureFlags";
 import { buildSeo, organizationJsonLd, SITE_URL, webPageJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -253,9 +253,7 @@ function Index() {
 
 function PoliticalHomepage() {
   const { articles } = Route.useLoaderData() as { articles: DailyArticle[] };
-  const valid = articles.filter((article) => article.slug && article.title);
-  const latest = valid.slice(0, 9);
-  const images = assignUniqueImages(latest, (article) => article.slug, (article) => article.featured_image_url ?? article.image_url ?? heroFlag, (article) => article.category);
+  const latest = homepageNewsReports(articles);
 
   return (
     <div className="bg-background">
@@ -282,7 +280,7 @@ function PoliticalHomepage() {
         </div>
       </section>
 
-      <BreakingStrip articles={valid} />
+      <BreakingStrip articles={latest} />
       <ElectionSeasonSpotlight />
 
       {latest.length === 0 && <ResearchSpotlight />}
@@ -290,7 +288,35 @@ function PoliticalHomepage() {
       {latest.length > 0 ? (
       <section className="mx-auto max-w-[1200px] px-6 py-16">
         <div className="flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Latest coverage</p><h2 className="mt-2 font-display text-4xl">Texas political news</h2></div><Link to="/news" className="text-sm font-semibold text-primary hover:underline">View all news →</Link></div>
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{latest.map((article, index) => <Link key={article.slug} to="/news/$slug" params={{ slug: article.slug }} className="group block"><div className="aspect-[16/10] overflow-hidden rounded-lg bg-muted"><img src={images.get(article.slug) ?? heroFlag} alt="" width={640} height={400} loading={index === 0 ? "eager" : "lazy"} className={`size-full ${shouldContainArticleImage(images.get(article.slug) ?? heroFlag) ? "object-contain bg-white p-4" : "object-cover"} transition-transform group-hover:scale-[1.02]`} /></div><p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{article.category ?? "Texas News"}</p><h3 className="mt-1 text-lg font-semibold leading-snug group-hover:text-primary">{article.title}</h3></Link>)}</div>
+        <div className="mt-8 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {latest.map((article) => {
+            const image = verifiedNewsroomImage(article);
+            return (
+              <Link key={article.slug} to="/news/$slug" params={{ slug: article.slug }}
+                className="group block h-full overflow-hidden rounded-lg border border-border bg-card shadow-sm transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <article>
+                  {image ? (
+                    <div className="aspect-[16/10] overflow-hidden bg-muted">
+                      <img src={image} alt={article.image_alt_text?.trim() || ""} width={640} height={400}
+                        loading="lazy" className={`size-full ${shouldContainArticleImage(image) ? "object-contain bg-white p-4" : "object-cover"} transition-transform group-hover:scale-[1.02]`} />
+                    </div>
+                  ) : null}
+                  <div className="p-5">
+                    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
+                      <span className="font-semibold uppercase tracking-wider text-primary">{article.category || "Texas News"}</span>
+                      <time dateTime={article.published_at} className="text-muted-foreground">{newsroomPublicationDate(article.published_at)}</time>
+                    </p>
+                    <h3 className="mt-3 font-serif text-xl font-bold leading-snug group-hover:text-primary">{article.title}</h3>
+                    {article.dek ? <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.dek}</p> : null}
+                    <p className="mt-4 text-xs text-muted-foreground">By {article.author || "Keep TX Red Newsroom"}</p>
+                    {article.source_name ? <p className="mt-1 text-xs text-muted-foreground">Source: {article.source_name}</p> : null}
+                    <span className="mt-4 block text-sm font-semibold text-primary">Read the story →</span>
+                  </div>
+                </article>
+              </Link>
+            );
+          })}
+        </div>
         <AdSlot placement="banner" />
       </section>
       ) : (

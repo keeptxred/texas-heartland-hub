@@ -3,6 +3,9 @@ import {
   isReserveDeskExplainer,
   isNewsroomReport,
   isEligiblePreviousReport,
+  verifiedNewsroomImage,
+  homepageNewsReports,
+  newsroomPublicationDate,
 } from "@/lib/newsroom-presentation";
 
 describe("newsroom presentation classification", () => {
@@ -37,5 +40,34 @@ describe("newsroom presentation classification", () => {
 
   it("does not promote an unclassified ingested article to reporting", () => {
     expect(isNewsroomReport({ kind: "ingested", source_name: "Publisher" })).toBe(false);
+  });
+});
+
+describe("newsroom hero and homepage display", () => {
+  it("never substitutes a brand asset or a failed or missing feature", () => {
+    for (const article of [
+      { featured_image_url: null, image_generation_status: "failed" },
+      { featured_image_url: "/news/photo.jpg", image_generation_status: "pending" },
+      { featured_image_url: "/assets/hero-flag-DkGGgYLd.jpg", image_generation_status: "ready" },
+      { featured_image_url: "https://keeptxred.com/og/default.jpg?x=1", image_generation_status: "ready" },
+      { featured_image_url: " ", image_generation_status: "ready" },
+    ]) {
+      expect(verifiedNewsroomImage(article)).toBeNull();
+    }
+    expect(verifiedNewsroomImage({ featured_image_url: "/news/approved.jpg", image_generation_status: "ready" })).toBe("/news/approved.jpg");
+  });
+
+  it("keeps text-first reports in the homepage rail and excludes explainers", () => {
+    const newer = { slug: "newer", title: "Filed bill", kind: "news", source_name: "TLO", published_at: "2026-12-05T15:00:00Z" };
+    const older = { ...newer, slug: "older", published_at: "2026-12-04T15:00:00Z" };
+    const reserve = { ...newer, slug: "reserve", source_name: "Keep TX Red Reserve Desk" };
+    const invalid = { ...newer, slug: "invalid", published_at: "invalid" };
+    expect(homepageNewsReports([older, reserve, invalid, newer]).map((row) => row.slug)).toEqual(["newer", "older"]);
+    expect(homepageNewsReports(Array.from({ length: 12 }, (_, i) => ({ ...newer, slug: String(i) })))).toHaveLength(9);
+  });
+
+  it("shows publication dates in Texas time rather than a misleading relative date", () => {
+    expect(newsroomPublicationDate("2026-12-05T01:00:00Z")).toBe("Dec 4, 2026");
+    expect(newsroomPublicationDate("invalid")).toBe("Date unavailable");
   });
 });

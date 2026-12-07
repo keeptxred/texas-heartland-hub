@@ -38,3 +38,35 @@ export function isEligiblePreviousReport(article: ArchivedNewsroomItem): boolean
   return isNewsroomReport(article)
     && !(article.quality_flags ?? []).some((flag) => ARCHIVE_EXCLUSION_FLAGS.has(flag));
 }
+
+
+// A brand asset is not a story photo, even if a legacy row marks it ready.
+const BRAND_IMAGE = /(?:^|\/)(?:og\/default\.jpg|hero-flag(?:-[\w-]+)?\.(?:jpg|jpeg|png|webp))(?:[?#].*)?$/i;
+
+export function verifiedNewsroomImage(article: {
+  image_generation_status?: string | null;
+  featured_image_url?: string | null;
+}): string | null {
+  const url = article.featured_image_url?.trim();
+  return article.image_generation_status === "ready" && url && !BRAND_IMAGE.test(url)
+    ? url
+    : null;
+}
+
+export function newsroomPublicationDate(iso: string): string {
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) ? date.toLocaleDateString("en-US", {
+    year: "numeric", month: "short", day: "numeric", timeZone: "America/Chicago",
+  }) : "Date unavailable";
+}
+
+/** Keep the home news rail current and editorial, without padding it with guides. */
+export function homepageNewsReports<T extends NewsroomItem & {
+  slug: string; title: string; published_at: string;
+}>(articles: T[]): T[] {
+  return articles.filter((article) =>
+    article.slug && article.title && isNewsroomReport(article)
+    && Number.isFinite(Date.parse(article.published_at)),
+  ).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+    .slice(0, 9);
+}
