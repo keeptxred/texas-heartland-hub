@@ -39,3 +39,15 @@ describe("current-news versus recovered-history editorial boundary", () => {
     expect(ranked.map(({candidate}) => candidate.title)).toEqual(["New Texas Grid Policy Filing Verified"]);
   });
 });
+
+describe("multi-source SOS freshness", () => {
+  it("rejects a recent rewrite citing only multiple old dated election notices", () => {
+    const now = new Date("2026-12-07T18:00:00Z");
+    const old = "https://www.sos.state.tx.us/about/newsreleases/2026/052226.shtml";
+    const second = "https://www.sos.state.tx.us/about/newsreleases/2026/051326.shtml";
+    const report = { published_at: "2026-12-01T04:03:50Z", source_url: old, body_json: { sources: [{ url: old }, { url: second }] } };
+    expect(isCurrentNewsCandidate(report, now)).toBe(false);
+    expect(isCurrentNewsCandidate({ ...report, body_json: { sources: [{ url: old }, { url: "https://www.sos.state.tx.us/about/newsreleases/2026/120526.shtml" }] } }, now)).toBe(true);
+    expect(isCurrentNewsCandidate({ ...report, body_json: { sources: [{ url: old }, { url: "https://www.txdot.gov/new-record" }] } }, now)).toBe(true);
+  });
+});
