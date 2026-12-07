@@ -77,7 +77,7 @@ function TexasEconomyPage() {
         <ul className="mt-4 space-y-2 text-sm">
           <li><Link to="/houston" className="font-semibold text-primary underline underline-offset-4">Houston and Harris County public records</Link> — Regional government, Port Commission decisions, budgets and business context.</li>
           <li><Link to="/news/$slug" params={{ slug: "live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg" }} className="font-semibold text-primary underline underline-offset-4">June 2026 Axiom Space legal-domicile case</Link> — A dated example of how corporate legal jurisdiction differs from physical operations.</li>
-          <li><Link to="/texas-government/secretary-of-state" className="font-semibold text-primary underline underline-offset-4">Texas Secretary of State</Link> — Identify the office responsible for state business filings and official records.</li>
+          <li><Link to="/texas-government/$entitySlug" params={{ entitySlug: "secretary-of-state" }} className="font-semibold text-primary underline underline-offset-4">Texas Secretary of State</Link> — Identify the office responsible for state business filings and official records.</li>
         </ul>
       </section>
       <PillarRelationshipNav pillarSlug="texas-economy-small-business" />
