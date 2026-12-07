@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { getDailyArticles, type DailyArticle } from "@/lib/daily-news.functions";
-import { isNewsroomReport } from "@/lib/newsroom-presentation";
+import { isNewsroomReport, verifiedNewsroomImage, newsroomPublicationDate } from "@/lib/newsroom-presentation";
 import { buildSeo, PUBLISHER_LOGO } from "@/lib/seo";
 import { shouldContainArticleImage } from "@/lib/article-image-attribution";
 
@@ -17,11 +17,6 @@ export const PUBLIC_RECORD_WATCH = [
   { name: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/index.shtml", reference: "/county-elections", detail: "Use official election calendars, county contacts and results. An unofficial return, canvass and certified result are not interchangeable." },
   { name: "Texas Comptroller fiscal records", url: "https://comptroller.texas.gov/transparency/reports/cash-report/", reference: "/texas-economy", detail: "Consult actual reported state revenue and expenditures. Distinguish cash collections from budget estimates, forecasts and proposed appropriations." },
 ] as const;
-
-function absoluteDate(iso: string) {
-  const date = new Date(iso);
-  return Number.isFinite(date.getTime()) ? date.toLocaleDateString("en-US", { timeZone: "America/Chicago", year: "numeric", month: "short", day: "numeric" }) : "Date unavailable";
-}
 
 function currentReports(articles: DailyArticle[]) {
   return articles.filter(isNewsroomReport)
@@ -84,13 +79,8 @@ export const Route = createFileRoute("/happening-now")({
 
 type ArticleRow = DailyArticle;
 
-function storyImage(article: ArticleRow) {
-  const image = article.image_generation_status === "ready" ? article.featured_image_url?.trim() : null;
-  return image && !/\/og\/default\.jpg(?:[?#].*)?$/i.test(image) ? image : null;
-}
-
 function StoryCard({ article }: { article: ArticleRow }) {
-  const image = storyImage(article);
+  const image = verifiedNewsroomImage(article);
 
   return (
     <article className="overflow-hidden border-2 border-foreground/10 bg-card transition-colors hover:border-primary">
@@ -109,7 +99,7 @@ function StoryCard({ article }: { article: ArticleRow }) {
           {article.is_breaking ? <span className="text-primary">Breaking</span> : null}
           <span className="text-muted-foreground">{article.category}</span>
           <time className="text-muted-foreground" dateTime={article.published_at}>
-            {absoluteDate(article.published_at)}
+            {newsroomPublicationDate(article.published_at)}
           </time>
         </div>
         <h2 className="font-serif text-lg font-bold leading-snug">
@@ -193,12 +183,12 @@ function HappeningNowPage() {
         ) : (
           <>
             <article className="mb-8 overflow-hidden border-2 border-foreground/10 bg-card md:grid md:grid-cols-[1.25fr_1fr]">
-              {storyImage(lead) ? (
+              {verifiedNewsroomImage(lead) ? (
                 <a href={`/news/${lead.slug}`} className="block min-h-64 overflow-hidden bg-muted md:min-h-full">
                   <img
-                    src={storyImage(lead) as string}
+                    src={verifiedNewsroomImage(lead) as string}
                     alt={lead.image_alt_text || ""}
-                    className={`h-full w-full ${shouldContainArticleImage(storyImage(lead)) ? "object-contain bg-white p-6" : "object-cover"}`}
+                    className={`h-full w-full ${shouldContainArticleImage(verifiedNewsroomImage(lead)) ? "object-contain bg-white p-6" : "object-cover"}`}
                   />
                 </a>
               ) : null}
@@ -207,7 +197,7 @@ function HappeningNowPage() {
                   {lead.is_breaking ? <span className="text-primary">Breaking</span> : null}
                   <span className="text-muted-foreground">{lead.category}</span>
                   <time className="text-muted-foreground" dateTime={lead.published_at}>
-                    {absoluteDate(lead.published_at)}
+                    {newsroomPublicationDate(lead.published_at)}
                   </time>
                 </div>
                 <h2 className="font-display text-3xl leading-tight tracking-tight md:text-4xl">

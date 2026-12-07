@@ -11,7 +11,7 @@ import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
 import { resolveDisplayHeadline } from "@/lib/ctr-score";
 import { buildSeo } from "@/lib/seo";
 import { shouldContainArticleImage } from "@/lib/article-image-attribution";
-import { isNewsroomReport, isReserveDeskExplainer } from "@/lib/newsroom-presentation";
+import { isNewsroomReport, isReserveDeskExplainer, verifiedNewsroomImage, newsroomPublicationDate } from "@/lib/newsroom-presentation";
 
 const NEWS_TITLE = "Texas Political News";
 const NEWS_DESCRIPTION =
@@ -50,24 +50,8 @@ function catToSlug(cat: (typeof CATS)[number]): string {
   return cat === "All" ? "" : CATEGORY_NAME_TO_SLUG[cat as CategoryName];
 }
 
-function absoluteNewsDate(iso: string): string {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString("en-US", {
-    year: "numeric", month: "short", day: "numeric", timeZone: "America/Chicago",
-  });
-}
-
-function verifiedImage(article: DailyArticle): string | null {
-  const url = article.image_generation_status === "ready"
-    ? article.featured_image_url?.trim()
-    : null;
-  // Do not silently replace missing, unverified or mismatched story imagery
-  // with an unrelated generic Texas/category photograph.
-  return url && !/\/og\/default\.jpg(?:[?#].*)?$/i.test(url) ? url : null;
-}
-
 function DailyNewsCard({ article }: { article: DailyArticle }) {
-  const image = verifiedImage(article);
+  const image = verifiedNewsroomImage(article);
   const { headline } = resolveDisplayHeadline(article);
   const reserve = isReserveDeskExplainer(article);
 
@@ -88,7 +72,7 @@ function DailyNewsCard({ article }: { article: DailyArticle }) {
         <h3 className="mt-1 font-serif text-xl font-bold leading-snug group-hover:underline underline-offset-4">{headline}</h3>
         <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{article.dek}</p>
         <p className="mt-3 text-xs text-muted-foreground">
-          By {article.author || "Keep TX Red Newsroom"} · <time dateTime={article.published_at}>{absoluteNewsDate(article.published_at)}</time>
+          By {article.author || "Keep TX Red Newsroom"} · <time dateTime={article.published_at}>{newsroomPublicationDate(article.published_at)}</time>
         </p>
         {!reserve && article.source_name ? (
           <p className="mt-1 text-xs text-muted-foreground">Reported with: {article.source_name}</p>
@@ -304,7 +288,7 @@ function NewsPage() {
                   <h3 className="mt-1 font-serif text-xl font-bold leading-snug group-hover:underline underline-offset-4">{article.title}</h3>
                   <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{article.dek}</p>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    {article.author} · <time dateTime={article.publishedAt}>{absoluteNewsDate(article.publishedAt)}</time>
+                    {article.author} · <time dateTime={article.publishedAt}>{newsroomPublicationDate(article.publishedAt)}</time>
                   </p>
                 </article>
               </Link>

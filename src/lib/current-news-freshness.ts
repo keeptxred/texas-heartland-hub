@@ -27,12 +27,16 @@ function datedSosRelease(value: string): number | null {
   } catch { return null; }
 }
 
-function soleDatedSosSource(article: CurrentNewsCandidate): number | null {
+function newestDatedSosSource(article: CurrentNewsCandidate): number | null {
   const body = article.body_json;
   const sources = body && typeof body === 'object' && 'sources' in body && Array.isArray(body.sources) ? body.sources : [];
   const urls = new Set([article.source_url, ...sources.map((source: {url?: unknown} | null) => source?.url)].filter((v): v is string => typeof v === 'string' && Boolean(v.trim())));
-  if (urls.size !== 1) return null;
-  return datedSosRelease([...urls][0]);
+  if (!urls.size) return null;
+  const dates = [...urls].map(datedSosRelease);
+  // Only apply when EVERY evidence URL is a dated SOS release. A report with
+  // independent or undated evidence may still describe a genuine new event.
+  const dated = dates.filter((date): date is number => date !== null);
+  return dated.length === urls.size ? Math.max(...dated) : null;
 }
 
 export function isCurrentNewsCandidate(
@@ -45,9 +49,9 @@ export function isCurrentNewsCandidate(
 
   const publicationMs = Date.parse(article.published_at);
   if (!Number.isFinite(publicationMs)) return false;
-  // A recent rewrite of a months-old, sole official release is not current reporting.
+  // A recent rewrite of exclusively old dated official releases is not current reporting.
   // Compare calendar days, avoiding a false rejection due to the unknown release time.
-  const sourceDay = soleDatedSosSource(article);
+  const sourceDay = newestDatedSosSource(article);
   if (sourceDay !== null) {
     const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     if (today - sourceDay > CURRENT_NEWS_WINDOW_DAYS * ONE_DAY_MS) return false;
