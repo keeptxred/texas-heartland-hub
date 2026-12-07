@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroFlag from "@/assets/hero-flag.jpg";
 import { getDailyArticles, type DailyArticle } from "@/lib/daily-news.functions";
-import { homepageNewsReports, newsroomPublicationDate, verifiedNewsroomImage } from "@/lib/newsroom-presentation";
-import { homepageLeadVisual, legislativeRecordContext, splitHomepageNews } from "@/lib/homepage-editorial";
+import { homepageNewsReports, newsroomPublicationDate } from "@/lib/newsroom-presentation";
+import { homepageStoryTopic, legislativeRecordContext, selectHomepageStories, type HomepageVisual } from "@/lib/homepage-editorial";
 import { AdSlot } from "@/components/ad-slot";
 import { ELECTION_FEATURE_FLAGS } from "@/lib/elections/featureFlags";
 import { buildSeo, organizationJsonLd, SITE_URL, webPageJsonLd, websiteJsonLd } from "@/lib/seo";
 import { shouldContainArticleImage } from "@/lib/article-image-attribution";
 
-const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
 const EMPTY_SHOP_SEARCH = { category: undefined, collection: undefined, q: undefined, sort: undefined } as const;
 
 const HOMEPAGE_FAQS = [
@@ -121,7 +120,7 @@ function homepageHead() {
   };
 }
 
-export const Route = createFileRoute("/")({ head: homepageHead, loader: () => getDailyArticles(), component: Index });
+export const Route = createFileRoute("/")({ head: homepageHead, loader: async () => ({ ...await getDailyArticles(), editorialAsOf: new Date().toISOString() }), component: Index });
 
 function BreakingStrip({ articles }: { articles: DailyArticle[] }) {
   const breaking = articles.filter((article) => article.slug && article.title && article.is_breaking).slice(0, 3);
@@ -256,33 +255,37 @@ function StoryMetadata({ article }: { article: DailyArticle }) {
   const record = legislativeRecordContext(article);
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
-      <span className="font-bold uppercase tracking-wider text-primary">{article.category || "Texas News"}</span>
+      <span className="font-bold uppercase tracking-wider text-primary">{homepageStoryTopic(article)}</span>
       <time dateTime={article.published_at} className="text-muted-foreground">{newsroomPublicationDate(article.published_at)}</time>
       {record && <span className="border-l pl-2 font-semibold text-muted-foreground">{record.bill}</span>}
     </p>
   );
 }
 
-function LeadStory({ article }: { article: DailyArticle }) {
-  const visual = homepageLeadVisual(article);
+function StoryVisual({ article, visual, lead = false }: { article: DailyArticle; visual: HomepageVisual; lead?: boolean }) {
+  return (
+    <figure>
+      <Link to="/news/$slug" params={{ slug: article.slug }} aria-label={`Read: ${article.title}`} className="block overflow-hidden rounded-sm bg-muted">
+        <img src={visual.src} alt={visual.alt} width={1440} height={960}
+          fetchPriority={lead ? "high" : "auto"} loading={lead ? "eager" : "lazy"}
+          className={`w-full aspect-[16/9] ${lead ? "max-h-[340px]" : "max-h-[190px]"} ${shouldContainArticleImage(visual.src) ? "object-contain bg-white p-3" : "object-cover object-center"}`} />
+      </Link>
+      {visual.kind === "archive" && (
+        <figcaption className="mt-1.5 text-[11px] leading-4 text-muted-foreground">Archive: {visual.subject}; not the reported event. <a href={visual.creditUrl} className="underline underline-offset-2 hover:text-primary">{visual.author} / Wikimedia Commons</a> · <a href={visual.licenseUrl} className="underline underline-offset-2">{visual.license}</a> (resized/cropped for display).</figcaption>
+      )}
+    </figure>
+  );
+}
+
+function LeadStory({ article, visual }: { article: DailyArticle; visual: HomepageVisual | null }) {
   const record = legislativeRecordContext(article);
   return (
     <article data-homepage-lead className="min-w-0">
-      <StoryMetadata article={article} />
+      {visual && <StoryVisual article={article} visual={visual} lead />}
+      <div className={visual ? "mt-3" : ""}><StoryMetadata article={article} /></div>
       <h3 className="mt-2 font-serif text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
         <Link to="/news/$slug" params={{ slug: article.slug }} className="hover:text-primary focus-visible:underline">{article.title}</Link>
       </h3>
-      {visual && (
-        <figure className="mt-4">
-          <Link to="/news/$slug" params={{ slug: article.slug }} aria-label={`Read: ${article.title}`} className="block overflow-hidden rounded-sm bg-muted">
-            <img src={visual.src} alt={visual.alt} width={960} height={720}
-              fetchPriority="high" className={`aspect-[16/9] max-h-[300px] w-full ${shouldContainArticleImage(visual.src) ? "object-contain bg-white p-3" : "object-cover object-center"}`} />
-          </Link>
-          {visual.kind === "archive" && (
-            <figcaption className="mt-1.5 text-xs leading-5 text-muted-foreground">Archive photograph: {record?.chamber === "Senate" ? "Texas Senate" : "Texas House"} chamber, not the reported event. <a href={visual.creditUrl} className="underline underline-offset-2 hover:text-primary">WhisperToMe / Wikimedia Commons, public domain.</a></figcaption>
-          )}
-        </figure>
-      )}
       {article.dek && <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">{article.dek}</p>}
       <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-5 text-muted-foreground">
         <span>By {article.author || "Keep TX Red Newsroom"}</span>
@@ -294,40 +297,81 @@ function LeadStory({ article }: { article: DailyArticle }) {
   );
 }
 
-function HeadlineStory({ article, extended = false }: { article: DailyArticle; extended?: boolean }) {
-  const image = verifiedNewsroomImage(article);
+function FeaturedStory({ article, visual }: { article: DailyArticle; visual: HomepageVisual | null }) {
   return (
-    <article className="min-w-0" data-homepage-headline>
-      <Link to="/news/$slug" params={{ slug: article.slug }} className="group flex items-start gap-4 focus-visible:underline">
-        <div className="min-w-0 flex-1">
-          <StoryMetadata article={article} />
-          <h3 className="mt-1.5 font-serif text-xl font-bold leading-snug group-hover:text-primary">{article.title}</h3>
-          {extended && article.dek && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.dek}</p>}
-          <p className="mt-2 text-xs text-muted-foreground">By {article.author || "Keep TX Red Newsroom"}{article.source_name && ` · Source: ${article.source_name}`}</p>
-        </div>
-        {image && <img src={image} alt={article.image_alt_text?.trim() || ""} width={120} height={96} loading="lazy"
-          className={`aspect-[5/4] w-24 shrink-0 rounded-sm bg-muted sm:w-28 ${shouldContainArticleImage(image) ? "object-contain bg-white p-2" : "object-cover"}`} />}
-      </Link>
+    <article data-homepage-featured className="min-w-0 border-t pt-4">
+      {visual && <StoryVisual article={article} visual={visual} />}
+      <div className={visual ? "mt-3" : ""}><StoryMetadata article={article} /></div>
+      <h3 className="mt-1.5 font-serif text-xl font-bold leading-snug"><Link to="/news/$slug" params={{ slug: article.slug }} className="hover:text-primary focus-visible:underline">{article.title}</Link></h3>
+      {article.dek && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.dek}</p>}
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">By {article.author || "Keep TX Red Newsroom"}{article.source_name && ` · Source: ${article.source_name}`}</p>
     </article>
   );
 }
 
+function HeadlineStory({ article }: { article: DailyArticle }) {
+  return (
+    <article className="min-w-0" data-homepage-headline>
+      <StoryMetadata article={article} />
+      <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug"><Link to="/news/$slug" params={{ slug: article.slug }} className="hover:text-primary focus-visible:underline">{article.title}</Link></h3>
+      {article.source_name && <p className="mt-1.5 text-xs leading-4 text-muted-foreground">Source: {article.source_name}</p>}
+    </article>
+  );
+}
+
+const TEXAS_CASE_FEATURES = [
+  { title: "Taxes & limited government", slug: "lower-taxes-limited-government" },
+  { title: "Public safety", slug: "law-order-public-safety" },
+  { title: "Property rights", slug: "property-rights" },
+] as const;
+
+function HomepageTexasCase() {
+  return (
+    <section data-homepage-commentary className="border-y bg-secondary text-secondary-foreground" aria-labelledby="homepage-commentary">
+      <div className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Opinion & analysis</p>
+            <h2 id="homepage-commentary" className="mt-2 font-display text-3xl">The Texas Case</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/80">Permanent editorial positions, separate from news reporting. Read the argument and inspect the factual companion independently.</p>
+          </div>
+          <a href="/texas-case" className="text-sm font-bold text-white underline underline-offset-4">Explore The Texas Case →</a>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {TEXAS_CASE_FEATURES.map((item) => (
+            <article key={item.slug} className="rounded-sm border border-white/25 p-4">
+              <p className="text-xs uppercase tracking-wider text-white/70">Editorial position</p>
+              <h3 className="mt-1.5 font-serif text-xl font-bold"><a href={`/texas-case/${item.slug}`} className="hover:underline">{item.title}</a></h3>
+              <a href={`/texas-case/facts/${item.slug}`} className="mt-2 inline-block text-sm text-white/80 underline underline-offset-4">Facts & framework →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const CIVIC_RESOURCES = [
+  { title: "Find your representatives", href: "/find-representative", description: "Find the lawmakers who represent you." },
+  { title: "Texas bill tracker", href: "/bills", description: "Follow legislation, sponsors and official actions." },
+  { title: "Texas laws", href: "/laws", description: "Find statutes, legal topics and official records." },
+  { title: "Election policy", href: "/policy/elections", description: "Election procedures, rules and source records." },
+  { title: "Texas Data Center", href: "/data", description: "Explore public data and reporting periods." },
+  { title: "Sources & primary records", href: "/sources", description: "Verify the evidence behind coverage." },
+  { title: "Texas Legislature", href: "/texas-legislature", description: "Sessions, chambers and committees." },
+  { title: "Legislative districts", href: "/districts", description: "Explore House and Senate district records." },
+  { title: "Policy trackers", href: "/policy", description: "Browse the issues shaping Texas." },
+  { title: "Texas politics", href: "/texas-politics", description: "Officials, public decisions and accountability." },
+] as const;
+
 function HomepageResources() {
   return (
-    <section data-homepage-resources className="border-y bg-muted/30" aria-labelledby="homepage-resources">
-      <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-9 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">About Keep TX Red</p>
-          <h2 id="homepage-resources" className="mt-2 font-display text-3xl">Reporting & public records</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Keep TX Red examines Texas government decisions, legislative votes, public spending and policy. Read source-backed reporting, explore official records, and see clearly labeled conservative commentary without confusing opinion with the underlying facts.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a href="/texas-case" className="rounded-sm border bg-background px-4 py-2.5 text-sm font-semibold hover:text-primary">The Texas Case</a>
-            <Link to="/bills" search={EMPTY_BILLS_SEARCH} className="rounded-sm border bg-background px-4 py-2.5 text-sm font-semibold hover:text-primary">Track Texas bills</Link>
-            <Link to="/texas-politics" className="rounded-sm border bg-background px-4 py-2.5 text-sm font-semibold hover:text-primary">Texas politics</Link>
-          </div>
-        </div>
-        <nav className="grid gap-x-5 sm:grid-cols-2" aria-label="Start here">
-          {[["Read The Texas Case", "/texas-case"], ["Find your representatives", "/find-representative"], ["Browse legislative districts", "/districts"], ["Explore policy trackers", "/policy"], ["Explore the Texas Legislature", "/texas-legislature"], ["Browse Texas laws", "/laws"]].map(([label, to]) => <Link key={to} to={to} className="flex items-center justify-between gap-2 border-b py-3 text-sm font-semibold hover:text-primary"><span>{label}</span><span aria-hidden>→</span></Link>)}
+    <section data-homepage-resources className="border-b bg-muted/30" aria-labelledby="homepage-resources">
+      <div className="mx-auto max-w-[1320px] px-4 py-9 sm:px-6 lg:px-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Public records & research tools</p>
+        <h2 id="homepage-resources" className="mt-2 font-display text-3xl">Explore Texas government</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">Keep TX Red examines Texas government decisions, legislative votes, public spending and policy. Read source-backed reporting, explore official records, and see clearly labeled conservative commentary without confusing opinion with the underlying facts.</p>
+        <nav className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Texas public records and tools">
+          {CIVIC_RESOURCES.map((item) => <a key={item.href} href={item.href} className="group rounded-sm border bg-background p-4 hover:border-primary focus-visible:outline-primary"><span className="flex items-start justify-between gap-2 font-semibold group-hover:text-primary">{item.title}<span aria-hidden>→</span></span><span className="mt-1 block text-sm leading-5 text-muted-foreground">{item.description}</span></a>)}
         </nav>
       </div>
     </section>
@@ -335,9 +379,8 @@ function HomepageResources() {
 }
 
 function PoliticalHomepage() {
-  const { articles } = Route.useLoaderData() as { articles: DailyArticle[] };
-  const latest = homepageNewsReports(articles);
-  const { lead, headlines, more } = splitHomepageNews(latest);
+  const { articles, editorialAsOf } = Route.useLoaderData() as { articles: DailyArticle[]; editorialAsOf: string };
+  const { lead, supporting, latest } = selectHomepageStories(homepageNewsReports(articles, 30), editorialAsOf);
 
   return (
     <div className="bg-background">
@@ -357,28 +400,26 @@ function PoliticalHomepage() {
       {lead ? (
         <section data-homepage-news className="mx-auto max-w-[1320px] px-4 pb-9 pt-4 sm:px-6 lg:px-8" aria-labelledby="homepage-latest-news">
           <div className="flex items-center justify-between gap-4 border-t-[3px] border-primary pb-3 pt-3">
-            <h2 id="homepage-latest-news" className="font-display text-2xl tracking-tight sm:text-3xl">Texas political news</h2>
+            <h2 id="homepage-latest-news" className="font-display text-2xl tracking-tight sm:text-3xl">Texas political news <span className="sr-only">— top stories</span></h2>
             <Link to="/news" className="shrink-0 text-sm font-semibold text-primary hover:underline">View all news →</Link>
           </div>
-          <div className={`grid gap-7 ${headlines.length ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]" : "max-w-3xl"}`}>
-            <LeadStory article={lead} />
-            {headlines.length > 0 && (
-              <aside aria-labelledby="homepage-more-headlines" className="min-w-0 border-t pt-4 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                <h3 id="homepage-more-headlines" className="border-b pb-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">More headlines</h3>
-                <div className="divide-y [&>article]:py-3">
-                  {headlines.map((article) => <HeadlineStory key={article.slug} article={article} />)}
-                </div>
-              </aside>
-            )}
-          </div>
-          {more.length > 0 && (
-            <div className="mt-7 border-t-2 pt-4">
-              <h3 className="font-display text-2xl">More Texas news</h3>
-              <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {more.map((article) => <HeadlineStory key={article.slug} article={article} extended />)}
-              </div>
+          <div className="grid gap-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <div data-homepage-top-stories className="min-w-0">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Top stories</p>
+              <LeadStory article={lead.article} visual={lead.visual} />
+              {supporting.length > 0 && <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                {supporting.map(({ article, visual }) => <FeaturedStory key={article.slug} article={article} visual={visual} />)}
+              </div>}
             </div>
-          )}
+            <aside data-homepage-latest aria-labelledby="homepage-more-headlines" className="min-w-0 border-t pt-4 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+              <h3 id="homepage-more-headlines" className="border-b pb-2 font-display text-xl tracking-tight">Latest news</h3>
+              <p className="mt-2 text-xs text-muted-foreground">In publication order, newest first</p>
+              <div className="divide-y [&>article]:py-3">
+                {latest.map((article) => <HeadlineStory key={article.slug} article={article} />)}
+              </div>
+              <Link to="/news" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">All Texas news →</Link>
+            </aside>
+          </div>
           <AdSlot placement="banner" />
         </section>
       ) : (
@@ -391,15 +432,9 @@ function PoliticalHomepage() {
         </section>
       )}
 
+      <HomepageTexasCase />
       <ElectionSeasonSpotlight />
       <HomepageResources />
-
-      <section className="border-y bg-muted/40"><div className="mx-auto grid max-w-[1200px] gap-5 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <Link to="/texas-politics" className="rounded-xl border bg-card p-5 hover:shadow-md"><h3 className="font-semibold">Texas Politics</h3><p className="mt-2 text-sm text-muted-foreground">Political reporting, public officials, policy debates, and government accountability.</p><span className="mt-4 block text-sm font-semibold text-primary">Open →</span></Link>
-        <Link to="/texas-legislature" className="rounded-xl border bg-card p-5 hover:shadow-md"><h3 className="font-semibold">Texas Legislature</h3><p className="mt-2 text-sm text-muted-foreground">Sessions, chambers, committees, lawmakers, and legislative resources.</p><span className="mt-4 block text-sm font-semibold text-primary">Open →</span></Link>
-        <Link to="/bills" search={EMPTY_BILLS_SEARCH} className="rounded-xl border bg-card p-5 hover:shadow-md"><h3 className="font-semibold">Bills</h3><p className="mt-2 text-sm text-muted-foreground">Search and follow Texas legislation, actions, sponsors, and documents.</p><span className="mt-4 block text-sm font-semibold text-primary">Open →</span></Link>
-        <a href="/texas-case" className="rounded-xl border bg-card p-5 hover:shadow-md"><h3 className="font-semibold">The Texas Case</h3><p className="mt-2 text-sm text-muted-foreground">Permanent KTR editorial positions backed by laws, data, and primary records.</p><span className="mt-4 block text-sm font-semibold text-primary">Open →</span></a>
-      </div></section>
 
       {latest.length > 0 && <ResearchSpotlight />}
       <DiscoveryPriorityLinks />

@@ -11,6 +11,8 @@ describe("keyboard-accessible, mobile-sized publisher navigation controls", () =
     expect(header).toContain('className="group flex min-h-11 shrink-0 flex-col justify-center"');
     expect(header).toContain('role="navigation" aria-label="Latest headlines"');
     expect(header).not.toContain("min-h-8");
+    expect(header).toContain('{pathname !== "/" && <div');
+    expect(header).toContain('enabled: pathname !== "/" && !isPaymentRoute');
   });
   it("keeps 44px minimum interactive navigation and mobile menu hit targets", () => {
     expect(header).toContain("inline-flex min-h-11 items-center gap-1 rounded-md px-3");
