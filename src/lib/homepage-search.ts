@@ -1,4 +1,4 @@
-import { HOMEPAGE_BEATS, homepageStoryTopic } from "./homepage-editorial";
+import { HOMEPAGE_BEATS, homepageStoryTopic, legislativeRecordContext } from "./homepage-editorial";
 
 export type SearchResult = { title: string; description: string; href: string; group: "News" | "Reference" | "Officials" | "Bills"; date?: string };
 
@@ -15,7 +15,14 @@ export function matchesHomeSearch(query: string, ...fields: (string | null | und
 
 export function matchesNewsSearch(query: string, article: { title: string; dek: string; category: string; kind?: string | null; source_url?: string | null }) {
   const beat = HOMEPAGE_BEATS.find(item => item.label.toLowerCase() === query.toLowerCase());
-  return beat ? (beat.topics as readonly string[]).includes(homepageStoryTopic(article)) : matchesHomeSearch(query, article.title, article.dek, homepageStoryTopic(article));
+  const bill = legislativeRecordContext(article)?.bill;
+  return beat ? (beat.topics as readonly string[]).includes(homepageStoryTopic(article)) : matchesHomeSearch(query, article.title, article.dek, homepageStoryTopic(article), bill, bill?.replace(/\s+/g, ""));
+}
+
+export function billSearchSession(legislature: number, sessionCode: string): string {
+  const code = (sessionCode ?? "").toUpperCase();
+  const session = code === "R" ? "regular session" : /^\d+$/.test(code) ? `called session ${Number(code)}` : code ? `session ${code}` : "session not specified";
+  return `Legislature ${legislature} · ${session}`;
 }
 
 export const SEARCH_RESOURCES: SearchResult[] = [

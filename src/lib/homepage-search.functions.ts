@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { normalizeHomeSearch, matchesHomeSearch, matchesNewsSearch, SEARCH_RESOURCES, type SearchResult } from "./homepage-search";
+import { normalizeHomeSearch, matchesHomeSearch, matchesNewsSearch, billSearchSession, SEARCH_RESOURCES, type SearchResult } from "./homepage-search";
 import { homepageNewsReports } from "./newsroom-presentation";
 
 export const searchKtr = createServerFn({ method: "GET" })
@@ -10,7 +10,7 @@ export const searchKtr = createServerFn({ method: "GET" })
       import("./daily-news.functions"), import("@/data/representatives"), import("./laws-hub-summaries.functions"), import("./law-guides"), import("@/data/law-topics"), import("./law-topic-indexability"), import("./law-topic-search"), import("./bills"),
     ]);
     const [current, archive, laws, billResults] = await Promise.all([getDailyArticles(), getRecentNewsArchive(), getLawsHubSummaries(), listBills({ search: q, kind: "all", limit: 8 }).catch(() => ({ bills: [], count: 0 }))]);
-    const billRows = billResults.bills.map(b => ({ title: b.bill_identifier || `${b.bill_type.toUpperCase()} ${b.bill_number}`, href: canonicalBillPath(b), description: b.caption, group: "Bills" as const }));
+    const billRows = billResults.bills.map(b => ({ title: b.bill_identifier || `${b.bill_type.toUpperCase()} ${b.bill_number}`, href: canonicalBillPath(b), description: `${billSearchSession(b.legislature_number, b.session_code)} · ${b.caption}`, group: "Bills" as const }));
     const news = [...homepageNewsReports(current.articles, 30), ...archive.articles]
       .filter(a => matchesNewsSearch(q, a)).slice(0, 20)
       .map(a => ({ title: a.title, description: a.dek, href: `/news/${a.slug}`, group: "News" as const, date: a.published_at }));
