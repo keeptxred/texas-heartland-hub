@@ -1,3 +1,4 @@
+import { getPublicElectionDirectoryLink } from "@/lib/retired-election-central";
 import { createFileRoute } from "@tanstack/react-router";
 import { getStateDistrictDirectory } from "@/lib/state-districts.functions";
 import { STATE_DISTRICT_PLANS, partyLabel, stateDistrictSlug, type StateDistrictSummary } from "@/lib/state-districts";
@@ -81,7 +82,7 @@ function StateDistrictDirectoryPage() {
           <h2 className="font-display text-3xl tracking-tight">Why the district URL is permanent</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Candidate pages are election-cycle records. Representative pages follow the person. These district pages follow the seat itself. When an officeholder changes, the district URL remains the same and KTR can attach the new representative, election result, legislative record, and future coverage without throwing away the district's history.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/elections/2026" className="rounded-md border bg-background px-4 py-2.5 text-sm font-bold hover:border-primary">Election Central</a>
+            <a href={getPublicElectionDirectoryLink().href} className="rounded-md border bg-background px-4 py-2.5 text-sm font-bold hover:border-primary">{getPublicElectionDirectoryLink().label}</a>
             <a href="/texas-legislature" className="rounded-md border bg-background px-4 py-2.5 text-sm font-bold hover:border-primary">Texas Legislature</a>
             <a href="/policy" className="rounded-md border bg-background px-4 py-2.5 text-sm font-bold hover:border-primary">Policy Trackers</a>
             <a href="/data/elections-results" className="rounded-md border bg-background px-4 py-2.5 text-sm font-bold hover:border-primary">Election Data</a>
