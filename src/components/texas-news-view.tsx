@@ -1,3 +1,4 @@
+import { getPublicElectionDirectoryLink } from "@/lib/retired-election-central";
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ARTICLES, isPublished, sortByDateDesc } from "@/data/articles";
@@ -273,7 +274,7 @@ export function TexasNewsView({
           <li><Link to="/houston" className="text-primary hover:underline">Houston News →</Link></li>
           <li><Link to="/laws" className="text-primary hover:underline">Texas Laws →</Link></li>
           <li><Link to="/texas-business" className="text-primary hover:underline">Texas Business →</Link></li>
-          <li><Link to="/elections/2026" className="text-primary hover:underline">Election Central →</Link></li>
+          <li><a href={getPublicElectionDirectoryLink().href} className="text-primary hover:underline">{getPublicElectionDirectoryLink().label} →</a></li>
           <li><Link to="/bills" search={EMPTY_BILLS_SEARCH} className="text-primary hover:underline">Texas Bills →</Link></li>
         </ul>
       </section>
