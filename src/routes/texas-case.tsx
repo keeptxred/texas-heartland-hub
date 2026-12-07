@@ -35,7 +35,7 @@ export const Route = createFileRoute("/texas-case")({
 
 function TexasCaseHub() {
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <section className="border-b bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-[1100px] px-6 py-16 md:py-20">
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Editorial</p>
@@ -98,6 +98,6 @@ function TexasCaseHub() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { BASE_URL, renderUrlset, xmlResponse, toIsoDate, type UrlEntry } from "@/lib/sitemap-shared";
+import { INDEXED_RECOVERY_LASTMOD } from "@/lib/indexed-recovery-lastmod";
 import { TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
 import { ALL_GUIDES } from "@/data/all-guides";
 import { isSupportingGuideIndexable } from "@/lib/supporting-guide-indexability";
@@ -67,9 +68,8 @@ const AGENCY_LASTMOD = Object.fromEntries(INDEXABLE_AGENCY_AUTHORITY_PROFILES.ma
 const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide) => [`/issues/${guide.slug}`, toIsoDate(issueGuideContentLastModified(guide))]));
 
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
+  ...INDEXED_RECOVERY_LASTMOD,
   "/texas-business": toIsoDate(TEXAS_BUSINESS_SOURCE_REVIEWED_AT),
-  "/news": toIsoDate("2026-08-07T00:00:00-05:00"),
-  "/houston": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/keep-texas-red": GSC_CANONICAL_REFRESH,
   "/register-to-vote": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/county-elections": toIsoDate("2026-11-24T00:00:00-06:00"),
@@ -156,7 +156,6 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-politics/texas-civil-rights-era-politics": POLITICAL_HISTORY_REFRESH,
   "/texas-political-reference": POLITICAL_REFERENCE_REFRESH,
   "/policy": POLICY_REFRESH,
-  "/texas-economy": GUIDE_LASTMOD,
   "/texas-border-security": GUIDE_LASTMOD,
   "/texas-energy": GUIDE_LASTMOD,
   "/texas-agriculture": GUIDE_LASTMOD,

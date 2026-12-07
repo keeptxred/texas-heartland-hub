@@ -2,6 +2,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 
 const {records} = JSON.parse(await readFile(new URL("./indexed-authority-inventory.json", import.meta.url), "utf8"));
 const { checks, dispositions } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
+const snapshot = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-07.json", import.meta.url), "utf8"));
 const KTR = "https://keeptxred.com";
 const checkById = new Map(checks.map(check => [check.id, check]));
 const dispositionById = new Map(dispositions.map(item => [item.id, item]));
@@ -28,8 +29,17 @@ if (evidenceIds.length !== records.length || new Set(evidenceIds).size !== recor
     records.some(record => !checkById.has(record.id) && !dispositionById.has(record.id))) {
   throw Error("Every original URL must have exactly one evidence check or disposition.");
 }
+const snapshotRows = [...snapshot.records, ...snapshot.absentFromSnapshot];
+const snapshotIds = snapshotRows.map(row => row.historicalId ?? row.id);
+if (snapshot.records.length !== 77 || snapshot.absentFromSnapshot.length !== 15 ||
+    new Set(snapshotIds).size !== records.length || snapshotRows.some((row, i) => records[snapshotIds[i] - 1]?.url !== row.url) ||
+    snapshot.records.filter(row => row.observedDisposition === "canonical-indexable").length !== 69 ||
+    snapshot.records.filter(row => row.observedDisposition === "seasonal-404").length !== 7 ||
+    snapshot.records.filter(row => row.observedDisposition === "canonical-www-alias").length !== 1) {
+  throw Error("December 7 Search Console snapshot does not match the historical inventory.");
+}
 if (process.argv.includes("--validate")) {
-  console.log("Verified 92 distinct original URL records.");
+  console.log("Verified 92 distinct original URL records and the exact 77-row December 7 subset.");
   process.exit(0);
 }
 const decode = s => String(s).replace(/&#x([0-9a-f]+);/gi, (match, hex) => {
@@ -253,6 +263,33 @@ for (const row of results.filter(row => [7,29,33].includes(row.id) && !row.conte
     row.cacheDiagnostic={status:r.status,location:r.headers.get("location"),cacheStatus:r.headers.get("cf-cache-status"),age:r.headers.get("age"),etag:r.headers.get("etag"),missingText:check.requiredText.filter(marker=>!content.includes(normalizeMarker(marker))),missingLinks:check.requiredLinks.filter(href=>!observed.has(canonicalKey(href,row.finalUrl)))};
   } catch(error) { row.cacheDiagnostic={error:String(error)}; }
 }
+// A page can have inbound links and still belong to a disconnected cluster.
+const snapshotCanonical = new Set(snapshot.records.filter(row => row.observedDisposition === "canonical-indexable").map(row => row.url));
+const byUrl = new Map(results.map(row => [row.url, row]));
+const reached = new Set([KTR + "/"]);
+const queue = [...reached];
+while (queue.length) {
+  const row = byUrl.get(queue.shift());
+  for (const target of row?.mainInternalLinks ?? []) {
+    if (!snapshotCanonical.has(target) || reached.has(target)) continue;
+    reached.add(target);
+    queue.push(target);
+  }
+}
+const snapshotRecovery = {
+  reported: snapshot.records.length,
+  canonical: snapshotCanonical.size,
+  reachable: reached.size,
+  unreachable: [...snapshotCanonical].filter(url => !reached.has(url)),
+  technicalMismatches: snapshot.records.filter(record => {
+    const row = byUrl.get(record.url);
+    if (record.observedDisposition === "seasonal-404") return row.status !== 404 || !/\bnoindex\b/i.test(row.headerRobots) || row.originalSitemapSubmitted !== false;
+    if (record.observedDisposition === "canonical-www-alias") return row.status !== 200 || ![301, 308].includes(row.hops?.[0]?.status) || row.finalUrl !== canonicalKey(record.url, record.url) || row.canonicals?.length !== 1 || row.canonicals[0] !== row.finalUrl || row.originalSitemapSubmitted !== false || row.noindex !== false;
+    return row.status !== 200 || row.finalUrl !== record.url || row.canonicals?.length !== 1 || row.canonicals[0] !== record.url ||
+      row.noindex !== false || row.sitemapSubmitted !== true || row.h1?.length !== 1 || row.mainLandmarkCount !== 1;
+  }).map(record => record.url),
+};
+console.log("INDEXED_AUTHORITY_DECEMBER_SNAPSHOT " + JSON.stringify(snapshotRecovery));
 const contentChecks = results.filter(row => row.contentEvidence);
 const evidenceSummary = {
   checked: contentChecks.length,
@@ -300,9 +337,9 @@ for (let i=0;i<agencyFamily.length;i+=3) {
 console.log("AGENCY_ROUTE_FAMILY "+JSON.stringify(agencyFamilyResults));
 await mkdir("artifacts",{recursive:true});
 const summary=results.reduce((a,r)=>(a[r.disposition]=(a[r.disposition]||0)+1,a),{});
-await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,agencyFamilyResults,results},null,2)+"\n");
+await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,snapshotRecovery,agencyFamilyResults,results},null,2)+"\n");
 console.log("INDEXED_AUTHORITY_INVENTORY "+JSON.stringify({count:results.length,summary,sitemapEntries:sitemap.entries.size,sitemapErrors:sitemap.errors.length,requestCount,evidenceSummary}));
 for(const row of results) console.log("INDEXED_AUTHORITY_ROW "+JSON.stringify({id:row.id,url:row.url,finalUrl:row.finalUrl,status:row.status,disposition:row.disposition,title:row.title,words:row.mainWords,canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,inbound:row.inboundCohortMainLinks?.length,external:row.mainExternalLinks?.length,observations:row.observations,contentEvidence:row.contentEvidence,dispositionEvidence:row.dispositionEvidence,responseEvidence:row.responseEvidence,cacheDiagnostic:row.cacheDiagnostic,agencyRenderEvidence:row.agencyRenderEvidence,error:row.error}));
 console.log("Observations require editorial and disposition review; this scan is not an authority grade or Google inspection.");
 if(sitemap.errors.length||results.some(r=>["transport-error","unexpected-http"].includes(r.disposition)))process.exitCode=1;
-if (process.argv.includes("--enforce-released") && (evidenceSummary.releasedMissing || evidenceSummary.knownDispositionMismatches || agencyFamilyResults.some(row=>!row.passed))) process.exitCode=1;
+if (process.argv.includes("--enforce-released") && (evidenceSummary.releasedMissing || evidenceSummary.knownDispositionMismatches || snapshotRecovery.unreachable.length || snapshotRecovery.technicalMismatches.length || agencyFamilyResults.some(row=>!row.passed))) process.exitCode=1;

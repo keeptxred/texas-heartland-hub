@@ -130,7 +130,8 @@
       ],
       "requiredLinks": [
         "/texas-government/reference/how-to-read-a-texas-bill",
-        "/news/texas-open-meetings-public-info"
+        "/news/texas-open-meetings-public-info",
+        "/houston"
       ]
     },
     {
@@ -141,7 +142,9 @@
       ],
       "requiredLinks": [
         "https://www.bls.gov/eag/eag.tx.htm",
-        "https://www.bea.gov/data/gdp/gdp-state"
+        "https://www.bea.gov/data/gdp/gdp-state",
+        "/houston",
+        "/news/live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg"
       ]
     },
     {
@@ -227,11 +230,16 @@
       "id": 20,
       "url": "https://keeptxred.com/",
       "requiredText": [
-        "Start with the Texas public record"
+        "Explore Texas government",
+        "Public records & research tools",
+        "Texas political news"
       ],
       "requiredLinks": [
         "/laws",
-        "/data"
+        "/data",
+        "/texas-government",
+        "/texas-legislature",
+        "/news"
       ]
     },
     {
@@ -482,7 +490,8 @@
       ],
       "requiredLinks": [
         "https://agenda.harriscountytx.gov/",
-        "https://porthouston.com/about/public-meetings/agendas-minutes/"
+        "https://porthouston.com/about/public-meetings/agendas-minutes/",
+        "/news/live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg"
       ],
       "pendingRelease": false
     },

@@ -1,0 +1,545 @@
+{
+  "reportedOn": "2026-12-07",
+  "note": "Exact owner-supplied Search Console example rows and last-crawled dates, not a fresh Google inspection. Dispositions are technical observations or established policy, not reasons supplied by Google. Historical 92-row inventory remains unchanged.",
+  "records": [
+    {
+      "historicalId": 11,
+      "url": "https://keeptxred.com/news",
+      "googleLastCrawled": "2026-12-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 33,
+      "url": "https://keeptxred.com/texas-government/agencies/texas-commission-environmental-quality",
+      "googleLastCrawled": "2026-12-02",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 1,
+      "url": "https://keeptxred.com/bills",
+      "googleLastCrawled": "2026-12-02",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 24,
+      "url": "https://keeptxred.com/terms-of-service",
+      "googleLastCrawled": "2026-12-02",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 6,
+      "url": "https://keeptxred.com/texas-politics",
+      "googleLastCrawled": "2026-12-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 46,
+      "url": "https://keeptxred.com/texas-government/secretary-of-state",
+      "googleLastCrawled": "2026-12-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 12,
+      "url": "https://keeptxred.com/texas-economy",
+      "googleLastCrawled": "2026-12-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 14,
+      "url": "https://keeptxred.com/authors",
+      "googleLastCrawled": "2026-11-30",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 22,
+      "url": "https://keeptxred.com/keep-texas-red",
+      "googleLastCrawled": "2026-11-30",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 25,
+      "url": "https://keeptxred.com/representatives",
+      "googleLastCrawled": "2026-11-30",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 53,
+      "url": "https://keeptxred.com/shop/6a500b2ff2038250b80cad63",
+      "googleLastCrawled": "2026-11-29",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 20,
+      "url": "https://keeptxred.com/",
+      "googleLastCrawled": "2026-11-29",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 3,
+      "url": "https://keeptxred.com/shop/6a45389b4a06e00a2f00683c",
+      "googleLastCrawled": "2026-11-28",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 19,
+      "url": "https://keeptxred.com/news/texas-voter-registration-guide",
+      "googleLastCrawled": "2026-11-28",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 26,
+      "url": "https://keeptxred.com/privacy",
+      "googleLastCrawled": "2026-11-27",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 10,
+      "url": "https://keeptxred.com/authors/energy-desk",
+      "googleLastCrawled": "2026-11-27",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 2,
+      "url": "https://keeptxred.com/texas-legislature",
+      "googleLastCrawled": "2026-11-27",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 28,
+      "url": "https://keeptxred.com/about",
+      "googleLastCrawled": "2026-11-27",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 4,
+      "url": "https://keeptxred.com/news/beginners-guide-texas-elections",
+      "googleLastCrawled": "2026-11-26",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 17,
+      "url": "https://keeptxred.com/shop",
+      "googleLastCrawled": "2026-11-25",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 34,
+      "url": "https://keeptxred.com/data",
+      "googleLastCrawled": "2026-11-25",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 31,
+      "url": "https://keeptxred.com/news/live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f",
+      "googleLastCrawled": "2026-11-25",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 30,
+      "url": "https://keeptxred.com/editorial-standards",
+      "googleLastCrawled": "2026-11-24",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 27,
+      "url": "https://keeptxred.com/laws",
+      "googleLastCrawled": "2026-11-22",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 61,
+      "url": "https://keeptxred.com/news/live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg",
+      "googleLastCrawled": "2026-11-20",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 80,
+      "url": "https://keeptxred.com/contact-legislators",
+      "googleLastCrawled": "2026-11-20",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 52,
+      "url": "https://keeptxred.com/county-elections",
+      "googleLastCrawled": "2026-11-20",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 13,
+      "url": "https://keeptxred.com/news/live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc",
+      "googleLastCrawled": "2026-11-18",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 83,
+      "url": "https://keeptxred.com/register-to-vote",
+      "googleLastCrawled": "2026-11-17",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 5,
+      "url": "https://keeptxred.com/news/2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost",
+      "googleLastCrawled": "2026-11-15",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 7,
+      "url": "https://keeptxred.com/texas-government/agencies/texas-department-public-safety",
+      "googleLastCrawled": "2026-11-14",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 8,
+      "url": "https://keeptxred.com/news/texas-school-board-powers",
+      "googleLastCrawled": "2026-11-13",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 15,
+      "url": "https://keeptxred.com/news/texas-governor-powers",
+      "googleLastCrawled": "2026-11-09",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 16,
+      "url": "https://keeptxred.com/texas-government",
+      "googleLastCrawled": "2026-11-09",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 18,
+      "url": "https://keeptxred.com/news/texas-grid-ercot-explained",
+      "googleLastCrawled": "2026-11-08",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 29,
+      "url": "https://keeptxred.com/texas-government/agencies/health-human-services-commission",
+      "googleLastCrawled": "2026-11-05",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 32,
+      "url": "https://keeptxred.com/news/texas-gun-laws-explained",
+      "googleLastCrawled": "2026-11-05",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 35,
+      "url": "https://keeptxred.com/authors/education-desk",
+      "googleLastCrawled": "2026-11-05",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 36,
+      "url": "https://keeptxred.com/texas-government/reference/texas-lobbying-2026",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 37,
+      "url": "https://keeptxred.com/texas-government/reference/texas-campaign-finance-2026",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 38,
+      "url": "https://keeptxred.com/issues/texas-property-tax-relief",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 39,
+      "url": "https://keeptxred.com/news/school-choice-esa-guide",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 40,
+      "url": "https://keeptxred.com/news/primary-vs-general-election",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 41,
+      "url": "https://keeptxred.com/houston",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 42,
+      "url": "https://keeptxred.com/texas-government/land-commissioner",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 43,
+      "url": "https://keeptxred.com/shop/6a442df46ffc0e3b360ce6bd",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 44,
+      "url": "https://keeptxred.com/glossary",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 45,
+      "url": "https://keeptxred.com/news/why-texas-has-no-income-tax",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 48,
+      "url": "https://keeptxred.com/news/texas-water-rights-explained",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 49,
+      "url": "https://keeptxred.com/shop/6a52e202fd678250810a14fd",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 50,
+      "url": "https://keeptxred.com/news/texas-border-geography-101",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 51,
+      "url": "https://keeptxred.com/shop/6a550682b08986747003b066",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 54,
+      "url": "https://keeptxred.com/news/texas-border-policy-full-guide",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 55,
+      "url": "https://keeptxred.com/contact",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 56,
+      "url": "https://keeptxred.com/news/texas-school-finance-explained",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 57,
+      "url": "https://www.keeptxred.com/news/texas-school-finance-explained",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-www-alias"
+    },
+    {
+      "historicalId": 58,
+      "url": "https://keeptxred.com/authors/elections-desk",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 59,
+      "url": "https://keeptxred.com/news/texas-attorney-general-powers",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 60,
+      "url": "https://keeptxred.com/shop/6a45407bf91b2ba6ea0c1afc",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 62,
+      "url": "https://keeptxred.com/policy",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 63,
+      "url": "https://keeptxred.com/authors/civics-desk",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 65,
+      "url": "https://keeptxred.com/elections/races/texas-2026-texas-house-district-11-2026",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 66,
+      "url": "https://keeptxred.com/news/texas-political-terminology",
+      "googleLastCrawled": "2026-11-04",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 67,
+      "url": "https://keeptxred.com/elections/races/texas-2026-texas-house-district-5-2026",
+      "googleLastCrawled": "2026-11-03",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 68,
+      "url": "https://keeptxred.com/elections/races/2026-texas-house-district-98",
+      "googleLastCrawled": "2026-11-03",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 69,
+      "url": "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
+      "googleLastCrawled": "2026-11-02",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 70,
+      "url": "https://keeptxred.com/elections/statewide",
+      "googleLastCrawled": "2026-11-01",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 71,
+      "url": "https://keeptxred.com/news/what-local-governments-control",
+      "googleLastCrawled": "2026-11-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 72,
+      "url": "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
+      "googleLastCrawled": "2026-11-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 73,
+      "url": "https://keeptxred.com/texas-government/reference/texas-precinct-chairs-county-parties",
+      "googleLastCrawled": "2026-11-01",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 74,
+      "url": "https://keeptxred.com/news/constitutional-carry-one-year-later",
+      "googleLastCrawled": "2026-10-31",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 75,
+      "url": "https://keeptxred.com/news/texas-voting-guide-2026",
+      "googleLastCrawled": "2026-10-31",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 76,
+      "url": "https://keeptxred.com/elections/candidates",
+      "googleLastCrawled": "2026-10-29",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 78,
+      "url": "https://keeptxred.com/elections/results",
+      "googleLastCrawled": "2026-10-28",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 79,
+      "url": "https://keeptxred.com/elections/districts",
+      "googleLastCrawled": "2026-10-24",
+      "observedDisposition": "seasonal-404"
+    },
+    {
+      "historicalId": 81,
+      "url": "https://keeptxred.com/shop/6a466888b706a0bfc50e0a2e",
+      "googleLastCrawled": "2026-10-21",
+      "observedDisposition": "canonical-indexable"
+    },
+    {
+      "historicalId": 82,
+      "url": "https://keeptxred.com/texas-government/comptroller",
+      "googleLastCrawled": "2026-10-14",
+      "observedDisposition": "canonical-indexable"
+    }
+  ],
+  "absentFromSnapshot": [
+    {
+      "id": 9,
+      "url": "https://keeptxred.com/news/texas-open-meetings-public-info",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 21,
+      "url": "https://keeptxred.com/news/moving-to-texas-guide",
+      "disposition": "migrated"
+    },
+    {
+      "id": 23,
+      "url": "https://keeptxred.com/find-representative",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 47,
+      "url": "https://keeptxred.com/happening-now",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 64,
+      "url": "https://keeptxred.com/laws/constitutional-amendments",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 77,
+      "url": "https://keeptxred.com/elections/legislative",
+      "disposition": "retired"
+    },
+    {
+      "id": 84,
+      "url": "https://keeptxred.com/authors/border-bureau",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 85,
+      "url": "https://www.keeptxred.com/news/2026-07-12-texas-a-m-officials-respond-to-project-launching-wine-grapes-into-space",
+      "disposition": "retired"
+    },
+    {
+      "id": 86,
+      "url": "https://www.keeptxred.com/news/2026-07-11-texas-judge-suspended-following-indictment-in-drug-possession-case",
+      "disposition": "retired"
+    },
+    {
+      "id": 87,
+      "url": "https://keeptxred.com/news/live-2026-07-11-unpacking-the-growth-of-texas-themed-mental-puzzles-and-digital-entert-pntib2",
+      "disposition": "retired"
+    },
+    {
+      "id": 88,
+      "url": "https://keeptxred.com/news/2026-07-10-breaking-texas-officials-respond-to-fatal-ice-shooting-in-houston",
+      "disposition": "retired"
+    },
+    {
+      "id": 89,
+      "url": "https://keeptxred.com/news/live-2026-07-10-federal-agency-faces-scrutiny-after-houston-officer-involved-shooting--s2fagc",
+      "disposition": "retired"
+    },
+    {
+      "id": 90,
+      "url": "https://keeptxred.com/news/2026-07-10-former-texas-tech-marketing-professor-pleads-guilty-to-drug-trafficking",
+      "disposition": "retired"
+    },
+    {
+      "id": 91,
+      "url": "https://keeptxred.com/news/isd-tax-burdens",
+      "disposition": "retained-indexable"
+    },
+    {
+      "id": 92,
+      "url": "https://keeptxred.com/texas/property-taxes-2026",
+      "disposition": "migrated"
+    }
+  ]
+}
