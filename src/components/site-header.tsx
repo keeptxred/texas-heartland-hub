@@ -20,6 +20,7 @@ export function SiteHeader() {
     queryKey: ["site-header-ticker"],
     queryFn: () => fetchDaily(),
     staleTime: 5 * 60 * 1000,
+    enabled: pathname !== "/" && !isPaymentRoute,
   });
   const articles: DailyArticle[] = data?.articles ?? [];
   const validTicker = articles.filter((article) => article.slug && article.title);
@@ -31,8 +32,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-secondary text-secondary-foreground shadow-sm">
-      <div className="border-b border-white/10 bg-tx-ink/50">
-        <div className={`mx-auto flex max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-0" : "py-2"}`}>
+      {pathname !== "/" && <div className="border-b border-white/10 bg-tx-ink/50">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/80">
             Latest
           </span>
@@ -65,7 +66,7 @@ export function SiteHeader() {
             All news →
           </Link>
         </div>
-      </div>
+      </div>}
 
       <div className={`mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-1.5" : "py-3"}`}>
         <Link to="/" className="group flex min-h-11 shrink-0 flex-col justify-center">

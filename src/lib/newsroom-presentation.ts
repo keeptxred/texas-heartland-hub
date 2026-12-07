@@ -63,10 +63,10 @@ export function newsroomPublicationDate(iso: string): string {
 /** Keep the home news rail current and editorial, without padding it with guides. */
 export function homepageNewsReports<T extends NewsroomItem & {
   slug: string; title: string; published_at: string;
-}>(articles: T[]): T[] {
+}>(articles: T[], limit = 9): T[] {
   return articles.filter((article) =>
     article.slug && article.title && isNewsroomReport(article)
     && Number.isFinite(Date.parse(article.published_at)),
   ).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
-    .slice(0, 9);
+    .slice(0, limit);
 }

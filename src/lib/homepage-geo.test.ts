@@ -65,11 +65,16 @@ describe("homepage GEO signals", () => {
   it("puts the magazine news layout before the institutional resources", () => {
     const source = homepageSource();
     const render = source.slice(source.indexOf("function PoliticalHomepage()"));
-    expect(render.indexOf("<LeadStory article={lead} />")).toBeLessThan(render.indexOf("<HomepageResources />"));
-    expect(render.indexOf("<LeadStory article={lead} />")).toBeLessThan(render.indexOf("<ElectionSeasonSpotlight />"));
+    expect(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />")).toBeLessThan(render.indexOf("<HomepageResources />"));
+    expect(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />")).toBeLessThan(render.indexOf("<ElectionSeasonSpotlight />"));
     expect(source).toContain("not the reported event");
     expect(source).toContain("visual.creditUrl");
-    expect(source).toContain("const image = verifiedNewsroomImage(article)");
+    expect(source).toContain("selectHomepageStories(homepageNewsReports(articles, 30), editorialAsOf)");
+    expect(render.indexOf("<HomepageTexasCase />")).toBeGreaterThan(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />"));
+    expect(render.indexOf("<HomepageTexasCase />")).toBeLessThan(render.indexOf("<HomepageResources />"));
+    expect(source).toContain("Opinion & analysis");
+    expect(source).toContain("In publication order, newest first");
+    expect(source).toContain("visual.licenseUrl");
   });
 
   it("does not offer a subscription when the newsletter feature is disabled", () => {
