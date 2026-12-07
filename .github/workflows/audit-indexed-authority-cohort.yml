@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/authority/indexed-authority-inventory.json'
+      - 'scripts/authority/indexed-authority-snapshot-2026-12-07.json'
       - 'scripts/authority/indexed-authority-content-evidence.json'
       - 'scripts/authority/audit-indexed-authority-inventory.mjs'
       - '.github/workflows/audit-indexed-authority-cohort.yml'

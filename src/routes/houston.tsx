@@ -112,6 +112,10 @@ function HoustonPage() {
           <li>When a record is missing, request the specific document from the agency that holds it. A records request is different from asking an agency to create an explanation.</li>
         </ol>
         <p className="leading-relaxed"><a href="https://www.houstontx.gov/pia" className="text-primary underline">Houston public information requests</a> · <Link to="/news/$slug" params={{ slug: "texas-open-meetings-public-info" }} className="text-primary underline">Texas open meetings and public information law</Link> · <Link to="/news/$slug" params={{ slug: "what-local-governments-control" }} className="text-primary underline">What local governments control</Link></p>
+        <aside className="rounded-md border bg-muted/30 p-4" aria-labelledby="houston-historical-record">
+          <h3 id="houston-historical-record" className="font-bold text-lg">Historical record: corporate domicile versus local operations</h3>
+          <p className="mt-2 text-sm leading-relaxed">In June 2026, Houston-based Axiom Space announced a change in its legal domicile. This was not an announcement that its existing Houston operations were newly moving to Texas. The dated <Link to="/news/$slug" params={{ slug: "live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg" }} className="font-semibold text-primary underline">Axiom Space announcement and source record</Link> illustrates how to separate corporate registration from actual local investment and employment.</p>
+        </aside>
         <p className="text-xs text-muted-foreground">Official resource links reviewed November 24, 2026. The reporting feed below retains original publication dates; this reference section does not imply that a new local story has been published today.</p>
       </section>
 

@@ -38,6 +38,7 @@ export function PageHero({
           {title}
           {highlight ? (
             <>
+              {" "}
               <br />
               <span className="text-primary">{highlight}</span>
             </>
