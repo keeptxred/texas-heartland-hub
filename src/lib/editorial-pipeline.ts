@@ -127,6 +127,9 @@ consultants, statistics, offices, or relationships.
 RULES DERIVED FROM THE BRIEF:
 - If there is no clear event, set hasClearNewsEvent to false and leave article fields empty.
 - The first paragraph must answer what happened, who is involved, when, and why it matters now.
+- Write the headline for a reader, not a database entry: lead with the actual policy change or concrete development and affected Texans where supported, with the bill number in the dek or body when not necessary to identify the event. Use conditional language for introduced proposals, not wording that implies passage or enactment. Do not invent urgency or a quantified benefit.
+- Distinguish the source's stated purpose from independently documented outcomes. Explain who would be affected, what would change, the existing law or policy if supplied, the documented cost or fiscal note if supplied, and what the next documented procedural step is. Where evidence is missing, explicitly leave it unknown; do not imply a scheduled hearing, cost, stakeholder position, vote or inevitable outcome.
+- For comparable proposals, compare only verified provisions and identify each bill separately. Use supplied primary records and dated independent reporting for context; identify unsupported questions rather than padding or inventing original interviews.
 - Every named person or organization must be supported by the source and represented in the brief.
 - A relationship entry is required only when two subjects are asserted to be connected in the same sentence. A factual attendee list or separate mentions do not require pairwise relationship entries.
 - Never confuse a current office with an office being sought.

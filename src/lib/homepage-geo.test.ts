@@ -41,8 +41,8 @@ describe("homepage GEO signals", () => {
 
     expect(source).toContain("Previous verified reporting");
     expect(source).toContain("Browse the dated news archive");
-    expect(source).toContain("latest.length === 0 && <ResearchSpotlight />");
-    expect(source).toContain("latest.length > 0 && <ResearchSpotlight />");
+    expect(source).toContain("!hasNews && <ResearchSpotlight />");
+    expect(source).toContain("hasNews && <ResearchSpotlight />");
     expect(source).toContain("function ResearchSpotlight()");
     expect(source).toContain("/news/why-texas-has-no-income-tax");
     expect(source).toContain("Find Texas laws and official statutes");
@@ -56,7 +56,7 @@ describe("homepage GEO signals", () => {
     const newsroom = readFileSync(join(process.cwd(), "src/routes/news.index.tsx"), "utf8");
     const electionPolicy = readFileSync(join(process.cwd(), "src/data/policy-trackers.ts"), "utf8");
 
-    expect(homepage).toContain('{latest.length > 0 ? "Latest Texas News" : "Browse dated Texas reporting"}');
+    expect(homepage).toContain('{hasNews ? "Latest Texas News" : "Browse dated Texas reporting"}');
     expect(newsroom).toContain('<Link to="/policy/$slug" params={{ slug: "elections" }}');
     expect(newsroom).not.toContain('<Link to="/elections"');
     expect(electionPolicy).not.toContain('label: "Election Central", href: "/elections/2026"');
@@ -69,11 +69,11 @@ describe("homepage GEO signals", () => {
     expect(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />")).toBeLessThan(render.indexOf("<ElectionSeasonSpotlight />"));
     expect(source).toContain("not the reported event");
     expect(source).toContain("visual.creditUrl");
-    expect(source).toContain("selectHomepageStories(homepageNewsReports(articles, 30), editorialAsOf)");
-    expect(render.indexOf("<HomepageTexasCase />")).toBeGreaterThan(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />"));
-    expect(render.indexOf("<HomepageTexasCase />")).toBeLessThan(render.indexOf("<HomepageResources />"));
+    expect(source).toContain("selectHomepageStories(reports, editorialAsOf)");
+    expect(render.indexOf("<HomepageTexasCase articles={reports} asOf={editorialAsOf} />")).toBeGreaterThan(render.indexOf("<LeadStory article={lead.article} visual={lead.visual} />"));
+    expect(render.indexOf("<HomepageTexasCase articles={reports} asOf={editorialAsOf} />")).toBeLessThan(render.indexOf("<HomepageResources />"));
     expect(source).toContain("Opinion & analysis");
-    expect(source).toContain("In publication order, newest first");
+    expect(source).toContain("More recent reports, newest first");
     expect(source).toContain("visual.licenseUrl");
   });
 

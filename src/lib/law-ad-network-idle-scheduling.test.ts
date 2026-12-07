@@ -19,7 +19,7 @@ describe("Texas legal authority first-render ad scheduling", () => {
   it("limits first-render deferral to actual laws routes and leaves other paths unchanged", () => {
     for (const script of [adsense, infolinks]) {
       expect(script).toContain("location.pathname==='/laws'||location.pathname.indexOf('/laws/')===0");
-      expect(script).toContain("if(lawPage)");
+      expect(script).toContain("if(lawPage||location.pathname==='/')");
       expect(script).toContain("window.addEventListener('load',afterLoad,{once:true})");
       expect(script).toContain("window.requestIdleCallback(load,{timeout:2500})");
       expect(script).toContain("else if(document.readyState==='loading')");
