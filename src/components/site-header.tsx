@@ -32,7 +32,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-secondary text-secondary-foreground shadow-sm">
       <div className="border-b border-white/10 bg-tx-ink/50">
-        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
+        <div className={`mx-auto flex max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-0" : "py-2"}`}>
           <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/80">
             Latest
           </span>
@@ -67,7 +67,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-4 py-3 sm:px-6 lg:px-8">
+      <div className={`mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-8 ${pathname === "/" ? "py-1.5" : "py-3"}`}>
         <Link to="/" className="group flex min-h-11 shrink-0 flex-col justify-center">
           <span className="flex items-baseline gap-1.5 font-display text-2xl leading-none tracking-tight">
             Keep <span className="text-primary">TX</span> Red

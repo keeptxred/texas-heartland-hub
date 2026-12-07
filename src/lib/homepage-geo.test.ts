@@ -62,6 +62,16 @@ describe("homepage GEO signals", () => {
     expect(electionPolicy).not.toContain('label: "Election Central", href: "/elections/2026"');
   });
 
+  it("puts the magazine news layout before the institutional resources", () => {
+    const source = homepageSource();
+    const render = source.slice(source.indexOf("function PoliticalHomepage()"));
+    expect(render.indexOf("<LeadStory article={lead} />")).toBeLessThan(render.indexOf("<HomepageResources />"));
+    expect(render.indexOf("<LeadStory article={lead} />")).toBeLessThan(render.indexOf("<ElectionSeasonSpotlight />"));
+    expect(source).toContain("not the reported event");
+    expect(source).toContain("visual.creditUrl");
+    expect(source).toContain("const image = verifiedNewsroomImage(article)");
+  });
+
   it("does not offer a subscription when the newsletter feature is disabled", () => {
     const source = homepageSource();
 
