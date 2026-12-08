@@ -7,12 +7,14 @@ import { isKeepTxRedSearchOwnedStory } from "@/lib/ktr-search-ownership";
 import { isPublicBreaking, PUBLIC_BREAKING_WINDOW_MS } from "@/lib/public-breaking";
 import { isCurrentNewsCandidate, CURRENT_NEWS_WINDOW_DAYS } from "@/lib/current-news-freshness";
 import { isEligiblePreviousReport } from "@/lib/newsroom-presentation";
+import { newsroomCardDek } from "@/lib/newsroom-card-dek";
 
 export type DailyArticle = {
   slug: string;
   category: string;
   title: string;
   dek: string;
+  cardDek?: string;
   author: string;
   source_name: string | null;
   source_url: string | null;
@@ -66,7 +68,10 @@ function stripPrivateFields(rows: DailyArticleRow[], currentNewsOnly = false): D
       })
       && meetsArticleMainWordCount(article.kind, article.body_json as never),
     )
-    .map(({ body_json: _bodyJson, quality_flags: _qualityFlags, content_quality_score: _qualityScore, ...article }) => article);
+    .map(({ body_json: bodyJson, quality_flags: _qualityFlags, content_quality_score: _qualityScore, ...article }) => ({
+      ...article,
+      cardDek: newsroomCardDek(article.dek, bodyJson),
+    }));
 }
 
 async function loadPublishedDailyArticles(limit: number, currentNewsOnly = false): Promise<DailyArticle[]> {
