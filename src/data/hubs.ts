@@ -11,7 +11,7 @@ export const HUBS: Hub[] = [
   {
     slug: "texas-politics",
     title: "Texas Politics & Government",
-    eyebrow: "Content Pillar",
+    eyebrow: "Texas political reference",
     intro:
       "From the Capitol in Austin to statewide offices and local political power, this is Keep TX Red's map of Texas government, political leadership, elections, and the decisions that shape public policy.",
     pillarSlug: "texas-voting-guide-2026",
@@ -29,7 +29,7 @@ export const HUBS: Hub[] = [
   {
     slug: "texas-economy",
     title: "Texas Economy & Small Business",
-    eyebrow: "Content Pillar",
+    eyebrow: "Texas economic policy",
     intro:
       "Jobs, taxes, state spending, regulation, entrepreneurship, and the policy decisions that affect Texas employers and small businesses — with the numbers and legislation behind the headlines.",
     pillarSlug: "why-texas-has-no-income-tax",
