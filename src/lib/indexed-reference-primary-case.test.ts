@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { SEARCH_RECOVERY_AUTHORITY_GUIDES } from "@/data/search-recovery-authority";
 import { searchRecoveryAuthorityHead } from "@/components/search-recovery-authority-page";
 
@@ -18,6 +19,14 @@ describe("indexed legislative source comparison", () => {
     const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["how-to-read-a-texas-bill"];
     expect(guide.sections.flatMap(section => section.paragraphs).join(" ")).toContain("June 20, 2025");
     expect(guide.sources.some(source => source.url.includes("Bill=HB2&LegSess=89R"))).toBe(true);
+  });
+  it("provides a clearly hypothetical property-tax policy calculation instead of draft instructions", () => {
+    const source = readFileSync("src/data/issue-guide-priority-upgrades.ts", "utf8");
+    expect(source).toContain("$1,056");
+    expect(source).toContain("tax rose $56");
+    expect(220000 / 100 * 0.48 - 200000 / 100 * 0.50).toBe(56);
+    expect(source).not.toContain("KTR should report the levy");
+    expect(readFileSync("src/data/issue-guide-property-tax-policy-patch.ts", "utf8")).not.toContain("same search intent");
   });
   it.each(["texas-lobbying-2026", "texas-campaign-finance-2026", "texas-bill-fiscal-notes", "how-to-read-a-texas-bill", "texas-precinct-chairs-county-parties"])("attributes %s to the actual publisher organization", (slug) => {
     const head = searchRecoveryAuthorityHead(SEARCH_RECOVERY_AUTHORITY_GUIDES[slug]);
