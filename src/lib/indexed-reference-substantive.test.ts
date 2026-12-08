@@ -55,6 +55,8 @@ describe("November 25 civic and policy authority revisions", () => {
     const body = JSON.stringify(ARTICLE_BODIES["texas-grid-ercot-explained"]);
     expect(body).toContain("sections 203, 205 and 206");
     expect(body).toContain("applicable NERC standards");
+    expect(body).toContain("https://www.txenergyfund.texas.gov/");
+    expect(body).not.toContain("TEF.aspx");
     expect(body).toContain("200 MWh");
     expect(body).not.toContain("Objectively yes");
     expect(body).not.toContain("federal integration would not have prevented");

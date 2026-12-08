@@ -893,7 +893,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "Texas Precinct Chairs and County Parties Explained: What They Do and How They’re Chosen",
     "dek": "A neutral guide to Texas county and precinct party offices, county executive committees, primary-election duties, conventions, vacancies, eligibility and the difference between a party office and a government office.",
     "eyebrow": "Texas election administration guide",
-    "updated": "2026-11-25",
+    "updated": "2026-12-08",
     "keyTakeaways": [
       "A precinct chair is a political-party office tied to a county election precinct, not a general county-government office.",
       "County executive committees are chaired by the county chair and include the party’s precinct chairs in that county.",
@@ -905,7 +905,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       {
         "heading": "What a precinct chair is",
         "paragraphs": [
-          "The Texas Secretary of State describes precinct chairs as political-party representatives for county election precincts. They are elected in the party primary and serve with the county chair on that party’s county executive committee. Their role belongs to party organization rather than the general governmental structure of the county.",
+          "The Texas Secretary of State describes precinct chairs as political-party representatives for county election precincts. They are normally elected through the party primary and serve with the county chair on that party’s county executive committee. Under Election Code §171.0221, when the only candidate is unopposed and there is no write-in candidate, the election for that office is not held; the otherwise eligible candidate is declared elected at the local canvass. Their role belongs to party organization rather than the general governmental structure of the county.",
           "That distinction matters because the title can sound like a county-government position. A precinct chair does not become a county commissioner, election administrator or justice of the peace by holding the party office."
         ]
       },
@@ -964,7 +964,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "q": "How is a precinct chair chosen?",
-        "a": "Precinct chairs are elected in the party primary, subject to the Election Code and current filing and eligibility requirements."
+        "a": "Ordinarily through the party primary. An otherwise eligible unopposed candidate with no write-in opponent is declared elected at the local canvass without an election for that office under Election Code §171.0221. Vacancies are a separate process."
       },
       {
         "q": "Why do precinct chairs matter?",
