@@ -70,7 +70,7 @@ function DailyNewsCard({ article }: { article: DailyArticle }) {
         ) : null}
         <p className="text-[11px] font-bold uppercase tracking-wider text-primary">{article.category || "Texas News"}</p>
         <h3 className="mt-1 font-serif text-xl font-bold leading-snug group-hover:underline underline-offset-4">{headline}</h3>
-        <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{article.dek}</p>
+        <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{article.cardDek ?? article.dek}</p>
         <p className="mt-3 text-xs text-muted-foreground">
           By {article.author || "Keep TX Red Newsroom"} · <time dateTime={article.published_at}>{newsroomPublicationDate(article.published_at)}</time>
         </p>

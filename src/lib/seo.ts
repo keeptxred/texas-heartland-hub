@@ -5,6 +5,7 @@
 import { getAuthor } from "@/data/authors";
 import { getCavernSeoOverride } from "@/lib/explore/cavern-seo";
 import { isRetiredStaticNewsPath } from "@/lib/static-article-indexability";
+import { indexedAuthorityMetadata } from "@/lib/indexed-authority-metadata";
 
 export const SITE_URL = "https://keeptxred.com";
 export const SITE_NAME = "Keep TX Red";
@@ -144,8 +145,9 @@ export function buildSeo(input: SeoInput) {
     : input;
   const path = normalizePath(effectiveInput.path);
   const url = `${SITE_URL}${path === "/" ? "/" : path}`;
-  const title = clampTitle(effectiveInput.title);
-  const description = clampDescription(effectiveInput.description);
+  const indexedMetadata = indexedAuthorityMetadata(path);
+  const title = clampTitle(indexedMetadata?.title ?? effectiveInput.title);
+  const description = clampDescription(indexedMetadata?.description ?? effectiveInput.description);
   const image = absoluteSeoImage(effectiveInput.image);
   const isArticle = effectiveInput.type === "article";
   const imageAlt = effectiveInput.imageAlt?.trim() || effectiveInput.title;
