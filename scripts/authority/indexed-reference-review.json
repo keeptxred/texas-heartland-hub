@@ -20,6 +20,7 @@
       "group": "voter-resources",
       "sources": [
         "https://www.sos.texas.gov/elections/election-officials-and-officeholders",
+        "https://www.sos.texas.gov/elections/conduct-an-election/elections-roles-and-responsibilities",
         "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.votetexas.gov/faq/early-voting"
       ]
@@ -65,6 +66,7 @@
       "group": "legislative-reference",
       "sources": [
         "https://lbb.texas.gov/Fiscal_Notes.aspx",
+        "https://lbb.texas.gov/Fiscal_Notes/Guide_to_Fiscal_Notes_Agencies.pdf",
         "https://capitol.texas.gov/billlookup/billnumber.aspx",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.314.htm",
         "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
