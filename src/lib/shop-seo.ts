@@ -1,4 +1,11 @@
 import type { Product } from "@/lib/products.functions";
+import { INDEXED_PRODUCT_COPY } from "@/lib/indexed-product-copy";
+
+type ShopSeoProduct = Pick<Product, "title"> & Partial<Pick<Product, "id" | "description">>;
+function reviewedProduct(product: ShopSeoProduct) {
+  const entry = product.id && INDEXED_PRODUCT_COPY[product.id];
+  return entry && product.title.trim() === entry.original ? entry : undefined;
+}
 
 const BRAND = "Keep Texas Red";
 
@@ -62,7 +69,9 @@ function inferProductType(title: string): string {
  * Returns an SEO-optimized display title for a Printify product. If the
  * source title already contains Texas-flavored branding we leave it alone.
  */
-export function seoTitle(product: Pick<Product, "title">): string {
+export function seoTitle(product: ShopSeoProduct): string {
+  const reviewed = reviewedProduct(product);
+  if (reviewed) return reviewed.title;
   const raw = (product.title || "").trim();
   if (!raw) return `${BRAND} Texas Patriotic Apparel`;
   if (/(keep\s*texas\s*red|texas\s*flag|texas|patriotic)/i.test(raw)) return raw;
@@ -83,8 +92,10 @@ function plainText(value: string): string {
     .trim();
 }
 
-export function seoDescription(product: Pick<Product, "title"> & Partial<Pick<Product, "description">>): string {
+export function seoDescription(product: ShopSeoProduct): string {
   const sourceDescription = plainText(product.description || "");
+  const reviewed = reviewedProduct(product);
+  if (reviewed && sourceDescription.toLowerCase().includes(reviewed.anchor.toLowerCase())) return reviewed.copy;
   if (sourceDescription.length >= 80) return sourceDescription;
 
   const title = seoTitle(product);
@@ -93,7 +104,7 @@ export function seoDescription(product: Pick<Product, "title"> & Partial<Pick<Pr
 
 /** Concise search/social metadata; preserve complete source copy in the page,
  * Product structured data, and Merchant Center feed. */
-export function seoSnippetDescription(product: Pick<Product, "title"> & Partial<Pick<Product, "description">>): string {
+export function seoSnippetDescription(product: ShopSeoProduct): string {
   const full = seoDescription(product);
   if (full.length <= 175) return full;
   const firstSentence = full.match(/^.{65,171}?[.!?](?=\s|$)/)?.[0];
