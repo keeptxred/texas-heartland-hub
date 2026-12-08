@@ -4,8 +4,8 @@ import { LegislatureHubTrustPanel } from "@/components/legislature/LegislatureHu
 import { legislatureSeo } from "@/lib/legislature-seo";
 
 const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
-const title = "Texas Legislature: Bills, House, Senate & Current Session";
-const description = "Texas Legislature guide with bill search, House and Senate resources, current and past sessions, committees, lawmakers, votes, elections and official legislative records.";
+const title = "Texas Legislature: House, Senate & Bills";
+const description = "Understand the Texas House and Senate, find bills and lawmakers, follow committee work, and locate current and past legislative session records.";
 
 export const Route = createFileRoute("/texas-legislature/")({
   head: () => legislatureSeo({ title, description, path: "/texas-legislature", breadcrumb: title }),
