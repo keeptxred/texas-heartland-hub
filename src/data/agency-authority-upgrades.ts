@@ -54,7 +54,7 @@ const EXPANSIONS: Record<string, AgencyExpansion> = {
       "Border and emergency deployments can draw personnel from multiple divisions and may be funded through special appropriations or interagency operations. KTR will separate the agency's statutory authority, the governor's directives and the Legislature's funding choices when evaluating those operations."
     ],
     sources: [
-      { label: "Texas Government Code — Chapter 411, Department of Public Safety", url: "https://statutes.capitol.texas.gov/Docs/GV/pdf/GV.411.pdf", primary: true }
+      { label: "Texas Government Code — Chapter 411, Department of Public Safety", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.411.htm", primary: true }
     ]
   },
   "public-utility-commission": {
@@ -160,7 +160,8 @@ const EXPANSIONS: Record<string, AgencyExpansion> = {
     ],
     notResponsibleFor: [
       "HHSC is not synonymous with the entire Texas health system. The Department of State Health Services, Department of Family and Protective Services and numerous professional licensing boards have separate statutory missions and leadership structures.",
-      "HHSC cannot promise a benefit or reimbursement rate without legal and budget authority. Legislative appropriations, federal matching rules, state-plan requirements and contracts all constrain what the agency can pay or cover."
+      "HHSC cannot promise a benefit or reimbursement rate without legal and budget authority. Legislative appropriations, federal matching rules, state-plan requirements and contracts all constrain what the agency can pay or cover.",
+      "A provider complaint is not an appeal of a benefits decision. HHSC separates licensing complaints, health-plan assistance and the fair-hearing process. Follow the procedure in the applicable benefits notice; a complaint filed through another channel does not establish an entitlement or suspend an appeal deadline."
     ],
     accountability: [
       "The Legislature oversees statutes, appropriations and agency performance, while federal agencies oversee compliance with federally funded programs. State auditors, inspectors general, contracting records, rulemaking and public-information laws add additional accountability mechanisms.",
@@ -222,13 +223,27 @@ export function upgradeAgencyAuthorityProfile(profile: AgencyAuthorityProfile): 
   if (profile.reviewed === "2026-08-20" || profile.reviewed === "2026-11-25") return profile;
   const expansion = EXPANSIONS[profile.slug];
   if (!expansion) return profile;
+  // These three reviewed profiles already have expanded explanations. Keep the
+  // richer items and retain only base items that cover a separate responsibility.
+  const indexedResponsibilities: Record<string, number[]> = {
+    "texas-department-public-safety": [3, 4],
+    "texas-commission-environmental-quality": [0, 4],
+    "health-human-services-commission": [3, 4],
+  };
+  const indexedLimits: Record<string, number[]> = {
+    "texas-department-public-safety": [0, 2],
+    "texas-commission-environmental-quality": [0],
+    "health-human-services-commission": [],
+  };
+  const responsibilityIndexes = indexedResponsibilities[profile.slug];
+  const limitIndexes = indexedLimits[profile.slug];
   return {
     ...profile,
     reviewed: ["texas-department-public-safety", "health-human-services-commission", "texas-commission-environmental-quality"].includes(profile.slug) ? "2026-11-25" : "2026-08-20",
     quickAnswer: `${profile.quickAnswer}${expansion.quickAnswer}`,
     authority: `${profile.authority}${expansion.authority}`,
-    responsibilities: [...profile.responsibilities, ...expansion.responsibilities],
-    notResponsibleFor: [...profile.notResponsibleFor, ...expansion.notResponsibleFor],
+    responsibilities: responsibilityIndexes ? [...expansion.responsibilities, ...responsibilityIndexes.map(i => profile.responsibilities[i]).filter(Boolean)] : [...profile.responsibilities, ...expansion.responsibilities],
+    notResponsibleFor: limitIndexes ? [...expansion.notResponsibleFor, ...limitIndexes.map(i => profile.notResponsibleFor[i]).filter(Boolean)] : [...profile.notResponsibleFor, ...expansion.notResponsibleFor],
     accountability: [...profile.accountability, ...expansion.accountability],
     programs: [...profile.programs, ...expansion.programs],
     sources: [...profile.sources, ...(expansion.sources ?? []), ...getAgencyPracticalGuide(profile.slug).map(({ label, url }) => ({ label, url, primary: true }))],

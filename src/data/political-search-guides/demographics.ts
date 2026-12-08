@@ -31,7 +31,7 @@ export const POLITICAL_DEMOGRAPHIC_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["A modeled party score is an estimate, not an official state designation.", "Texas voters generally choose a party primary rather than registering permanently with a party.", "Primary participation and general-election vote choice are not the same thing.", "Individual ballots are secret even when turnout history is public."],
     context: ["Search results often present vendor-generated labels such as 'strong Republican' or 'likely Democrat' as though the state assigned them. It did not. Those scores can be useful for campaign targeting, but their methodology and error rates matter.", "KTR should mark modeled data clearly, identify the vendor or methodology when known, and never describe a modeled affiliation as a verified record of how an individual voted."],
     watchFor: ["Changes to Texas primary rules", "Model methodology disclosures", "Voter-file field changes", "Privacy rules governing commercial enrichment"],
-    sources: [{ label: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/", primary: true }, { label: "Texas voter registration figures", url: SOS_VR, primary: true }],
+    sources: [{ label: "Texas Secretary of State elections", url: "https://www.sos.texas.gov/elections", primary: true }, { label: "Texas voter registration figures", url: SOS_VR, primary: true }],
     related: [{ label: "Voting information", href: "/elections/voting" }, { label: "Editorial standards", href: "/editorial-standards" }],
   },
   {

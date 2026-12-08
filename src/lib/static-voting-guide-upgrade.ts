@@ -13,7 +13,7 @@ const REGISTRATION = "https://www.votetexas.gov/register-to-vote/";
 const REGISTRATION_UPDATE = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const VOTER_ID = "https://www.votetexas.gov/voting/need-id";
 const MAIL_ELIGIBILITY = "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html";
-const COUNTYWIDE = "https://www.sos.state.tx.us/elections/laws/countywide-polling-place-program.shtml";
+const COUNTYWIDE = "https://www.sos.texas.gov/elections/find-current-election-information";
 const RESULTS = "https://www.sos.texas.gov/elections/research-election-data";
 
 export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T): T {
@@ -86,7 +86,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {
         heading: "Find a polling place and verify your ballot",
         paragraphs: [
-          "During ordinary county-administered early voting, voters generally may choose a location serving their election within their county. Election Day rules depend on whether the county is approved for the Countywide Polling Place Program for that particular election and on local arrangements. Check the [official countywide program list](" + COUNTYWIDE + ") and the administering office before relying on a location.",
+          "During ordinary county-administered early voting, voters generally may choose a location serving their election within their county. Election Day rules depend on whether the county is approved for the Countywide Polling Place Program for that particular election and on local arrangements. Check the [official current-election resources for the countywide program list](" + COUNTYWIDE + ") and the administering office before relying on a location.",
           "Use [the county election directory](/county-elections) for official offices and sample-ballot links. A city, school district or special district may administer a separate election, and a statewide date does not guarantee a contest at every address."
         ]
       },
@@ -112,7 +112,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {label:"VoteTexas — update voter registration",url:REGISTRATION_UPDATE},
       {label:"VoteTexas — voter identification",url:VOTER_ID},
       {label:"VoteTexas — mail ballot eligibility",url:MAIL_ELIGIBILITY},
-      {label:"Secretary of State — countywide polling places",url:COUNTYWIDE},
+      {label:"Secretary of State — current election information and countywide polling resources",url:COUNTYWIDE},
       {label:"Secretary of State — official election results archive",url:RESULTS}
     ],
     related: ["texas-voter-registration-guide","primary-vs-general-election","beginners-guide-texas-elections"],

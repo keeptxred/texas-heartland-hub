@@ -20,8 +20,8 @@ describe("Phase 2A — Texas school board civic authority recovery", () => {
     expect(hasValidArticleSources(body)).toBe(true);
     expect(body.sections.length).toBeGreaterThanOrEqual(8);
     expect(body.sources.length).toBeGreaterThanOrEqual(6);
-    expect(body.sources.some(s => s.url === "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm")).toBe(true);
-    expect(body.sources.some(s => s.url.includes("elections/laws/changing-election-dates"))).toBe(true);
+    expect(body.sources.some(s => s.url === "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm")).toBe(true);
+    expect(body.sources.some(s => s.url.includes("candidates-guide-for-local-political-subdivisions#changing-election-dates"))).toBe(true);
     expect(body.sources.some(s => s.url.includes("tea2.tea.texas.gov"))).toBe(true);
   });
 

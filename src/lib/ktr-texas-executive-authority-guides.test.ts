@@ -20,7 +20,7 @@ describe("Phase 2A — Texas executive authority guides", () => {
       expect(hasValidArticleSources(body)).toBe(true);
       expect(body.sections.length).toBeGreaterThanOrEqual(8);
       expect(body.sources.length).toBeGreaterThanOrEqual(5);
-      expect(body.sources.some(s => s.url === "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm")).toBe(true);
+      expect(body.sources.some(s => s.url === "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm")).toBe(true);
     });
   }
 
@@ -31,7 +31,7 @@ describe("Phase 2A — Texas executive authority guides", () => {
     expect(bodyText).toContain("appropriation");
     expect(bodyText).toContain("418");
     expect(bodyText).not.toContain("1,500 appointments per term");
-    expect(guide.sources.some(s => s.url === "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.418.htm")).toBe(true);
+    expect(guide.sources.some(s => s.url === "https://tcss.legis.texas.gov/resources/GV/htm/GV.418.htm")).toBe(true);
   });
 
   it("does not mistake attorney general opinions for binding statutes or unlimited prosecutions", () => {

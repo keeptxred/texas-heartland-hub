@@ -98,12 +98,12 @@ export const CRIMINAL_OFFENSES_PENALTIES_LAW_TOPIC: LawTopic = {
     },
     {
       "label": "Texas Penal Code — Chapter 30 (Burglary and Criminal Trespass)",
-      "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm",
+      "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm",
       "note": "Distinct property-access and entry offenses."
     },
     {
       "label": "Texas Penal Code — Chapter 9 (Justification)",
-      "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.9.htm",
+      "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.9.htm",
       "note": "Self-defense, defense of others and protection of property."
     },
     {

@@ -60,10 +60,10 @@ export const SELF_DEFENSE_USE_OF_FORCE_LAW_TOPIC: LawTopic = {
   sources: [
     { label: "Texas Penal Code — Section 9.43 (Protection of Third Person's Property)", url: "https://statutes.capitol.texas.gov/?artSec=9.43&chapter=PE.9&code=PE&tab=1", note: "Primary statutory combination of Sections 9.41/9.42 baseline justification with enumerated third-party-property circumstances, including request, duty or specified family/household relations." },
     { label: "Current Texas Penal Code — Chapter 9, §§9.04–9.06 (Threats, Bystanders and Civil Remedies)", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.9.htm", note: "Current official Legislature text: a narrowly justified threat can differ from using deadly force; reckless injury of innocent third parties loses Chapter 9 protection for that prosecution; civil remedies and Chapter 83 immunity require separate analysis." },
-    { label: "Texas Penal Code — Chapter 9", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.9.htm", note: "Controlling state justification framework for self-defense, deadly force, defense of others and protection of property." },
+    { label: "Texas Penal Code — Chapter 9", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.9.htm", note: "Controlling state justification framework for self-defense, deadly force, defense of others and protection of property." },
     { label: "Texas Penal Code — Section 9.31", url: "https://statutes.capitol.texas.gov/?artSec=9.31&chapter=PE.9&code=PE&tab=1", note: "Current statutory text for ordinary self-defense and its limits." },
     { label: "Texas Penal Code — Section 9.32", url: "https://statutes.capitol.texas.gov/?artSec=9.32&chapter=PE.9&code=PE&tab=1", note: "Current deadly-force-in-defense-of-person requirements and retreat conditions." },
-    { label: "Texas Penal Code — Sections 9.41–9.43", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.9.htm#9.41", note: "Force and deadly-force provisions involving protection of property and third-person property." },
+    { label: "Texas Penal Code — Sections 9.41–9.43", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.9.htm#9.41", note: "Force and deadly-force provisions involving protection of property and third-person property." },
     { label: "Texas Civil Practice and Remedies Code — Chapter 83", url: "https://statutes.capitol.texas.gov/Docs/CP/htm/CP.83.htm", note: "State civil-immunity provisions associated with certain justified uses of force or deadly force." },
   ],
   related: [

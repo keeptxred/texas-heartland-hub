@@ -147,7 +147,7 @@ export const TEXAS_CASE_POSITIONS: TexasCasePosition[] = [
     ],
     sources: [
       { label: "U.S. Constitution — Second Amendment", url: "https://constitution.congress.gov/constitution/amendment-2/" },
-      { label: "Texas Penal Code — Chapter 46, Weapons", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm" },
+      { label: "Texas Penal Code — Chapter 46, Weapons", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm" },
       { label: "Texas DPS — Handgun Licensing", url: "https://www.dps.texas.gov/section/handgun-licensing" },
     ],
     related: [

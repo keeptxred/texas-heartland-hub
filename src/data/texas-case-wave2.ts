@@ -488,7 +488,7 @@ export const TEXAS_CASE_WAVE2_POSITIONS: TexasCasePosition[] = [
     sources: [
       { label: "Texas Government Code — Chapter 2001, Administrative Procedure", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.2001.htm" },
       { label: "Texas Government Code — Chapter 2006, Agency Actions Affecting Small Businesses", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.2006.htm" },
-      { label: "Texas Register", url: "https://www.sos.state.tx.us/texreg/index.shtml" },
+      { label: "Texas Register", url: "https://www.sos.texas.gov/rules-and-meetings" },
     ],
     related: [
       { label: "Texas economy", href: "/texas-economy" },

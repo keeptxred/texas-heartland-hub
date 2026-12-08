@@ -7,8 +7,8 @@ const common = {
   guideLabel: "Texas Law Guide",
 } as const;
 
-const piaChapter = { label: "Texas Government Code Chapter 552 — Public Information", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm" };
-const omaChapter = { label: "Texas Government Code Chapter 551 — Open Meetings", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.551.htm" };
+const piaChapter = { label: "Texas Government Code Chapter 552 — Public Information", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm" };
+const omaChapter = { label: "Texas Government Code Chapter 551 — Open Meetings", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm" };
 const oagRequest = { label: "Texas Attorney General — How to Request Public Information", url: "https://www.texasattorneygeneral.gov/open-government/members-public/how-request-public-information" };
 const oagOverview = { label: "Texas Attorney General — Public Information Act Overview", url: "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act" };
 const oagResources = { label: "Texas Attorney General — Open Government Resources", url: "https://www.texasattorneygeneral.gov/open-government/members-public/open-government-resources" };

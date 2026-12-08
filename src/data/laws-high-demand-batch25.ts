@@ -11,7 +11,7 @@ const penal21 = { label: "Texas Penal Code Chapter 21 — Sexual Offenses", url:
 const hb1465 = { label: "Texas Legislature Online — HB 1465, 89th Legislature", url: "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB1465&LegSess=89R" };
 const transport547 = { label: "Texas Transportation Code Chapter 547 — Vehicle Equipment", url: "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.547.htm" };
 const dpsTint = { label: "Texas DPS — Window Tinting Standards", url: "https://www.dps.texas.gov/section/vehicle-inspection/window-tinting-standards" };
-const penal46 = { label: "Texas Penal Code Chapter 46 — Weapons", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm" };
+const penal46 = { label: "Texas Penal Code Chapter 46 — Weapons", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm" };
 const property24 = { label: "Texas Property Code Chapter 24 — Forcible Entry and Detainer", url: "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.24.htm" };
 const cprc16 = { label: "Texas Civil Practice and Remedies Code Chapter 16 — Limitations", url: "https://statutes.capitol.texas.gov/Docs/CP/htm/CP.16.htm" };
 const sb38 = { label: "Texas Legislature Online — SB 38, 89th Legislature", url: "https://capitol.texas.gov/billlookup/BillSummary.aspx?Bill=SB38&LegSess=89R" };

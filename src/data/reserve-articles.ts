@@ -148,7 +148,7 @@ export const RESERVE_ARTICLES: ReserveArticle[] = [
         { q: "Are public records always free?", a: "No. Inspection or small electronic productions may be free, while larger requests can carry charges governed by state cost rules." },
       ],
       sources: [
-        { label: "Texas Public Information Act", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm" },
+        { label: "Texas Public Information Act", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm" },
         { label: "Texas Attorney General — Public Information Act", url: "https://www.texasattorneygeneral.gov/open-government/members-public" },
         { label: "Texas Attorney General — Charges for Public Information", url: "https://www.texasattorneygeneral.gov/open-government/governmental-bodies/charges-public-information" },
       ],
@@ -299,7 +299,7 @@ export const RESERVE_ARTICLES: ReserveArticle[] = [
       sources: [
         { label: "Texas Legislature Online — How to Follow a Bill", url: "https://capitol.texas.gov/resources/FollowABill.aspx" },
         { label: "Texas House — How a Bill Becomes a Law", url: "https://house.texas.gov/index.php/about" },
-        { label: "Texas Constitution, Article III", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm" },
+        { label: "Texas Constitution, Article III", url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm" },
       ],
       keyTakeaways: [
         "A filed bill is a proposal, not a law.",
@@ -370,7 +370,7 @@ export const RESERVE_ARTICLES: ReserveArticle[] = [
         { q: "Do public comments work like a vote?", a: "No. Agencies consider comments under the governing legal process; rulemaking is not decided by simply counting comments for and against." },
       ],
       sources: [
-        { label: "Texas Secretary of State — Texas Register", url: "https://www.sos.state.tx.us/texreg/index.shtml" },
+        { label: "Texas Secretary of State — Texas Register", url: "https://www.sos.texas.gov/rules-and-meetings" },
         { label: "Texas Administrative Procedure Act", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.2001.htm" },
         { label: "Texas Administrative Code", url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC" },
       ],
@@ -443,7 +443,7 @@ export const RESERVE_ARTICLES: ReserveArticle[] = [
         { q: "Does public comment let a body act on any subject raised by a speaker?", a: "No. The posted agenda and applicable law govern what the body may deliberate or decide at that meeting." },
       ],
       sources: [
-        { label: "Texas Government Code Chapter 551 — Open Meetings", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.551.htm" },
+        { label: "Texas Government Code Chapter 551 — Open Meetings", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm" },
         { label: "Texas Attorney General — Open Meetings Act Training", url: "https://www.texasattorneygeneral.gov/open-government/governmental-bodies/pia-and-oma-training-resources/open-meetings-act-training" },
         { label: "Texas Attorney General — Open Government Resources", url: "https://www.texasattorneygeneral.gov/open-government/governmental-bodies" },
       ],

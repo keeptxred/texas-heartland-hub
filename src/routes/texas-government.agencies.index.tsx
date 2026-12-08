@@ -22,7 +22,7 @@ const SERVICE_AREAS = [
 
 const VERIFIED_ENTRY_POINTS = [
   { name: 'Texas Workforce Commission — unemployment benefits', href: 'https://www.twc.texas.gov/services/apply-benefits', use: 'Apply for unemployment benefits, log in to Unemployment Benefits Services, request payments and check claim status.' },
-  { name: 'Texas Secretary of State — business filing services', href: 'https://www.sos.state.tx.us/corp/index.shtml', use: 'Find current Texas entity search and business filing services, including the SOSPortal system launched September 29, 2026.' },
+  { name: 'Texas Secretary of State — business filing services', href: 'https://www.sos.texas.gov/business', use: 'Find current Texas entity search and business filing services, including the SOSPortal system launched September 29, 2026.' },
   { name: 'Texas Comptroller — Webfile and eSystems', href: 'https://comptroller.texas.gov/taxes/file-pay/', use: 'File and pay Texas taxes through Webfile, review electronic filing requirements and find official due-date guidance.' },
   { name: 'Texas Attorney General — child support account', href: 'https://www.texasattorneygeneral.gov/child-support/about-your-online-child-support-account', use: 'Access child-support case status, payment records, court dates and case-specific account information.' },
   { name: 'Texas Health and Human Services — Your Texas Benefits', href: 'https://www.yourtexasbenefits.com/', use: 'Apply for and manage eligible state benefit programs, including SNAP and other HHSC-administered benefits.' },

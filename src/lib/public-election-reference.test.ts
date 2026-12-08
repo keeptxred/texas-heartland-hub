@@ -17,7 +17,7 @@ describe("public evergreen election references", () => {
     const links = [
       { href: "/elections/candidates/example", label: "Specific candidate" },
       { href: "/county-elections", label: "County offices" },
-      { href: "https://www.sos.state.tx.us/elections/", label: "Official state sources" },
+      { href: "https://www.sos.texas.gov/elections", label: "Official state sources" },
       { href: "/representatives", label: "Current representatives" },
     ];
     expect(availableElectionReferences(links, false)).toEqual(links.slice(1));

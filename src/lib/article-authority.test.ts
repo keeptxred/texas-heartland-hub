@@ -31,10 +31,10 @@ describe("generated news authority enrichment", () => {
     const result = applyGeneratedNewsAuthority({
       kind: "news",
       sourceName: "Texas Secretary of State",
-      sourceUrl: "https://www.sos.state.tx.us/elections/",
+      sourceUrl: "https://www.sos.texas.gov/elections",
       bodyJson: {
         sections: [],
-        sources: [{ label: "Texas Secretary of State", url: "https://www.sos.state.tx.us/elections/" }],
+        sources: [{ label: "Texas Secretary of State", url: "https://www.sos.texas.gov/elections" }],
       },
     });
     const body = result.bodyJson as { authority: Record<string, unknown>; sources: Array<{ label?: string }> };

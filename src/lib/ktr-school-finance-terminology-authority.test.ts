@@ -42,6 +42,6 @@ describe("Phase 2A — school-finance and legislative-term source recovery", () 
     expect(text).toContain("canvass");
     expect(text).toContain("sunset");
     expect(body.sources.some(source => source.url === "https://tlc.texas.gov/glossary")).toBe(true);
-    expect(body.sources.some(source => source.url === "https://www.sos.state.tx.us/elections/laws/glossary.shtml")).toBe(true);
+    expect(body.sources.some(source => source.url === "https://www.sos.texas.gov/sites/default/files/form-library/documents/Elections-101.pdf")).toBe(true);
   });
 });

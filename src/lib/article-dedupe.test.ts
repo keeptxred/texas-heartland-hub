@@ -29,14 +29,14 @@ describe("article source authority", () => {
       sections: [],
       faq: [],
       sources: [
-        { label: "Texas Secretary of State", url: "https://www.sos.state.tx.us/elections/" },
+        { label: "Texas Secretary of State", url: "https://www.sos.texas.gov/elections" },
         { label: "r/texas", url: "https://www.reddit.com/r/texas/comments/example" },
         { label: "News report", url: "https://example.com/report" },
       ],
     });
 
     expect(body.sources).toEqual([
-      { label: "Texas Secretary of State", url: "https://www.sos.state.tx.us/elections/" },
+      { label: "Texas Secretary of State", url: "https://www.sos.texas.gov/elections" },
     ]);
   });
 

@@ -41,7 +41,7 @@
       "group": "legislative-reference",
       "sources": [
         "https://capitol.texas.gov/",
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm"
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm"
       ]
     },
     {
@@ -66,7 +66,7 @@
       "sources": [
         "https://lbb.texas.gov/Fiscal_Notes.aspx",
         "https://capitol.texas.gov/billlookup/billnumber.aspx",
-        "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.314.htm",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.314.htm",
         "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
         "https://capitol.texas.gov/tlodocs/89R/fiscalNotes/html/HB00002I.HTM",
         "https://capitol.texas.gov/tlodocs/89R/fiscalnotes/pdf/HB00002A.pdf"
@@ -133,7 +133,7 @@
       "reviewDays": 90,
       "group": "voter-resources",
       "sources": [
-        "https://www.sos.state.tx.us/elections/index.shtml",
+        "https://www.sos.texas.gov/elections",
         "https://www.votetexas.gov/faq/",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
         "https://www.sos.texas.gov/elections/candidates-guide-2026",
@@ -193,7 +193,7 @@
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/?chapter=GV.551&code=GV&tab=1",
-        "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm",
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act",
         "https://www.texasattorneygeneral.gov/open-government/members-public/requestors-rights",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm",
@@ -263,7 +263,7 @@
       "reviewDays": 90,
       "group": "agency-authority",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/GV/pdf/GV.523.pdf",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.523.htm",
         "https://www.hhs.texas.gov/",
         "https://www.yourtexasbenefits.com/",
         "https://www.hhs.texas.gov/contact/complaints-appeals/fair-fraud-hearings",
@@ -284,7 +284,10 @@
         "https://www.tceq.texas.gov/agency/decisions/participation/permitting-participation/permit-histories",
         "https://www.tceq.texas.gov/compliance/complaints",
         "https://www.tceq.texas.gov/permitting/water_rights",
-        "https://www.tceq.texas.gov/agency/decisions/cc/cc_db.html"
+        "https://www.tceq.texas.gov/agency/decisions/cc/cc_db.html",
+        "https://permit-search.tceq.texas.gov/",
+        "https://www.tceq.texas.gov/permitting/air/airpermit-applications-notices",
+        "https://www.tceq.texas.gov/publications/sfr/tceq-biennial-report/biennial-report-to-the-90th-legislature/agency-highlights"
       ]
     },
     {
@@ -317,7 +320,7 @@
       "reviewDays": 90,
       "group": "executive-authority",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3/CN.3.40.htm",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
         "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.418.htm",
         "https://gov.texas.gov/governor-abbott/duties"
@@ -355,12 +358,12 @@
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
-        "https://www.sos.state.tx.us/corp/index.shtml",
-        "https://www.sos.state.tx.us/about/sosbio.shtml",
+        "https://www.sos.texas.gov/business",
+        "https://www.sos.texas.gov/about-us",
         "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
-        "https://www.sos.state.tx.us/elections/index.shtml",
-        "https://www.sos.state.tx.us/texreg/index.shtml",
-        "https://www.sos.state.tx.us/authinfo.shtml"
+        "https://www.sos.texas.gov/elections",
+        "https://www.sos.texas.gov/rules-and-meetings",
+        "https://www.sos.texas.gov/notary-and-apostille/request-an-apostille"
       ]
     },
     {
@@ -527,7 +530,7 @@
         "https://keeptxred.com/texas-government/agencies",
         "https://keeptxred.com/find-representative",
         "https://www.txcourts.gov/about-texas-courts/courts-of-appeals/",
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       ]
     },
     {
@@ -607,7 +610,7 @@
         "https://statutes.capitol.texas.gov/",
         "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
         "https://tlc.texas.gov/glossary",
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       ]
     },
     {
@@ -648,7 +651,7 @@
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm",
         "https://sll.texas.gov/faqs/permitless-carry-guns/",
         "https://www.sll.texas.gov/faqs/permitless-carry-guns/",
         "https://www.dps.texas.gov/section/handgun-licensing/faq/eligibility-faqs",
@@ -725,7 +728,7 @@
         "https://lrl.texas.gov/sessions/sessionYears.cfm",
         "https://comptroller.texas.gov/taxes/property-tax/exemptions/",
         "https://tea.texas.gov/about-tea/state-funding/state-funding-manuals/school-finance-topics-one-page-descriptions",
-        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05",
         "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp"
       ]
     },
@@ -872,8 +875,8 @@
       "sources": [
         "https://tlc.texas.gov/glossary",
         "https://keeptxred.com/glossary",
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm",
-        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05",
         "https://www.sunset.texas.gov/how-sunset-works"
       ]
     },
@@ -883,10 +886,12 @@
       "reviewDays": 30,
       "group": "election-party-reference",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.171.htm",
         "https://keeptxred.com/county-elections",
-        "https://www.sos.state.tx.us/elections/candidates/guide/2026/precinct-chair.shtml",
-        "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml"
+        "https://www.sos.texas.gov/elections/candidates-guide-2026",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/county-chair-handbook.pdf",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.161.htm"
       ]
     },
     {
@@ -895,7 +900,7 @@
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
-        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm",
         "https://keeptxred.com/laws",
         "https://www.sll.texas.gov/faqs/permitless-carry-guns/",
         "https://www.dps.texas.gov/section/handgun-licensing/faq/eligibility-faqs",

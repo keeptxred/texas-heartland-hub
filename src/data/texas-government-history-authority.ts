@@ -148,7 +148,7 @@ export const TEXAS_LEGISLATURE_HISTORY: GovernmentHistoryAuthorityPage = {
   ],
   sources: [
     { href: "https://lrl.texas.gov/", label: "Legislative Reference Library of Texas" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
     { href: "https://tlc.texas.gov/", label: "Texas Legislative Council" },
     { href: "https://capitol.texas.gov/", label: "Texas Legislature Online" },
     { href: "https://house.texas.gov/", label: "Texas House of Representatives" },
@@ -195,7 +195,7 @@ export const TEXAS_GOVERNOR_HISTORY: GovernmentHistoryAuthorityPage = {
   ],
   sources: [
     { href: "https://www.lrl.texas.gov/legeLeaders/governors/govBrowse.cfm", label: "Legislative Reference Library: Governors of Texas" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm", label: "Texas Constitution, Article IV" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm", label: "Texas Constitution, Article IV" },
     { href: "https://lrl.texas.gov/legis/ConstAmends/results.cfm?electionDate=Nov+7%2C+1972", label: "Legislative Reference Library: 1972 constitutional amendment results" },
     { href: "https://gov.texas.gov/", label: "Office of the Texas Governor" },
     { href: "https://www.tsl.texas.gov/governors/index.html", label: "Texas State Library and Archives: Texas Governors" },
@@ -242,8 +242,8 @@ export const TEXAS_LIEUTENANT_GOVERNOR_HISTORY: GovernmentHistoryAuthorityPage =
   ],
   sources: [
     { href: "https://lrl.texas.gov/legeleaders/leadership/ltgovbrowse.cfm", label: "Legislative Reference Library: Lieutenant Governors of Texas" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm", label: "Texas Constitution, Article IV" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm", label: "Texas Constitution, Article IV" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
     { href: "https://senate.texas.gov/rules.php", label: "Texas Senate Rules" },
     { href: "https://www.ltgov.texas.gov/", label: "Office of the Lieutenant Governor" },
   ],
@@ -289,7 +289,7 @@ export const TEXAS_SPEAKER_HISTORY: GovernmentHistoryAuthorityPage = {
   ],
   sources: [
     { href: "https://www.lrl.texas.gov/legeleaders/leadership/speakerBrowse.cfm", label: "Legislative Reference Library: Speakers of the Texas House" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm", label: "Texas Constitution, Article III" },
     { href: "https://house.texas.gov/", label: "Texas House of Representatives" },
     { href: "https://house.texas.gov/pdfs/rules.pdf", label: "Rules of the Texas House of Representatives" },
     { href: "https://lrl.texas.gov/legeleaders/leadership/", label: "Legislative Reference Library: Presiding officers" },
@@ -432,7 +432,7 @@ export const TEXAS_JUDICIAL_SELECTION_HISTORY: GovernmentHistoryAuthorityPage = 
     { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.5.htm", label: "Texas Constitution, Article V" },
     { href: "https://www.txcourts.gov/supreme/about-the-court/court-history/supreme-court-judicial-election-history.aspx", label: "Supreme Court of Texas: Judicial Election History" },
     { href: "https://www.txcourts.gov/", label: "Texas Judicial Branch" },
-    { href: "https://www.sos.state.tx.us/elections/index.shtml", label: "Texas Secretary of State: Elections" },
+    { href: "https://www.sos.texas.gov/elections", label: "Texas Secretary of State: Elections" },
     { href: "https://lrl.texas.gov/", label: "Legislative Reference Library of Texas" },
   ],
   relatedLinks: [

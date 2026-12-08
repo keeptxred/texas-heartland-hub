@@ -14,6 +14,7 @@ const AUTHORITATIVE_SOURCE_HOSTS = new Set([
   "redistricting.capitol.texas.gov",
   "senate.texas.gov",
   "statutes.capitol.texas.gov",
+  "tcss.legis.texas.gov",
   "tlc.texas.gov",
 ]);
 

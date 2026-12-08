@@ -4,7 +4,7 @@ import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 
 const VOTE_TEXAS_REGISTER = "https://www.votetexas.gov/register-to-vote/";
 const VOTE_TEXAS_FAQ = "https://www.votetexas.gov/faq/index.html";
-const SOS_ID_GUIDANCE = "https://www.sos.state.tx.us/elections/forms/acceptable-forms-Identification.pdf";
+const SOS_ID_GUIDANCE = "https://www.votetexas.gov/voting/need-id";
 const SOS_STATUS = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
 const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration";

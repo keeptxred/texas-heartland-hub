@@ -51,10 +51,10 @@ export const GUN_CARRY_LAW_TOPIC: LawTopic = {
     { q: "Does a Texas LTC override federal firearms law?", a: "No. Federal prohibited-person, location and other firearms rules remain applicable. A Texas license also does not create unrestricted carry rights in another state; the law of the other jurisdiction controls there." },
   ],
   sources: [
-    { label: "Texas Penal Code — Chapter 46", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm", note: "Current state weapons offenses, prohibited places, exceptions and related definitions." },
+    { label: "Texas Penal Code — Chapter 46", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm", note: "Current state weapons offenses, prohibited places, exceptions and related definitions." },
     { label: "Texas Penal Code — Sections 30.05–30.07 current posted and oral trespass notice", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm", note: "Primary statutory difference between general §30.05 trespass and §30.06 LTC concealed and §30.07 LTC open carry, including sign wording, lettering, bilingual and entrance requirements." },
-    { label: "Texas Penal Code — Chapter 30", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm", note: "Trespass and notice provisions relevant to private-property handgun restrictions, including Sections 30.05, 30.06 and 30.07." },
-    { label: "Texas Government Code — Chapter 411", url: "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.411.htm", note: "License to Carry statutory framework, including DPS authority and campus-carry provisions." },
+    { label: "Texas Penal Code — Chapter 30", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm", note: "Trespass and notice provisions relevant to private-property handgun restrictions, including Sections 30.05, 30.06 and 30.07." },
+    { label: "Texas Government Code — Chapter 411", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.411.htm", note: "License to Carry statutory framework, including DPS authority and campus-carry provisions." },
     { label: "Texas DPS — Handgun Licensing", url: "https://www.dps.texas.gov/section/handgun-licensing", note: "Current official LTC services, program updates and licensing resources." },
     { label: "Texas DPS — Carrying a Handgun FAQs", url: "https://www.dps.texas.gov/section/handgun-licensing/faq/laws-relate-carrying-handgun-faqs", note: "Official guidance on prohibited places, private-property notice, campus carry and other carry questions." },
     { label: "Texas DPS — LTC Benefits", url: "https://www.dps.texas.gov/section/handgun-licensing/ltc-benefits", note: "Official explanation of continuing licensed-carry benefits after permitless carry." },

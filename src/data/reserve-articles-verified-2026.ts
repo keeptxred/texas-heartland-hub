@@ -69,7 +69,7 @@ export const VERIFIED_ADDITIONAL_RESERVE_ARTICLES: ReserveArticle[] = [
         { label: "Texas Election Code — Chapter 67, Canvassing Elections", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm" },
         { label: "Texas Election Code — Chapter 65, Counting Votes and Preparing Returns", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.65.htm" },
         { label: "Texas Election Code — Title 13, Recounts", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.212.htm" },
-        { label: "Texas Secretary of State — Elections", url: "https://www.sos.state.tx.us/elections/index.shtml" },
+        { label: "Texas Secretary of State — Elections", url: "https://www.sos.texas.gov/elections" },
       ],
       keyTakeaways: [
         "Election-night totals are not necessarily the legally final figures.",

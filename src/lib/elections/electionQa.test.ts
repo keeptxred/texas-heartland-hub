@@ -45,7 +45,7 @@ describe("Election Central launch QA", () => {
   });
 
   it("accepts only valid HTTPS public source links", () => {
-    expect(validatePublicSourceUrl("https://www.sos.state.tx.us/elections/")).toBeNull();
+    expect(validatePublicSourceUrl("https://www.sos.texas.gov/elections")).toBeNull();
     expect(validatePublicSourceUrl("http://example.test")).toMatchObject({
       code: "source_not_https",
     });

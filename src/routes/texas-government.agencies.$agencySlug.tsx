@@ -83,7 +83,7 @@ function AgencyAuthorityPage() {
       </nav>
 
       <header className="mt-6 border-b pb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Permanent government authority profile</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Texas state agency guide</p>
         <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-6xl">{profile.name}</h1>
         <p className="mt-4 max-w-4xl text-lg leading-8 text-muted-foreground">{profile.dek}</p>
         <p className="mt-5 text-xs text-muted-foreground">Reviewed {INDEXED_AGENCY_PROFILES.has(profile.slug) ? <time dateTime={profile.reviewed}>{new Date(`${profile.reviewed}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> : new Date(`${profile.reviewed}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
