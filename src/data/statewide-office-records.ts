@@ -39,7 +39,7 @@ const GUIDES: Record<string, OfficeGuide> = {
       { label: "Property tax rates and levies", url: "https://comptroller.texas.gov/taxes/property-tax/rates/", description: "Compare reported adopted rates and levies by year and taxing unit. Check missing-data indicators and pending tax-rate elections before making a county-to-county comparison." },
       { label: "Webfile account and tax filing guidance", url: "https://comptroller.texas.gov/taxes/file-pay/getting-started.php", description: "Follow current official instructions for state tax account access, filing and payments. Confirm the specific tax and due date instead of applying a single deadline to every taxpayer." },
     ],
-    related: [{ label: "School district tax rates and estimator", href: "/news/isd-tax-burdens" }, { label: "Texas government data", href: "/data" }, { label: "How to read Texas fiscal notes", href: "/texas-government/reference/texas-bill-fiscal-notes" }],
+    related: [{ label: "School district tax rates and estimator", href: "/news/isd-tax-burdens" }, { label: "Texas government data", href: "/data" }, { label: "How to read Texas fiscal notes", href: "/texas-government/reference/texas-bill-fiscal-notes" }, { label: "July 2026 comptroller appointment and August transition", href: "/news/live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f" }],
   },
 };
 export function getStatewideOfficeRecords(slug: string): OfficeGuide | undefined { return GUIDES[slug]; }

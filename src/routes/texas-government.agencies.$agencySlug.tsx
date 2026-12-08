@@ -4,9 +4,11 @@ import { getExtraAgencyAuthorityProfile } from "@/data/agency-authority-extra";
 import { upgradeAgencyAuthorityProfile } from "@/data/agency-authority-upgrades";
 import { getAgencyAuthoritySupplement } from "@/data/agency-authority-supplements";
 import { getAgencyPracticalGuide } from "@/data/agency-practical-guides";
-import { buildSeo, SITE_URL } from "@/lib/seo";
+import { buildSeo, SITE_URL, ORGANIZATION_ID } from "@/lib/seo";
 import { isAgencyAuthorityIndexable } from "@/lib/agency-authority-indexability";
 import { getAgencyRelatedAuthorityLinks } from "@/lib/agency-related-authority";
+
+const INDEXED_AGENCY_PROFILES = new Set(["texas-commission-environmental-quality", "texas-department-public-safety", "health-human-services-commission"]);
 
 export const Route = createFileRoute("/texas-government/agencies/$agencySlug")({
   loader: ({ params }) => {
@@ -17,14 +19,15 @@ export const Route = createFileRoute("/texas-government/agencies/$agencySlug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ name: "robots", content: "noindex,follow" }] };
     const path = `/texas-government/agencies/${loaderData.slug}`;
+    const indexedProfile = INDEXED_AGENCY_PROFILES.has(loaderData.slug);
     const seo = buildSeo({
       title: `${loaderData.name}: Authority, Responsibilities & Oversight`,
       description: loaderData.dek,
       path,
       type: "article",
-      modifiedTime: `${loaderData.reviewed}T12:00:00-05:00`,
+      modifiedTime: indexedProfile ? loaderData.reviewed : `${loaderData.reviewed}T12:00:00-05:00`,
       section: "Texas Government Authority",
-      author: "Keep TX Red Government Desk",
+      author: indexedProfile ? "Keep TX Red" : "Keep TX Red Government Desk",
     });
     const robots = isAgencyAuthorityIndexable(loaderData)
       ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/texas-government/agencies/$agencySlug")({
                 headline: `${loaderData.name}: Authority, Responsibilities & Oversight`,
                 description: loaderData.dek,
                 dateModified: loaderData.reviewed,
-                author: { "@type": "Organization", name: "Keep TX Red Government Desk", url: `${SITE_URL}/about` },
+                author: indexedProfile ? { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Keep TX Red", url: `${SITE_URL}/about` } : { "@type": "Organization", name: "Keep TX Red Government Desk", url: `${SITE_URL}/about` },
                 publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL },
                 mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
                 about: { "@type": "GovernmentOrganization", name: loaderData.name, url: loaderData.sources[0]?.url },
@@ -83,7 +86,8 @@ function AgencyAuthorityPage() {
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Permanent government authority profile</p>
         <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-6xl">{profile.name}</h1>
         <p className="mt-4 max-w-4xl text-lg leading-8 text-muted-foreground">{profile.dek}</p>
-        <p className="mt-5 text-xs text-muted-foreground">Reviewed {new Date(`${profile.reviewed}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+        <p className="mt-5 text-xs text-muted-foreground">Reviewed {INDEXED_AGENCY_PROFILES.has(profile.slug) ? <time dateTime={profile.reviewed}>{new Date(`${profile.reviewed}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> : new Date(`${profile.reviewed}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+        {INDEXED_AGENCY_PROFILES.has(profile.slug) ? <p className="mt-2 text-sm text-muted-foreground">By <Link to="/about" className="underline">Keep TX Red</Link> · <Link to="/editorial-standards" className="underline">Editorial standards</Link> · <Link to="/contact" className="underline">Submit a correction</Link></p> : null}
       </header>
 
       <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6">

@@ -101,7 +101,7 @@ export const Route = createFileRoute("/issues/$slug")({
       };
     }
     const guide = loaderData;
-    const title = `${guide.title} | Keep TX Red`;
+    const title = guide.slug === "texas-property-tax-relief" ? "Texas Property Tax Policy & Relief | Keep TX Red" : `${guide.title} | Keep TX Red`;
     const description = guide.dek;
     const pageUrl = `${SITE_URL}/issues/${guide.slug}`;
     const robots = isIssueGuideIndexable(guide)
@@ -127,10 +127,25 @@ export const Route = createFileRoute("/issues/$slug")({
           description: guide.dek,
           url: pageUrl,
           publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL },
+          ...(guide.slug === "texas-property-tax-relief" ? {
+            author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Keep TX Red", url: `${SITE_URL}/about` },
+            "@id": `${pageUrl}#article`,
+            mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+          } : {}),
           about: guide.category,
           isPartOf: { "@type": "CollectionPage", name: "Texas Issues & Policy Guides", url: `${SITE_URL}/issues` },
         }),
-      }],
+      }, ...(guide.slug === "texas-property-tax-relief" ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Texas Issues", item: `${SITE_URL}/issues` },
+            { "@type": "ListItem", position: 3, name: "Texas Property Tax Policy & Relief", item: pageUrl },
+          ],
+        }),
+      }] : [])],
     };
   },
   component: IssueGuidePage,
@@ -163,6 +178,7 @@ function IssueGuidePage() {
             <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-primary">★ {guide.category}</span>
             <h1 className="mt-2 font-display text-4xl leading-[0.95] tracking-tight md:text-6xl">{guide.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.dek}</p>
+            {slug === "texas-property-tax-relief" ? <p className="mt-4 text-sm text-muted-foreground">By <a href="/about" className="underline">Keep TX Red</a> · <a href="/editorial-standards" className="underline">Editorial standards</a> · <a href="/contact" className="underline">Submit a correction</a>{guide.reviewedAt ? <> · Source review <time dateTime={guide.reviewedAt}>{new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${guide.reviewedAt}T00:00:00Z`))}</time></> : null}</p> : null}
           </header>
 
           <section className="mt-8 border-l-4 border-primary bg-muted/40 p-5" aria-labelledby="quick-answer">
