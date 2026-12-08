@@ -54,7 +54,7 @@ function getSupabaseClient() {
   });
 }
 
-function stripPrivateFields(rows: DailyArticleRow[], currentNewsOnly = false): DailyArticle[] {
+function stripPrivateFields(rows: DailyArticleRow[], currentNewsOnly = false, includeCardDek = currentNewsOnly): DailyArticle[] {
   return rows
     .filter((article) =>
       (!currentNewsOnly || isCurrentNewsCandidate(article))
@@ -70,7 +70,7 @@ function stripPrivateFields(rows: DailyArticleRow[], currentNewsOnly = false): D
     )
     .map(({ body_json: bodyJson, quality_flags: _qualityFlags, content_quality_score: _qualityScore, ...article }) => ({
       ...article,
-      cardDek: newsroomCardDek(article.dek, bodyJson),
+      ...(includeCardDek ? { cardDek: newsroomCardDek(article.dek, bodyJson) } : {}),
     }));
 }
 
@@ -168,7 +168,7 @@ export const getRecentNewsArchive = createServerFn({ method: "GET" }).handler(as
   }
 
   const eligible = ((data ?? []) as DailyArticleRow[]).filter(isEligiblePreviousReport);
-  return { articles: dedupeByTitle(stripPrivateFields(eligible)).slice(0, 36) };
+  return { articles: dedupeByTitle(stripPrivateFields(eligible, false, true)).slice(0, 36) };
 });
 
 export const getPublishedAuthorArticles = createServerFn({ method: "GET" }).handler(async () => {
