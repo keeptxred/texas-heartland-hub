@@ -106,7 +106,7 @@ export const issueGuides: IssueGuide[] = [
     ],
     sources: [
       { label: "Texas Election Code", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.1.htm" },
-      { label: "Texas Secretary of State — Elections", url: "https://www.sos.state.tx.us/elections/" },
+      { label: "Texas Secretary of State — Elections", url: "https://www.sos.texas.gov/elections" },
       { label: "SB 1, 87th Legislature, 2nd Called Session (2021) — enrolled text", url: "https://capitol.texas.gov/tlodocs/872/billtext/html/SB00001F.HTM" },
     ],
     relatedSlugs: ["texas-state-federal-power", "texas-border-security-operation-lone-star"],
@@ -164,7 +164,7 @@ export const issueGuides: IssueGuide[] = [
     ],
     sources: [
       { label: "HB 1927, 87th Legislature (2021) — enrolled text", url: "https://capitol.texas.gov/tlodocs/87R/billtext/html/HB01927F.HTM" },
-      { label: "Texas Penal Code, Chapter 46", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm" },
+      { label: "Texas Penal Code, Chapter 46", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm" },
       { label: "Texas DPS — License to Carry", url: "https://www.dps.texas.gov/section/handgun-licensing" },
       { label: "U.S. Constitution — Second Amendment", url: "https://constitution.congress.gov/constitution/amendment-2/" },
     ],
@@ -386,7 +386,7 @@ export const issueGuides: IssueGuide[] = [
       { label: "HB 2127, 88th Legislature (2023) — enrolled text", url: "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB02127F.htm", note: "Texas Regulatory Consistency Act." },
       { label: "HB 2127 — enrolled bill summary", url: "https://capitol.texas.gov/billlookup/BillSummary.aspx?Bill=HB2127&LegSess=88R", note: "Official Texas Legislature summary and effective date." },
       { label: "Texas Constitution, Article XI", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.11.htm", note: "Municipal corporations and home-rule constitutional framework." },
-      { label: "Texas Local Government Code", url: "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.51.htm", note: "Municipal ordinance authority and state-law consistency provisions." },
+      { label: "Texas Local Government Code", url: "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm", note: "Municipal ordinance authority and state-law consistency provisions." },
     ],
     relatedSlugs: ["texas-state-federal-power", "texas-property-tax-relief", "texas-water-policy", "parental-rights-texas-schools"],
   },

@@ -1,3 +1,4 @@
+import { isTexasStatuteSource } from "@/lib/law-topic-indexability";
 import { describe, expect, it } from "vitest";
 import { ARTICLE_BODIES } from "@/data/article-bodies";
 import { ARTICLES } from "@/data/articles";
@@ -22,7 +23,7 @@ describe("Phase 2A Texas election civic reference repairs", () => {
     expect(body.sources.length).toBeGreaterThanOrEqual(7);
     expect(body.sources.every(source => source.url.startsWith("https://"))).toBe(true);
     expect(body.sources.some(source => ["www.sos.texas.gov", "www.sos.state.tx.us"].includes(new URL(source.url).hostname))).toBe(true);
-    expect(body.sources.some(source => source.url.includes("statutes.capitol.texas.gov"))).toBe(true);
+    expect(body.sources.some(source => isTexasStatuteSource(source.url))).toBe(true);
   });
 
   it("correctly distinguishes primary affiliation, majority nomination and general election", () => {

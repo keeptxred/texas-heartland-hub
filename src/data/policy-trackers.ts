@@ -267,7 +267,7 @@ export const POLICY_TRACKERS: PolicyTracker[] = [
     context: ["The strongest election system is one in which lawful voters can understand how to participate and losing candidates cannot plausibly attack ordinary procedures merely because the result was unfavorable.", "KTR supports voter identification, accurate rolls, transparent ballot handling, observation, and auditing while also insisting that fraud claims be supported by evidence."],
     watchFor: ["Election Code amendments", "Secretary of State guidance and audit activity", "Voting-rights and election-administration litigation", "County-level procedural failures and corrective actions"],
     sources: [
-      { label: "Texas Secretary of State — Elections", url: "https://www.sos.state.tx.us/elections/index.shtml", primary: true },
+      { label: "Texas Secretary of State — Elections", url: "https://www.sos.texas.gov/elections", primary: true },
       { label: "Texas Election Code", url: "https://statutes.capitol.texas.gov/?link=EL", primary: true },
       { label: "VoteTexas.gov", url: "https://www.votetexas.gov/", primary: true },
     ],

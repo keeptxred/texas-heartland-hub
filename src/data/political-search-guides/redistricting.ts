@@ -45,7 +45,7 @@ export const POLITICAL_REDISTRICTING_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["Texas has 38 congressional seats.", "PlanC2333 changed the partisan geography of multiple districts.", "Both parties have announced Texas target seats.", "Candidate quality, turnout, spending, national conditions, and court action can all change the number of actual flips."],
     context: ["A useful forecast page should show the starting delegation, the seats each party is defending, prior presidential performance under the new lines, candidate names, outside spending, and uncertainty. It should not convert a party committee's target list into an objective race rating.", "KTR can update this page as results arrive and then preserve the difference between seats that were expected to flip and seats that actually changed party control."],
     watchFor: ["DCCC and NRCC target-list changes", "Candidate withdrawals or scandals", "Independent race ratings", "Election-night seat changes"],
-    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/", primary: true }],
+    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.texas.gov/elections", primary: true }],
     related: [{ label: "Texas congressional races", href: "/elections/races" }, { label: "Election districts", href: "/elections/districts" }],
   },
   {
@@ -105,7 +105,7 @@ export const POLITICAL_REDISTRICTING_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["North Texas contains several of the state's fastest-growing counties.", "The new map changed Dallas-area district composition and incumbent options.", "The 33rd District became the site of a redistricting-driven Democratic primary and runoff.", "The 32nd District was redrawn to be substantially more Republican than its prior version."],
     context: ["DFW is politically heterogeneous: Dallas County, Tarrant County, Collin County, Denton County, and outlying counties have different voting histories and growth patterns. 'DFW seat' is therefore not a single political category.", "KTR should publish district-by-district baselines under the current map rather than extrapolate from countywide presidential results."],
     watchFor: ["District 32 and 33 general-election results", "Tarrant and suburban turnout", "Outside spending in newly competitive seats"],
-    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/", primary: true }],
+    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.texas.gov/elections", primary: true }],
     related: [{ label: "Election districts", href: "/elections/districts" }, { label: "Texas election races", href: "/elections/races" }],
   },
   {
@@ -150,7 +150,7 @@ export const POLITICAL_REDISTRICTING_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["District 15 features Monica De La Cruz and Bobby Pulido.", "District 35 is an open seat under the new map.", "National Democrats added District 23 to their 2026 target list in August.", "Recent Republican gains among some South Texas voters coexist with Democratic strength in other local and district races."],
     context: ["South Texas political change is one of the most overgeneralized stories in national coverage. County, district, candidate, turnout, age, and election type can produce very different patterns.", "KTR should make this page a directory into individual district pages and county-level trend data rather than declare the region permanently red or blue."],
     watchFor: ["Hidalgo and Cameron turnout", "District 15, 23 and 35 results", "Latino vote estimates based on validated surveys", "Border-county local races"],
-    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/", primary: true }],
+    sources: [{ label: "Texas Redistricting current districts", url: REDISTRICTING_PRIMARY, primary: true }, { label: "Texas Secretary of State elections", url: "https://www.sos.texas.gov/elections", primary: true }],
     related: [{ label: "Election races", href: "/elections/races" }, { label: "Election districts", href: "/elections/districts" }],
   },
 ];

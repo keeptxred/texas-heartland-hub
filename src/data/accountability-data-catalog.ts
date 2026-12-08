@@ -68,7 +68,7 @@ export const ACCOUNTABILITY_DATA_SETS: TexasDataSet[] = [
       "Link agency actions to lawmakers, policy trackers, and later enforcement stories",
     ],
     sources: [
-      { label: "Texas Register", url: "https://www.sos.state.tx.us/texreg/index.shtml", publisher: "Texas Secretary of State", scope: "Weekly state agency rulemaking, notices, proposed and adopted rules, withdrawals, emergency rules, and rule reviews" },
+      { label: "Texas Register", url: "https://www.sos.texas.gov/rules-and-meetings", publisher: "Texas Secretary of State", scope: "Weekly state agency rulemaking, notices, proposed and adopted rules, withdrawals, emergency rules, and rule reviews" },
       { label: "Texas Administrative Code", url: "https://www.sos.state.tx.us/tac/index.shtml", publisher: "Texas Secretary of State", scope: "Current codified Texas state agency rules" },
       { label: "Search the Texas Register", url: "https://texreg.sos.state.tx.us/public/regviewctx.search", publisher: "Texas Secretary of State", scope: "Searchable Texas Register material from January 28, 2000 forward" },
       { label: "Texas Register Back Issues", url: "https://www.sos.state.tx.us/texreg/backview/index.shtml", publisher: "Texas Secretary of State", scope: "Historical Register issues for reconstructing a rule's lifecycle" },

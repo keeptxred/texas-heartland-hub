@@ -24,7 +24,7 @@ describe("mobile laws action target sizing before deployment", () => {
   });
   it("preserves 44px legal hub navigation actions without changing their targets", () => {
     expect((hub.match(/inline-flex min-h-11 items-center px-2 py-2/g) || []).length).toBeGreaterThanOrEqual(4);
-    for(const url of ['/laws/topics','/laws/topic/$slug','https://statutes.capitol.texas.gov/','https://www.sos.state.tx.us/elections/']){
+    for(const url of ['/laws/topics','/laws/topic/$slug','https://statutes.capitol.texas.gov/','https://www.sos.texas.gov/elections']){
       expect(hub).toContain(url);
     }
   });

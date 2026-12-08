@@ -14,6 +14,6 @@ describe("Texas local-government law hub legal accuracy", () => {
 
   it("links the readable explanation to the detailed Texas legal authority framework and statute", () => {
     expect(hub).toContain('slug: "local-government-authority"');
-    expect(hub).toContain("https://statutes.capitol.texas.gov/Docs/LG/htm/LG.5.htm");
+    expect(hub).toContain("https://tcss.legis.texas.gov/resources/LG/htm/LG.5.htm");
   });
 });

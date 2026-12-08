@@ -8,10 +8,12 @@ const AUTHORITATIVE_SOURCE_HOSTS = new Set([
   "lrl.texas.gov",
   "senate.texas.gov",
   "statutes.capitol.texas.gov",
+  "tcss.legis.texas.gov",
   "tlc.texas.gov",
   "www.lrl.texas.gov",
   "www.ltgov.texas.gov",
   "www.sos.state.tx.us",
+  "www.sos.texas.gov",
   "www.tsl.texas.gov",
   "www.txcourts.gov",
 ]);

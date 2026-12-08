@@ -3,8 +3,10 @@ import { TEXAS_LOCAL_GOVERNMENT_AUTHORITY_PAGES } from "./texas-local-government
 
 const AUTHORITATIVE_SOURCE_HOSTS = new Set([
   "statutes.capitol.texas.gov",
+  "tcss.legis.texas.gov",
   "www.county.org",
   "www.sos.state.tx.us",
+  "www.sos.texas.gov",
   "www.tshaonline.org",
   "www.tsl.texas.gov",
   "www.txdmv.gov",

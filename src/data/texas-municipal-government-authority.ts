@@ -45,7 +45,7 @@ export const TEXAS_MUNICIPAL_GOVERNMENT_HISTORY: GovernmentHistoryAuthorityPage 
     { href: "https://www.tshaonline.org/handbook/entries/city-government", label: "Handbook of Texas: City Government" },
     { href: "https://www.tshaonline.org/handbook/entries/home-rule-charters", label: "Handbook of Texas: Home Rule Charters" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.11.htm", label: "Texas Constitution, Article XI" },
-    { href: "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.5.htm", label: "Texas Local Government Code, Chapter 5" },
+    { href: "https://tcss.legis.texas.gov/resources/LG/htm/LG.5.htm", label: "Texas Local Government Code, Chapter 5" },
     { href: "https://www.tml.org/DocumentCenter/View/5614/2025-Handbook-for-Mayors-and-Councilmembers-pdf-FINAL", label: "Texas Municipal League: Handbook for Mayors and Councilmembers" },
   ],
   relatedLinks: [
@@ -100,8 +100,8 @@ export const TEXAS_HOME_RULE_GENERAL_LAW_HISTORY: GovernmentHistoryAuthorityPage
   ],
   sources: [
     { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.11.htm", label: "Texas Constitution, Article XI" },
-    { href: "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.5.htm", label: "Texas Local Government Code, Chapter 5" },
-    { href: "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.51.htm", label: "Texas Local Government Code, Chapter 51" },
+    { href: "https://tcss.legis.texas.gov/resources/LG/htm/LG.5.htm", label: "Texas Local Government Code, Chapter 5" },
+    { href: "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm", label: "Texas Local Government Code, Chapter 51" },
     { href: "https://www.tshaonline.org/handbook/entries/home-rule-charters", label: "Handbook of Texas: Home Rule Charters" },
     { href: "https://www.tml.org/DocumentCenter/View/5614/2025-Handbook-for-Mayors-and-Councilmembers-pdf-FINAL", label: "Texas Municipal League municipal handbook" },
   ],
@@ -386,7 +386,7 @@ export const TEXAS_MUNICIPAL_ELECTIONS_HISTORY: GovernmentHistoryAuthorityPage =
   sources: [
     { href: "https://www.sos.state.tx.us/elections/laws/local-laws.shtml", label: "Texas Secretary of State: Laws and Procedures Pertaining to Cities" },
     { href: "https://www.sos.state.tx.us/elections/laws/terms.shtml", label: "Texas Secretary of State: Terms, Qualifications and Vacancies" },
-    { href: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.41.htm", label: "Texas Election Code, Chapter 41" },
+    { href: "https://tcss.legis.texas.gov/resources/EL/htm/EL.41.htm", label: "Texas Election Code, Chapter 41" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.11.htm", label: "Texas Constitution, Article XI" },
     { href: "https://www.tshaonline.org/handbook/entries/city-government", label: "Handbook of Texas: City Government" },
   ],

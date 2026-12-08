@@ -320,7 +320,7 @@ export const TEXAS_VOTING_RIGHTS_HISTORY: PoliticalHistoryAuthorityPage = {
     { href: "https://www.justice.gov/crt/history-federal-voting-rights-laws", label: "U.S. Department of Justice Civil Rights Division: History of federal voting-rights laws" },
     { href: "https://www.tshaonline.org/handbook/entries/white-primary", label: "Handbook of Texas: White Primary" },
     { href: "https://www.tshaonline.org/handbook/entries/poll-tax", label: "Handbook of Texas: Poll Tax" },
-    { href: "https://www.sos.state.tx.us/elections/index.shtml", label: "Texas Secretary of State: Elections Division" },
+    { href: "https://www.sos.texas.gov/elections", label: "Texas Secretary of State: Elections Division" },
     { href: "https://www.supremecourt.gov/", label: "Supreme Court of the United States" },
   ],
   relatedLinks: [
@@ -399,7 +399,7 @@ export const TEXAS_REDISTRICTING_HISTORY: PoliticalHistoryAuthorityPage = {
   sources: [
     { href: "https://redistricting.capitol.texas.gov/", label: "Texas Legislature: Redistricting portal" },
     { href: "https://tlc.texas.gov/publications", label: "Texas Legislative Council: Guide to redistricting and legislative reference publications" },
-    { href: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm", label: "Texas Constitution Article III, including legislative redistricting provisions" },
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm", label: "Texas Constitution Article III, including legislative redistricting provisions" },
     { href: "https://senate.texas.gov/news.php?id=20030723a", label: "Texas Senate: 2003 congressional redistricting committee history" },
     { href: "https://senate.texas.gov/news.php?id=20030917a&lang=en", label: "Texas Senate: 2003 redistricting special-session history" },
     { href: "https://www.justice.gov/crt/history-federal-voting-rights-laws", label: "U.S. Department of Justice: Federal voting-rights law history" },

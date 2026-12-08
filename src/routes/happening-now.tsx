@@ -14,7 +14,7 @@ const HAPPENING_NOW_DESCRIPTION =
 export const PUBLIC_RECORD_WATCH = [
   { name: "Texas Legislature Online", url: "https://capitol.texas.gov/", reference: "/texas-government/reference/how-to-read-a-texas-bill", detail: "Check bill histories, filed and adopted amendments, committee actions and recorded votes. A filed proposal is not an enacted law; confirm its status and effective date." },
   { name: "Texas governor's official newsroom", url: "https://gov.texas.gov/news", reference: "/news/texas-governor-powers", detail: "Find executive announcements, appointments and directives. Check the underlying order or statutory authority before treating an announcement as a change in law." },
-  { name: "Texas Secretary of State elections", url: "https://www.sos.state.tx.us/elections/index.shtml", reference: "/county-elections", detail: "Use official election calendars, county contacts and results. An unofficial return, canvass and certified result are not interchangeable." },
+  { name: "Texas Secretary of State elections", url: "https://www.sos.texas.gov/elections", reference: "/county-elections", detail: "Use official election calendars, county contacts and results. An unofficial return, canvass and certified result are not interchangeable." },
   { name: "Texas Comptroller fiscal records", url: "https://comptroller.texas.gov/transparency/reports/cash-report/", reference: "/texas-economy", detail: "Consult actual reported state revenue and expenditures. Distinguish cash collections from budget estimates, forecasts and proposed appropriations." },
 ] as const;
 

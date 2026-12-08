@@ -7,8 +7,8 @@ const common = {
   guideLabel: "Texas Law Guide",
 } as const;
 
-const ch13 = { label: "Texas Election Code Chapter 13 — Voter Registration", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.13.htm" };
-const ch41 = { label: "Texas Election Code Chapter 41 — Election Dates and Hours", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.41.htm" };
+const ch13 = { label: "Texas Election Code Chapter 13 — Voter Registration", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm" };
+const ch41 = { label: "Texas Election Code Chapter 41 — Election Dates and Hours", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.41.htm" };
 const ch61 = { label: "Texas Election Code Chapter 61 — Conduct of Voting", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.61.htm" };
 const ch63 = { label: "Texas Election Code Chapter 63 — Accepting the Voter", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.63.htm" };
 const ch64 = { label: "Texas Election Code Chapter 64 — Voting Procedures", url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.64.htm" };

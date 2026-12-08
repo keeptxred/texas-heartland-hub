@@ -189,7 +189,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "name": "Texas Government Code Chapter 305",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.305.htm",
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.305.htm",
         "note": "Texas statutory framework for registration, reporting and exemptions."
       }
     ],
@@ -577,7 +577,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "name": "Texas Government Code Chapter 314 — Fiscal Notes and Cost Projections",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.314.htm",
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.314.htm",
         "note": "Statutory framework for fiscal notes and projections."
       },
       {
@@ -969,27 +969,27 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "sources": [
       {
         "name": "Texas Secretary of State — County Chair Handbook",
-        "url": "https://www.sos.state.tx.us/elections/forms/county-chair-handbook.pdf",
+        "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/county-chair-handbook.pdf",
         "note": "Official handbook describing county chairs, precinct chairs and party executive committees."
       },
       {
         "name": "Texas Secretary of State — Running for County or Precinct Chair in 2026",
-        "url": "https://www.sos.state.tx.us/elections/candidates/guide/2026/precinct-chair.shtml",
-        "note": "Current 2026 eligibility, residency and filing guidance."
+        "url": "https://www.sos.texas.gov/elections/candidates-guide-2026",
+        "note": "Historical 2026-cycle eligibility, residency and filing guidance; consult the current cycle for future deadlines."
       },
       {
-        "name": "Texas Secretary of State — Laws and Procedures for County Chairs",
-        "url": "https://www.sos.state.tx.us/elections/laws/chair-pol-par-laws.shtml",
-        "note": "Current election advisories and resources for county party chairs."
+        "name": "Texas Election Code — Chapter 161",
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.161.htm",
+        "note": "Statutory requirements for political parties and the eligibility of party officers."
       },
       {
         "name": "Texas Election Code — Chapter 171",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.171.htm",
         "note": "County party executive committee provisions."
       },
       {
         "name": "Secretary of State — Party affiliation questions",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml",
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05",
         "note": "Primary and runoff affiliation guidance."
       }
     ],

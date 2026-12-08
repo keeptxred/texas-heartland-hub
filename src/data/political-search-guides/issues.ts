@@ -118,7 +118,7 @@ export const POLITICAL_ISSUE_SEARCH_GUIDES: PoliticalSearchGuide[] = [
     keyFacts: ["Texas Penal Code Chapter 46 contains major state weapons provisions.", "Texas still offers a License to Carry even though eligible people can carry without one in many circumstances.", "Location restrictions and prohibited-person rules remain important.", "Federal law can impose additional restrictions not found in Texas statutes."],
     context: ["Searchers often want to know whether 'constitutional carry' means no gun laws. It does not. The practical question is who may carry, what, where, and under which state and federal restrictions.", "KTR's editorial case against additional gun control should link to this neutral legal guide so readers can distinguish current law from proposed policy."],
     watchFor: ["Texas weapons bills", "Federal court rulings", "Changes to sensitive-place law", "DPS licensing guidance"],
-    sources: [{ label: "Texas Penal Code Chapter 46", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm", primary: true }, { label: "Texas DPS Handgun Licensing", url: "https://www.dps.texas.gov/section/handgun-licensing", primary: true }],
+    sources: [{ label: "Texas Penal Code Chapter 46", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm", primary: true }, { label: "Texas DPS Handgun Licensing", url: "https://www.dps.texas.gov/section/handgun-licensing", primary: true }],
     related: [{ label: "Gun-rights editorial case", href: "/texas-case/gun-rights-over-gun-control" }, { label: "Gun-rights facts", href: "/texas-case/facts/gun-rights-over-gun-control" }, { label: "Texas laws", href: "/laws" }],
   },
   {

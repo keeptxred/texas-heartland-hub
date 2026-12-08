@@ -1108,7 +1108,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     sources: [
       { label: "Texas Secretary of State — July 3, 2026 Texas Register", url: "https://www.sos.state.tx.us/texreg/pdf/backview/0703/0703is.pdf" },
-      { label: "Texas Secretary of State — Texas Register", url: "https://www.sos.state.tx.us/texreg/index.shtml" },
+      { label: "Texas Secretary of State — Texas Register", url: "https://www.sos.texas.gov/rules-and-meetings" },
       { label: "Texas Administrative Code", url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC" },
     ],
     related: ["texas-new-laws-2026", "legislative-updates"],
@@ -2050,11 +2050,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Constitution — Legislative Department, Article III",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       },
       {
         "label": "Texas Constitution — Executive Department, Article IV",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm"
       },
       {
         "label": "Texas Legislature Online — Legislative Reference Library",
@@ -2077,7 +2077,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "editorNote": "Source-checked against Texas Secretary of State 2026 primary guidance and Election Code Chapters 162 and 172 on November 5, 2026. This guide distinguishes party nominations from holding office and does not infer a statewide competitiveness or turnout rate from an individual race.",
     "intro": [
       "A Texas party primary selects a party's nominee; the later general election determines who holds the office. Those are different decisions. A contested primary can be highly consequential, especially when the eventual nominee has no November opponent, but calling the entire November election a formality is inaccurate and obscures genuinely contested races.",
-      "The most useful way to compare the elections is to examine **the particular office and district**, its candidate list and ballot rules, and certified results. The [Secretary of State's primary affiliation guidance](https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office) and [Election Code Chapter 172](https://statutes.capitol.texas.gov/Docs/EL/htm/EL.172.htm) define the nomination rules; they do not guarantee a party any seat."
+      "The most useful way to compare the elections is to examine **the particular office and district**, its candidate list and ballot rules, and certified results. The [Secretary of State's primary affiliation guidance](https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office) and [Election Code Chapter 172](https://tcss.legis.texas.gov/resources/EL/htm/EL.172.htm) define the nomination rules; they do not guarantee a party any seat."
     ],
     "sections": [
       {
@@ -2128,7 +2128,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "Which public records answer which question?",
         "paragraphs": [
-          "The [Texas Secretary of State](https://www.sos.state.tx.us/elections/) provides statewide election notices, candidate and filing information, election-law guidance, and official calendar links. [County election offices](/county-elections) publish local polling places, sample ballots and often local results; for a city, school district or other subdivision, the ordering authority may publish additional candidate notices and canvass records.",
+          "The [Texas Secretary of State](https://www.sos.texas.gov/elections) provides statewide election notices, candidate and filing information, election-law guidance, and official calendar links. [County election offices](/county-elections) publish local polling places, sample ballots and often local results; for a city, school district or other subdivision, the ordering authority may publish additional candidate notices and canvass records.",
           "Campaign contribution and expenditure reports are separate from election results. When researching candidates, consult the [Texas campaign-finance reference](/texas-government/reference/texas-campaign-finance-2026) and the appropriate official campaign-finance agency, such as the Texas Ethics Commission for covered Texas state and local filings or the Federal Election Commission for federal campaigns. A campaign report does not establish who won an election."
         ]
       },
@@ -2169,11 +2169,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Election Code Chapter 162 — party affiliation",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.162.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.162.htm"
       },
       {
         "label": "Texas Election Code Chapter 172 — primary nomination and runoff rules",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.172.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.172.htm"
       },
       {
         "label": "Texas Secretary of State — 2026 primary and general election dates",
@@ -2189,7 +2189,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Election Code Chapter 41 — election dates",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.41.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.41.htm"
       }
     ],
     "related": [
@@ -2208,7 +2208,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "editorNote": "Evergreen guide verified against Texas Secretary of State election calendars, Texas Election Code Chapter 41 and Texas Legislative Council map resources on November 5, 2026. Local election timing and ballot contents differ by jurisdiction and should be verified for each election.",
     "intro": [
       "There is no single Texas election ballot that appears unchanged for every voter. Your address determines overlapping districts, and the election date determines which of their offices or propositions are actually being decided. A voter may face statewide offices in November, a school trustee in May, and a special-district proposition at another permitted election.",
-      "This is a practical map of **who orders which elections, where ballot items come from, and how to verify your own ballot**. The [Texas Secretary of State's elections division](https://www.sos.state.tx.us/elections/) and county or local election notices should control over any generalized calendar summary."
+      "This is a practical map of **who orders which elections, where ballot items come from, and how to verify your own ballot**. The [Texas Secretary of State's elections division](https://www.sos.texas.gov/elections) and county or local election notices should control over any generalized calendar summary."
     ],
     "sections": [
       {
@@ -2306,7 +2306,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Secretary of State — elections division and official resources",
-        "url": "https://www.sos.state.tx.us/elections/"
+        "url": "https://www.sos.texas.gov/elections"
       },
       {
         "label": "Texas Secretary of State — 2026 election dates",
@@ -2314,7 +2314,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Election Code Chapter 41 — election dates and exceptions",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.41.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.41.htm"
       },
       {
         "label": "Texas Secretary of State — May 2, 2026 local uniform-date calendar",
@@ -2334,7 +2334,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — local vacancy election procedures",
-        "url": "https://www.sos.state.tx.us/elections/laws/vacancies-in-a-local-election.shtml"
+        "url": "https://www.sos.texas.gov/elections/candidates-guide-for-local-political-subdivisions"
       }
     ],
     "related": [
@@ -2353,7 +2353,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "editorNote": "Evergreen civic-reference guide checked against the Texas Election Code and Secretary of State guidance on November 5, 2026. Registration and voter-ID rules are separate; verify the applicable election calendar and county registrar before acting.",
     "intro": [
       "Texas has separate procedures for registering to vote, changing an existing registration, and proving identity at a polling place. Mixing those steps can cause avoidable problems: the registration deadline determines eligibility for an election, while photo-ID rules generally apply when casting a ballot in person.",
-      "This guide covers the ordinary Texas process using [Election Code Chapter 13](https://statutes.capitol.texas.gov/Docs/EL/htm/EL.13.htm) and the Secretary of State's instructions. It identifies situations where a county voter registrar or election official needs to assess individual eligibility instead of treating a short FAQ as a legal ruling."
+      "This guide covers the ordinary Texas process using [Election Code Chapter 13](https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm) and the Secretary of State's instructions. It identifies situations where a county voter registrar or election official needs to assess individual eligibility instead of treating a short FAQ as a legal ruling."
     ],
     "sections": [
       {
@@ -2451,7 +2451,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Election Code, Chapter 13 — registration eligibility and effective date",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.13.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm"
       },
       {
         "label": "VoteTexas — register to vote and confirm status",
@@ -2479,7 +2479,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Election Code, Chapter 11 — qualifications to vote",
-        "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.11.htm"
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.11.htm"
       }
     ],
     "related": [
@@ -2602,7 +2602,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Education Code Chapter 11 — School Districts",
-        "url": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm"
+        "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm"
       },
       {
         "label": "Texas Education Agency — About School Boards",
@@ -2614,7 +2614,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Secretary of State — Changing Local Election Dates",
-        "url": "https://www.sos.state.tx.us/elections/laws/changing-election-dates-local-political-subdivisions.shtml"
+        "url": "https://www.sos.texas.gov/elections/candidates-guide-for-local-political-subdivisions#changing-election-dates-for-local-political-subdivisions"
       },
       {
         "label": "Texas Secretary of State — 2026 Uniform Election Calendar",
@@ -2622,11 +2622,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Government Code Chapter 551 — Open Meetings",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.551.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm"
       },
       {
         "label": "Texas Government Code Chapter 552 — Public Information",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm"
       },
       {
         "label": "TEA — Resolving Concerns and Complaints",
@@ -2648,7 +2648,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "cta": {
       "label": "Read Texas School-Board Laws",
-      "href": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm"
+      "href": "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm"
     }
   },
 
@@ -2950,11 +2950,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Local Government Code Chapter 51 — Municipal Powers",
-        "url": "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.51.htm"
+        "url": "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm"
       },
       {
         "label": "Texas Education Code Chapter 11 — School District Governance",
-        "url": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm"
+        "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm"
       },
       {
         "label": "Texas Association of Counties — County Judge and Commissioners",
@@ -2970,11 +2970,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Government Code Chapter 551 — Open Meetings",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.551.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm"
       },
       {
         "label": "Texas Government Code Chapter 552 — Public Information",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm"
       },
       {
         "label": "TxDOT — Departmental Map and State-Maintained Routes",
@@ -3434,8 +3434,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "url": "https://www.house.texas.gov/glossary"
       },
       {
-        "label": "Texas Secretary of State — Election Terminology Glossary",
-        "url": "https://www.sos.state.tx.us/elections/laws/glossary.shtml"
+        "label": "Texas Secretary of State — Elections 101 reference presentation",
+        "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/Elections-101.pdf"
       },
       {
         "label": "Texas Legislature Online — Bills and Actions",
@@ -3443,7 +3443,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Constitution Article III — Legislature",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       },
       {
         "label": "Texas Sunset Advisory Commission",
@@ -3451,7 +3451,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Secretary of State — Party affiliation questions",
-        "url": "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml"
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05"
       }
     ],
     "related": [
@@ -3892,7 +3892,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Government Code Chapter 552",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm"
       },
       {
         "label": "Attorney General — Public Information Act overview",
@@ -4234,11 +4234,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Constitution — Article IV, Executive Department",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm"
       },
       {
         "label": "Texas Government Code Chapter 402 — Attorney General",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.402.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.402.htm"
       },
       {
         "label": "Texas Attorney General — Duties and Responsibilities",
@@ -4258,7 +4258,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Government Code Chapter 552 — Public Information",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.552.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm"
       },
       {
         "label": "OAG — File a Consumer Complaint",
@@ -4390,15 +4390,15 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Constitution — Article IV, Executive Department",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm"
       },
       {
         "label": "Texas Constitution — Article III, Legislative Department",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       },
       {
         "label": "Texas Government Code Chapter 418 — Emergency Management",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.418.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.418.htm"
       },
       {
         "label": "Office of the Governor — Appointments",
@@ -4414,7 +4414,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Constitution — Article III §40, special sessions",
-        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3/CN.3.40.htm"
+        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
       }
     ],
     "related": [
@@ -4944,7 +4944,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     sources: [
       {
         label: "Texas Constitution Article III, Section 40",
-        url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm",
+        url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
       },
       {
         label: "Texas Comptroller — Property Tax Reports",
@@ -5190,11 +5190,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     sources: [
       {
         label: "Texas Secretary of State — Elections",
-        url: "https://www.sos.state.tx.us/elections/",
+        url: "https://www.sos.texas.gov/elections",
       },
       {
         label: "Texas Election Code Chapter 13",
-        url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.13.htm",
+        url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm",
       },
     ],
     related: ["school-board-elections", "primary-vs-general-election", "how-to-register-and-vote"],
@@ -5271,7 +5271,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       { label: "Texas Association of School Boards", url: "https://www.tasb.org/" },
       {
         label: "Texas Election Code Chapter 41",
-        url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.41.htm",
+        url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.41.htm",
       },
     ],
     related: ["school-choice-esa-guide", "voter-id-surge", "primary-vs-general-election"],
@@ -5500,11 +5500,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Penal Code Chapter 46",
-        "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm"
+        "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm"
       },
       {
         "label": "Texas Penal Code Chapter 30",
-        "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm"
+        "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm"
       },
       {
         "label": "State Law Library — permitless carry",
@@ -6159,11 +6159,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "sources": [
       {
         "label": "Texas Penal Code Chapter 46",
-        "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm"
+        "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm"
       },
       {
         "label": "Texas Penal Code Chapter 30",
-        "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm"
+        "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm"
       },
       {
         "label": "State Law Library — permitless carry",
@@ -6187,11 +6187,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Government Code Chapter 411",
-        "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.411.htm"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.411.htm"
       },
       {
         "label": "Texas Penal Code Chapter 9",
-        "url": "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.9.htm"
+        "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.9.htm"
       },
       {
         "label": "State Law Library — storage and safety",

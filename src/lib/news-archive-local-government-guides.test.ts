@@ -1,3 +1,4 @@
+import { isTexasStatuteSource } from "@/lib/law-topic-indexability";
 import { describe, expect, it } from "vitest";
 import { ARTICLES } from "@/data/articles";
 import { ARTICLE_BODIES } from "@/data/article-bodies";
@@ -29,7 +30,7 @@ describe("Phase 2A reviewed local government guides", () => {
       expect(hasValidArticleSources(body)).toBe(true);
       expect(body.sections.length).toBeGreaterThanOrEqual(8);
       expect(body.sources.length).toBeGreaterThanOrEqual(4);
-      expect(body.sources.some((source) => source.url.startsWith("https://statutes.capitol.texas.gov/"))).toBe(true);
+      expect(body.sources.some((source) => isTexasStatuteSource(source.url))).toBe(true);
       expect(body.sources.some((source) => source.url.startsWith("https://comptroller.texas.gov/"))).toBe(true);
     });
   }

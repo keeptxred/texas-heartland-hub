@@ -111,7 +111,7 @@ export const BORDER_SUPPORTING_GUIDES: Record<string, CornerstoneGuide> = {
     ],
     sources: [
       { label: "Texas Military Department", url: "https://tmd.texas.gov/" },
-      { label: "Texas Constitution", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm" },
+      { label: "Texas Constitution", url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm" },
       { label: "National Guard Bureau", url: "https://www.nationalguard.mil/" },
       { label: "U.S. Code — National Guard", url: "https://uscode.house.gov/" },
     ],

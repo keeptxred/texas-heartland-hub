@@ -3,6 +3,7 @@ import { TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES } from "./texas-municipal-go
 
 const AUTHORITATIVE_SOURCE_HOSTS = new Set([
   "statutes.capitol.texas.gov",
+  "tcss.legis.texas.gov",
   "www.sos.state.tx.us",
   "www.tshaonline.org",
   "www.tml.org",

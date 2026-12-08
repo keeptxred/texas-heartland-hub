@@ -24,7 +24,7 @@ describe("reviewed agency practical authority", () => {
     const profile = upgradeAgencyAuthorityProfile(getAgencyAuthorityProfile("health-human-services-commission")!);
     expect(profile.authority).toContain("Chapter 523");
     expect(profile.authority).not.toContain("Chapter 531 and related health statutes");
-    expect(profile.sources.some(source => source.url.includes("GV.523.pdf"))).toBe(true);
+    expect(profile.sources.some(source => source.url.includes("GV.523.htm"))).toBe(true);
     expect(getAgencyPracticalGuide(profile.slug).some(g => g.url.endsWith("/fair-fraud-hearings"))).toBe(true);
   });
   it("does not relabel other agencies as newly reviewed", () => {

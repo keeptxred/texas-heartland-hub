@@ -14,7 +14,7 @@ const GLOSSARY_TITLE = "Texas Political Glossary";
 const GLOSSARY_DESCRIPTION =
   "Plain-English definitions of Texas political terms: special session, sunset review, recapture, ERCOT, homestead exemption, and more.";
 
-const SOS_AFFILIATION = "https://www.sos.state.tx.us/elections/laws/advisory2020-05.shtml";
+const SOS_AFFILIATION = "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05";
 const SUNSET_PROCESS = "https://www.sunset.texas.gov/how-sunset-works";
 const TWDB_GROUNDWATER = "https://www.twdb.texas.gov/groundwater/faq/faqgwm.asp";
 const TERMS: Term[] = [

@@ -13,7 +13,7 @@ const huntingGeneral = { label: "Texas Parks and Wildlife Code Chapter 62 — Ge
 const waterSafety = { label: "Texas Parks and Wildlife Code Chapter 31 — Water Safety Act", url: "https://statutes.capitol.texas.gov/Docs/PW/htm/PW.31.htm" };
 const aquatic = { label: "Texas Parks and Wildlife Code Chapter 66 — Fish and Aquatic Plants", url: "https://statutes.capitol.texas.gov/Docs/PW/htm/PW.66.htm" };
 const penal49 = { label: "Texas Penal Code Chapter 49 — Intoxication Offenses", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.49.htm" };
-const penal30 = { label: "Texas Penal Code Chapter 30 — Burglary and Criminal Trespass", url: "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm" };
+const penal30 = { label: "Texas Penal Code Chapter 30 — Burglary and Criminal Trespass", url: "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm" };
 
 export const OUTDOORS_BATCH22_GUIDES: Record<string, CornerstoneGuide> = {
   "texas-fishing-license-law": {

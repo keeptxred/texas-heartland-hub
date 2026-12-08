@@ -18,7 +18,7 @@ const layers = [
       "Texas municipalities do not all operate from the same grant of power. A home-rule municipality operates under a voter-approved charter authorized by Article XI, Section 5 of the Texas Constitution. General-law municipalities depend more directly on powers granted by state statute. The distinction can determine whether a city may act unless the Legislature has prohibited it, or whether the city first needs a statutory grant.",
       "Even home-rule authority is not unlimited. State preemption, constitutional restrictions and subject-specific statutes can displace local ordinances. When a political fight is described as 'Austin versus City Hall,' the controlling question is often whether state law has occupied or expressly limited that field.",
     ],
-    links: [["Municipality classifications", "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.5.htm"], ["Municipal powers", "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.51.htm"], ["Policy trackers", "/policy"]],
+    links: [["Municipality classifications", "https://tcss.legis.texas.gov/resources/LG/htm/LG.5.htm"], ["Municipal powers", "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm"], ["Policy trackers", "/policy"]],
   },
   {
     title: "School districts: separate governments with separate boundaries",

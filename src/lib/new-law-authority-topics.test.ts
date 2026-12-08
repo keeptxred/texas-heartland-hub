@@ -1,3 +1,4 @@
+import { isTexasStatuteSource } from "@/lib/law-topic-indexability";
 import { describe, expect, it } from "vitest";
 import { LAW_TOPICS, getLawTopic } from "@/data/law-topics";
 import { isLawTopicIndexable, lawTopicWordCount } from "@/lib/law-topic-indexability";
@@ -20,7 +21,7 @@ describe("new Texas law authority topics", () => {
     expect(topic.updated).toMatch(/^20\d{2}-\d{2}-\d{2}$/);
     expect(topic.framework.length).toBeGreaterThanOrEqual(4);
     expect(topic.questions.length).toBeGreaterThanOrEqual(4);
-    expect(topic.sources.filter((source) => source.url.startsWith("https://statutes.capitol.texas.gov/")).length).toBeGreaterThanOrEqual(2);
+    expect(topic.sources.filter((source) => isTexasStatuteSource(source.url)).length).toBeGreaterThanOrEqual(2);
     expect(topic.related.some((item) => item.href === "/laws")).toBe(true);
     expect(topic.related.some((item) => item.href === "/laws/topics")).toBe(true);
   });
