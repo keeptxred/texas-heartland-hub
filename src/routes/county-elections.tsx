@@ -9,7 +9,7 @@ const COUNTY_DIRECTORY = "https://www.sos.texas.gov/elections/election-officials
 const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const VOTER_PORTAL = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
 const EARLY_VOTING = "https://www.votetexas.gov/faq/early-voting";
-const REVIEWED = "2026-11-24";
+const REVIEWED = "2026-12-08";
 const ELECTION_ROLES = "https://www.sos.texas.gov/elections/conduct-an-election/elections-roles-and-responsibilities";
 
 /** The SOS directory exposes the county name (without its County suffix) as a GET filter. */
@@ -127,7 +127,7 @@ function CountyElectionsPage() {
             ))}
           </div>
         </section>
-        <CitationTrustPanel className="mt-10" title="Official election sources" lastVerified="November 24, 2026" sources={[
+        <CitationTrustPanel className="mt-10" title="Official election sources" lastVerified="December 8, 2026" sources={[
           { name: "Texas Secretary of State — County officials directory", url: COUNTY_DIRECTORY, note: "County election-office contact details and roles." },
           { name: "Texas Secretary of State — Election roles and responsibilities", url: ELECTION_ROLES, note: "Which offices administer different elections and registration." },
           { name: "Texas Secretary of State — Important election dates", url: ELECTION_CALENDAR, note: "Statewide election calendar." },

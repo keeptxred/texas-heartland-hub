@@ -45,5 +45,7 @@ describe("homepage authority and engagement", () => {
     expect(source).toContain("email delivery is not available yet");
     expect(readFileSync("src/routes/__root.tsx","utf8")).toContain('href="#main-content"');
     expect(source).toContain("/briefing.xml");
+    expect(source.match(/\{article\.cardDek \?\? article\.dek\}/g)).toHaveLength(2);
+    expect(readFileSync("src/routes/briefing.tsx", "utf8")).toContain("{article.cardDek ?? article.dek}");
   });
 });

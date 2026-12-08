@@ -233,7 +233,7 @@ function LeadStory({ article, visual }: { article: DailyArticle; visual: Homepag
       <h3 className="mt-2 font-serif text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
         <Link to="/news/$slug" params={{ slug: article.slug }} className="hover:text-primary focus-visible:underline">{homepageDisplayHeadline(article)}</Link>
       </h3>
-      {article.dek && <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">{article.dek}</p>}
+      {(article.cardDek ?? article.dek) && <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">{article.cardDek ?? article.dek}</p>}
       <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-5 text-muted-foreground">
         <StoryByline author={article.author} />
         {article.source_name && <span>Source: {article.source_name}</span>}
@@ -250,7 +250,7 @@ function FeaturedStory({ article, visual }: { article: DailyArticle; visual: Hom
       {visual && <StoryVisual article={article} visual={visual} />}
       <div className={visual ? "mt-3" : ""}><StoryMetadata article={article} /></div>
       <h3 className="mt-1.5 font-serif text-xl font-bold leading-snug"><Link to="/news/$slug" params={{ slug: article.slug }} className="hover:text-primary focus-visible:underline">{homepageDisplayHeadline(article)}</Link></h3>
-      {article.dek && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.dek}</p>}
+      {(article.cardDek ?? article.dek) && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.cardDek ?? article.dek}</p>}
       <p className="mt-2 text-xs leading-5 text-muted-foreground"><StoryByline author={article.author} />{article.source_name && ` · Source: ${article.source_name}`}</p>
     </article>
   );
