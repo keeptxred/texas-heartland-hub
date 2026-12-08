@@ -178,7 +178,7 @@ function IssueGuidePage() {
             <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-primary">★ {guide.category}</span>
             <h1 className="mt-2 font-display text-4xl leading-[0.95] tracking-tight md:text-6xl">{guide.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.dek}</p>
-            {slug === "texas-property-tax-relief" ? <p className="mt-4 text-sm text-muted-foreground">By <a href="/about" className="underline">Keep TX Red</a> · <a href="/editorial-standards" className="underline">Editorial standards</a> · <a href="/contact" className="underline">Submit a correction</a></p> : null}
+            {slug === "texas-property-tax-relief" ? <p className="mt-4 text-sm text-muted-foreground">By <a href="/about" className="underline">Keep TX Red</a> · <a href="/editorial-standards" className="underline">Editorial standards</a> · <a href="/contact" className="underline">Submit a correction</a>{guide.reviewedAt ? <> · Source review <time dateTime={guide.reviewedAt}>{new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${guide.reviewedAt}T00:00:00Z`))}</time></> : null}</p> : null}
           </header>
 
           <section className="mt-8 border-l-4 border-primary bg-muted/40 p-5" aria-labelledby="quick-answer">
