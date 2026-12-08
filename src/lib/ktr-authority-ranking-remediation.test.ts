@@ -8,7 +8,7 @@ const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 describe("KTR authority ranking remediation", () => {
   it("keeps the Texas Legislature hub aligned to bill-search intent", () => {
     const route = read("src/routes/texas-legislature.index.tsx");
-    expect(route).toContain('Texas Legislature: Bills, House, Senate & Current Session');
+    expect(route).toContain('Texas Legislature: House, Senate & Bills');
     expect(route).toContain('Texas Legislature bill search');
     expect(route).toContain('Texas bill search →');
     expect(route).toContain('https://capitol.texas.gov/');
