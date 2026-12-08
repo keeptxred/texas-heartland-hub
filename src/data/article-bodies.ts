@@ -901,9 +901,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     cta: { label: "Calculate How Much Texas Home You Can Afford", href: "/tools/home-affordability-calculator" },
   },
   "2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost": {
-    updated: "2026-11-25",
+    updated: "2026-12-08",
     editorNote:
-      "Restored at its original address from the surviving source record. Reviewed November 25, 2026, against current official university leadership and dated academic-affairs communications.",
+      "Restored at its original address from the surviving source record. Reviewed December 8, 2026, against the official university biography, leadership directory, dated academic-affairs communications and publisher’s book description. Clarified the biographical description of Bimper’s hometown and cited the original research.",
     keyTakeaways: [
       "Albert Bimper was selected to serve as the University of North Texas interim provost.",
       "The provost is UNT's chief academic officer and oversees the university's academic mission.",
@@ -912,20 +912,20 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     intro: [
       "The University of North Texas selected Albert Bimper to serve as interim provost, placing an experienced higher-education administrator in the university's top academic post.",
-      "The appointment followed the planned transition of Michael McPherson, whom UNT President Harrison Keller named senior adviser to the president in May. UNT said at the time that more information about an interim appointment would follow a Board of Regents meeting.",
+      "The appointment followed the planned transition of Michael McPherson, whom UNT President Harrison Keller [named senior adviser to the president on May 4, 2026](https://www.unt.edu/announcements/2026/provost-mcpherson-stepping-down-named-senior-advisor-to-the-president.html). UNT said at the time that more information about an interim appointment would follow a Board of Regents meeting.",
     ],
     sections: [
       {
         heading: "Who is Albert Bimper?",
         paragraphs: [
-          "Bimper joined UNT after holding a series of leadership roles at Colorado State University. His UNT biography lists experience as an interim school director, interim presidential chief of staff, associate dean, assistant vice provost for academic affairs, and assistant vice president for student affairs.",
-          "A native of Arlington and graduate of Bowie High School, Bimper played football at Colorado State and was part of the Indianapolis Colts organization during its 2006 Super Bowl season. He earned a doctorate in curriculum and instruction from the University of Texas at Austin, a master's degree from Purdue University, and a bachelor's degree from Colorado State.",
+          "[Bimper's official UNT biography](https://president.unt.edu/people/albert-bimper.html) says he served as executive dean of the College of Liberal Arts and Social Sciences from 2023 to 2026, following leadership roles at Colorado State University. Those roles included interim director of the School of Education, interim presidential chief of staff, associate dean, assistant vice provost for academic affairs, and assistant vice president for student affairs.",
+          "Bimper grew up in the Dallas–Fort Worth area and graduated from Bowie High School in Arlington. He played football at Colorado State and was part of the Indianapolis Colts organization that won the Super Bowl. He earned a doctorate in curriculum and instruction from the University of Texas at Austin, a master's degree from Purdue University, and a bachelor's degree from Colorado State.",
         ],
       },
       {
         heading: "His scholarship and the public debate",
         paragraphs: [
-          "Bimper's academic work has addressed the intersection of race, identity, college athletics, and the economics and institutions surrounding higher education. Outside coverage of the appointment highlighted his published work on race and neoliberalism.",
+          "Bimper's academic work has addressed the intersection of race, identity, college athletics, and the economics and institutions surrounding higher education. His book, [Black Collegiate Athletes and the Neoliberal State](https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/), examines race, sport and neoliberalism; the publisher's description provides context for that research.",
           "Those subjects have become politically sensitive in Texas higher education. Describing the research accurately matters: an academic's field of study does not by itself establish what policies the university will adopt. The interim provost's decisions, budgets, and academic initiatives provide the more concrete basis on which to evaluate the appointment.",
         ],
       },

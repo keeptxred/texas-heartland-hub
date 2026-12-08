@@ -43,8 +43,7 @@ const SHOP_COLLECTIONS = [
 
 const SHOP_SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
-  { value: "newest", label: "Newest" },
-  { value: "best-selling", label: "Best Selling" },
+  { value: "newest", label: "New arrivals first" },
   { value: "price-low", label: "Price: Low → High" },
   { value: "price-high", label: "Price: High → Low" },
 ] as const;
@@ -78,14 +77,6 @@ function productMatchesCollection(product: Product, collection: ShopCollection) 
   if (collection === "new-arrivals") return product.isNew === true;
   if (collection === "on-sale") return product.isOnSale === true;
   return product.collections?.includes(collection) ?? false;
-}
-
-function isBestSeller(product: Product) {
-  const tags = product.tags ?? [];
-  return tags.some((tag) => {
-    const normalized = tag.toLowerCase();
-    return normalized === "best seller" || normalized === "bestseller" || normalized === "best-selling";
-  });
 }
 
 export const Route = createFileRoute("/shop/")({
@@ -213,8 +204,8 @@ function ShopPage() {
     .sort((a, b) => {
       if (selectedSort === "price-low") return (productPriceRange(a.product)?.min ?? 0) - (productPriceRange(b.product)?.min ?? 0);
       if (selectedSort === "price-high") return (productPriceRange(b.product)?.max ?? 0) - (productPriceRange(a.product)?.max ?? 0);
-      if (selectedSort === "best-selling") {
-        const difference = Number(isBestSeller(b.product)) - Number(isBestSeller(a.product));
+      if (selectedSort === "newest") {
+        const difference = Number(b.product.isNew) - Number(a.product.isNew);
         return difference || a.originalIndex - b.originalIndex;
       }
       if (selectedSort === "featured") {
@@ -408,8 +399,8 @@ function ShopPage() {
           {[
             ["🔒", "Secure Checkout"],
             ["🖨️", "Printed On Demand"],
-            ["⭐", "Premium Materials"],
-            ["⚡", "Fast Production"],
+            ["⭐", "Product-Specific Details"],
+            ["📦", "U.S. Shipping"],
             ["🤠", "Designed for Proud Texans"],
           ].map(([icon, label]) => (
             <div key={label} className="flex flex-col items-center gap-1">
@@ -424,8 +415,9 @@ function ShopPage() {
         <h2>Texas Patriotic Apparel Made for Proud Texans</h2>
         <p>Keep Texas Red offers shirts, hats, hoodies, drinkware, stickers, tote bags and accessories selected for the public website through our independent shop catalog.</p>
         <h2>Frequently Asked Questions</h2>
-        <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">How long does shipping take?</summary><p className="mt-2 text-sm text-muted-foreground">Most orders are produced within 3–7 business days, with delivery typically taking another 2–5 business days after shipment.</p></details>
-        <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">Is checkout secure?</summary><p className="mt-2 text-sm text-muted-foreground">Yes. Payments are processed through encrypted Stripe checkout.</p></details>
+        <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">How long does shipping take?</summary><p className="mt-2 text-sm text-muted-foreground">Most orders are produced within 3–7 business days, with delivery typically taking another 2–5 business days after shipment. These are estimates, not guarantees. See our <Link to="/shipping-policy" className="underline">shipping policy</Link> for delivery destinations and charges.</p></details>
+        <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">Is checkout secure?</summary><p className="mt-2 text-sm text-muted-foreground">Card payments are processed through Stripe. See our <Link to="/privacy" className="underline">privacy policy</Link> for how order information is handled.</p></details>
+        <p>Before ordering, review the <Link to="/return-refund-policy" className="underline">return and refund policy</Link> for made-to-order products, and <Link to="/contact" className="underline">contact customer support</Link> if you need help with a selection.</p>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJson) }} />
