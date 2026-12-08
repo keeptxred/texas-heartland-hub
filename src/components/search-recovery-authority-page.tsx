@@ -2,7 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 import { Lobbying2026Panel } from "@/components/lobbying-2026-panel";
 import type { SearchRecoveryAuthorityGuide } from "@/data/search-recovery-authority";
-import { buildSeo, SITE_URL } from "@/lib/seo";
+import { buildSeo, SITE_URL, ORGANIZATION_ID } from "@/lib/seo";
+
+const INDEXED_REFERENCE_BYLINES = new Set([
+  "texas-lobbying-2026", "texas-campaign-finance-2026", "texas-bill-fiscal-notes",
+  "how-to-read-a-texas-bill", "texas-precinct-chairs-county-parties",
+]);
 
 const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
 
@@ -39,6 +44,9 @@ export function searchRecoveryAuthorityHead(guide: SearchRecoveryAuthorityGuide)
           dateModified: guide.updated,
           mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
           publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL },
+          ...(INDEXED_REFERENCE_BYLINES.has(guide.slug) ? {
+            author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Keep TX Red", url: `${SITE_URL}/about` },
+          } : {}),
           isBasedOn: guide.sources.map((source) => source.url),
           inLanguage: "en-US",
         }).replace(/</g, "\\u003c"),
@@ -86,6 +94,7 @@ export function SearchRecoveryAuthorityPage({ guide }: { guide: SearchRecoveryAu
         <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{guide.dek}</p>
         <p className="mt-4 text-sm text-muted-foreground">Last verified: <time dateTime={guide.updated}>{verifiedDate}</time></p>
+        {INDEXED_REFERENCE_BYLINES.has(guide.slug) ? <p className="mt-2 text-sm text-muted-foreground">By <Link to="/about" className="underline">Keep TX Red</Link> · <Link to="/editorial-standards" className="underline">Editorial standards</Link> · <Link to="/contact" className="underline">Submit a correction</Link></p> : null}
       </header>
 
       <section className="mt-8 rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 md:p-8" aria-labelledby="key-findings">
