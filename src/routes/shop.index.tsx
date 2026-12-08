@@ -14,7 +14,7 @@ const productsQuery = queryOptions({
 });
 
 const SHOP_TITLE = "Texas Patriotic Shirts, Hats & Conservative Apparel | Keep Texas Red";
-const SHOP_DESC = "Shop Texas patriotic shirts, conservative apparel, hats, hoodies, stickers, tote bags and gifts for proud Texans. Secure checkout with new designs added regularly.";
+const SHOP_DESC = "Shop Texas patriotic shirts, conservative apparel, hats, hoodies, stickers, tote bags and gifts for proud Texans. Compare available sizes and colors, with card checkout.";
 const SHOP_OG_TITLE = "Texas Patriotic Apparel | Keep Texas Red Shop";
 const SHOP_OG_DESC = "Texas patriotic shirts, hats, hoodies and gifts designed for Texans.";
 const SHOP_KEYWORDS = "Texas shirts, Texas apparel, Texas patriotic apparel, Texas conservative apparel, Texas gifts, Texas hats, Texas hoodies, Texas stickers, Keep Texas Red, Texas merchandise, Texas flag shirt, Lone Star apparel";

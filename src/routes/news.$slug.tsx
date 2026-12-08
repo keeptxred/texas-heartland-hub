@@ -27,6 +27,7 @@ import {
 } from "@/lib/seo";
 import { historicalNewsReferenceContext } from "@/lib/historical-news-reference-context";
 import { dedupeArticleBody } from "@/lib/article-dedupe";
+import { articleInlinePlainText, articleInlineTokens } from "@/lib/article-inline";
 import { resolveArticleImage } from "@/lib/seo-headline";
 import type { HeadlineVariants } from "@/lib/ctr-score";
 import { meetsArticleMainWordCount } from "@/lib/article-length";
@@ -302,8 +303,8 @@ export const Route = createFileRoute("/news/$slug")({
                 "@id": `${seo.url}#faq`,
                 mainEntity: articleFaq.map((f) => ({
                   "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  name: articleInlinePlainText(f.q),
+                  acceptedAnswer: { "@type": "Answer", text: articleInlinePlainText(f.a) },
                 })),
               }),
             }
@@ -546,7 +547,7 @@ function ArticlePage() {
             {sec.bullets ? (
               <ul className="list-disc pl-6 space-y-3 my-6">
                 {sec.bullets.map((b, j) => (
-                  <li key={j} className="font-serif text-[17px] md:text-lg leading-8 pl-1">{b}</li>
+                  <li key={j} className="font-serif text-[17px] md:text-lg leading-8 pl-1">{renderInline(b)}</li>
                 ))}
               </ul>
             ) : null}
@@ -556,7 +557,7 @@ function ArticlePage() {
                   <thead className="bg-secondary text-secondary-foreground">
                     <tr>
                       {sec.table.headers.map((h, j) => (
-                        <th key={j} className="text-left font-semibold px-3 py-2 border border-border">{h}</th>
+                        <th key={j} className="text-left font-semibold px-3 py-2 border border-border">{renderInline(h)}</th>
                       ))}
                     </tr>
                   </thead>
@@ -564,7 +565,7 @@ function ArticlePage() {
                     {sec.table.rows.map((row, j) => (
                       <tr key={j} className="odd:bg-muted/40">
                         {row.map((cell, k) => (
-                          <td key={k} className="px-3 py-2 border border-border align-top">{cell}</td>
+                          <td key={k} className="px-3 py-2 border border-border align-top">{renderInline(cell)}</td>
                         ))}
                       </tr>
                     ))}
@@ -583,8 +584,8 @@ function ArticlePage() {
             <dl className="space-y-7">
               {body.faq.map((f, i) => (
                 <div key={i}>
-                  <dt className="font-semibold text-foreground mb-2 text-base md:text-lg leading-7">{f.q}</dt>
-                  <dd className="font-serif text-[17px] md:text-lg text-muted-foreground leading-8">{f.a}</dd>
+                  <dt className="font-semibold text-foreground mb-2 text-base md:text-lg leading-7">{renderInline(f.q)}</dt>
+                  <dd className="font-serif text-[17px] md:text-lg text-muted-foreground leading-8">{renderInline(f.a)}</dd>
                 </div>
               ))}
             </dl>
@@ -611,7 +612,7 @@ function ArticlePage() {
             <h2 className="font-display text-xl md:text-2xl tracking-tight mb-4 text-primary">Key Takeaways</h2>
             <ul className="list-disc pl-6 space-y-3">
               {body.keyTakeaways.map((t, i) => (
-                <li key={i} className="font-serif text-[17px] md:text-lg leading-8">{t}</li>
+                <li key={i} className="font-serif text-[17px] md:text-lg leading-8">{renderInline(t)}</li>
               ))}
             </ul>
           </aside>
@@ -657,11 +658,10 @@ function ArticlePage() {
 }
 
 function renderInline(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return parts.map((part, i) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!match) return part;
-    const [, label, href] = match;
+  return articleInlineTokens(text).map((token, i) => {
+    if (token.kind === "strong") return <strong key={i}>{token.text}</strong>;
+    if (token.kind !== "link") return token.text;
+    const { text: label, href } = token;
     if (href.startsWith("/")) {
       return <Link key={i} to={href} className="text-primary font-medium underline underline-offset-2 hover:no-underline">{label}</Link>;
     }

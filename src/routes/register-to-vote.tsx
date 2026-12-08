@@ -9,7 +9,7 @@ const SOS_STATUS = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
 const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const REGISTRATION_FAQ = "https://www.votetexas.gov/faq/registration";
-const REGISTRATION_REVIEWED = "2026-11-24";
+const REGISTRATION_REVIEWED = "2026-12-08";
 
 export const Route = createFileRoute("/register-to-vote")({
   head: () => ({
@@ -68,7 +68,7 @@ function RegisterPage() {
               <li>If you complete the standard online application form, print, sign and send the completed application to your county voter registrar. The online form by itself does not complete a new registration.</li>
               <li>You can also obtain an application from your county voter registrar and other locations identified by the Secretary of State.</li>
               <li>Eligible people may also register when renewing, replacing or updating a Texas driver license or state identification card through DPS. Check the official online options; filling out the standalone application is not the same as submitting it.</li>
-              <li>Registration generally takes effect 30 days after you submit an application that the county accepts. Verify the record through the state portal.</li>
+              <li>An approved registration generally takes effect on the later of the 30th day after submission or your 18th birthday. For early voting, it is effective if it will be effective on Election Day. See <a className="text-primary underline" href="https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm">Election Code §13.143</a>; weekend and holiday exceptions may apply. Verify your record through the state portal.</li>
             </ol>
           </SectionCard>
 
@@ -115,7 +115,7 @@ function RegisterPage() {
             { name: "VoteTexas — Registration FAQ", url: REGISTRATION_FAQ, note: "County registrar and registration status questions." },
           ]}
           methodology="Keep TX Red treats the Texas Secretary of State and VoteTexas as the controlling public sources for statewide voter-registration and voter-identification guidance. Election deadlines are date-sensitive and should be rechecked against the official election calendar before each election."
-          lastVerified="November 24, 2026"
+          lastVerified="December 8, 2026"
           title="Voter registration sources and verification"
         />
       </div>

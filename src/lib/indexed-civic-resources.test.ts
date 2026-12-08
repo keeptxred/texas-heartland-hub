@@ -25,8 +25,8 @@ describe("year-round civic resource accuracy", () => {
   });
   it("assigns meaningful sitemap dates and recurring review intervals to the revised resources", () => {
     for (const path of ["/register-to-vote", "/county-elections"]) {
-      expect(sitemap).toContain(`"${path}": toIsoDate("2026-11-24`);
-      expect(review.records.find((record: {path:string}) => record.path === path)).toMatchObject({reviewed:"2026-11-24",reviewDays:30});
+      expect(sitemap).toContain(`"${path}": toIsoDate("2026-12-08`);
+      expect(review.records.find((record: {path:string}) => record.path === path)).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
     }
   });
 });

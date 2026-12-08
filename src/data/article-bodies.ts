@@ -2349,8 +2349,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-voter-registration-guide": {
-    "updated": "2026-11-05",
-    "editorNote": "Evergreen civic-reference guide checked against the Texas Election Code and Secretary of State guidance on November 5, 2026. Registration and voter-ID rules are separate; verify the applicable election calendar and county registrar before acting.",
+    "updated": "2026-12-08",
+    "editorNote": "Reviewed December 8, 2026 against the Texas Election Code and Secretary of State guidance. Clarified age on Election Day, early-voting registration effectiveness, the fax follow-up rule and limited-ballot options. Registration and voter-ID rules are separate; verify the applicable election calendar and county registrar before acting.",
     "intro": [
       "Texas has separate procedures for registering to vote, changing an existing registration, and proving identity at a polling place. Mixing those steps can cause avoidable problems: the registration deadline determines eligibility for an election, while photo-ID rules generally apply when casting a ballot in person.",
       "This guide covers the ordinary Texas process using [Election Code Chapter 13](https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm) and the Secretary of State's instructions. It identifies situations where a county voter registrar or election official needs to assess individual eligibility instead of treating a short FAQ as a legal ruling."
@@ -2359,7 +2359,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "1. Check eligibility before applying",
         "paragraphs": [
-          "Election Code §13.001 generally requires U.S. citizenship, residence in the Texas county where registration is sought, and age 18 by the time a person votes. Someone at least 17 years and 10 months old may apply in advance, but cannot vote before turning 18.",
+          "Election Code §13.001 generally requires U.S. citizenship, residence in the Texas county where registration is sought, and age 18 by Election Day. Someone at least 17 years and 10 months old may apply in advance. Under §13.143(b), registration is effective for early voting if it will be effective on Election Day, including for an otherwise eligible voter who turns 18 by that date.",
           "A final felony conviction does not always mean a permanent loss of voting rights: the statute covers completion of the full sentence, including incarceration, parole or supervision, or probation, as well as pardon or other release from the disability. Specific court judgments concerning mental capacity can affect eligibility; the law does not impose a blanket disqualification based on disability. Seek a county registrar's or qualified legal professional's guidance when an individual record is unclear."
         ]
       },
@@ -2373,7 +2373,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "3. Calculate the effective date, not just a slogan about 30 days",
         "paragraphs": [
-          "Under Election Code §13.143, an approved registration generally takes effect on the 30th day after the application is submitted. A properly addressed, postage-paid application mailed to the registrar is treated as submitted when placed in U.S. mail; the postmark is evidence of that date. An application handed over in person uses the delivery date. A mailed application is not categorically required to arrive 30 days before the election.",
+          "Under Election Code §13.143, an approved registration generally takes effect on the later of the 30th day after submission or the applicant’s 18th birthday, subject to statutory early-voting and deadline rules. A properly addressed, postage-paid application mailed to the registrar is treated as submitted when placed in U.S. mail; the postmark is evidence of that date. An application handed over in person uses the delivery date. A mailed application is not categorically required to arrive 30 days before the election. Fax is another statutory path, but the signed original must reach the registrar by the fourth business day after the fax is received; see §13.143(d-2).",
           "If the ordinary 30-day deadline falls on a Saturday, Sunday, or legal holiday, Texas law can extend it to the next regular business day. As a concrete example, the deadline for the November 3, 2026 general election was **Monday, October 5, 2026**, because the 30th day fell on Sunday. That date is historical, not the deadline for every future election. Use the [Secretary of State's election calendars](https://www.sos.texas.gov/elections/important-election-dates) for the next contest.",
           "Because USPS collection and postmark dates can differ, the Secretary of State recommends taking a mailed application to a USPS retail counter and requesting a free manual postmark. Keep a copy or submission details and check your registration status afterward."
         ]
@@ -2389,7 +2389,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "5. Moving or changing your name: two different cases",
         "paragraphs": [
           "If you are already registered in Texas, the official [Texas.gov voter name and address service](https://txapps.texas.gov/tolapp/sos/SOSACManager) can update an existing record, including a move across county lines. Moving to another county through that service cancels the old county record and updates the new county record; it is not simply a change of precinct within the same county. Check the effective date and verify the updated record.",
-          "If you move within the same county and your change is not effective by Election Day, Texas has a statement-of-residence or 'fail-safe' procedure that may allow you to vote in your old precinct when its statutory conditions are met. If you move to a different county too close to an election, a limited ballot may be available during early voting at the designated main early voting location, subject to eligibility. Do not assume the two situations have the same remedy."
+          "If you move within the same county and your change is not effective by Election Day, Texas has a statement-of-residence or 'fail-safe' procedure that may allow you to vote in your old precinct when its statutory conditions are met. If you move to a different county too close to an election, a [limited ballot may be available](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-24) during early voting at the designated main early voting location or by mail, subject to eligibility. Do not assume the two situations have the same remedy."
         ]
       },
       {

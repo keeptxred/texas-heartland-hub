@@ -6,7 +6,7 @@ type VotingGuideBody = {
 };
 
 const INTRO_FINGERPRINT = "This is the Keep TX Red voter guide for 2026";
-const REVIEWED = "2026-11-24";
+const REVIEWED = "2026-12-08";
 const CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const PRIMARY_DATES = "https://www.sos.texas.gov/elections/candidates-guide-2026";
 const REGISTRATION = "https://www.votetexas.gov/register-to-vote/";
@@ -24,7 +24,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
   return {
     ...body,
     updated: REVIEWED,
-    editorNote: "Historical 2026 election calendar, reviewed November 24, 2026 against official Texas election records. For future elections use the current registration and county election resources, not an elapsed deadline.",
+    editorNote: "Historical 2026 election calendar, reviewed December 8, 2026 against official Texas election records and statutory eligibility rules; clarified early voting for voters turning 18 by Election Day and mail-ballot eligibility. For future elections use the current registration and county election resources, not an elapsed deadline.",
     intro: [
       "Texas held its 2026 party primaries on March 3, primary runoffs on May 26 and general election for state and county officers on November 3. Those dates have passed. This guide preserves the 2026 timetable and explains how registration, identification, mail ballots and polling locations fit together.",
       "For an upcoming election, start with [Texas voter registration](/register-to-vote), [county election offices](/county-elections) and the [official election calendar](" + CALENDAR + "). For research about the completed 2026 contests, use the [state election results archive](" + RESULTS + "). Local runoff and special-election schedules can differ."
@@ -51,7 +51,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
         paragraphs: [
           "Texas generally requires an eligible resident to register in the county of residence by the 30th day before the election; weekends and legal holidays can affect the deadline. The ordinary standalone application must be completed, printed, signed and submitted to the registrar. A properly mailed application has statutory submission and postmark rules; it is not always required to arrive 30 days in advance.",
           "There are limited electronic pathways: qualifying driver-license or state-ID renewals, replacements and updates through DPS can include a registration option. Existing registered voters can use the official state service to change their name or address. See [the detailed Texas voter registration guide](/news/texas-voter-registration-guide) and the [state update service guidance](" + REGISTRATION_UPDATE + ").",
-          "Age, citizenship, county residence and individual legal eligibility matter. Applicants may register from age 17 years and 10 months but cannot vote until age 18. A final felony conviction can affect eligibility until the full sentence is discharged or other statutory relief applies; particular court findings of incapacity can also affect eligibility. Contact your county registrar about individual circumstances."
+          "Age, citizenship, county residence and individual legal eligibility matter. Applicants may apply from age 17 years and 10 months and must be 18 by Election Day. Under Election Code §13.143(b), a registration effective on Election Day is also effective for early voting. A final felony conviction can affect eligibility until the full sentence is discharged or other statutory relief applies; particular court findings of incapacity can also affect eligibility. Contact your county registrar about individual circumstances."
         ]
       },
       {
@@ -71,9 +71,10 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
           "Age 65 or older on Election Day.",
           "Sick or disabled under the Texas Election Code standard.",
           "Expected to give birth within three weeks before or after Election Day.",
-          "Absent from the county of registration during the entire in-person early-voting period and on Election Day.",
+          "Expect to be absent from the county on Election Day and during the regular hours of the remaining in-person early-voting period after the application is submitted; if applying after early voting starts, the voter must also be absent when applying (Election Code §82.001).",
           "Civilly committed under Chapter 841 of the Texas Health and Safety Code.",
-          "Confined in jail, but otherwise eligible to vote."
+          "Confined in jail, but otherwise eligible to vote.",
+          "Certified participants in the Attorney General’s Address Confidentiality Program who meet the special application requirements. Consult the [SOS confidentiality guidance](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01). Military and overseas voters have separate federal postcard application (FPCA) provisions."
         ]
       },
       {
@@ -112,6 +113,8 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {label:"VoteTexas — update voter registration",url:REGISTRATION_UPDATE},
       {label:"VoteTexas — voter identification",url:VOTER_ID},
       {label:"VoteTexas — mail ballot eligibility",url:MAIL_ELIGIBILITY},
+      {label:"Texas Election Code — Chapters 13, 82 and 101",url:"https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf"},
+      {label:"Secretary of State — voter confidentiality and mail ballot procedures",url:"https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01"},
       {label:"Secretary of State — current election information and countywide polling resources",url:COUNTYWIDE},
       {label:"Secretary of State — official election results archive",url:RESULTS}
     ],

@@ -119,7 +119,7 @@ function AboutPage() {
 
         <section>
           <h2 className="font-display text-3xl tracking-tight">Contact</h2>
-          <p className="mt-3 text-muted-foreground">General inquiries, tips, corrections, and shop support: <a href="mailto:admin@keeptxred.com" className="text-primary underline">admin@keeptxred.com</a>. Additional contact options are available on the <a href="/contact" className="text-primary underline">Contact page</a>.</p>
+          <p className="mt-3 text-muted-foreground">General inquiries and shop support: <a href="mailto:admin@keeptxred.com" className="text-primary underline">admin@keeptxred.com</a>. Send tips to <a href="mailto:tips@keeptxred.com" className="text-primary underline">tips@keeptxred.com</a> and corrections to <a href="mailto:corrections@keeptxred.com" className="text-primary underline">corrections@keeptxred.com</a>. See the <a href="/contact" className="text-primary underline">Contact page</a> for what to include.</p>
         </section>
 
         <div className="border-l-4 border-primary bg-muted/40 p-5"><a href="/keep-texas-red" className="font-semibold text-primary hover:underline">Read what “Keep Texas Red” means →</a></div>

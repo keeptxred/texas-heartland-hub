@@ -3,19 +3,20 @@
   "records": [
     {
       "path": "/register-to-vote",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-08",
       "reviewDays": 30,
       "group": "voter-resources",
       "sources": [
         "https://www.votetexas.gov/register-to-vote/",
         "https://www.votetexas.gov/faq/registration",
         "https://www.votetexas.gov/register-to-vote/update-voter-registration",
-        "https://www.sos.texas.gov/elections/important-election-dates"
+        "https://www.sos.texas.gov/elections/important-election-dates",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm"
       ]
     },
     {
       "path": "/county-elections",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-08",
       "reviewDays": 30,
       "group": "voter-resources",
       "sources": [
@@ -117,7 +118,7 @@
     },
     {
       "path": "/news/texas-voter-registration-guide",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-08",
       "reviewDays": 30,
       "group": "voter-resources",
       "sources": [
@@ -126,7 +127,9 @@
         "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
-        "https://www.votetexas.gov/register-to-vote/update-voter-registration"
+        "https://www.votetexas.gov/register-to-vote/update-voter-registration",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-24"
       ]
     },
     {
@@ -144,13 +147,15 @@
     },
     {
       "path": "/news/texas-voting-guide-2026",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-08",
       "reviewDays": 180,
       "group": "historical-election-reference",
       "sources": [
         "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.texas.gov/elections/research-election-data",
-        "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html"
+        "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html",
+        "https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01"
       ]
     },
     {
@@ -267,6 +272,7 @@
       "sources": [
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.523.htm",
         "https://www.hhs.texas.gov/",
+        "https://www.hhs.texas.gov/services/health/medicaid-chip",
         "https://www.yourtexasbenefits.com/",
         "https://www.hhs.texas.gov/contact/complaints-appeals/fair-fraud-hearings",
         "https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/health-or-dental-plan-complaint",
@@ -822,7 +828,8 @@
       "sources": [
         "https://keeptxred.com/privacy",
         "https://keeptxred.com/return-refund-policy",
-        "https://keeptxred.com/editorial-standards"
+        "https://keeptxred.com/editorial-standards",
+        "https://comptroller.texas.gov/taxes/property-tax/county-directory/"
       ]
     },
     {

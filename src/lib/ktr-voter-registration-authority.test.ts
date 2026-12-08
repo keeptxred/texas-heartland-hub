@@ -11,7 +11,10 @@ describe("Phase 2A Texas voter registration authority", () => {
     const meta = ARTICLES.find(article => article.slug === slug);
     expect(meta?.publishedAt).toBe("2026-05-27T19:00:00");
     expect(meta?.date).toBe("May 27, 2026");
-    expect(body.updated).toBe("2026-11-05");
+    expect(body.updated).toBe("2026-12-08");
+    expect(JSON.stringify(body)).toContain("turns 18 by that date");
+    expect(JSON.stringify(body)).toContain("fourth business day after the fax is received");
+    expect(JSON.stringify(body)).toContain("main early voting location or by mail");
   });
 
   it("offers a structured primary-source civic reference rather than an abbreviated ID list", () => {
