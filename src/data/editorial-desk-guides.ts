@@ -17,7 +17,7 @@ const GUIDES: Record<string, DeskGuide> = {
       { label: "TEA school report cards", href: "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/school-report-cards", use: "Campus performance, accountability and financial context." },
       { label: "Texas Education Freedom Accounts", href: "https://educationfreedom.texas.gov/families/", use: "Official application-cycle, eligibility and award guidance." },
     ],
-    references: [{ label: "School board powers", href: "/news/texas-school-board-powers" }, { label: "Education savings accounts", href: "/news/school-choice-esa-guide" }, { label: "District school tax lookup", href: "/news/isd-tax-burdens" }],
+    references: [{ label: "School board powers", href: "/news/texas-school-board-powers" }, { label: "Education savings accounts", href: "/news/school-choice-esa-guide" }, { label: "District school tax lookup", href: "/news/isd-tax-burdens" }, { label: "UNT interim provost appointment and the office’s responsibilities", href: "/news/2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost" }],
   },
   "elections-desk": {
     focus: "Record the election date, jurisdiction and office before comparing returns. Distinguish preliminary results from canvassed or certified totals, a nomination from a general-election victory, and election-night projections from the legal process that determines the result. For a voting deadline, use the current election-specific calendar rather than a previous year's dates.",
