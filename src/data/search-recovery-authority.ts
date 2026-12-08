@@ -352,7 +352,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "How to Read a Texas Bill: Bill Text, Amendments, Fiscal Notes, Committee Reports and Votes",
     "dek": "A document-by-document guide to Texas Legislature Online so readers can tell what a bill says now, what changed, what it may cost, where it is in the process and what lawmakers actually voted on.",
     "eyebrow": "Texas legislative research guide",
-    "updated": "2026-11-24",
+    "updated": "2026-12-08",
     "keyTakeaways": [
       "A Texas bill number is only unambiguous when the legislative session is known because numbers are reused across sessions.",
       "The latest text may differ materially from the filed version because substitutes and amendments can change a bill.",
@@ -379,7 +379,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Step two: read the text version, not just the caption",
         "paragraphs": [
           "The caption is useful for discovery, but the legal substance is in the bill text. Committee substitutes can replace significant portions of a filed bill and floor amendments can change language later in the process.",
-          "When KTR summarizes a bill, the summary should identify the version reviewed. A statement that was accurate for the introduced version may no longer be accurate after substitution or amendment, so fast-moving bills should be compared version to version."
+          "When you read a summary or write to a lawmaker, record the version you are referring to: introduced, committee substitute, engrossed or enrolled. Compare the exact section in the later text before relying on a claim about an earlier version."
         ]
       },
       {
@@ -393,14 +393,14 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Step four: pair fiscal notes with the right version",
         "paragraphs": [
           "Texas Legislature Online publishes fiscal notes with bill documents when available, while the Legislative Budget Board explains the fiscal-note process. Notes can estimate costs, savings, revenue gains or revenue losses and can discuss effects on state agencies or local governments.",
-          "A fiscal note belongs to a point in the legislative process. If the bill changes, a later note may become more relevant. KTR should display the note date and version context rather than extracting a number without explaining which version produced it."
+          "For a real example, look up HB 2 of the 89th regular session (public education and school finance). The March 4, 2025 fiscal note analyzed the introduced bill; the May 24, 2025 note analyzed the bill as passed by the second chamber. They estimate different fiscal impacts despite having the same bill number. Record both document versions and dates, and read the separate fiscal-note guide for a numerical comparison."
         ]
       },
       {
         "heading": "Step five: separate action history from votes",
         "paragraphs": [
           "The action history provides the procedural timeline: filing, referrals, hearings, committee action, chamber passage, concurrence, enrollment and executive action when applicable. It is the best place to answer where a bill stands.",
-          "Votes answer a narrower question: how members voted at a particular stage when a recorded vote is available. A bill can have committee votes, amendment votes and final-passage votes. KTR should identify chamber, date and stage for every cited roll call."
+          "Votes answer a narrower question: how members voted at a particular stage. The official 89(R) HB 2 history identifies the enrolled version and records the governor's signature on June 20, 2025. A committee or amendment vote is not the same as final passage. For each recorded vote, retain the chamber, date and stage; for legal effect, consult the enacted text and effective-date provision."
         ],
         "bullets": [
           "Capture Legislature, session, bill type and bill number.",
@@ -444,6 +444,21 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "Texas Legislative Reference Library — Bill Statistics",
         "url": "https://www.lrl.texas.gov/sessions/billStatistics.cfm",
         "note": "Official session-level legislative reference."
+      },
+      {
+        "name": "Texas Legislature Online — 89(R) HB 2 bill history",
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
+        "note": "Historical action dates, enrolled version and governor's signature."
+      },
+      {
+        "name": "LBB — 89(R) HB 2 as introduced, March 4, 2025",
+        "url": "https://capitol.texas.gov/tlodocs/89R/fiscalNotes/html/HB00002I.HTM",
+        "note": "Original fiscal note and two-year General Revenue-related estimate."
+      },
+      {
+        "name": "LBB — 89(R) HB 2 as passed by second chamber, May 24, 2025",
+        "url": "https://capitol.texas.gov/tlodocs/89R/fiscalnotes/pdf/HB00002A.pdf",
+        "note": "Later fiscal note, matching fund and period, and special-education uncertainty."
       }
     ],
     "related": [
@@ -464,14 +479,14 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "href": "/texas-government/reference/texas-bill-fiscal-notes"
       }
     ],
-    "methodology": "This guide uses Texas Legislature Online as the primary bill-document system and the Legislative Budget Board for fiscal-note methodology. KTR summaries should identify the session, document version, action date and vote stage needed to reproduce each claim."
+    "methodology": "This guide uses Texas Legislature Online for the official bill history and document versions, and the Legislative Budget Board for fiscal-note methodology. The HB 2 example identifies the actual 89th regular-session record and the dates and versions of two official notes. The example is historical, not a claim about a 90th Legislature proposal."
   },
   "texas-bill-fiscal-notes": {
     "slug": "texas-bill-fiscal-notes",
     "title": "What Does a Texas Bill Cost? How to Read Fiscal Notes and Legislative Budget Estimates",
     "dek": "A guide to Legislative Budget Board fiscal notes, five-year estimates, state and local impacts, assumptions, indeterminate effects and the difference between a projected fiscal effect and an actual future cost.",
     "eyebrow": "Texas fiscal research guide",
-    "updated": "2026-11-24",
+    "updated": "2026-12-08",
     "keyTakeaways": [
       "The Legislative Budget Board defines a fiscal note as a written estimate of costs, savings, revenue gains or revenue losses that may result from a bill or joint resolution.",
       "Fiscal notes are estimates built on assumptions; they are not invoices and do not guarantee actual future spending or revenue.",
@@ -519,7 +534,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "How to compare fiscal notes across versions",
         "paragraphs": [
           "A substitute or amendment can change eligibility, dates, enforcement duties, fees or program scope. Any of those changes can alter the estimate. A useful comparison asks what changed in the bill, what changed in the assumptions and what changed in the fiscal effect.",
-          "KTR can add original value with a version history showing document date, state impact, local impact and major assumptions, each linked to the official note. That is more useful than repeating one number after a bill has moved on."
+          "A real comparison: the March 4, 2025 fiscal note for 89(R) HB 2, as introduced, projected a $7,568,572,060 negative net impact on General Revenue-related funds for the 2026–27 biennium. The May 24 note for the version passed by the second chamber projected $8,381,506,751 for the same period and fund category. The later projection was $812,934,691 greater in magnitude.",
+          "Calculation: subtract 7,568,572,060 from 8,381,506,751. Both notes explicitly distinguish fiscal impact estimates from an appropriation. The later note also identifies uncertainty over special-education costs for fiscal years 2028–30 because the eventual tiers and weights were not known. Do not treat the difference as actual money spent or attribute it to a specific provision without comparing the analyses and bill text."
         ],
         "bullets": [
           "Show the fiscal-note date and bill version.",
@@ -563,6 +579,21 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "Texas Government Code Chapter 314 — Fiscal Notes and Cost Projections",
         "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.314.htm",
         "note": "Statutory framework for fiscal notes and projections."
+      },
+      {
+        "name": "Texas Legislature Online — 89(R) HB 2 bill history",
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
+        "note": "Historical action dates, enrolled version and governor's signature."
+      },
+      {
+        "name": "LBB — 89(R) HB 2 as introduced, March 4, 2025",
+        "url": "https://capitol.texas.gov/tlodocs/89R/fiscalNotes/html/HB00002I.HTM",
+        "note": "Original fiscal note and two-year General Revenue-related estimate."
+      },
+      {
+        "name": "LBB — 89(R) HB 2 as passed by second chamber, May 24, 2025",
+        "url": "https://capitol.texas.gov/tlodocs/89R/fiscalnotes/pdf/HB00002A.pdf",
+        "note": "Later fiscal note, matching fund and period, and special-education uncertainty."
       }
     ],
     "related": [
