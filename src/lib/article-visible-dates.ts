@@ -3,10 +3,14 @@ export type VisibleArticleDates = {
   updatedIso: string | null;
 };
 
-function validIso(value: string | null | undefined): string | null {
+export function validArticleDate(value: string | null | undefined): string | null {
   if (!value) return null;
   const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+  if (Number.isNaN(parsed.getTime())) return null;
+  const iso = parsed.toISOString();
+  // A recorded calendar date has no time or zone. Retain that precision.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return iso.slice(0, 10) === value ? value : null;
+  return iso;
 }
 
 /**
@@ -20,11 +24,21 @@ export function visibleArticleDates(
   publishedAt: string | null | undefined,
   bodyUpdated: string | null | undefined,
 ): VisibleArticleDates {
-  const publishedIso = validIso(publishedAt) ?? validIso(bodyUpdated) ?? new Date(0).toISOString();
-  const candidateUpdated = validIso(bodyUpdated);
+  const publishedIso = validArticleDate(publishedAt) ?? validArticleDate(bodyUpdated) ?? new Date(0).toISOString();
+  const candidateUpdated = validArticleDate(bodyUpdated);
   if (!candidateUpdated) return { publishedIso, updatedIso: null };
 
   return new Date(candidateUpdated).getTime() > new Date(publishedIso).getTime()
     ? { publishedIso, updatedIso: candidateUpdated }
     : { publishedIso, updatedIso: null };
+}
+
+/** Format a date-only record without shifting it into the prior Central day. */
+export function formatArticleDate(value: string): string {
+  return new Date(value).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(value) ? "UTC" : "America/Chicago",
+  });
 }
