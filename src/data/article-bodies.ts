@@ -5543,11 +5543,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "school-choice-esa-guide": {
-    "updated": "2026-11-30",
-    "editorNote": "Reviewed the official family guidance and November 18 program webinar for the 2027–28 cycle. First-year figures are retained as historical benchmarks; the next standard private-school amount and application dates are not assumed.",
+    "updated": "2026-12-08",
+    "editorNote": "Reviewed the December 3 Comptroller announcement and December 8 official program guidance for the 2027–28 cycle. First-year figures remain historical benchmarks; the new application dates are confirmed, but the standard year-two private-school award is not yet determined.",
     "intro": [
       "The Texas Education Freedom Accounts (TEFA) program is the education savings account initiative established by Senate Bill 2 in 2025, with an initial $1 billion appropriation. The Texas Comptroller administers the program. It funds approved educational expenses for selected eligible students rather than paying unrestricted cash to parents.",
-      "Applications for the 2026–27 school year are closed. As of this review, the [official TEFA family page](https://educationfreedom.texas.gov/families/) directs families who missed that cycle to the 2027–28 interest list. Joining the interest list is not an application or award. Current families should use their official parent portal to confirm their award and deadlines."
+      "Applications for the 2026–27 school year are closed. The 2027–28 application window opens December 8, 2026 at 9 a.m. Central and closes March 4, 2027, according to the [official TEFA program](https://educationfreedom.texas.gov/) and the Comptroller’s December 3 notice. Apply through the official program; an interest-list signup is not an application or an award. Current funded participants in good standing use their parent portal to confirm continuing eligibility."
     ],
     "sections": [
       {
@@ -5606,12 +5606,12 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         ]
       },
       {
-        "heading": "2027–28: what to do before the next application window",
+        "heading": "2027–28: how to apply during the open window",
         "paragraphs": [
           "Existing participants in good standing do not submit a new application; confirm continued participation through the parent portal. Families can also enter information for siblings who did not participate in year one. Previously waitlisted students must apply in the new cycle rather than assuming the previous position transfers.",
           "The second-year process first ranks applicants by relationship to existing participation: siblings of participants, new eligible applicants, then former participants who left to attend public or charter school. Within each group, the income and disability tiers apply. Eligible siblings applying in the same period can be accepted together if one child is selected.",
           "The November webinar described verification using a 2025 or 2026 federal Form 1040. Initial priority uses 2026 FPL thresholds; final awards and priority will use the 2027 guidelines when issued. The highest-income tier retains its public-school priority and 20% funding limit. Upload financial records only through the official application portal.",
-          "The program expects TEA to set the 2027–28 standard private-school amount in early December. The $10,474 figure in this guide is for year one, not a promised year-two amount. As of November 30, the family page offers an interest list, not an announced opening date."
+          "As of December 8, the official program says TEA has not yet determined the 2027–28 standard private-school award. The $10,474 figure in this guide is for year one, not a promised year-two amount. The program is not first-come, first-served: applicants who submit by March 4, 2027 are not disadvantaged for applying later in the window. Check the official checklist and portal for documentation and deadlines."
         ]
       },
       {
@@ -5631,7 +5631,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     "faq": [
       {
         "q": "Can I still apply for 2026–27?",
-        "a": "The official program says that cycle is closed. Use the official interest list for updates about the next application period."
+        "a": "No. That cycle is closed; the 2027–28 application period runs December 8, 2026 through March 4, 2027. Apply or check recertification through the official program."
       },
       {
         "q": "Does every eligible student get $10,474?",
@@ -5650,8 +5650,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "a": "The official family guidance says unused funds roll over while the child remains in the program."
       },
       {
-        "q": "Will the 2027–28 application open on the same date?",
-        "a": "Do not assume that. Follow the official announcement and interest-list updates."
+        "q": "When is the 2027–28 application deadline?",
+        "a": "The confirmed window is December 8, 2026 through March 4, 2027. The program is not first-come, first-served; apply before the deadline."
       },
       {
         "q": "Do current participants and waitlisted applicants apply again?",
@@ -5660,8 +5660,12 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "sources": [
       {
-        "label": "Official TEFA program and next-cycle updates",
+        "label": "Official TEFA program and 2027–28 application",
         "url": "https://educationfreedom.texas.gov/"
+      },
+      {
+        "label": "Comptroller — December 3 announcement of Year 2 application window",
+        "url": "https://comptroller.texas.gov/about/media-center/news/20261203-comptroller-huffines-announces-2027-28-application-window-for-texas-education-freedom-accounts-program-1796249292395"
       },
       {
         "label": "TEFA family eligibility, priorities and expenses",
@@ -5698,7 +5702,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       "href": "/data"
     },
     "keyTakeaways": [
-      "The 2026–27 application period is closed; use the official interest list for the next cycle.",
+      "The 2027–28 application window runs December 8, 2026 through March 4, 2027; apply through the official program.",
       "Award amounts depend on the student's pathway and eligibility.",
       "Compare actual expenses and special-education services before changing schools.",
       "The second-year process introduces three applicant groups before applying disability and income tiers; continuing participants recertify rather than reapply."
