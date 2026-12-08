@@ -84,8 +84,8 @@ describe("KTR search-recovery authority guides", () => {
       const verifiedReviewDates: Record<string, string> = {
         "texas-lobbying-2026": "2026-12-03",
         "texas-rulemaking": "2026-12-03",
-        "how-to-read-a-texas-bill": "2026-11-24",
-        "texas-bill-fiscal-notes": "2026-11-24",
+        "how-to-read-a-texas-bill": "2026-12-08",
+        "texas-bill-fiscal-notes": "2026-12-08",
         "texas-campaign-finance-2026": "2026-11-25",
         "texas-precinct-chairs-county-parties": "2026-11-25",
       };

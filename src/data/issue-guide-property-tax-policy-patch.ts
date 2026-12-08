@@ -4,7 +4,7 @@ const POLICY_OWNERSHIP_SECTION = {
   heading: "KTR covers policy; TexasDefined covers homeowner tasks",
   body: [
     "Keep TX Red uses this page for the policy side of Texas property taxes: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes, state budget choices, local taxing authority and implementation of enacted relief. Those are government and public-policy questions, so they remain part of KTR's Texas Legislature and fiscal-policy coverage.",
-    "Practical homeowner tasks belong on TexasDefined. That includes estimating a bill, finding an appraisal district or tax office, claiming a homestead exemption, preparing an appraisal protest, checking deadlines, comparing county or taxing-unit rates and understanding payment logistics. Keeping those service questions on TexasDefined prevents the two sites from competing for the same search intent while preserving KTR's policy authority."
+    "Practical homeowner tasks belong on TexasDefined. That includes estimating a bill, finding an appraisal district or tax office, claiming a homestead exemption, preparing an appraisal protest, checking deadlines, comparing county or taxing-unit rates and understanding payment logistics. Use the linked TexasDefined guides for those household tasks. Return here to follow the laws, state budget decisions and local government authority behind the numbers."
   ]
 } satisfies IssueGuide["sections"][number];
 
@@ -22,7 +22,7 @@ export function applyPropertyTaxPolicyOwnershipPatch(guide: IssueGuide): IssueGu
     ...guide,
     title: "Texas Property Tax Policy & Relief: Legislature, Rates and School Finance",
     dek: "How Texas lawmakers, constitutional rules, school-finance policy and local taxing authority shape property-tax relief. Practical homeowner tools and filing guidance live on TexasDefined.",
-    quickAnswer: "Keep TX Red tracks Texas property-tax policy: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes and the implementation of state relief. Practical homeowner questions such as exemptions, appraisal protests, calculators, county offices and payment steps belong on TexasDefined so each site serves a distinct search intent.",
+    quickAnswer: "Keep TX Red tracks Texas property-tax policy: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes and the implementation of state relief. Practical homeowner questions such as exemptions, appraisal protests, calculators, county offices and payment steps belong on TexasDefined; this guide explains the policy and government decisions behind them.",
     sections: [POLICY_OWNERSHIP_SECTION, ...guide.sections, {
       heading: "Test a school-tax compression claim",
       body: [
@@ -33,6 +33,9 @@ export function applyPropertyTaxPolicyOwnershipPatch(guide: IssueGuide): IssueGu
     sources: [...guide.sources, {
       label: "TEA — June 18, 2026 Tier One tax compression guidance",
       url: "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
+    }, {
+      label: "Texas Comptroller — Property tax system basics",
+      url: "https://comptroller.texas.gov/taxes/property-tax/basics.php",
     }],
     toolLinks: [
       ...(guide.toolLinks ?? []),

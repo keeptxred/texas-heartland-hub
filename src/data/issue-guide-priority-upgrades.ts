@@ -161,7 +161,7 @@ const PRIORITY_EXTRA_SECTIONS: Record<string, IssueSection[]> = {
       heading: "A homestead exemption is targeted relief, not a universal property-tax cut",
       body: [
         "Residence-homestead provisions are designed around an owner's qualifying principal residence. They can include mandatory state-law exemptions and additional protections for categories such as older or disabled homeowners and disabled veterans. Commercial property, rental property and second homes do not automatically receive the same treatment. That is why a headline increase in a homestead exemption should not be described as the same dollar benefit for every Texas property owner.",
-        "The economic effects can extend beyond the household receiving the exemption. If state money replaces school-tax revenue, the fiscal effect differs from a local exemption that simply narrows a taxing unit's base. If a proposal changes only school district taxes, city and county portions of the bill remain. KTR should always identify the affected taxing units and the financing mechanism."
+        "The economic effects can extend beyond the household receiving the exemption. If state money replaces school-tax revenue, the fiscal effect differs from a local exemption that simply narrows a taxing unit's base. If a proposal changes only school district taxes, city and county portions of the bill remain. When evaluating a relief claim, identify exactly which local taxing units are affected and whether state funds replace their lost revenue."
       ]
     },
     {
@@ -175,7 +175,7 @@ const PRIORITY_EXTRA_SECTIONS: Record<string, IssueSection[]> = {
       heading: "Truth-in-taxation rules focus attention on the levy, not only the nominal rate",
       body: [
         "When property values rise across a taxing unit, officials may be able to collect more revenue even with a lower nominal tax rate. Texas truth-in-taxation rules address that relationship through calculated rates, public notices and, in specified circumstances, voter-approval mechanisms. The details vary by taxing unit and statute, but the purpose is to make revenue growth more visible than a simple comparison of this year's rate with last year's rate.",
-        "That is why a local official can accurately say the tax rate fell while a homeowner can accurately say the tax bill rose. Both statements can be true if taxable value increased enough. KTR should report the levy, taxable-value change and relevant calculated rate when evaluating whether a local budget represents tax relief or tax growth."
+        "That is why a local official can accurately say the tax rate fell while a homeowner can accurately say the tax bill rose. Both statements can be true if taxable value increased enough. For illustration, at $0.50 per $100 of taxable value, a single taxing unit's $200,000 taxable base produces $1,000 in tax. A year later, at $0.48 per $100 and a $220,000 taxable base, that unit's tax would be $1,056. The rate fell but the tax rose $56. These hypothetical numbers demonstrate why a policy claim needs the taxable-value change, the adopted rate and the total levy; they are not actual local rates or a household tax estimate."
       ]
     },
     {
@@ -189,7 +189,7 @@ const PRIORITY_EXTRA_SECTIONS: Record<string, IssueSection[]> = {
       heading: "How to judge a statewide property-tax proposal",
       body: [
         "Every statewide relief package should be translated from its political label into mechanics. Does it raise a homestead exemption, compress a school rate, change an appraisal limitation, tighten a revenue-growth rule, buy down debt, alter a tax base or replace local collections with state revenue? The answer determines who benefits, which government bears the cost and whether the change affects current bills or only future growth.",
-        "KTR should also separate gross state spending from household savings. A large appropriation can finance school formulas, replacement revenue or other components that do not map dollar-for-dollar to one homeowner's bill. The best test is the enacted constitutional amendment, Tax Code language, appropriations and Comptroller guidance, followed by the actual local rates and taxable values that determine the bill."
+        "Separate gross state appropriations from household savings. A large appropriation can finance school formulas, replacement revenue or other components that do not map dollar-for-dollar to one homeowner's bill. The best test is the enacted constitutional amendment, Tax Code language, appropriations and Comptroller guidance, followed by the actual local rates and taxable values that determine the bill."
       ]
     }
   ],
