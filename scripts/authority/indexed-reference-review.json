@@ -586,13 +586,17 @@
     },
     {
       "path": "/representatives",
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-08",
       "reviewDays": 30,
       "group": "representative-directory",
       "sources": [
         "https://house.texas.gov/members",
         "https://keeptxred.com/contact-legislators",
         "https://senate.texas.gov/members.php",
+        "https://senate.texas.gov/member.php?d=22",
+        "https://senate.texas.gov/directory.php",
+        "https://www.house.gov/representatives",
+        "https://www.senate.gov/senators/",
         "https://wrm.capitol.texas.gov/",
         "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",
         "https://comptroller.texas.gov/about/contact/",

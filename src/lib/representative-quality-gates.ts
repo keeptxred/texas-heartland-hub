@@ -228,10 +228,10 @@ export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
     identityChecked: "2026-11-06", source: "https://house.texas.gov/members/2360/biography",
   },
   "david-cook": {
-    name: "David Cook", office: "Texas House", district: "House District 96", party: "R",
-    officialUrl: "https://house.texas.gov/members/3960",
-    biography: "David Cook represents House District 96, encompassing parts of Mansfield, Arlington, Kennedale, Crowley and other Tarrant County communities. The official House biography documents his Mansfield mayoral service from 2008 through 2021 and work as an attorney and managing partner. During the 89th Legislature, the published committee roster identifies Criminal Jurisprudence, the Juvenile Justice subcommittee chairmanship, and Delivery of Government Efficiency. The dated official bill histories below separate authorship and other sponsor roles from the recorded legislative outcome, not a comprehensive voting record.",
-    identityChecked: "2026-11-06", source: "https://house.texas.gov/members/3960/biography",
+    name: "David Cook", office: "Texas Senate", district: "Senate District 22", party: "R",
+    officialUrl: "https://senate.texas.gov/member.php?d=22",
+    biography: "David Cook took the oath of office for Texas Senate District 22 on December 7, 2026, following a special election. The official Senate biography records his three terms in House District 96 from 2021 to 2026, Mansfield mayoral service from 2008 through 2021, and legal career. His Senate profile currently lists no committee assignments. The linked earlier 89th-session House bill histories document historical legislative roles, not Senate activity or a comprehensive voting record.",
+    identityChecked: "2026-12-08", source: "https://senate.texas.gov/member.php?d=22",
   },
   "john-mcqueeney": {
     name: "John McQueeney", office: "Texas House", district: "House District 97", party: "R",

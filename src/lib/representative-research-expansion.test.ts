@@ -168,7 +168,7 @@ describe("representative Script 2 source-first certification", () => {
     const expected: readonly [string, string][] = [
       ["david-lowe", "4643"], ["salman-bhojani", "4115"],
       ["tony-tinderholt", "3065"], ["nicole-collier", "2360"],
-      ["david-cook", "3960"], ["john-mcqueeney", "4665"],
+      ["john-mcqueeney", "4665"],
       ["charlie-geren", "2945"],
       ["venton-jones", "4275"],
     ];
@@ -197,6 +197,11 @@ describe("representative Script 2 source-first certification", () => {
       expect(Object.values(cert.gates).every(Boolean), slug).toBe(true);
     }
     expect(originalBios.size).toBe(expected.length);
+    const cook = findRepresentativeBySlug("david-cook");
+    expect(cook).toMatchObject({ office: "Texas Senate", district: "Senate District 22", website: "https://senate.texas.gov/member.php?d=22" });
+    expect(EDITORIAL_REVIEWS["david-cook"].identityChecked).toBe("2026-12-08");
+    expect(getRepresentativeAuthority("david-cook")?.committees.join(" ")).toContain("No current committee assignment");
+    expect(certificationFor("david-cook").state).toBe("AUTHORITY_READY");
     expect(EDITORIAL_REVIEWS["tony-tinderholt"].biography).toContain("older committee appointments");
     expect(EDITORIAL_REVIEWS["charlie-geren"].biography).toContain("dated roster differs");
     expect(SCRIPT2_REVIEWED_SLUGS).not.toContain("nate-schatzline");

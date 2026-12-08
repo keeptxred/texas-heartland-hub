@@ -87,7 +87,7 @@ describe("KTR search-recovery authority guides", () => {
         "how-to-read-a-texas-bill": "2026-12-08",
         "texas-bill-fiscal-notes": "2026-12-08",
         "texas-campaign-finance-2026": "2026-11-25",
-        "texas-precinct-chairs-county-parties": "2026-11-25",
+        "texas-precinct-chairs-county-parties": "2026-12-08",
       };
       expect(guide.updated).toBe(verifiedReviewDates[slug] ?? "2026-09-28");
       expect(guide.keyTakeaways.length).toBeGreaterThanOrEqual(5);
