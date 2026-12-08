@@ -179,7 +179,7 @@
         "excluding Sundays"
       ],
       "requiredLinks": [
-        "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3/CN.3.40.htm",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
         "/texas-government/reference/how-to-read-a-texas-bill"
       ],
       "pendingRelease": false
@@ -372,7 +372,7 @@
         "How to verify a firearm-law claim"
       ],
       "requiredLinks": [
-        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm",
         "https://sll.texas.gov/faqs/permitless-carry-guns/"
       ],
       "pendingRelease": false
@@ -556,8 +556,8 @@
         "September 29, 2026"
       ],
       "requiredLinks": [
-        "https://www.sos.state.tx.us/corp/index.shtml",
-        "https://www.sos.state.tx.us/about/sosbio.shtml"
+        "https://www.sos.texas.gov/business",
+        "https://www.sos.texas.gov/about-us"
       ],
       "pendingRelease": false
     },
@@ -632,10 +632,13 @@
       "requiredText": [
         "Which election office should you contact?",
         "Find a county by name",
-        "not individual county webpages"
+        "not individual county webpages",
+        "filtered to the selected county"
       ],
       "requiredLinks": [
-        "/register-to-vote"
+        "/register-to-vote",
+        "https://www.sos.texas.gov/elections/election-officials-and-officeholders?county=Harris",
+        "https://www.sos.texas.gov/elections/election-officials-and-officeholders?county=Fort+Bend"
       ]
     },
     {
@@ -795,10 +798,12 @@
       "url": "https://keeptxred.com/texas-government/reference/texas-bill-fiscal-notes",
       "requiredText": [
         "Worked example: compare one-time and recurring costs",
-        "$4.5 million"
+        "$4.5 million",
+        "a negative net impact of $8,381,506,751"
       ],
       "requiredLinks": [
-        "/texas-government/reference/how-to-read-a-texas-bill"
+        "/texas-government/reference/how-to-read-a-texas-bill",
+        "https://lbb.texas.gov/Fiscal_Notes/Guide_to_Fiscal_Notes_Agencies.pdf"
       ]
     },
     {
@@ -832,7 +837,7 @@
         "Eligibility and filing are party-office rules"
       ],
       "requiredLinks": [
-        "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.171.htm",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.171.htm",
         "/county-elections"
       ],
       "pendingRelease": false
@@ -846,7 +851,7 @@
         "How to assess the law's effects"
       ],
       "requiredLinks": [
-        "https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm",
+        "https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm",
         "/laws"
       ],
       "pendingRelease": false

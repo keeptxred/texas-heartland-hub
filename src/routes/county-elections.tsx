@@ -10,6 +10,12 @@ const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-electio
 const VOTER_PORTAL = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
 const EARLY_VOTING = "https://www.votetexas.gov/faq/early-voting";
 const REVIEWED = "2026-11-24";
+const ELECTION_ROLES = "https://www.sos.texas.gov/elections/conduct-an-election/elections-roles-and-responsibilities";
+
+/** The SOS directory exposes the county name (without its County suffix) as a GET filter. */
+export function countyElectionDirectoryHref(name: string): string {
+  return COUNTY_DIRECTORY + "?" + new URLSearchParams({ county: name.replace(/\s+County$/i, "") }).toString();
+}
 
 export const Route = createFileRoute("/county-elections")({
   head: () => ({
@@ -33,7 +39,7 @@ export const Route = createFileRoute("/county-elections")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Texas county election offices", url: URL, dateModified: REVIEWED, isBasedOn: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING] }) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Texas county election offices", url: URL, dateModified: REVIEWED, isBasedOn: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING, ELECTION_ROLES] }) }],
   }),
   component: CountyElectionsPage,
 });
@@ -98,7 +104,7 @@ function CountyElectionsPage() {
             Open the official Texas county election office directory
           </a>
 
-          <p className="mt-4 text-sm text-muted-foreground">The county list below helps you identify the correct county name. All directory links lead to the Secretary of State’s statewide list, not individual county webpages; select your county there to obtain the current official contact details.</p>
+          <p className="mt-4 text-sm text-muted-foreground">The county list below helps you identify the correct county name. County links open the Secretary of State’s official directory filtered to the selected county, not individual county webpages. In the official directory, select the role you need, such as voter registration official or early voting clerk.</p>
           <label htmlFor="county-filter" className="mt-6 block font-semibold">Find a county by name</label>
           <input id="county-filter" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Example: Harris" className="mt-2 w-full max-w-md rounded-md border bg-background px-4 py-3" />
           <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">{counties.length} of {COUNTIES.length} counties</p>
@@ -106,26 +112,28 @@ function CountyElectionsPage() {
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {counties.map((county) => (
               <article key={county.slug} className="rounded-md border bg-card p-4">
-                <h3 className="font-display text-lg tracking-tight">{county.name} County</h3>
+                <h3 className="font-display text-lg tracking-tight">{county.name}</h3>
                 <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
                   {county.region}
                 </p>
                 <a
-                  href={COUNTY_DIRECTORY}
+                  href={countyElectionDirectoryHref(county.name)}
+                  aria-label={`Official election directory for ${county.name}`}
                   className="mt-4 inline-block text-xs font-bold uppercase tracking-widest text-primary hover:underline"
                 >
-                  Official statewide directory →
+                  County election officials →
                 </a>
               </article>
             ))}
           </div>
         </section>
         <CitationTrustPanel className="mt-10" title="Official election sources" lastVerified="November 24, 2026" sources={[
-          { name: "Texas Secretary of State — County election duties", url: COUNTY_DIRECTORY, note: "County election-office contact details and roles." },
+          { name: "Texas Secretary of State — County officials directory", url: COUNTY_DIRECTORY, note: "County election-office contact details and roles." },
+          { name: "Texas Secretary of State — Election roles and responsibilities", url: ELECTION_ROLES, note: "Which offices administer different elections and registration." },
           { name: "Texas Secretary of State — Important election dates", url: ELECTION_CALENDAR, note: "Statewide election calendar." },
           { name: "Texas Secretary of State — My Voter Portal", url: VOTER_PORTAL, note: "Registration and election information." },
           { name: "Texas Secretary of State — Early voting FAQ", url: EARLY_VOTING, note: "State guidance for early voting." },
-        ]} methodology="County names are drawn from the site’s county inventory. Contact details remain with the official state directory rather than being duplicated and allowed to become outdated. Election-specific information must be confirmed with the administering office." />
+        ]} methodology="County names are drawn from the site’s county inventory. County names match the official SOS directory options; each link uses its official county filter. Contact details remain with the official state directory rather than being duplicated and allowed to become outdated. Election-specific information must be confirmed with the administering office." />
       </div>
     </>
   );

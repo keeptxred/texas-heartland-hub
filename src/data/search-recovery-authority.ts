@@ -490,7 +490,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "keyTakeaways": [
       "The Legislative Budget Board defines a fiscal note as a written estimate of costs, savings, revenue gains or revenue losses that may result from a bill or joint resolution.",
       "Fiscal notes are estimates built on assumptions; they are not invoices and do not guarantee actual future spending or revenue.",
-      "Texas fiscal-note methodology generally projects effects across five years beginning with the effective date and notes whether effects continue.",
+      "Texas Government Code Section 314.002 requires five-year cost projections from the effective date and a statement of whether costs continue; the implementation date can differ.",
       "Local-government impacts can appear separately and may matter even when the direct state effect is small.",
       "When a bill changes, the relevant fiscal analysis can change, so document date and bill version matter."
     ],
@@ -519,7 +519,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       {
         "heading": "Five-year projections show timing, not certainty",
         "paragraphs": [
-          "LBB guidance describes a five-year projection beginning on the effective date and asks whether the impact continues afterward. A table can therefore reveal a one-time implementation cost, recurring annual cost, delayed revenue effect or a pattern that changes over time.",
+          "Texas Government Code Section 314.002 requires a five-year cost projection beginning on the effective date and a statement of whether costs or diversions continue afterward. The LBB agency guide separately tells estimators to account for implementation dates, which may differ from the effective date or vary by provision. A table can therefore reveal one-time, recurring or delayed costs.",
           "The five columns should not automatically be called a lifetime cost. If a program continues, the later annual amount can be more informative about ongoing scale than a simple five-year sum."
         ]
       },
@@ -534,7 +534,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "How to compare fiscal notes across versions",
         "paragraphs": [
           "A substitute or amendment can change eligibility, dates, enforcement duties, fees or program scope. Any of those changes can alter the estimate. A useful comparison asks what changed in the bill, what changed in the assumptions and what changed in the fiscal effect.",
-          "A real comparison: the March 4, 2025 fiscal note for 89(R) HB 2, as introduced, projected a $7,568,572,060 negative net impact on General Revenue-related funds for the 2026–27 biennium. The May 24 note for the version passed by the second chamber projected $8,381,506,751 for the same period and fund category. The later projection was $812,934,691 greater in magnitude.",
+          "A real comparison: the March 4, 2025 fiscal note for 89(R) HB 2, as introduced, projected a $7,568,572,060 negative net impact on General Revenue-related funds for the 2026–27 biennium. The May 24 note for the version passed by the second chamber projected a negative net impact of $8,381,506,751 for the same period and fund category. The later projection was $812,934,691 greater in magnitude.",
           "Calculation: subtract 7,568,572,060 from 8,381,506,751. Both notes explicitly distinguish fiscal impact estimates from an appropriation. The later note also identifies uncertainty over special-education costs for fiscal years 2028–30 because the eventual tiers and weights were not known. Do not treat the difference as actual money spent or attribute it to a specific provision without comparing the analyses and bill text."
         ],
         "bullets": [
@@ -569,6 +569,11 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "Legislative Budget Board — Fiscal Notes",
         "url": "https://lbb.texas.gov/Fiscal_Notes.aspx",
         "note": "Official definition, statutory basis and resources."
+      },
+      {
+        "name": "Legislative Budget Board — Guide to Fiscal Notes for State Agencies",
+        "url": "https://lbb.texas.gov/Fiscal_Notes/Guide_to_Fiscal_Notes_Agencies.pdf",
+        "note": "Fiscal impact worksheet instructions distinguish estimated implementation timing from a bill’s effective date."
       },
       {
         "name": "Texas Legislature Online — Bill Lookup",

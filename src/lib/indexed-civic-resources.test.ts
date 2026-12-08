@@ -12,10 +12,13 @@ describe("year-round civic resource accuracy", () => {
     expect(register).toContain("href={ELECTION_CALENDAR}");
     expect(register).toContain("href={UPDATE_REGISTRATION}");
   });
-  it("discloses that county directory links lead to the statewide list and offers useful filtering", () => {
+  it("links to the official county-filtered directory and offers useful filtering", () => {
     expect(county).toContain("COUNTIES.filter");
     expect(county).toContain("not individual county webpages");
     expect(county).toContain("href={COUNTY_DIRECTORY}");
+    expect(county).toContain("href={countyElectionDirectoryHref(county.name)}");
+    expect(county).toContain("new URLSearchParams({ county: name.replace");
+    expect(county).not.toContain("{county.name} County");
     expect(county).toContain('aria-live="polite"');
     expect(county).toContain('href="/register-to-vote"');
     expect(register).toContain('href="/county-elections"');
