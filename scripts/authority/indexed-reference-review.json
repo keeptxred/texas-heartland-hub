@@ -611,14 +611,16 @@
     },
     {
       "path": "/laws",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-08",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
         "https://statutes.capitol.texas.gov/",
         "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
         "https://tlc.texas.gov/glossary",
-        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.2001.htm",
+        "https://comptroller.texas.gov/taxes/property-tax/basics.php"
       ]
     },
     {

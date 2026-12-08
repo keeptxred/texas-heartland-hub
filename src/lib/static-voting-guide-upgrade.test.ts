@@ -9,8 +9,9 @@ const mail = upgraded.sections.find((section) => section.heading.startsWith("Mai
 describe("2026 voting guide reviewed corrections", () => {
   it("uses the official filing and primary early-voting dates", () => {
     expect(calendar?.bullets).toContain(
-      "Saturday, November 8, 2025 — first day Republican or Democratic Party candidates may file an application for a place on the 2026 primary ballot.",
+      "Saturday, November 8, 2025 — first day to file for other regularly scheduled primary-ballot offices.",
     );
+    expect(calendar?.bullets).toContain("Tuesday, September 9, 2025 — first day to file for precinct chair in the 2026 primary.");
     expect(calendar?.bullets).toContain(
       "Tuesday, February 17 – Friday, February 27, 2026 — early voting by personal appearance for the March primary.",
     );

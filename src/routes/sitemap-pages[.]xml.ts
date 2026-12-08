@@ -107,7 +107,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-government/municipal-elections-representation-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/texas-government/municipal-finance-tax-debt-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/districts": DISTRICT_REFRESH,
-  "/laws": LAW_DATA_REFRESH,
+  "/laws": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/laws/topics": LAW_DATA_REFRESH,
   "/laws/constitutional-amendments": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/laws/effective-dates": CITATION_MAGNET_REFRESH,
