@@ -462,13 +462,16 @@
       "url": "https://keeptxred.com/news/school-choice-esa-guide",
       "requiredText": [
         "2026–27 school year are closed",
+        "December 8, 2026",
+        "March 4, 2027",
         "$10,474",
         "$2,000",
         "$30,000",
         "What families should compare before changing schools"
       ],
       "requiredLinks": [
-        "https://educationfreedom.texas.gov/families/"
+        "https://educationfreedom.texas.gov/families/",
+        "https://comptroller.texas.gov/about/media-center/news/20261203-comptroller-huffines-announces-2027-28-application-window-for-texas-education-freedom-accounts-program-1796249292395"
       ],
       "pendingRelease": false
     },
