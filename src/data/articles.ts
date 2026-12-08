@@ -524,8 +524,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "school-choice-esa-guide",
     category: "Education",
-    title: "Texas Education Freedom Accounts: 2026–27 Awards and Next Application Cycle",
-    dek: "Official Texas education savings account eligibility, 2026–27 award amounts, approved expenses, closed application period and 2027–28 update resources.",
+    title: "Texas Education Freedom Accounts: 2027–28 Applications and Eligibility",
+    dek: "Texas Education Freedom Accounts application dates: December 8, 2026 through March 4, 2027. Compare eligibility, award categories, approved expenses and recertification.",
     author: "Education Desk",
     date: "June 5, 2026",
     publishedAt: "2026-06-05T12:00:00",
