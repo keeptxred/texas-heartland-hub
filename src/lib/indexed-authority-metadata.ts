@@ -17,10 +17,6 @@ export const INDEXED_AUTHORITY_METADATA: Readonly<Record<string, { title?: strin
   "/authors/energy-desk": {
     "description": "Meet the Keep TX Red Energy Desk editorial byline, its coverage of ERCOT and oil and gas, and its official-source research methods."
   },
-  "/texas-legislature": {
-    "title": "Texas Legislature: House, Senate & Bills",
-    "description": "Understand the Texas House and Senate, find bills and lawmakers, follow committee work, and locate current and past legislative session records."
-  },
   "/about": {
     "description": "Learn who publishes Keep TX Red, its Texas political coverage, editorial standards, AI disclosure, corrections and shop operations."
   },
