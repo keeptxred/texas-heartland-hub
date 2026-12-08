@@ -258,7 +258,7 @@ export const AGENCY_AUTHORITY_PROFILES: AgencyAuthorityProfile[] = [
     sources: [
       { label: "Texas Government Code — Chapter 523 (HHSC)", url: "https://tcss.legis.texas.gov/resources/GV/htm/GV.523.htm", primary: true },
       { label: "Texas HHSC", url: "https://www.hhs.texas.gov/", primary: true },
-      { label: "HHSC Medicaid program definition", url: "https://fhb.hhs.texas.gov/handbooks/starplus-handbook/sph-glossary", primary: true },
+      { label: "HHSC — Medicaid and CHIP programs, plans and policy", url: "https://www.hhs.texas.gov/services/health/medicaid-chip", primary: true },
     ],
     related: [
       { label: "Healthcare Policy Tracker", href: "/policy/healthcare" },

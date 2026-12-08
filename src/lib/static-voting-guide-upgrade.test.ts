@@ -36,6 +36,9 @@ describe("2026 voting guide reviewed corrections", () => {
   });
 
   it("records the reviewed correction date after publication", () => {
-    expect(upgraded.updated).toBe("2026-11-24");
+    expect(upgraded.updated).toBe("2026-12-08");
+    expect(mail?.bullets?.join(" ")).toContain("remaining in-person early-voting period");
+    expect(mail?.bullets?.join(" ")).toContain("Address Confidentiality Program");
+    expect(JSON.stringify(upgraded)).toContain("registration effective on Election Day is also effective for early voting");
   });
 });

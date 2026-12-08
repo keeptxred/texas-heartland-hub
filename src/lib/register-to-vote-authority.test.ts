@@ -14,7 +14,7 @@ describe("Texas voter registration authority page", () => {
     expect(source).toContain("VOTE_TEXAS_REGISTER");
     expect(source).toContain("VOTE_TEXAS_FAQ");
     expect(source).toContain("CitationTrustPanel");
-    expect(source).toContain('lastVerified="November 24, 2026"');
+    expect(source).toContain('lastVerified="December 8, 2026"');
   });
 
   it("keeps the complete current Texas photo-ID list and reasonable-impediment caveat", () => {
