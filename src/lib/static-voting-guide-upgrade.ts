@@ -34,7 +34,8 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
         heading: "The 2026 Calendar",
         paragraphs: ["These dates describe the historical statewide primary and general-election cycle. They are not registration or voting deadlines for future elections. Candidate filing dates are included to distinguish when a candidate can seek a ballot place from when a resident must register to vote."],
         bullets: [
-          "Saturday, November 8, 2025 — first day Republican or Democratic Party candidates may file an application for a place on the 2026 primary ballot.",
+          "Tuesday, September 9, 2025 — first day to file for precinct chair in the 2026 primary.",
+          "Saturday, November 8, 2025 — first day to file for other regularly scheduled primary-ballot offices.",
           "Monday, December 8, 2025 — primary candidate filing deadline at 6 p.m.",
           "Monday, February 2, 2026 — primary registration deadline.",
           "Tuesday, February 17 – Friday, February 27, 2026 — early voting by personal appearance for the March primary.",

@@ -156,7 +156,7 @@ describe("representative authority pages", () => {
       expect.arrayContaining([
         expect.objectContaining({ district: "House District 1", label: "Vacant" }),
         expect.objectContaining({ district: "House District 93", label: "Vacant" }),
-        expect.objectContaining({ district: "Senate District 22", label: "Vacant" }),
+        expect.objectContaining({ district: "House District 96", label: "Vacant" }),
       ]),
     );
     expect(TEXAS_LEGISLATIVE_VACANCIES).toHaveLength(TEXAS_LEGISLATIVE_SEATS.filter((seat) => seat.vacant).length);

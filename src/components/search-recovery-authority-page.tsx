@@ -3,6 +3,15 @@ import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 import { Lobbying2026Panel } from "@/components/lobbying-2026-panel";
 import type { SearchRecoveryAuthorityGuide } from "@/data/search-recovery-authority";
 import { buildSeo, SITE_URL, ORGANIZATION_ID } from "@/lib/seo";
+import { articleInlinePlainText, articleInlineTokens } from "@/lib/article-inline";
+
+function renderReferenceInline(text: string) {
+  return articleInlineTokens(text).map((token, index) => {
+    if (token.kind === "strong") return <strong key={index}>{token.text}</strong>;
+    if (token.kind !== "link") return token.text;
+    return <a key={index} href={token.href} {...(token.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="text-primary underline underline-offset-2">{token.text}</a>;
+  });
+}
 
 const INDEXED_REFERENCE_BYLINES = new Set([
   "texas-lobbying-2026", "texas-campaign-finance-2026", "texas-bill-fiscal-notes",
@@ -59,7 +68,7 @@ export function searchRecoveryAuthorityHead(guide: SearchRecoveryAuthorityGuide)
           mainEntity: guide.faq.map((item) => ({
             "@type": "Question",
             name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
+            acceptedAnswer: { "@type": "Answer", text: articleInlinePlainText(item.a) },
           })),
         }).replace(/</g, "\\u003c"),
       },
@@ -128,12 +137,12 @@ export function SearchRecoveryAuthorityPage({ guide }: { guide: SearchRecoveryAu
           <section key={section.heading}>
             <h2 className="border-b pb-2 text-3xl font-bold tracking-tight">{section.heading}</h2>
             <div className="mt-4 space-y-4 text-base leading-8 text-foreground/95">
-              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{renderReferenceInline(paragraph)}</p>)}
             </div>
             {section.bullets?.length ? (
               <ul className="mt-5 space-y-3">
                 {section.bullets.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-6"><span className="font-bold text-primary">•</span><span>{item}</span></li>
+                  <li key={item} className="flex gap-3 text-sm leading-6"><span className="font-bold text-primary">•</span><span>{renderReferenceInline(item)}</span></li>
                 ))}
               </ul>
             ) : null}
@@ -147,7 +156,7 @@ export function SearchRecoveryAuthorityPage({ guide }: { guide: SearchRecoveryAu
           {guide.faq.map((item) => (
             <div key={item.q}>
               <h3 className="text-lg font-bold">{item.q}</h3>
-              <p className="mt-2 leading-7 text-muted-foreground">{item.a}</p>
+              <p className="mt-2 leading-7 text-muted-foreground">{renderReferenceInline(item.a)}</p>
             </div>
           ))}
         </div>

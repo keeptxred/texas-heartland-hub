@@ -23,6 +23,10 @@ describe("Texas legislative directory integrity", () => {
       expect(vacancy.party).toBeNull();
       expect(vacancy.authority).toBeNull();
     }
+    expect(TEXAS_LEGISLATIVE_VACANCIES.some(v => v.district === "House District 96")).toBe(true);
+    expect(TEXAS_LEGISLATIVE_VACANCIES.some(v => v.district === "Senate District 22")).toBe(false);
+    expect(TEXAS_SENATE_MEMBERS.find(rep => rep.name === "David Cook")?.district).toBe("Senate District 22");
+    expect(TEXAS_HOUSE_MEMBERS.some(rep => rep.name === "David Cook")).toBe(false);
     expect(findRepresentativeBySlug("gary-vandeaver")?.status).toBe("former");
     expect(findRepresentativeBySlug("nate-schatzline")?.status).toBe("former");
     expect(TEXAS_HOUSE_MEMBERS.some((rep) => rep.name === "Gary VanDeaver" || rep.name === "Nate Schatzline")).toBe(false);

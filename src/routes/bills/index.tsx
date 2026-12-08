@@ -257,7 +257,7 @@ function BillsPage() {
         </div>
       </section>
 
-      <p className="mt-8 text-sm text-muted-foreground">Choose a Legislature using the search filters above to explore the complete database without leaving this page.</p>
+      <p className="mt-8 text-sm text-muted-foreground">Choose a Legislature using the filters above to explore the records currently synchronized to KeepTXRed. Records may lag the official source; for a missing bill or the latest action, use Texas Legislature Online.</p>
 
       {selectedBill ? <BillDetailPanel key={selectedBill} billKey={selectedBill} onClose={closeBill} /> : null}
 

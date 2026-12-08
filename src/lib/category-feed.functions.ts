@@ -10,11 +10,14 @@ import { z } from "zod";
 import { meetsArticleMainWordCount } from "@/lib/article-length";
 import { isPublicArticleReady } from "@/lib/public-article-readiness";
 import { isKeepTxRedSearchOwnedStory } from "@/lib/ktr-search-ownership";
+import { hasHoustonNewsFocus } from "@/lib/houston-news-relevance";
+import { newsroomCardDek } from "@/lib/newsroom-card-dek";
 
 export type CategoryFeedItem = {
   slug: string;
   title: string;
   dek: string | null;
+  cardDek?: string;
   category: string;
   kind: string | null;
   image_url: string | null;
@@ -91,6 +94,7 @@ export const getArticlesByCategory = createServerFn({ method: "GET" })
     const gated = ((rows ?? []) as CategoryFeedRow[])
       .filter((row) =>
         isPublicArticleReady(row)
+        && (data.region !== "houston" || hasHoustonNewsFocus(row))
         && isKeepTxRedSearchOwnedStory({
           title: row.title,
           description: row.dek,
@@ -106,7 +110,7 @@ export const getArticlesByCategory = createServerFn({ method: "GET" })
         body_json: _bodyJson,
         quality_flags: _qualityFlags,
         ...row
-      }) => row);
+      }) => ({ ...row, cardDek: newsroomCardDek(row.dek ?? "", _bodyJson) }));
 
     return gated.slice(data.offset, data.offset + data.limit);
   });

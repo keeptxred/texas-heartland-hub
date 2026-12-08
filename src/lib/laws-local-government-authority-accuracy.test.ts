@@ -12,6 +12,13 @@ describe("Texas local-government law hub legal accuracy", () => {
     expect(hub).toContain("valid preemption");
   });
 
+  it("describes the constitutional session maximum and ordinary versus emergency rulemaking", () => {
+    expect(hub).toContain("up to 140 days");
+    expect(hub).not.toContain("for 140 days every");
+    expect(hub).toContain("emergency rules and certain other actions have separate requirements");
+    expect(hub).toContain("property taxes levied locally");
+  });
+
   it("links the readable explanation to the detailed Texas legal authority framework and statute", () => {
     expect(hub).toContain('slug: "local-government-authority"');
     expect(hub).toContain("https://tcss.legis.texas.gov/resources/LG/htm/LG.5.htm");

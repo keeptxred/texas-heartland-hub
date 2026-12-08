@@ -5927,7 +5927,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "ERCOT — public dashboards",
-        "url": "https://www.ercot.com/gridmktinfo/dashboards"
+        "url": "https://www.ercot.com/gridmktinfo/dashboards/"
       },
       {
         "label": "FERC — ERCOT jurisdiction overview",
@@ -5943,7 +5943,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "label": "Texas Energy Fund",
-        "url": "https://www.puc.texas.gov/agency/resources/reports/TEF.aspx"
+        "url": "https://www.txenergyfund.texas.gov/"
       }
     ],
     "related": [

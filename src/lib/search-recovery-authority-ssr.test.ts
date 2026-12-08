@@ -36,5 +36,8 @@ describe("server-only Texas government reference authority payload", () => {
     expect(template).toContain('"@type": "FAQPage"');
     expect(template).toContain("isBasedOn: guide.sources.map((source) => source.url)");
     expect(template).toContain("links: seo.links");
+    expect(template).toContain("renderReferenceInline(paragraph)");
+    expect(template).toContain("href={token.href}");
+    expect(template).toContain("articleInlinePlainText(item.a)");
   });
 });

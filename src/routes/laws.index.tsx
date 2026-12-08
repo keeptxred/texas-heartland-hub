@@ -125,11 +125,11 @@ const SECTIONS: {
 const INTRO_FAQ = [
   {
     q: "How are laws actually created in Texas?",
-    a: "The Texas Legislature meets in regular session for 140 days every odd-numbered year. A bill generally must pass both chambers in identical form, then be signed, allowed to become law without signature, or enacted over a veto. Each enacted law's effective-date provision controls.",
+    a: "The Texas Legislature meets in regular session for up to 140 days every odd-numbered year. A bill generally must pass both chambers in identical form, then be signed, allowed to become law without signature, or enacted over a veto. Each enacted law's effective-date provision controls.",
   },
   {
     q: "What is the difference between a Texas statute, a regulation, and a local rule?",
-    a: "A statute is a law passed by the Legislature. A regulation is a rule adopted by a state agency to implement a statute, published in the Texas Register. A local rule is a city, county, ISD, or special-district ordinance that operates within the space state law allows.",
+    a: "A statute is a law passed by the Legislature. A regulation is a rule adopted by a state agency under its statutory authority; proposed and adopted rules are generally published in the Texas Register. Local ordinances, orders and policies operate within the authority state law allows.",
   },
   {
     q: "How can Texans stay informed about legal changes?",
@@ -207,7 +207,7 @@ function LawsHubPage() {
         </h2>
         <p>
           The Texas Legislature is a bicameral body of 31 state senators and 150 state representatives
-          that meets in regular session for 140 days every odd-numbered year. In the usual process, a legislator files a bill, the bill is referred to a committee,
+          that meets in regular session for up to 140 days every odd-numbered year. In the usual process, a legislator files a bill, the bill is referred to a committee,
           and it may receive a hearing, a committee vote, floor consideration, amendments, and a chamber vote.
           The other chamber considers the bill under its own rules. Differences may be resolved through
           concurrence or a conference committee. A bill approved in identical form is sent to the governor. The governor may sign, may
@@ -234,9 +234,9 @@ function LawsHubPage() {
           Texas Legislature Online.
         </p>
         <p>
-          A regulation is a rule adopted by a state agency to implement a statute. Regulations are proposed
-          in the Texas Register, receive public comment, and are adopted through an administrative process
-          that carries the force of law within the statutory grant. Property tax administration rules from
+          A regulation is a rule adopted by a state agency under statutory authority. Ordinarily, proposed rules are published
+          in the Texas Register for public comment before adoption; emergency rules and certain other actions have separate requirements.
+          Valid adopted rules carry the force of law within their statutory grant. Property tax administration rules from
           the Comptroller, election forms from the Secretary of State, and firearm license rules from the
           Department of Public Safety all live at the regulation layer.
         </p>
@@ -264,7 +264,7 @@ function LawsHubPage() {
         <p>
           Residents encounter Texas law most directly through the Penal Code (criminal offenses), the
           Transportation Code (driving, licensing, insurance), and the Family Code (marriage, divorce,
-          custody). Homeowners are governed by the Property Tax Code and the Property Code, which set
+          custody). Homeowners are governed by the Tax Code and the Property Code, which set
           out everything from residence homestead protections to landlord-tenant obligations. Families
           rely on the Education Code and the Family Code for the schools their children attend and the
           protections they receive. Voters operate under the Election Code, one of the most detailed
@@ -273,9 +273,7 @@ function LawsHubPage() {
         </p>
         <p>
           Two structural features distinguish Texas from most other states. First, the state has no
-          personal income tax, subject to a constitutional prohibition on individual income tax adopted in 2019; funding shifts onto
-          property and sales tax, which is why the Property Tax Code is the statute most Texas households
-          feel most acutely. Second, Texas leaves an unusual amount of authority to counties and school
+          personal income tax, subject to a constitutional prohibition on individual income tax adopted in 2019; state and local revenue instead includes sales taxes and other sources, with property taxes levied locally. Second, important public functions are administered by counties and school
           districts — 254 counties, more than 1,000 ISDs, plus municipal utility and emergency-services
           districts. What your neighbors ten miles away actually pay, and how their schools operate, can
           look nothing like what you pay and how yours does.
@@ -288,8 +286,7 @@ function LawsHubPage() {
           The Legislative Reference Library, Texas Legislature Online, and the Texas Register are the
           primary official sources. Texas Legislature Online provides filed text, recorded actions and available votes; only measures that reach enrollment have enrolled text. A proposed constitutional amendment appears on the ballot only when submitted to voters
           under the process in Article XVII of the Texas Constitution; check the Secretary of State
-          for the actual election date and certified ballot measures. Annual property tax notices provide truth-in-taxation figures for every taxing
-          entity that reaches your parcel.
+          for the actual election date and certified ballot measures. Local truth-in-taxation resources provide proposed and adopted rate information for taxing units within the applicable legal requirements.
         </p>
         <p>
           For a working reader, three habits cover most of it: check the Secretary of State's official constitutional-amendment election calendar,

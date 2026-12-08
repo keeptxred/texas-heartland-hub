@@ -15,6 +15,11 @@ describe("indexed legislative source comparison", () => {
     expect(guide.sources.some(source => source.url.endsWith("HB00002I.HTM"))).toBe(true);
     expect(guide.sources.some(source => source.url.endsWith("HB00002A.pdf"))).toBe(true);
   });
+  it("distinguishes unopposed precinct-chair declarations from elections", () => {
+    const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-precinct-chairs-county-parties"];
+    expect(guide.sections.flatMap(section => section.paragraphs).join(" ")).toContain("§171.0221");
+    expect(guide.faq.find(item => item.q === "How is a precinct chair chosen?")?.a).toContain("without an election for that office");
+  });
   it("identifies the actual session and records the governor's action", () => {
     const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["how-to-read-a-texas-bill"];
     expect(guide.sections.flatMap(section => section.paragraphs).join(" ")).toContain("June 20, 2025");

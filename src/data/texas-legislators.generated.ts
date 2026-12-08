@@ -7040,78 +7040,20 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "david-cook",
-    name: "David Cook",
+    slug: "texas-house-district-96-vacant",
+    name: null,
     chamber: "house",
     district: 96,
-    party: "R",
-    website: "https://house.texas.gov/members/3960",
-    imageUrl: "https://house.texas.gov/images/members/3960.jpg?v=1",
-    officialCode: "A3960",
-    home: "Mansfield, Tarrant",
+    party: null,
+    website: "https://house.texas.gov/members",
+    imageUrl: null,
+    officialCode: null,
+    home: null,
     phone: null,
     capitolAddress: null,
     districtAddress: null,
-    vacant: false,
-    authority: {
-      slug: "david-cook",
-      reviewedAt: "2026-12-03",
-      biography: "First sworn-in to the Texas House of Representatives in 2021, State Representative David Cook is currently serving his third term representing Texas House District 96, which encompasses the cities of Arlington, Burleson, Crowley, Fort Worth, Kennedale, Mansfield, and Rendon in Tarrant County. Representative Cook was appointed to serve as a member of the House Committee on Delivery of Government Efficiency (DOGE) and the House Committee on Criminal Jurisprudence, serving as Chair of the House Standing Subcommittee on Juvenile Justice for the 89th Session of the Texas Legislature. In recognition of his leadership, Representative Cook was appointed as a 2023 GOPAC “Emerging Leader.” Representative Cook is also a member of the National Association of Christian Lawmakers, and has previously held the role of State Chair of the NACL.",
-      career: [
-        "David Cook currently represents Texas House District 96.",
-        "Representative Cook possesses a lifelong dedication to public service, having previously served as Mayor of the City of Mansfield from 2008 to 2021.",
-        "His accolades include the Mansfield News Mirror’s “Best Local Government Official” Award, the Fort Worth Business Press’ “40 Under 40” Award, and the Fort Worth Texas Magazine’s “Top Attorney” Award.",
-        "He was also instrumental in establishing Mansfield Churches FOR the City, which is a group of pastors and churches dedicated to the glorification of God through service to the City of Mansfield."
-      ],
-      education: [
-        "Austin State University and Texas A&M University School of Law (previously, Texas Wesleyan University School of Law), Representative Cook brings extensive legal expertise to the Legislature as Managing Partner of Harris Cook L.L.P., a firm he co-founded with the late State Senator Chris Harris."
-      ],
-      committees: [
-        "Criminal Jurisprudence",
-        "S/C on Juvenile Justice — Chair",
-        "Delivery of Government Efficiency"
-      ],
-      electionHistory: [
-        {
-          year: "2021",
-          result: "Began service in the Texas House."
-        },
-        {
-          year: "2025–2027",
-          result: "Serving during the 89th Texas Legislature."
-        }
-      ],
-      districtOverview: "Texas House District 96 is represented from Mansfield, Tarrant. District boundaries and address-level representation should be verified through the official Texas Legislature lookup.",
-      financeUrl: "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
-      financeLabel: "Texas Ethics Commission campaign-finance search",
-      newsKeywords: [
-        "David Cook",
-        "Representative David Cook",
-        "House District 96"
-      ],
-      sources: [
-        {
-          label: "Official Texas House member page",
-          url: "https://house.texas.gov/members/3960"
-        },
-        {
-          label: "Official Texas House biography",
-          url: "https://house.texas.gov/members/3960/biography"
-        },
-        {
-          label: "Official Texas House committee assignments",
-          url: "https://house.texas.gov/members/3960/committees"
-        },
-        {
-          label: "Texas Legislature Online member record",
-          url: "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=H&Code=A3960"
-        },
-        {
-          label: "Legislative Reference Library service history",
-          url: "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5865"
-        }
-      ]
-    }
+    vacant: true,
+    authority: null
   },
   {
     slug: "john-mcqueeney",
@@ -12577,20 +12519,52 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
     }
   },
   {
-    slug: "texas-senate-district-22-vacant",
-    name: null,
+    slug: "david-cook",
+    name: "David Cook",
     chamber: "senate",
     district: 22,
-    party: null,
+    party: "R",
     website: "https://senate.texas.gov/member.php?d=22",
-    imageUrl: null,
+    imageUrl: "https://senate.texas.gov/members/d22/img/Cook-David-2026-web.jpg",
     officialCode: null,
-    home: null,
-    phone: null,
-    capitolAddress: null,
+    home: "Mansfield",
+    phone: "(512) 463-0122",
+    capitolAddress: "P.O. Box 12068, Capitol Station, Austin, TX 78711",
     districtAddress: null,
-    vacant: true,
-    authority: null
+    vacant: false,
+    authority: {
+      slug: "david-cook",
+      reviewedAt: "2026-12-08",
+      biography: "David Cook took the oath of office for Texas Senate District 22 on December 7, 2026, following a special election. The official Senate biography records his three terms in House District 96 from 2021 to 2026, Mansfield mayoral service from 2008 through 2021, and legal career. His Senate profile currently lists no committee assignments. The linked earlier 89th-session House bill histories document historical legislative roles, not Senate activity or a comprehensive voting record.",
+      career: [
+        "Texas senator for District 22 since December 2026.",
+        "Texas House District 96 member from 2021 through 2026.",
+        "Mayor of Mansfield from 2008 through 2021.",
+        "Attorney and managing partner of Harris Cook L.L.P."
+      ],
+      education: [
+        "Stephen F. Austin State University",
+        "Texas A&M University School of Law (formerly Texas Wesleyan University School of Law)"
+      ],
+      committees: [
+        "No current committee assignment is published by the Texas Senate as of December 8, 2026."
+      ],
+      electionHistory: [
+        { year: "2021", result: "Began service in the Texas House." },
+        { year: "2026", result: "Elected to the Texas Senate in a special election; sworn in on December 7." }
+      ],
+      districtOverview: "Senate District 22 includes Bosque, Comanche, Eastland, Erath, Falls, Hamilton, Hill, Hood, McLennan and Somervell counties and parts of Ellis and Tarrant counties. Verify representation by address using the official Texas Legislature lookup.",
+      financeUrl: "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
+      financeLabel: "Texas Ethics Commission campaign-finance search",
+      newsKeywords: ["David Cook", "Senator David Cook", "Senate District 22"],
+      sources: [
+        { label: "Official Texas Senate member page and biography", url: "https://senate.texas.gov/member.php?d=22" },
+        { label: "Official Texas Senate membership directory", url: "https://senate.texas.gov/directory.php" },
+        { label: "Official Texas Senate oath of office broadcast archive", url: "https://www.senate.texas.gov/av-archive.php?lang=en&mo=12&sess=89&yr=2026" },
+        { label: "Official House roster and current vacancies", url: "https://house.texas.gov/members" },
+        { label: "Legislative Reference Library service history", url: "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5865" }
+      ]
+    }
   },
   {
     slug: "royce-west",
