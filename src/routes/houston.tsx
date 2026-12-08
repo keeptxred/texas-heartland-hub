@@ -116,7 +116,7 @@ function HoustonPage() {
           <h3 id="houston-historical-record" className="font-bold text-lg">Historical record: corporate domicile versus local operations</h3>
           <p className="mt-2 text-sm leading-relaxed">In June 2026, Houston-based Axiom Space announced a change in its legal domicile. This was not an announcement that its existing Houston operations were newly moving to Texas. The dated <Link to="/news/$slug" params={{ slug: "live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg" }} className="font-semibold text-primary underline">Axiom Space announcement and source record</Link> illustrates how to separate corporate registration from actual local investment and employment.</p>
         </aside>
-        <p className="text-xs text-muted-foreground">Official resource links reviewed November 24, 2026. The reporting feed below retains original publication dates; this reference section does not imply that a new local story has been published today.</p>
+        <p className="text-xs text-muted-foreground">Official resource links reviewed November 24, 2026. The reporting feed below selects stories with explicit Houston-area references in their headline or lead and retains original publication dates; this reference section does not imply that a new local story has been published today.</p>
       </section>
 
       <section aria-labelledby="latest-houston-news">
@@ -152,7 +152,7 @@ function HoustonPage() {
                     ) : null}
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{article.category}</p>
                     <h3 className="mt-1 font-serif text-xl font-bold leading-snug group-hover:underline underline-offset-4">{headline}</h3>
-                    {article.dek ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">{article.dek}</p> : null}
+                    {(article.cardDek ?? article.dek) ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">{article.cardDek ?? article.dek}</p> : null}
                     <p className="mt-3 text-xs text-muted-foreground">
                       {new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                     </p>

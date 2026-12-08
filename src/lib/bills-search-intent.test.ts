@@ -13,6 +13,8 @@ describe("Texas bills search-intent authority", () => {
 
   it("keeps official-source verification and canonical authority cross-links visible", () => {
     expect(billsRoute).toContain("https://capitol.texas.gov/billlookup/billnumber.aspx");
+    expect(billsRoute).toContain("records currently synchronized to KeepTXRed");
+    expect(billsRoute).not.toContain("explore the complete database");
     for (const path of ["/texas-legislature", "/laws", "/committees", "/representatives"]) {
       expect(billsRoute).toContain(`to=\"${path}\"`);
     }

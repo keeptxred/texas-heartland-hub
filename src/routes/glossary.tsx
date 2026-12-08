@@ -21,7 +21,7 @@ const TERMS: Term[] = [
   {
     term: "Appraisal Review Board (ARB)",
     definition:
-      "Citizen panel that hears property tax protests at each County Appraisal District. Its decisions can be appealed to state district court.",
+      "Independent board that hears protests of appraisal district actions. Depending on the case, appeals may go to district court, the State Office of Administrative Hearings or regular binding arbitration.",
     seeAlso: [{ label: "How CADs Work", href: "https://texasdefined.com/learn/appraisal-districts" }],
   },
   {
@@ -52,7 +52,7 @@ const TERMS: Term[] = [
   {
     term: "Compression",
     definition:
-      "State buy-down of school district Maintenance & Operations property tax rates. The mechanism behind most recent property tax 'relief' packages.",
+      "State buy-down of school district Maintenance & Operations property tax rates. One mechanism used in Texas property-tax relief, distinct from homestead exemptions.",
   },
   {
     term: "Constitutional Amendment",
@@ -130,7 +130,7 @@ const TERMS: Term[] = [
   {
     term: "Regular Session",
     definition:
-      "The 140-day legislative session that begins the second Tuesday of January in odd-numbered years.",
+      "A legislative session beginning the second Tuesday of January in odd-numbered years, constitutionally limited to 140 days.",
   },
   {
     term: "Rule of Capture",
@@ -206,7 +206,7 @@ function GlossaryPage() {
         eyebrow="Reference"
         title="Texas Political"
         highlight="Glossary"
-        description="The terms Austin reporters never define — special session, sunset review, recapture, M&O, point of order, and the rest of the Capitol's working vocabulary."
+        description="Plain-English definitions of special session, sunset review, recapture, M&O, point of order, and other Texas public-policy terms."
       />
       <div className="mx-auto max-w-4xl px-4 py-14">
         <aside className="mb-8 rounded-xl border bg-muted/30 p-5 text-sm leading-6 text-muted-foreground">
@@ -265,10 +265,16 @@ function GlossaryPage() {
             { name: "Texas Legislative Reference Library — Sessions and Years", url: LRL_SESSIONS, note: "Official-reference session dates and lengths." },
             { name: "Texas Comptroller — Property Tax System Basics", url: COMPTROLLER_PROPERTY_TAX, note: "Property appraisal, ARB and local property-tax process." },
             { name: "Texas Comptroller — Property Tax Exemptions", url: COMPTROLLER_EXEMPTIONS, note: "Current residence-homestead exemption amounts and eligibility framework." },
+            { name: "Texas Comptroller — Appraisal Protests and Appeals", url: "https://comptroller.texas.gov/taxes/property-tax/protests/", note: "Board protests and the available appeal routes." },
+            { name: "Texas Constitution — Legislative Department", url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm", note: "Regular and called session limits." },
+            { name: "Texas Constitution — Constitutional Amendments", url: "https://tcss.legis.texas.gov/resources/CN/htm/CN.17.htm", note: "Legislative vote and voter approval." },
+            { name: "Texas Local Government Code — Commissioners Court", url: "https://tcss.legis.texas.gov/resources/LG/htm/LG.81.htm", note: "County governing body." },
+            { name: "ERCOT — About", url: "https://www.ercot.com/about", note: "Grid role and share of Texas electrical load." },
+            { name: "TCEQ — Texas Water Districts", url: "https://www.tceq.texas.gov/downloads/water-districts/guidance/gi-043.pdf", note: "Municipal utility district responsibilities." },
             { name: "Texas Education Agency — School Finance Topics", url: TEA_SCHOOL_FINANCE, note: "Basic allotment, Foundation School Program, recapture and school-finance references." },
           ]}
           methodology="Keep TX Red summarizes recurring Texas government and policy terminology in plain English, then checks legislative terms against Texas Legislative Council/Legislative Reference Library materials, property-tax terms against Comptroller guidance, and school-finance terms against Texas Education Agency references. Definitions are intentionally short and should not be read to erase statutory exceptions."
-          lastVerified="November 25, 2026"
+          lastVerified="December 8, 2026"
           title="Glossary sources and verification"
         />
       </div>

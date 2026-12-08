@@ -75,7 +75,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/county-elections": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/authors": GSC_CANONICAL_REFRESH,
   "/citation-guide": CITATION_MAGNET_REFRESH,
-  "/texas-legislature": toIsoDate("2026-08-07T00:00:00-05:00"),
+  "/texas-legislature": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/texas-legislature/house": toIsoDate("2026-08-07T00:00:00-05:00"),
   "/texas-legislature/senate": toIsoDate("2026-08-07T00:00:00-05:00"),
   "/texas-legislature/current-session": CITATION_MAGNET_REFRESH,
