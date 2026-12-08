@@ -31,7 +31,7 @@ import { resolveArticleImage } from "@/lib/seo-headline";
 import type { HeadlineVariants } from "@/lib/ctr-score";
 import { meetsArticleMainWordCount } from "@/lib/article-length";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
-import { visibleArticleDates } from "@/lib/article-visible-dates";
+import { formatArticleDate, validArticleDate, visibleArticleDates } from "@/lib/article-visible-dates";
 import {
   getArticleImageAttribution,
   getGeneratedArticleImageDisclosure,
@@ -53,17 +53,11 @@ const GENERIC_FAQ_PATTERNS = [
   /check back for updates/i,
 ];
 
-function validIsoDate(value: string | null | undefined): string | undefined {
-  if (!value) return undefined;
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
-}
-
 function latestContentUpdate(...values: Array<string | null | undefined>): string | undefined {
   let newest: string | undefined;
   let newestMs = Number.NEGATIVE_INFINITY;
   for (const value of values) {
-    const iso = validIsoDate(value);
+    const iso = validArticleDate(value);
     if (!iso) continue;
     const ms = Date.parse(iso);
     if (ms > newestMs) {
@@ -378,20 +372,8 @@ function ArticlePage() {
     article.publishedAt,
     latestContentUpdate(body.updated, article.contentModifiedAt),
   );
-  const publishedDisplay = new Date(visibleDates.publishedIso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "America/Chicago",
-  });
-  const updatedDisplay = visibleDates.updatedIso
-    ? new Date(visibleDates.updatedIso).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "America/Chicago",
-      })
-    : null;
+  const publishedDisplay = formatArticleDate(visibleDates.publishedIso);
+  const updatedDisplay = visibleDates.updatedIso ? formatArticleDate(visibleDates.updatedIso) : null;
   const author = getAuthor(article.author);
   const authorHref = author ? `/authors/${author.slug}` : `/authors/${authorSlug(article.author)}`;
   const imageAlt = article.imageAlt ?? article.title;
