@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
+import { buildSeo, ORGANIZATION_ID, personJsonLd, SITE_URL, webPageJsonLd, WEBSITE_ID } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import teaMcr2026 from "@/data/tea-2026-final-mcr.json";
 
@@ -12,19 +13,63 @@ const COMPTROLLER_RATES_URL = "https://comptroller.texas.gov/taxes/property-tax/
 const COMPTROLLER_EXEMPTIONS_URL = "https://comptroller.texas.gov/taxes/property-tax/exemptions/";
 const COMPTROLLER_LIMITATIONS_URL = "https://comptroller.texas.gov/taxes/property-tax/appraisal-tax-limitations.php";
 
+const SCHOOL_TAX_PATH = "/news/isd-tax-burdens";
+const SCHOOL_TAX_HEADLINE = "Texas School Property Taxes in 2026: Official District Compression Rates and Homeowner Calculator";
+const SCHOOL_TAX_DESCRIPTION = "Review official 2026 district compression rates, distinguish them from adopted total tax rates, and estimate a school property-tax bill.";
+const SCHOOL_TAX_RESEARCH_DATE = "2026-11-15";
+const SCHOOL_TAX_BREADCRUMBS = [
+  { name: "Home", item: `${SITE_URL}/` },
+  { name: "Newsroom", item: `${SITE_URL}/news` },
+  { name: "School property taxes", item: `${SITE_URL}${SCHOOL_TAX_PATH}` },
+] as const;
+
+export function schoolTaxArticleHead() {
+  const seo = buildSeo({
+    title: "Texas School Tax Rates 2026: District MCR Lookup",
+    description: SCHOOL_TAX_DESCRIPTION,
+    path: SCHOOL_TAX_PATH,
+    type: "article",
+    modifiedTime: SCHOOL_TAX_RESEARCH_DATE,
+    section: "Tax & Spending",
+    author: "Data Desk",
+    noindex: false,
+  });
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${seo.url}#article`,
+    url: seo.url,
+    headline: SCHOOL_TAX_HEADLINE,
+    description: SCHOOL_TAX_DESCRIPTION,
+    dateModified: SCHOOL_TAX_RESEARCH_DATE,
+    author: personJsonLd({ name: "Data Desk", url: `${SITE_URL}/authors/data-desk` }),
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${seo.url}#webpage` },
+    articleSection: "Tax & Spending",
+    inLanguage: "en-US",
+    citation: [TEA_2026_MCR_URL, TEA_FINAL_2026_URL, TEA_FINAL_DISTRICT_PDF_URL, TEA_STATE_FUNDING_URL,
+      TEA_HISTORIC_RATES_URL, COMPTROLLER_RATES_URL, COMPTROLLER_EXEMPTIONS_URL, COMPTROLLER_LIMITATIONS_URL],
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: SCHOOL_TAX_BREADCRUMBS.map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
+  };
+  return {
+    meta: seo.meta,
+    links: seo.links,
+    scripts: [article, breadcrumb, webPageJsonLd({
+      name: SCHOOL_TAX_HEADLINE,
+      description: SCHOOL_TAX_DESCRIPTION,
+      path: SCHOOL_TAX_PATH,
+      dateModified: SCHOOL_TAX_RESEARCH_DATE,
+    })].map((schema) => ({ type: "application/ld+json", children: JSON.stringify(schema) })),
+  };
+}
+
 export const Route = createFileRoute("/news/isd-tax-burdens")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://keeptxred.com/news/isd-tax-burdens" }],
-    meta: [
-      { title: "Texas School Tax Rates 2026: Official District MCR Lookup and Tax Estimator — Keep TX Red" },
-      {
-        name: "description",
-        content:
-          "Texas has set the 2026 school-tax compression framework. Review official 2026 compression limits and TEA’s final district MCR release, distinct from adopted total school-tax rates.",
-      },
-      { name: "robots", content: "index,follow" },
-    ],
-  }),
+  head: schoolTaxArticleHead,
   component: SchoolTaxRatesArticle,
 });
 
@@ -54,23 +99,25 @@ function SchoolTaxRatesArticle() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-14">
       <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+        <Link to="/" className="hover:text-primary">Home</Link>
+        <span className="mx-2">/</span>
         <Link to="/news" className="hover:text-primary">Newsroom</Link>
         <span className="mx-2">/</span>
-        <span className="text-primary">Tax &amp; Spending</span>
+        <span aria-current="page" className="text-primary">School property taxes</span>
       </nav>
 
       <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary">★ Tax &amp; Spending</span>
       <h1 className="font-display text-4xl md:text-6xl tracking-tight leading-[1.05] mt-2">
-        Texas School Property Taxes in 2026: Official District Compression Rates and Homeowner Calculator
+        {SCHOOL_TAX_HEADLINE}
       </h1>
       <p className="mt-4 text-lg md:text-xl text-muted-foreground leading-snug font-serif italic">
         Texas has set the 2026 school-tax compression framework. TEA published final district-specific 2026 maximum compressed rates on August 27. These Tier One limits are not adopted total school-tax rates.
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-y border-border py-3">
-        <span className="font-semibold text-foreground">By Keep TX Red Data Desk</span>
+        <Link to="/authors/$slug" params={{ slug: "data-desk" }} className="font-semibold text-foreground hover:underline">By Keep TX Red Data Desk</Link>
         <span>•</span>
-        <span>Research expanded November 15, 2026</span>
+        <span>Research expanded <time dateTime={SCHOOL_TAX_RESEARCH_DATE}>November 15, 2026</time></span>
         <span>•</span>
         <span>Tax &amp; Spending</span>
       </div>
@@ -232,7 +279,7 @@ function SchoolTaxRatesArticle() {
           <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Research methodology and corrections</h2>
           <p>Research by Keep TX Red Data Desk. We compare the TEA June 18, 2026 statewide compression framework with its August 27 final district determinations, keeping statutory Tier One MCRs separate from district-adopted M&amp;O and I&amp;S rates. The arithmetic examples above are original calculations using stated assumptions, not observed household bills.</p>
           <p>District-specific final MCRs are available through TEA's planning tools. TEA's historical adopted-rate spreadsheets currently cover through tax year 2025; we will not silently substitute them for 2026. TEA expects its 2026 total M&amp;O data to be updated by February 2027. Corrections should cite the official district, year, rate type and source document; we will update this page when a verified comparable dataset becomes available.</p>
-          <p>Last source review: November 15, 2026. Primary sources are linked below. This page is an editorial explanation, not legal or tax advice.</p>
+          <p>Last source review: November 15, 2026. Primary sources are linked below. Read our <Link to="/editorial-standards" className="text-primary hover:underline">editorial standards</Link> and <Link to="/contact" className="text-primary hover:underline">send a correction</Link> when a source changes. This page is an editorial explanation, not legal or tax advice.</p>
         </section>
         <section className="mt-10">
           <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Official sources</h2>
