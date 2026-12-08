@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
 import { buildSeo } from "@/lib/seo";
+import { getCivicActionLinks } from "@/lib/civic-action-links";
 
 const GET_INVOLVED_TITLE = "Get Involved: Texas Voting & Civic Action";
 const GET_INVOLVED_DESCRIPTION =
@@ -21,13 +22,7 @@ export const Route = createFileRoute("/get-involved")({
   component: GetInvolvedPage,
 });
 
-const ACTIONS = [
-  { to: "/register-to-vote", title: "Register to Vote", desc: "Eligibility, deadlines, and how to file your application." },
-  { to: "/find-representative", title: "Find Your Representative", desc: "Look up federal and state districts by address or ZIP." },
-  { to: "/contact-legislators", title: "Contact Your Legislators", desc: "Phone scripts, email templates, and direct lines." },
-  { to: "/elections/voting", title: "Voting Information", desc: "Find polling-place guidance, early voting information, and election resources." },
-  { to: "/county-elections", title: "County Election Pages", desc: "Local election info for every major Texas county." },
-] as const;
+const ACTIONS = getCivicActionLinks();
 
 function GetInvolvedPage() {
   return (
