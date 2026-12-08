@@ -10,7 +10,7 @@ describe("November 25 civic and policy authority revisions", () => {
     const article = ARTICLES.find(item => item.slug === slug);
     expect(article).toBeDefined();
     expect(isStaticArticleIndexable(article!)).toBe(true);
-    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-11-30" : "2026-11-25");
+    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-12-08" : "2026-11-25");
     expect(body.sources.length).toBeGreaterThanOrEqual(5);
     expect(body.sections.length).toBeGreaterThanOrEqual(6);
     expect(body.faq.length).toBeGreaterThanOrEqual(5);
@@ -32,10 +32,15 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).toContain("does not establish an unconditional right");
     expect(body).toContain("registration");
   });
-  it("distinguishes the closed application window and award categories", () => {
+  it("distinguishes the closed first cycle, announced Year 2 window and award categories", () => {
     const body = JSON.stringify(ARTICLE_BODIES["school-choice-esa-guide"]);
     expect(body).toContain("2026–27 school year are closed");
-    expect(body).toContain("2027–28 interest list");
+    expect(body).toContain("December 8, 2026");
+    expect(body).toContain("March 4, 2027");
+    expect(body).toContain("not first-come, first-served");
+    expect(body).toContain("has not yet determined the 2027–28 standard private-school award");
+    expect(body).toContain("20261203-comptroller-huffines-announces-2027-28-application-window");
+    expect(body).not.toContain("not an announced opening date");
     expect(body).toContain("$10,474");
     expect(body).toContain("$2,000");
     expect(body).toContain("$30,000");
