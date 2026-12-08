@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ARTICLE_BODIES } from "@/data/article-bodies";
 import { buildSeo } from "@/lib/seo";
 import { INDEXED_AUTHORITY_METADATA, indexedAuthorityMetadata } from "@/lib/indexed-authority-metadata";
 import { INDEXED_PRODUCT_COPY } from "@/lib/indexed-product-copy";
@@ -36,6 +37,15 @@ describe("December 8 exact indexed cohort editorial repair", () => {
     expect(entry.copy).toContain("not waterproof");
     expect(entry.copy).toContain("avoid outdoor exposure");
     expect(entry.copy).not.toContain("car window");
+  });
+
+  it("links the original UNT biography and research and avoids an unsupported hometown claim", () => {
+    const body = ARTICLE_BODIES["2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost"];
+    const text = JSON.stringify(body);
+    expect(text).toContain("https://president.unt.edu/people/albert-bimper.html");
+    expect(text).toContain("https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/");
+    expect(text).toContain("graduated from Bowie High School in Arlington");
+    expect(text).not.toContain("A native of Arlington");
   });
 
   it("retains complete summaries and uses an actual source-body sentence for clipped deks", () => {

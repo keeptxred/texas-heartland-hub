@@ -32,6 +32,18 @@ describe("purchasable shop variants", () => {
     expect(initialProductVariant(unavailable)).toBeUndefined();
     expect(productPriceRange(unavailable)).toBeNull();
   });
+  it("labels catalog filters and fulfillment facts without unsupported sales rankings", () => {
+    const source = readFileSync("src/routes/shop.index.tsx", "utf8");
+    expect(source).not.toContain("Best Selling");
+    expect(source).not.toContain("Premium Materials");
+    expect(source).not.toContain("Fast Production");
+    expect(source).toContain("New arrivals first");
+    expect(source).toContain("Number(b.product.isNew) - Number(a.product.isNew)");
+    expect(source).toContain("These are estimates, not guarantees");
+    for (const path of ["/shipping-policy", "/return-refund-policy", "/contact", "/privacy"]) {
+      expect(source).toContain(path);
+    }
+  });
   it("uses the same initial offer and selected-price calculation in the detail route", () => {
     const source = readFileSync("src/routes/shop.$productId.tsx", "utf8");
     expect(source).toContain("price: variantPrice(p, initial).toFixed(2)");
