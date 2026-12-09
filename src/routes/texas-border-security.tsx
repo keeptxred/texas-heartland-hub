@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContentPillarView } from "@/components/content-pillar-view";
 import { SupportingGuideGrid } from "@/components/supporting-guide-grid";
 import { BorderSecurityAuthorityResearch } from "@/components/border-security-authority-research";
-import { buildSeo } from "@/lib/seo";
+import { buildSeo, collectionPageScripts } from "@/lib/seo";
 
 const OPERATION_LONE_STAR_SOURCE = "https://gov.texas.gov/operationlonestar";
 
@@ -18,13 +18,14 @@ const TEXAS_BORDER_DESCRIPTION =
   "Compare Texas and federal border authority, the enacted state border-security budget, SB 4 court orders, and official Texas-Mexico crossing records.";
 
 export function texasBorderSecurityHead() {
-  return buildSeo({
+  const seo = buildSeo({
     title: TEXAS_BORDER_TITLE,
     description: TEXAS_BORDER_DESCRIPTION,
     path: "/texas-border-security",
     type: "website",
     imageAlt: "Keep TX Red Texas border security and immigration policy coverage",
   });
+  return { ...seo, scripts: collectionPageScripts({ url: seo.url, title: TEXAS_BORDER_TITLE, description: TEXAS_BORDER_DESCRIPTION, sources: ["https://gov.texas.gov/operationlonestar", "https://lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf", "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf"] }) };
 }
 
 export const Route = createFileRoute("/texas-border-security")({

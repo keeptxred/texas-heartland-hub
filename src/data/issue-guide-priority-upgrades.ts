@@ -59,14 +59,14 @@ const PRIORITY_EXTRA_SECTIONS: Record<string, IssueSection[]> = {
       heading: "Operation Lone Star spending should be traced to the appropriation",
       body: [
         "Operation Lone Star is financed through state budgeting decisions spread across agencies, programs and legislative actions. A headline total can combine DPS operations, Texas Military Department costs, grants, border infrastructure, detention or other expenses that serve different purposes. The durable way to evaluate spending is to connect each major claim to an appropriation, transfer, agency record, contract or Legislative Budget Board document and identify the period the number covers.",
-        "This also matters when comparing cost with results. Arrests, criminal referrals, barrier miles, seizures, encounters and federal immigration outcomes are different measures produced by different agencies. KTR should not divide one broad spending number by an unrelated activity count and call the result a program cost without explaining the denominator. Fiscal accountability requires matching the expenditure to the mission it actually funded."
+        "This also matters when comparing cost with results. Arrests, criminal referrals, barrier miles, seizures, encounters and federal immigration outcomes are different measures produced by different agencies. Dividing a broad spending number by an unrelated activity count does not establish a program cost; the denominator must match the funded activity. Fiscal accountability requires matching the expenditure to the mission it actually funded."
       ]
     },
     {
       heading: "DPS and the Texas Military Department have different authorities",
       body: [
         "DPS is a civilian state public-safety agency with statutory law-enforcement functions. The Texas Military Department administers state military forces that can be activated for missions authorized under state or federal law. Personnel may operate in the same border region and support a common state objective, but their arrest powers, command structures, rules, equipment and legal authorities are not identical.",
-        "When an incident occurs, readers should be told which organization was involved and under what mission. That prevents a National Guard engineering or observation task from being reported as if it were a DPS criminal investigation, and it prevents a DPS arrest from being attributed generically to 'the Guard.' Clear agency attribution is a basic part of evaluating both operational success and accountability."
+        "For an incident, identify the responsible agency and its mission. That prevents a National Guard engineering or observation task from being reported as if it were a DPS criminal investigation, and it prevents a DPS arrest from being attributed generically to 'the Guard.' Clear agency attribution is a basic part of evaluating both operational success and accountability."
       ]
     },
     {

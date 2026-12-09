@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 import { PageHero } from "@/components/page-hero";
+import { collectionPageScripts } from "@/lib/seo";
 import { COUNTIES } from "@/data/counties";
 
 const URL = "https://keeptxred.com/county-elections";
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/county-elections")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Texas county election offices", url: URL, dateModified: REVIEWED, isBasedOn: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING, ELECTION_ROLES] }) }],
+    scripts: collectionPageScripts({ url: URL, title: "Texas county election offices", description: "Official county election offices, registration, ballot and polling-place resources.", modifiedAt: REVIEWED, sources: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING, ELECTION_ROLES] }),
   }),
   component: CountyElectionsPage,
 });

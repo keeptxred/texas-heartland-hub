@@ -202,6 +202,23 @@ export function buildSeo(input: SeoInput) {
   return { meta, links, url, image, title, description };
 }
 
+/** Structured data for an indexable topic or resource collection, not an article. */
+export function collectionPageScripts(input: { url: string; title: string; description: string; sources?: string[]; modifiedAt?: string }) {
+  return [{
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "CollectionPage", "@id": `${input.url}#page`, url: input.url, name: input.title, description: input.description, ...(input.sources?.length ? { isBasedOn: input.sources } : {}), ...(input.modifiedAt ? { dateModified: input.modifiedAt } : {}) },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: input.title, item: input.url },
+        ] },
+      ],
+    }),
+  }];
+}
+
 export function imageObjectJsonLd(input: ImageObjectInput = {}) {
   const url = absoluteSeoImage(input.url ?? PUBLISHER_LOGO);
   return {

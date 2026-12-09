@@ -1,3 +1,5 @@
+import { BORDER_SECURITY_TOTALS, BORDER_SECURITY_GAA_2026_27_URL, BORDER_SECURITY_HISTORICAL_EXPENDITURE_URL } from "./border-security-spending";
+
 export type IssueSource = {
   label: string;
   url: string;
@@ -74,18 +76,26 @@ export const issueGuides: IssueGuide[] = [
   },
   {
     slug: "texas-border-security-operation-lone-star",
+    reviewedAt: "2026-12-09",
+    reviewSourceUrls: ["https://gov.texas.gov/operationlonestar", "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf", "https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf"],
     category: "Border Security & Immigration",
     title: "Texas Border Security & Operation Lone Star: Laws, Spending and Authority",
     dek: "A source-first guide to Operation Lone Star, state border barriers, National Guard and DPS deployments, state immigration laws, federal authority, litigation, and taxpayer costs.",
-    quickAnswer: "Texas has spent billions on state-led border security through Operation Lone Star, using DPS, the Texas National Guard, barriers, grants, and other programs. Immigration enforcement is principally federal, which is why state efforts to create or enforce immigration-related crimes have generated major constitutional litigation.",
+    quickAnswer: "Texas launched Operation Lone Star in 2021 to coordinate state border-security missions. The 2026–27 state budget authorizes $3.3517 billion in border-security funding across agencies, not actual expenditures or an Operation Lone Star-only total. Federal authorities administer immigration admission and removal; Texas enforces applicable state criminal laws, subject to court orders.",
     sections: [
-      { heading: "What Operation Lone Star includes", body: ["Operation Lone Star is an umbrella for state border-security activity rather than one stand-alone statute. It has included DPS deployments, Texas National Guard missions, local grants, border barriers, prosecutions under state law, and state-funded infrastructure.", "Readers should separate operational announcements from appropriations. KTR will link budget claims to appropriations documents, agency reports, contracts, or Legislative Budget Board material whenever those records are available."] },
+      { heading: "What Operation Lone Star includes", body: ["Operation Lone Star is an umbrella for state border-security activity rather than one stand-alone statute. It has included DPS deployments, Texas National Guard missions, local grants, border barriers, prosecutions under state law, and state-funded infrastructure.", `Article IX of the enacted General Appropriations Act compares $${(BORDER_SECURITY_TOTALS.biennium2024_25Millions / 1000).toFixed(4)} billion for 2024–25 with $${(BORDER_SECURITY_TOTALS.biennium2026_27Millions / 1000).toFixed(4)} billion for 2026–27. The underlying appropriation dataset was checked September 6, 2026. These are budget-authority totals across agencies; compare separately with expenditure reports. They do not establish the cost of Operation Lone Star alone or measure enforcement outcomes.`] },
       { heading: "The state-versus-federal legal question", body: ["The Constitution gives the federal government substantial authority over immigration and foreign affairs, while Texas argues that it retains important sovereign police powers and constitutional protections when border conditions threaten the state. The boundary between those powers is being litigated through specific statutes and cases rather than resolved by political slogans alone."] },
-      { heading: "SB 4 and state immigration crimes", body: ["The 2023 fourth-called-session SB 4 created state offenses relating to illegal entry and reentry and authorized certain removal orders. Because the law directly intersects federal immigration authority, its implementation became the subject of federal litigation. KTR coverage should identify the exact version of SB 4 being discussed because multiple Texas bills have carried that number in different sessions."] },
-      { heading: "What belongs in this coverage cluster", body: ["This guide connects KTR reporting on the Texas border wall, tactical barriers, National Guard deployments, DPS operations, fentanyl and cartels, human smuggling, detention capacity, border-county costs, ranch and property damage, surveillance technology, E-Verify proposals, and litigation over state authority."] },
+      { heading: "SB 4 and state immigration crimes", body: ["The 2023 fourth-called-session SB 4 created state offenses relating to illegal entry and reentry and authorized certain removal orders. Because the law directly intersects federal immigration authority, its implementation became the subject of federal litigation. On April 24, 2026, the Fifth Circuit vacated a preliminary injunction in No. 24-50149 on standing grounds without deciding preemption on the merits. On May 29, 2026, the Fifth Circuit stayed a separate preliminary injunction in No. 26-50418 pending appeal. These dated procedural events do not establish current enforceability or a final ruling. Check the latest docket and the specific statutory provision."] },
+      { heading: "How to verify the records", body: ["Use the enacted budget for authorized funding, LBB expenditure reports for reported spending, DPS and military mission records for agency activities, and the court docket for the operative legal order. The Texas Border Security reference compares agency allocations, border geography and the dated SB 4 case history. Do not infer immigration outcomes from state arrest counts."] },
     ],
     sources: [
-      { label: "Texas Department of Public Safety — Operation Lone Star", url: "https://www.dps.texas.gov/section/operation-lone-star" },
+      { label: "Texas DPS — border security", url: "https://www.dps.texas.gov/section/texas-border-security" },
+      { label: "Governor — Operation Lone Star", url: "https://gov.texas.gov/operationlonestar" },
+      { label: "Enacted 2026–27 General Appropriations Act, Article IX", url: BORDER_SECURITY_GAA_2026_27_URL },
+      { label: "LBB border-security expenditure reporting", url: BORDER_SECURITY_HISTORICAL_EXPENDITURE_URL },
+      { label: "Fifth Circuit No. 24-50149, April 24, 2026 opinion", url: "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf" },
+      { label: "Fifth Circuit No. 26-50418, May 29, 2026 order (court document reproduced by TMCEC)", url: "https://www.tmcec.com/wp-content/uploads/2026/05/26-50418_documents.pdf" },
+      { label: "Federal court docket access (PACER)", url: "https://pacer.uscourts.gov/" },
       { label: "Texas Military Department", url: "https://tmd.texas.gov/" },
       { label: "SB 4, 88th Legislature, 4th Called Session (2023)", url: "https://capitol.texas.gov/tlodocs/884/billtext/html/SB00004F.HTM" },
       { label: "U.S. Constitution, Article I", url: "https://constitution.congress.gov/constitution/article-1/" },

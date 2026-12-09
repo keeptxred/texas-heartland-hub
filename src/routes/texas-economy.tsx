@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { HUBS } from "@/data/hubs";
 import { HubView } from "@/components/hub-view";
 import { PillarRelationshipNav } from "@/components/pillar-relationship-nav";
-import { buildSeo } from "@/lib/seo";
+import { buildSeo, collectionPageScripts } from "@/lib/seo";
 
 const HUB = HUBS.find((h) => h.slug === "texas-economy")!;
 const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
@@ -16,13 +16,14 @@ const SECTIONS = [
 ];
 
 export function texasEconomyHead() {
-  return buildSeo({
+  const seo = buildSeo({
     title: TEXAS_ECONOMY_TITLE,
     description: TEXAS_ECONOMY_DESCRIPTION,
     path: "/texas-economy",
     type: "website",
     imageAlt: "Keep TX Red Texas economy coverage",
   });
+  return { ...seo, scripts: collectionPageScripts({ url: seo.url, title: TEXAS_ECONOMY_TITLE, description: TEXAS_ECONOMY_DESCRIPTION, sources: ["https://www.bls.gov/eag/eag.tx.htm", "https://www.bea.gov/data/gdp/gdp-state", "https://comptroller.texas.gov/transparency/revenue/watch/"] }) };
 }
 
 export const Route = createFileRoute("/texas-economy")({

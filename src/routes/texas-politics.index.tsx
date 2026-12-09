@@ -4,7 +4,7 @@ import { HubView } from "@/components/hub-view";
 import { AgedFeedSection } from "@/components/aged-feed-section";
 import { PillarRelationshipNav } from "@/components/pillar-relationship-nav";
 import { getRepublicHistoryDirectory } from "@/lib/republic-history-route.functions";
-import { buildSeo } from "@/lib/seo";
+import { buildSeo, collectionPageScripts } from "@/lib/seo";
 
 const HUB = HUBS.find((h) => h.slug === "texas-politics")!;
 const SECTIONS = [
@@ -55,7 +55,7 @@ const POLITICS_TITLE = "Texas Politics, Elections & Political History";
 const POLITICS_DESCRIPTION = "Coverage of Texas elections, political geography, Republic and state-formation history, political eras, constitutional history, redistricting, voting rights, legislative districts, government, policy trackers, Texas law guides, official data sources, and political developments.";
 
 export function texasPoliticsHead(topic = "") {
-  return buildSeo({
+  const seo = buildSeo({
     title: POLITICS_TITLE,
     description: POLITICS_DESCRIPTION,
     path: "/texas-politics",
@@ -63,6 +63,7 @@ export function texasPoliticsHead(topic = "") {
     imageAlt: "Keep TX Red Texas politics, elections, and political history coverage",
     noindex: Boolean(topic.trim()),
   });
+  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/"] }) };
 }
 
 export const Route = createFileRoute("/texas-politics/")({
