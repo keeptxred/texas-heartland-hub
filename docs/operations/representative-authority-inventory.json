@@ -1777,11 +1777,11 @@
     {
       "slug": "david-cook",
       "name": "David Cook",
-      "office": "Texas House",
-      "district": "House District 96",
+      "office": "Texas Senate",
+      "district": "Senate District 22",
       "party": "R",
       "canonicalUrl": "https://keeptxred.com/representatives/david-cook",
-      "officialWebsite": "https://house.texas.gov/members/3960",
+      "officialWebsite": "https://senate.texas.gov/member.php?d=22",
       "group": "current",
       "certification": "AUTHORITY_READY",
       "gates": {
@@ -1793,8 +1793,8 @@
         "F": true
       },
       "failureReasons": [],
-      "officialSource": "https://house.texas.gov/members/3960/biography",
-      "lastIdentityReview": "2026-11-06",
+      "officialSource": "https://senate.texas.gov/member.php?d=22",
+      "lastIdentityReview": "2026-12-08",
       "researchCapture": "2026-11-04",
       "officialResearchRecords": 32,
       "qualifiedForRepresentativeSitemap": true,
