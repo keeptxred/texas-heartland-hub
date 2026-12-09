@@ -3,7 +3,7 @@ export type LawTopic = {
   slug: string;
   title: string;
   dek: string;
-  /** Full-guide source review date; do not advance for a focused amendment. */
+  /** Recorded guide-level review date; do not advance for a focused amendment. */
   updated: string;
   focusedUpdate?: { date: string; scope: string };
   /** Original publication date, only when known. Never infer this from last review. */
