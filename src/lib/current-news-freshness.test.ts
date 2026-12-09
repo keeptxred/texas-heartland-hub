@@ -15,6 +15,7 @@ describe("current-news versus recovered-history editorial boundary", () => {
     expect(isCurrentNewsCandidate({ published_at: "2026-07-03T12:00:00Z" }, now)).toBe(false);
     expect(isCurrentNewsCandidate({ published_at: "2026-10-14T18:00:00Z", quality_flags: ["legacy_url_restored"] }, now)).toBe(false);
     expect(isCurrentNewsCandidate({ published_at: "2026-10-14T18:00:00Z", quality_flags: ["historical_archive"] }, now)).toBe(false);
+    expect(isCurrentNewsCandidate({ published_at: "2026-10-14T18:00:00Z", quality_flags: ["historical_source_context_verified"] }, now)).toBe(false);
     expect(isCurrentNewsCandidate({ published_at: "invalid" }, now)).toBe(false);
     expect(isCurrentNewsCandidate({ published_at: "2026-11-14T18:00:00Z" }, now)).toBe(false);
   });

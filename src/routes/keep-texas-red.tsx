@@ -51,7 +51,7 @@ export function keepTexasRedHead() {
     image: heroFlag,
     imageAlt: "Texas state flag waving against a clear sky",
     publishedTime: "2026-06-27",
-    modifiedTime: "2026-09-25",
+    modifiedTime: "2026-12-09",
     section: "Texas Politics",
     author: "Keep TX Red Editorial Team",
   });
@@ -69,7 +69,7 @@ export function keepTexasRedHead() {
           description: DESC,
           image: [heroFlag],
           datePublished: "2026-06-27",
-          dateModified: "2026-09-25",
+          dateModified: "2026-12-09",
           author: { "@type": "Organization", name: "Keep TX Red Editorial Team" },
           publisher: {
             "@type": "NewsMediaOrganization",
@@ -147,7 +147,7 @@ function KeepTexasRedPage() {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-border py-3 text-xs text-muted-foreground">
         <span className="font-semibold text-foreground">By Keep TX Red Editorial Team</span>
         <span>•</span>
-        <span>Updated <time dateTime="2026-09-25">September 25, 2026</time></span>
+        <span>Updated <time dateTime="2026-12-09">December 9, 2026</time></span>
       </div>
 
       <div className="my-8 aspect-[16/9] overflow-hidden border-2 border-foreground/10 bg-muted">
@@ -160,7 +160,7 @@ function KeepTexasRedPage() {
 
       <Section id="elections" title="Elections Are the Foundation">
         <p>
-          Texas voters choose statewide officials, legislators, judges, members of Congress, county officials, school-board members and local leaders. Primary elections often decide the direction of the Republican Party because many districts are not competitive in November. Runoffs, low-turnout local elections and constitutional-amendment elections can therefore matter as much as the most visible statewide race.
+          Texas voters choose statewide officials, legislators, judges, members of Congress, county officials, school-board members and local leaders. Primary elections help determine the direction of the Republican Party, especially in districts where a primary winner faces little or no general-election competition. Compare the official primary and general-election results for the specific district. Runoffs, low-turnout local elections and constitutional-amendment elections can therefore matter as much as the most visible statewide race.
         </p>
         <p>
           Keep TX Red covers campaigns, elections, governance, and policy through <Link to="/texas-politics" className="text-primary underline">Texas Politics</Link>. Voters can also use the <Link to="/representatives" className="text-primary underline">representatives directory</Link> to connect campaign promises with an official’s actual record.
@@ -181,7 +181,7 @@ function KeepTexasRedPage() {
 
       <Section id="border" title="Border Policy and State Authority">
         <p>
-          Texas shares more international border with Mexico than any other state. Immigration enforcement is primarily federal, but state government controls the Department of Public Safety, the Texas National Guard, criminal law, state spending and many operations affecting border counties. That division of authority creates recurring legal disputes over what Texas may do when state leaders believe federal enforcement is inadequate.
+          The Texas–Mexico boundary follows about 1,255 miles of the Rio Grande, as shown on the official IBWC boundary map. Immigration enforcement is primarily federal, but state government controls the Department of Public Safety, the Texas National Guard, criminal law, state spending and many operations affecting border counties. That division of authority creates recurring legal disputes over what Texas may do when state leaders believe federal enforcement is inadequate.
         </p>
         <p>
           Serious coverage must distinguish political claims from legal authority, appropriated spending, court orders and measurable outcomes. Keep TX Red follows those records rather than treating every announcement as a completed policy result.
@@ -249,7 +249,7 @@ function KeepTexasRedPage() {
         </div>
       </section>
 
-<section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Evidence and editorial viewpoint"><h2 className="font-display text-2xl tracking-tight">Evidence and editorial viewpoint</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Keep TX Red publishes a conservative editorial perspective. A stated position is not itself a factual record. Readers can check the underlying bill, vote, budget, agency record or court decision regardless of whether they share that viewpoint. Policy arguments should be distinguished from reported events and verified official findings.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="/editorial-standards" className="font-semibold text-primary underline underline-offset-4">Editorial standards</a> — Our distinction between reporting, synthesis, opinion and corrections.</li><li><a href="/texas-legislature" className="font-semibold text-primary underline underline-offset-4">Texas Legislature</a> — Find official chamber and committee records.</li><li><a href="/data" className="font-semibold text-primary underline underline-offset-4">Texas Data Center</a> — Locate official measurements and their limitations.</li><li><a href="/contact" className="font-semibold text-primary underline underline-offset-4">Contact</a> — Send documented factual corrections.</li></ul></section>
+<section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Evidence and editorial viewpoint"><h2 className="font-display text-2xl tracking-tight">Evidence and editorial viewpoint</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Keep TX Red publishes a conservative editorial perspective. A stated position is not itself a factual record. Readers can check the underlying bill, vote, budget, agency record or court decision regardless of whether they share that viewpoint. Policy arguments should be distinguished from reported events and verified official findings.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="https://www.sos.texas.gov/elections/research-election-data" className="font-semibold text-primary underline underline-offset-4">Texas Secretary of State election records</a> — Compare district-level primary and general results.</li><li><a href="https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm" className="font-semibold text-primary underline underline-offset-4">Texas Constitution, Article III</a> — Legislative structure and regular sessions.</li><li><a href="https://www.ibwc.gov/wp-content/uploads/2023/06/US-Mx_Boundary_Map.pdf" className="font-semibold text-primary underline underline-offset-4">IBWC boundary map</a> — International river boundary mileage.</li><li><a href="https://www.eia.gov/electricity/state/Texas/" className="font-semibold text-primary underline underline-offset-4">EIA Texas electricity profile</a> — Generation and energy data.</li><li><a href="https://comptroller.texas.gov/taxes/property-tax/basics.php" className="font-semibold text-primary underline underline-offset-4">Texas Comptroller property tax</a> — Local and state responsibilities.</li><li><a href="/editorial-standards" className="font-semibold text-primary underline underline-offset-4">Editorial standards</a> — Our distinction between reporting, synthesis, opinion and corrections.</li><li><a href="/texas-legislature" className="font-semibold text-primary underline underline-offset-4">Texas Legislature</a> — Find official chamber and committee records.</li><li><a href="/data" className="font-semibold text-primary underline underline-offset-4">Texas Data Center</a> — Locate official measurements and their limitations.</li><li><a href="/contact" className="font-semibold text-primary underline underline-offset-4">Contact</a> — Send documented factual corrections.</li></ul></section>
       <section className="mt-12 border-t border-border pt-8">
         <h2 className="font-display text-2xl tracking-tight">Continue exploring</h2>
         <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">

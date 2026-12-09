@@ -44,7 +44,7 @@ export function isCurrentNewsCandidate(
   now = new Date(),
 ): boolean {
   if ((article.quality_flags ?? []).some((flag) =>
-    flag === "legacy_url_restored" || flag === "historical_archive" || flag === "historical_reconstruction"
+    flag === "legacy_url_restored" || flag === "historical_archive" || flag === "historical_reconstruction" || flag === "historical_source_context_verified"
   )) return false;
 
   const publicationMs = Date.parse(article.published_at);

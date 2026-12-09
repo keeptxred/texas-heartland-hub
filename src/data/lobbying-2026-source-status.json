@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T03:39:38.447Z",
+  "checkedAt": "2026-12-09T11:55:04.899Z",
   "explanation": "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
   "sourceChangesSinceLastCheck": [
     "registration-list",
@@ -9,7 +9,7 @@
     "quarterly-expenditures"
   ],
   "expenditures": {
-    "reportPrintedAt": "December 7, 2026 3:00:40 AM",
+    "reportPrintedAt": "December 9, 2026 3:00:41 AM",
     "year2025": {
       "lobbyistCount": 1901,
       "categories": [
@@ -45,23 +45,23 @@
       "total": 19032037.39
     },
     "year2026": {
-      "lobbyistCount": 1610,
+      "lobbyistCount": 1612,
       "categories": [
         {
           "category": "Transportation",
-          "amount": 207895.66
+          "amount": 207941.65
         },
         {
           "category": "Food and beverages",
-          "amount": 1270968.96
+          "amount": 1288309.55
         },
         {
           "category": "Entertainment",
-          "amount": 233925.48
+          "amount": 238849.23
         },
         {
           "category": "Gifts",
-          "amount": 47491.54
+          "amount": 47726.34
         },
         {
           "category": "Awards",
@@ -69,14 +69,14 @@
         },
         {
           "category": "Events",
-          "amount": 57400
+          "amount": 57425
         },
         {
           "category": "Media",
-          "amount": 324442.87
+          "amount": 341092.87
         }
       ],
-      "total": 2153533.19
+      "total": 2192753.32
     }
   },
   "registrationChangedSinceEditorialReview": true,
@@ -85,31 +85,31 @@
       "id": "registration-list",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
       "sizeBytes": 160303,
-      "sha256": "b4c1e35a7c07a35b08918a8add3dd5b447189c021e56b070eb270b9cd6bb6e84"
+      "sha256": "4e4be0542820bd7b424a1bd9e000204d250e4d2482e4b347d8ba93ad23e0b365"
     },
     {
       "id": "2026-client-pdf",
       "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
-      "sizeBytes": 1620989,
-      "sha256": "88c18b05a4a641965f910d98c4fb647221c33df023adb58abbe0a8aa3339d1ea"
+      "sizeBytes": 1625370,
+      "sha256": "46f8d321219f30dfa623192227d42874df9b4ada8e4273c3aa2e475641a346b8"
     },
     {
       "id": "2026-client-excel",
       "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
-      "sizeBytes": 583625,
-      "sha256": "280c4da6e68489442eff995b552b3c0ba06f3122c888ce6593192f0e9684f017"
+      "sizeBytes": 584967,
+      "sha256": "b3a19523f07c9c6396903eadbf1fa7f805c9fe44855342dd8b3511a300f768d9"
     },
     {
       "id": "compensation-2026",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/",
       "sizeBytes": 144986,
-      "sha256": "3508a71ce69dcf4959b7b4f33b6641f56a0df481744aafe90f585625eaf9c541"
+      "sha256": "a37a02dce63e6f9bb89aa7246b86a22402bfd2fabd0fef073419fd84442ff111"
     },
     {
       "id": "quarterly-expenditures",
       "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
-      "sizeBytes": 6506,
-      "sha256": "43981c11688a809d683010b1c4c5148e9559c3b50d8c7660e66693d0476ec2d4"
+      "sizeBytes": 6518,
+      "sha256": "7751f512020d332c4f56c7e4ef12909c5176e7d6034ae5bef53a243c01ba5188"
     },
     {
       "id": "adopted-rules",

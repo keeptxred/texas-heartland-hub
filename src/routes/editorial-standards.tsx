@@ -61,7 +61,7 @@ function EditorialStandardsPage() {
           <ul className="list-disc pl-6 space-y-1 mt-2">
             <li>When an exact government record or official source is available, we identify it separately from third-party reporting.</li>
             <li>We do not treat a general agency homepage as proof of a specific claim.</li>
-            <li>Published-source links remain available so readers can inspect the material behind a source-based story.</li>
+            <li>We retain published-source URLs so readers can inspect the material behind a source-based story. External publishers may move, restrict or remove their records; send a correction if a link no longer works.</li>
             <li>Publishing workflows use source-sufficiency, article-length, ownership, and quality validation gates. Passing an automated check does not establish that a claim is true, that an editor personally reviewed it, or that a search engine indexed it.</li>
           </ul>
         </section>

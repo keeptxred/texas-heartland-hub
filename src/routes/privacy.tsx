@@ -27,7 +27,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 25, 2026" description="This policy explains the information Keep TX Red handles when you read the site, use our tools, contact us, or place a shop order.">
+    <LegalPage title="Privacy Policy" updated="December 9, 2026" description="This policy explains the information Keep TX Red handles when you read the site, use our tools, contact us, or place a shop order.">
       <section>
         <h2>Google Customer Reviews</h2>
         <p>On a verified paid order confirmation page, we share your email address, order reference, delivery country, and estimated delivery date with Google to display the Google Customer Reviews survey choice. Google sends a review survey only if you agree in its opt-in prompt. Declining does not affect your order or customer support.</p>
@@ -61,7 +61,7 @@ function PrivacyPage() {
           <li>Prevent fraud, abuse, unauthorized transactions, and security incidents.</li>
           <li>Comply with legal, tax, accounting, and regulatory obligations.</li>
         </ul>
-        <p className="mt-3">We do not sell personal information for money.</p>
+        <p className="mt-3">We do not sell personal information for money. Advertising or analytics disclosures can fall under broader privacy-law definitions of data sharing or sale; see Cookies, Analytics, and Advertising and Your Choices below.</p>
       </section>
 
       <section>
@@ -118,7 +118,7 @@ function PrivacyPage() {
       <section>
         <h2>Your Choices</h2>
         <p>
-          You may ask to access, correct, or delete personal information we control, subject to legal and operational exceptions. You may also disable cookies in your browser and unsubscribe from optional email communications using the instructions in those messages. Submit privacy requests through our <Link to="/contact">contact page</Link> and include enough information for us to verify and respond to the request.
+          You may ask to confirm our processing of your personal information, access it in a portable format, correct it, or delete it, subject to applicable legal and operational exceptions. Where applicable law provides opt-out rights for targeted advertising, sale of personal data, or certain profiling, you may submit those requests through our contact page as well. If a request is denied, you may use the same contact route to request review. You may also disable cookies in your browser and unsubscribe from optional email communications using the instructions in those messages. Submit privacy requests through our <Link to="/contact">contact page</Link> and include enough information for us to verify and respond to the request. Texas residents can find more information about applicable rights and filing a complaint on the <a href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act" target="_blank" rel="noopener noreferrer">Texas Attorney General’s privacy rights page</a>.
         </p>
       </section>
 

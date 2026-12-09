@@ -62,7 +62,7 @@ describe("News and civic shared SEO", () => {
     expect(metaContent(head.meta, "property", "og:image")).toBe(expectedImage);
     expect(metaContent(head.meta, "name", "twitter:image")).toBe(expectedImage);
     expect(metaContent(head.meta, "property", "article:published_time")).toBe("2026-06-27");
-    expect(metaContent(head.meta, "property", "article:modified_time")).toBe("2026-09-25");
+    expect(metaContent(head.meta, "property", "article:modified_time")).toBe("2026-12-09");
 
     expect(head.scripts).toHaveLength(3);
     expect(JSON.parse(head.scripts[0].children)["@type"]).toBe("Article");
