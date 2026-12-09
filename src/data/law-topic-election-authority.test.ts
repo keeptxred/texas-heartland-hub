@@ -43,12 +43,20 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     )).toBe(true);
   });
 
+  it("separates SB 2753 enactment from the Texas Register implementation trigger", () => {
+    const text = topic.framework.join(" ");
+    expect(text).toContain("on or after publication");
+    expect(text).toContain("Texas Register");
+    expect(text).toContain("August 1, 2027");
+    expect(topic.sources.some(source => source.url.includes("SB02753F.HTM"))).toBe(true);
+  });
+
   it("retains distinct 2026 election-day, early-voting, and mail-ballot deadlines", () => {
     const text = [...topic.framework, ...topic.keyRules].join(" ");
     expect(text).toContain("October 19 through October 30");
     expect(text).toContain("October 23, 2026");
     expect(text).toContain("November 3, 2026");
     expect(text).toContain("November 4");
-    expect(topic.updated).toBe("2026-09-06");
+    expect(topic.updated).toBe("2026-12-09");
   });
 });

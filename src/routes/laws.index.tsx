@@ -283,8 +283,7 @@ function LawsHubPage() {
           How Texans Stay Informed About Legal Changes
         </h2>
         <p>
-          The Legislative Reference Library, Texas Legislature Online, and the Texas Register are the
-          primary official sources. Texas Legislature Online provides filed text, recorded actions and available votes; only measures that reach enrollment have enrolled text. A proposed constitutional amendment appears on the ballot only when submitted to voters
+          The <a href="https://lrl.texas.gov/" className="text-primary underline">Legislative Reference Library</a>, <a href="https://capitol.texas.gov/" className="text-primary underline">Texas Legislature Online</a>, and <a href="https://www.sos.texas.gov/texreg/index.shtml" className="text-primary underline">Texas Register</a> are the primary official sources. Individual guides carry their own dated source reviews; this directory does not certify that every statute or case was checked on a single date. Use the <a href="https://tcss.legis.texas.gov/" className="text-primary underline">official statutes and Constitution</a> for operative text and the <a href="/editorial-standards" className="text-primary underline">editorial standards</a> for sourcing and corrections. Texas Legislature Online provides filed text, recorded actions and available votes; only measures that reach enrollment have enrolled text. A proposed constitutional amendment appears on the ballot only when submitted to voters
           under the process in Article XVII of the Texas Constitution; check the Secretary of State
           for the actual election date and certified ballot measures. Local truth-in-taxation resources provide proposed and adopted rate information for taxing units within the applicable legal requirements.
         </p>

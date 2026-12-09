@@ -51,7 +51,7 @@ describe("civic Law Library authorities", () => {
     expect(election.sources.some((s) =>
       s.url === "https://www.sos.texas.gov/elections/laws/advisory2026-06.shtml"
     )).toBe(true);
-    expect(election.updated).toBe("2026-09-06");
+    expect(election.updated).toBe("2026-12-09");
   });
 
   it("keeps the Public Information Act ruling deadline distinct from production timing", () => {
@@ -141,7 +141,7 @@ describe("civic Law Library authorities", () => {
     for (const topic of civicAuthorities) {
       expect(topic.sources.length).toBeGreaterThanOrEqual(5);
       expect(topic.sources.every((source) => source.url.startsWith("https://"))).toBe(true);
-      expect(topic.updated).toBe("2026-09-06");
+      expect(topic.updated).toBe(topic.slug === "election-law" ? "2026-12-09" : "2026-09-06");
     }
   });
   it("does not assign general ordinance-making authority to every Texas county", () => {
