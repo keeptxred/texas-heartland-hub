@@ -47,6 +47,8 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     const text = topic.framework.join(" ");
     expect(text).toContain("on or after publication");
     expect(text).toContain("Texas Register");
+    expect(topic.focusedUpdate?.date).toBe("2026-12-09");
+    expect(topic.updated).toBe("2026-09-06");
     expect(text).toContain("August 1, 2027");
     expect(topic.sources.some(source => source.url.includes("SB02753F.HTM"))).toBe(true);
   });
@@ -57,6 +59,6 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("October 23, 2026");
     expect(text).toContain("November 3, 2026");
     expect(text).toContain("November 4");
-    expect(topic.updated).toBe("2026-12-09");
+    expect(topic.updated).toBe("2026-09-06");
   });
 });

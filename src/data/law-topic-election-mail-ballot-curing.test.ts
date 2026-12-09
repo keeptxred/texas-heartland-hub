@@ -40,6 +40,6 @@ describe("Texas November 2026 mail ballot defect correction dates and methods", 
     expect(topic.sources.some(({ url }) =>
       url === "https://tcss.legis.texas.gov/resources/EL/htm/EL.87.htm"
     )).toBe(true);
-    expect(topic.updated).toBe("2026-12-09");
+    expect(topic.updated).toBe("2026-09-06");
   });
 });

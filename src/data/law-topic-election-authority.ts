@@ -4,7 +4,8 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
   slug: "election-law",
   title: "Texas Election Law Explained",
   dek: "A current primary-source guide to the Texas Election Code: registration, identification, early voting, mail ballots, polling places, counting, canvass, recounts, contests, audits, and the division of responsibility between the Secretary of State and local election officials.",
-  updated: "2026-12-09",
+  updated: "2026-09-06",
+  focusedUpdate: { date: "2026-12-09", scope: "SB 2753 implementation-report trigger and historical November 2026 voting calendar" },
   quickAnswer: "The Texas Election Code supplies the statewide legal framework, but Texas elections are administered through several authorities. The Secretary of State is the chief election officer and issues statewide guidance, while counties and other local election officials run polling places, maintain voter records, process early and mail voting, count ballots, conduct reconciliations and canvasses, and preserve election records. Registration, voting eligibility, ballot counting, recounts, election contests, and campaign claims are legally distinct questions.",
   appliesTo: [
     "Texas voters registering, voting in person, voting early, or applying to vote by mail",

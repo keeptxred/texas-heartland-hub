@@ -8,12 +8,13 @@ import { publicEditorialArticlesForLawTopic } from "@/lib/editorial-law-authorit
 export function lawTopicHead(topic: LawTopic) {
   const path = `/laws/topic/${topic.slug}`;
   const url = `${SITE_URL}${path}`;
-  const seo = buildSeo({ title: topic.title, description: topic.dek, path, type: "article", publishedTime: topic.published ? `${topic.published}T12:00:00-05:00` : undefined, modifiedTime: `${topic.updated}T12:00:00-05:00`, section: "Texas Law Library", author: "Keep TX Red Law Desk" });
+  const modified = topic.focusedUpdate?.date ?? topic.updated;
+  const seo = buildSeo({ title: topic.title, description: topic.dek, path, type: "article", publishedTime: topic.published ? `${topic.published}T12:00:00-05:00` : undefined, modifiedTime: modified, section: "Texas Law Library", author: "Keep TX Red Law Desk" });
   return {
     meta: seo.meta,
     links: seo.links,
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: topic.title, description: topic.dek, ...(topic.published ? { datePublished: topic.published } : {}), dateModified: topic.updated, articleSection: "Texas Law Library", citation: topic.sources.map((source) => source.url), isPartOf: { "@type": "CollectionPage", "@id": `${SITE_URL}/laws/topics` }, mainEntityOfPage: { "@type": "WebPage", "@id": url }, author: { "@type": "Organization", name: "Keep TX Red Law Desk", url: `${SITE_URL}/about` }, publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL } }) },
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: topic.title, description: topic.dek, ...(topic.published ? { datePublished: topic.published } : {}), dateModified: modified, articleSection: "Texas Law Library", citation: topic.sources.map((source) => source.url), isPartOf: { "@type": "CollectionPage", "@id": `${SITE_URL}/laws/topics` }, mainEntityOfPage: { "@type": "WebPage", "@id": url }, author: { "@type": "Organization", name: "Keep TX Red Law Desk", url: `${SITE_URL}/about` }, publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL } }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Texas Laws", item: `${SITE_URL}/laws` }, { "@type": "ListItem", position: 3, name: "Law Topics", item: `${SITE_URL}/laws/topics` }, { "@type": "ListItem", position: 4, name: topic.title, item: url }] }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: topic.questions.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }) },
     ],
@@ -35,7 +36,7 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
       <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-primary">Texas Law Library</p>
       <h1 className="mt-3 font-display text-4xl leading-[1.03] tracking-tight md:text-6xl">{topic.title}</h1>
       <p className="mt-5 font-serif text-lg italic leading-snug text-muted-foreground md:text-xl">{topic.dek}</p>
-      <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Keep TX Red Law Desk</span><span className="mx-2">•</span>Last updated {new Date(`${topic.updated}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
+      <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Keep TX Red Law Desk</span><span className="mx-2">•</span>{topic.focusedUpdate ? <>Full-guide source review <time dateTime={topic.updated}>{new Intl.DateTimeFormat("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"}).format(new Date(topic.updated))}</time><span className="mx-2">•</span>Focused update <time dateTime={topic.focusedUpdate.date}>{new Intl.DateTimeFormat("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"}).format(new Date(topic.focusedUpdate.date))}</time>: {topic.focusedUpdate.scope}</> : <>Last updated {new Date(`${topic.updated}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</>}</div>
 
       <nav aria-label="Related Texas law resources" className="mt-7 flex flex-wrap gap-3 text-sm">
         <Link to="/laws" className="inline-flex min-h-11 items-center rounded-lg border px-4 py-2 font-semibold hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Texas laws hub</Link>
