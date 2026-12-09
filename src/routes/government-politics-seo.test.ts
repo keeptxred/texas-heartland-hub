@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import { texasGovernmentHead } from "./texas-government.index";
@@ -49,6 +50,13 @@ describe("Texas Government and Politics shared SEO", () => {
     expect(metaContent(head.meta, "name", "robots")).toBe(INDEX_ROBOTS);
     expect(metaContent(head.meta, "property", "og:image")).toBe(DEFAULT_OG_IMAGE);
     expect(metaContent(head.meta, "name", "twitter:card")).toBe("summary_large_image");
+  });
+
+  it("does not promise unpublished political-reference detail guides", () => {
+    const source = readFileSync(new URL("./texas-politics.index.tsx", import.meta.url), "utf8");
+    expect(source).not.toContain("50 source-backed search guides");
+    expect(source).toContain("detailed search guides remain subject to publication review");
+    expect(source).toContain("Detailed guides are listed only when they clear the publication review");
   });
 
   it("keeps filtered Texas Politics views out of the index", () => {
