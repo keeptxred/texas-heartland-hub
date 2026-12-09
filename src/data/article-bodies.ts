@@ -4429,8 +4429,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-border-policy-full-guide": {
-    "updated": "2026-12-03",
-    "editorNote": "December 3 revision adds the direct appellate opinion and stay order, and distinguishes later docket events from merits rulings. Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged.",
+    "updated": "2026-12-09",
+    "editorNote": "December 9 review adds the December 4 reimbursement status letter. December 3 revision adds the direct appellate opinion and stay order, and distinguishes later docket events from merits rulings. Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged.",
     "intro": [
       "Texas border policy combines federal immigration and customs authority, state public-safety operations, local government responsibilities, appropriations and judicial review. Those responsibilities overlap geographically but do not constitute a single legal authority.",
       "Operation Lone Star began in March 2021. Since then, state appropriations, federal reimbursement decisions and litigation have changed. This guide identifies the underlying official records rather than treating an undated cumulative statistic or political claim as a current measurement."
@@ -4451,9 +4451,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         ]
       },
       {
-        "heading": "September 18, 2026 — federal reimbursement approval",
+        "heading": "Federal reimbursement: September approval and December follow-up",
         "paragraphs": [
-          "On June 24, 2026, the governor's office announced a request for reimbursement of state border-security costs. On September 18, the governor announced that the Department of Homeland Security had approved $7.5 billion in reimbursement. These are dated official announcements. An approval should not be represented as cash already received or recorded in a particular state fund unless the corresponding accounting records establish that fact.",
+          "On June 24, 2026, the governor's office announced a request for reimbursement of state border-security costs. On September 18, the governor announced that the Department of Homeland Security had approved $7.5 billion in reimbursement. On December 4, the current and incoming Texas senators and governors published a joint letter stating Texas was still awaiting the approved DHS funds and that DOJ had not decided its separate application. These are dated official records, not a current bank-account statement. An approval should not be represented as cash already received or recorded in a particular state fund unless the corresponding accounting records establish that fact.",
           "Distinguish legislative appropriations, actual eligible expenditures, a reimbursement request, an approved reimbursement and receipts posted to the state accounts. They measure different stages. Do not add an approved reimbursement to historical appropriations and call the sum current spending. Review official accounting reports and the underlying award documentation before calculating a net state cost."
         ]
       },
@@ -4501,7 +4501,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "q": "Was federal reimbursement approved?",
-        "a": "The governor announced DHS approval of $7.5 billion on September 18, 2026. Approval and actual recorded receipts are separate accounting events."
+        "a": "The governor announced DHS approval of $7.5 billion on September 18, 2026. The December 4 joint letter states Texas was still awaiting receipt of the funds; approval and recorded receipts are different accounting events."
       },
       {
         "q": "Which SB 4 concerns state border enforcement?",
@@ -4544,6 +4544,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Governor — September 18 reimbursement announcement",
         "url": "https://gov.texas.gov/es/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement"
+      },
+      {
+        "label": "December 4 joint letter — reimbursement status (official Senate release)",
+        "url": "https://www.cornyn.senate.gov/news/cornyn-cruz-talarico-abbott-hinojosa-call-on-doj-and-dhs-to-release-border-security-reimbursement-funds/"
       },
       {
         "label": "Texas Legislature Online — SB 4 (88(4))",
@@ -5543,11 +5547,11 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "school-choice-esa-guide": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "editorNote": "Reviewed the December 3 Comptroller announcement and December 8 official program guidance for the 2027–28 cycle. First-year figures remain historical benchmarks; the new application dates are confirmed, but the standard year-two private-school award is not yet determined.",
     "intro": [
-      "The Texas Education Freedom Accounts (TEFA) program is the education savings account initiative established by Senate Bill 2 in 2025, with an initial $1 billion appropriation. The Texas Comptroller administers the program. It funds approved educational expenses for selected eligible students rather than paying unrestricted cash to parents.",
-      "Applications for the 2026–27 school year are closed. The 2027–28 application window opens December 8, 2026 at 9 a.m. Central and closes March 4, 2027, according to the [official TEFA program](https://educationfreedom.texas.gov/) and the Comptroller’s December 3 notice. Apply through the official program; an interest-list signup is not an application or an award. Current funded participants in good standing use their parent portal to confirm continuing eligibility."
+      "The Texas Education Freedom Accounts (TEFA) program is the education savings account initiative established by Senate Bill 2 in 2025, which capped initial program spending at $1 billion for the 2026–27 state fiscal biennium. The Texas Comptroller administers the program. It funds approved educational expenses for selected eligible students rather than paying unrestricted cash to parents.",
+      "Applications for the 2026–27 school year are closed. The 2027–28 application window opened December 8, 2026 and closes at 11:59 p.m. Central on March 4, 2027, according to the [official TEFA program](https://educationfreedom.texas.gov/) and the Comptroller’s December 3 notice. Apply through the official program; an interest-list signup is not an application or an award. Current funded participants in good standing use their parent portal to confirm continuing eligibility by the same March 4 deadline."
     ],
     "sections": [
       {
@@ -5601,7 +5605,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "First-year milestones and the next cycle",
         "paragraphs": [
-          "The first application window opened February 4, 2026 and was extended through March 31. The Comptroller's August 13 release reported 101,600 funded students and more than 100,000 still on the waitlist; these are dated first-year figures, not a current count or a forecast.",
+          "The first application window opened February 4, 2026 and was extended through March 31. The Comptroller's August 13 release reported 101,600 funded students and more than 100,000 still on the waitlist; these are dated first-year figures, not a current count or a forecast. The December 3 release reported more than 111,000 children served and more than 89,000 still waitlisted; these too are dated first-year figures.",
           "The June 30 funding announcement described standard private-school installments of 25% on July 1, 25% on October 1 and 50% on February 1, 2027, contingent on continued eligible enrollment. It described the homeschool/other category's full annual payment on July 1 for the initial group. Later award or enrollment dates can change an individual schedule; use the parent portal. Check the official 2027–28 announcement before planning around next year's dates."
         ]
       },
@@ -5611,7 +5615,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "Existing participants in good standing do not submit a new application; confirm continued participation through the parent portal. Families can also enter information for siblings who did not participate in year one. Previously waitlisted students must apply in the new cycle rather than assuming the previous position transfers.",
           "The second-year process first ranks applicants by relationship to existing participation: siblings of participants, new eligible applicants, then former participants who left to attend public or charter school. Within each group, the income and disability tiers apply. Eligible siblings applying in the same period can be accepted together if one child is selected.",
           "The November webinar described verification using a 2025 or 2026 federal Form 1040. Initial priority uses 2026 FPL thresholds; final awards and priority will use the 2027 guidelines when issued. The highest-income tier retains its public-school priority and 20% funding limit. Upload financial records only through the official application portal.",
-          "As of December 8, the official program says TEA has not yet determined the 2027–28 standard private-school award. The $10,474 figure in this guide is for year one, not a promised year-two amount. The program is not first-come, first-served: applicants who submit by March 4, 2027 are not disadvantaged for applying later in the window. Check the official checklist and portal for documentation and deadlines."
+          "As of December 8, the official program says TEA has not yet determined the 2027–28 standard private-school award. The $10,474 figure in this guide is for year one, not a promised year-two amount. The program’s December 8 notice separately confirms that funding for 2027–28 will be decided by the Legislature in the next state budget. The program is not first-come, first-served: applicants who submit by March 4, 2027 are not disadvantaged for applying later in the window. Check the official checklist and portal for documentation and deadlines."
         ]
       },
       {
@@ -5686,6 +5690,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Comptroller — August 13 participation milestone",
         "url": "https://comptroller.texas.gov/about/media-center/news/20260813-comptroller-don-huffines-announces-100000-students-receiving-texas-education-freedom-accounts-1786645098165"
+      },
+      {
+        "label": "Official December 8 notice — 2027–28 budget and legislative authority",
+        "url": "https://educationfreedom.texas.gov/newsupdates/2027-28-funding-will-be-decided-by-the-legislature/"
       },
       {
         "label": "Official November 18 webinar — 2027–28 application guidance and funding",

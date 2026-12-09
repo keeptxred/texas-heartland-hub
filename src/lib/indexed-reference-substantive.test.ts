@@ -10,7 +10,7 @@ describe("November 25 civic and policy authority revisions", () => {
     const article = ARTICLES.find(item => item.slug === slug);
     expect(article).toBeDefined();
     expect(isStaticArticleIndexable(article!)).toBe(true);
-    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-12-08" : "2026-11-25");
+    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-12-09" : "2026-11-25");
     expect(body.sources.length).toBeGreaterThanOrEqual(5);
     expect(body.sections.length).toBeGreaterThanOrEqual(6);
     expect(body.faq.length).toBeGreaterThanOrEqual(5);
@@ -36,6 +36,9 @@ describe("November 25 civic and policy authority revisions", () => {
     const body = JSON.stringify(ARTICLE_BODIES["school-choice-esa-guide"]);
     expect(body).toContain("2026–27 school year are closed");
     expect(body).toContain("December 8, 2026");
+    expect(body).toContain("11:59 p.m. Central on March 4, 2027");
+    expect(body).toContain("more than 111,000 children served");
+    expect(body).toContain("funding for 2027–28 will be decided by the Legislature");
     expect(body).toContain("March 4, 2027");
     expect(body).toContain("not first-come, first-served");
     expect(body).toContain("has not yet determined the 2027–28 standard private-school award");

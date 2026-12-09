@@ -13,6 +13,8 @@ describe("public policy and operational disclosures", () => {
     expect(privacy).toContain("Census TIGERweb");
     expect(privacy).toContain("may retain their own technical records");
     expect(privacy).toContain("stores cart selections in your browser");
+    expect(privacy).toContain("targeted advertising, sale of personal data, or certain profiling");
+    expect(privacy).toContain("request review");
     expect(read("src/routes/find-representative.tsx")).toContain('to="/privacy"');
   });
   it("does not present automated checks as human review or search indexing", () => {
@@ -20,6 +22,7 @@ describe("public policy and operational disclosures", () => {
     expect(standards).toContain("Passing an automated check does not establish");
     expect(standards).toContain("Historical reporting is not relabeled as new");
     expect(standards).toContain("Links should help explain the subject");
+    expect(standards).toContain("External publishers may move, restrict or remove their records");
     expect(read("src/routes/contact.tsx")).toContain("Do not email a full payment card number");
   });
 });

@@ -70,7 +70,9 @@ const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   ...INDEXED_RECOVERY_LASTMOD,
   "/texas-business": toIsoDate(TEXAS_BUSINESS_SOURCE_REVIEWED_AT),
-  "/keep-texas-red": GSC_CANONICAL_REFRESH,
+  "/keep-texas-red": "2026-12-09",
+  "/privacy": "2026-12-09",
+  "/editorial-standards": "2026-12-09",
   "/register-to-vote": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/county-elections": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/authors": GSC_CANONICAL_REFRESH,
