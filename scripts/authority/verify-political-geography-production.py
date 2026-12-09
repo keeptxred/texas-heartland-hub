@@ -34,6 +34,9 @@ ROUTES = {
 }
 
 PILLAR_PATH = "/keep-texas-red"
+PILLAR_PUBLICATION_DATE = "2026-06-27"
+PILLAR_MODIFICATION_DATE = "2026-12-09"
+PILLAR_VISIBLE_MODIFICATION_DATE = "December 9, 2026"
 COMPETITIVENESS_PATH = "/texas-politics/why-texas-is-politically-competitive"
 CORE_SUPPORTING_PATHS = (
     "/texas-politics/texas-political-geography-history",
@@ -269,7 +272,9 @@ def verify_keep_texas_red_pillar() -> None:
     article = next((obj for obj in objects if obj.get("@type") == "Article"), None)
     if not article:
         raise RuntimeError(f"{PILLAR_PATH} is missing Article JSON-LD")
-    if article.get("dateModified") != "2026-09-25":
+    if article.get("datePublished") != PILLAR_PUBLICATION_DATE:
+        raise RuntimeError(f"{PILLAR_PATH} datePublished drifted: {article.get('datePublished')!r}")
+    if article.get("dateModified") != PILLAR_MODIFICATION_DATE:
         raise RuntimeError(
             f"{PILLAR_PATH} dateModified drifted: {article.get('dateModified')!r}"
         )
@@ -293,9 +298,9 @@ def verify_keep_texas_red_pillar() -> None:
             f"observed={sorted(observed_urls)!r} expected={sorted(expected_urls)!r}"
         )
 
-    if "September 25, 2026" not in decoded:
+    if PILLAR_VISIBLE_MODIFICATION_DATE not in decoded:
         raise RuntimeError(
-            f"{PILLAR_PATH} visible update date is no longer September 25, 2026"
+            f"{PILLAR_PATH} visible update date is not {PILLAR_VISIBLE_MODIFICATION_DATE}"
         )
 
 
