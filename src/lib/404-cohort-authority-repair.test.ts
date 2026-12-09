@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { issueGuideBySlug } from "@/data/issue-guides";
 import { getGovernmentEntity } from "@/lib/texas-government";
+import { issueGuideContentLastModified } from "@/lib/issue-guide-indexability";
 import { verifiedIssueGuideReviewDate } from "@/lib/issue-guide-review-evidence";
 import { texasEconomyHead } from "@/routes/texas-economy";
 import { texasBorderSecurityHead } from "@/routes/texas-border-security";
@@ -22,6 +23,7 @@ describe("404-cohort authority repairs", () => {
     expect(body).toContain("No. 26-50418");
     expect(guide.quickAnswer).toContain("not actual expenditures");
     expect(verifiedIssueGuideReviewDate(guide, new Date("2026-12-09T12:00:00Z"))).toBe("2026-12-09");
+    expect(issueGuideContentLastModified(guide)).toBe("2026-12-09");
   });
   it("describes canonical hubs as collections with breadcrumbs and preserves filtered noindex", () => {
     for (const head of [texasEconomyHead(), texasBorderSecurityHead(), texasPoliticsHead()]) {

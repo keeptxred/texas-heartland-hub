@@ -41,7 +41,7 @@ describe("December 7 indexed-URL recovery", () => {
     expect(Object.keys(INDEXED_RECOVERY_LASTMOD).sort()).toEqual(["/", "/houston", "/news", "/texas-economy"]);
     for (const path of Object.keys(INDEXED_RECOVERY_LASTMOD)) {
       const xml = renderUrlset([{ loc: BASE_URL + path, lastmod: INDEXED_RECOVERY_LASTMOD[path] }]);
-      expect(xml).toContain("<lastmod>2026-12-07T00:00:00.000Z</lastmod>");
+      expect(xml).toContain(path === "/texas-economy" ? "<lastmod>2026-12-09T00:00:00.000Z</lastmod>" : "<lastmod>2026-12-07T00:00:00.000Z</lastmod>");
     }
     for (const file of ["src/routes/sitemap-pages[.]xml.ts", "src/routes/sitemap-priority[.]xml.ts"]) {
       expect(read(file)).toContain("INDEXED_RECOVERY_LASTMOD");
