@@ -19,6 +19,10 @@ const realignmentSource = readFileSync(
   "utf8",
 );
 
+const productionSmoke = readFileSync(
+  new URL("../../scripts/authority/verify-political-geography-production.py", import.meta.url),
+  "utf8",
+);
 const verifiedDeployWorkflow = readFileSync(
   new URL("../../.github/workflows/deploy-cloudflare-after-verify.yml", import.meta.url),
   "utf8",
@@ -70,6 +74,18 @@ describe("Keep Texas Red supporting-content cluster", () => {
     );
     expect(competitivenessSource).not.toContain("2026-09-24");
     expect(competitivenessSource).not.toContain("September 24, 2026");
+  });
+
+  it("keeps the production smoke date contract synchronized with the pillar", () => {
+    const published = keepTexasRedSource.match(/datePublished: "([0-9-]+)"/)?.[1];
+    const modified = keepTexasRedSource.match(/dateModified: "([0-9-]+)"/)?.[1];
+    expect(published).toBeTruthy();
+    expect(modified).toBeTruthy();
+    expect(productionSmoke).toContain(`PILLAR_PUBLICATION_DATE = "${published}"`);
+    expect(productionSmoke).toContain(`PILLAR_MODIFICATION_DATE = "${modified}"`);
+    const visible = keepTexasRedSource.match(/<time dateTime="[^"]+">([^<]+)<\/time>/)?.[1];
+    expect(visible).toBeTruthy();
+    expect(productionSmoke).toContain(`PILLAR_VISIBLE_MODIFICATION_DATE = "${visible}"`);
   });
 
   it("keeps the full political-geography cluster in the verified deploy path", () => {
