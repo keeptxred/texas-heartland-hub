@@ -4,7 +4,7 @@ import { HubView } from "@/components/hub-view";
 import { AgedFeedSection } from "@/components/aged-feed-section";
 import { PillarRelationshipNav } from "@/components/pillar-relationship-nav";
 import { getRepublicHistoryDirectory } from "@/lib/republic-history-route.functions";
-import { buildSeo } from "@/lib/seo";
+import { buildSeo, collectionPageScripts } from "@/lib/seo";
 
 const HUB = HUBS.find((h) => h.slug === "texas-politics")!;
 const SECTIONS = [
@@ -55,7 +55,7 @@ const POLITICS_TITLE = "Texas Politics, Elections & Political History";
 const POLITICS_DESCRIPTION = "Coverage of Texas elections, political geography, Republic and state-formation history, political eras, constitutional history, redistricting, voting rights, legislative districts, government, policy trackers, Texas law guides, official data sources, and political developments.";
 
 export function texasPoliticsHead(topic = "") {
-  return buildSeo({
+  const seo = buildSeo({
     title: POLITICS_TITLE,
     description: POLITICS_DESCRIPTION,
     path: "/texas-politics",
@@ -63,6 +63,7 @@ export function texasPoliticsHead(topic = "") {
     imageAlt: "Keep TX Red Texas politics, elections, and political history coverage",
     noindex: Boolean(topic.trim()),
   });
+  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, modifiedAt: "2026-12-09", sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/"] }) };
 }
 
 export const Route = createFileRoute("/texas-politics/")({
@@ -188,7 +189,7 @@ function TexasPoliticsPage() {
             </p>
           </div>
         </section>
-<section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Verify a Texas political claim"><h2 className="font-display text-2xl tracking-tight">Verify a Texas political claim</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Separate a campaign statement, official election result, legislative action and enacted policy. Historical voting patterns describe past outcomes; they do not certify the winner of a new election or establish why individual voters made a choice. For an upcoming legislative term, separate the canvassed result from the identity of the person currently serving; a member-elect is not necessarily the current officeholder. The official district lookup identifies the offices that currently represent an address. Use the source archive for reported election results and the official chamber or district directory for current service.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="https://www.sos.texas.gov/elections/research-election-data" className="font-semibold text-primary underline underline-offset-4">Secretary of State — official election history</a> — Use the dated result for the specific election and office.</li><li><a href="https://wrm.capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Official Who Represents Me?</a> — Confirm current representation for a specific address, then use the <a href="/representatives" className="text-primary underline">representative directory</a> for context.</li><li><a href="https://capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Texas Legislature Online</a> — Read bills, journals and official chamber action.</li><li><a href="/texas-government" className="font-semibold text-primary underline underline-offset-4">Texas government offices</a> — Distinguish elected, appointed and local authority.</li><li><a href="/glossary" className="font-semibold text-primary underline underline-offset-4">Political terminology</a> — Check the procedural meaning of terms used in coverage.</li><li><a href="/editorial-standards" className="font-semibold text-primary underline underline-offset-4">Editorial standards</a> — Distinguish KTR commentary from sourced reporting.</li></ul></section>
+<section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Verify a Texas political claim"><h2 className="font-display text-2xl tracking-tight">Verify a Texas political claim</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Separate a campaign statement, official election result, legislative action and enacted policy. Historical voting patterns describe past outcomes; they do not certify the winner of a new election or establish why individual voters made a choice. For an upcoming legislative term, separate the canvassed result from the identity of the person currently serving; a member-elect is not necessarily the current officeholder. The official district lookup identifies the offices that currently represent an address. Use the source archive for reported election results and the official chamber or district directory for current service.</p><p className="mt-3 text-xs text-muted-foreground">Source-navigation review: <time dateTime="2026-12-09">December 9, 2026</time> (Secretary of State election-records portal and Texas Legislature Online). Individual result and officeholder records have their own effective and verification dates.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="https://www.sos.texas.gov/elections/research-election-data" className="font-semibold text-primary underline underline-offset-4">Secretary of State — official election history</a> — Use the dated result for the specific election and office.</li><li><a href="https://wrm.capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Official Who Represents Me?</a> — Confirm current representation for a specific address, then use the <a href="/representatives" className="text-primary underline">representative directory</a> for context.</li><li><a href="https://capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Texas Legislature Online</a> — Read bills, journals and official chamber action.</li><li><a href="/texas-government" className="font-semibold text-primary underline underline-offset-4">Texas government offices</a> — Distinguish elected, appointed and local authority.</li><li><a href="/glossary" className="font-semibold text-primary underline underline-offset-4">Political terminology</a> — Check the procedural meaning of terms used in coverage.</li><li><a href="/editorial-standards" className="font-semibold text-primary underline underline-offset-4">Editorial standards</a> — Distinguish KTR commentary from sourced reporting.</li></ul></section>
         <PillarRelationshipNav pillarSlug="texas-politics-government" />
       </HubView>
       <AgedFeedSection

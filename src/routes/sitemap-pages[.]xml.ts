@@ -62,7 +62,7 @@ const TEXAS_CASE_LASTMOD = Object.fromEntries(INDEXABLE_TEXAS_CASE_POSITIONS.map
 const TEXAS_CASE_FACTS_LASTMOD = Object.fromEntries(INDEXABLE_TEXAS_CASE_FACTS.map((facts) => [`/texas-case/facts/${facts.slug}`, toIsoDate(`${facts.reviewed}T12:00:00-05:00`)]));
 const POLITICAL_REFERENCE_LASTMOD = Object.fromEntries(INDEXABLE_POLITICAL_SEARCH_GUIDES.map((guide) => [`/texas-political-reference/${guide.slug}`, toIsoDate(`${guide.updated}T12:00:00-05:00`)]));
 const POLICY_TRACKER_LASTMOD = Object.fromEntries(INDEXABLE_POLICY_TRACKERS.map((tracker) => [`/policy/${tracker.slug}`, toIsoDate(`${tracker.updated}T12:00:00-05:00`)]));
-const LAW_TOPIC_LASTMOD = Object.fromEntries(INDEXABLE_LAW_TOPICS.map((topic) => [`/laws/topic/${topic.slug}`, toIsoDate(`${topic.updated}T12:00:00-05:00`)]));
+const LAW_TOPIC_LASTMOD = Object.fromEntries(INDEXABLE_LAW_TOPICS.map((topic) => [`/laws/topic/${topic.slug}`, toIsoDate(`${topic.focusedUpdate?.date ?? topic.updated}T12:00:00-05:00`)]));
 const DATA_SET_LASTMOD = Object.fromEntries(INDEXABLE_DATA_SETS.map((dataset) => [`/data/${dataset.slug}`, toIsoDate(`${dataset.updated}T12:00:00-05:00`)]));
 const AGENCY_LASTMOD = Object.fromEntries(INDEXABLE_AGENCY_AUTHORITY_PROFILES.map((agency) => [`/texas-government/agencies/${agency.slug}`, toIsoDate(`${agency.reviewed}T12:00:00-05:00`)]));
 const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide) => [`/issues/${guide.slug}`, toIsoDate(issueGuideContentLastModified(guide))]));
@@ -110,7 +110,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-government/municipal-finance-tax-debt-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/districts": DISTRICT_REFRESH,
   "/representatives": toIsoDate("2026-12-08T00:00:00-06:00"),
-  "/laws": toIsoDate("2026-12-08T00:00:00-06:00"),
+  "/laws": "2026-12-09",
   "/laws/topics": LAW_DATA_REFRESH,
   "/laws/constitutional-amendments": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/laws/effective-dates": CITATION_MAGNET_REFRESH,
@@ -120,7 +120,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/civic-tools/texas-law-finder": CIVIC_TOOLS_REFRESH,
   "/civic-tools/bill-finder": CIVIC_TOOLS_REFRESH,
   "/civic-tools/compare-legislators": CIVIC_TOOLS_REFRESH,
-  "/topics": GUIDE_LASTMOD,
+  "/topics": "2026-12-09",
   "/issues": ISSUES_HUB_REFRESH,
   "/issues/texas-policy-handbook": HANDBOOK_REFRESH,
   "/issues/texas-government-accountability-handbook": ACCOUNTABILITY_HANDBOOK_REFRESH,
@@ -130,7 +130,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/tools/texas-tax-structure-comparison": TAX_STRUCTURE_COMPARISON_REFRESH,
   "/tools/texas-rainy-day-fund": RAINY_DAY_FUND_REFRESH,
   "/tools/texas-budget-headroom": BUDGET_HEADROOM_REFRESH,
-  "/texas-politics": POLITICAL_HISTORY_REFRESH,
+  "/texas-politics": "2026-12-09",
   "/texas-politics/texas-constitutional-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/texas-election-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/voting-rights-history": POLITICAL_HISTORY_REFRESH,

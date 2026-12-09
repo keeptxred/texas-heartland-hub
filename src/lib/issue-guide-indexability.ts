@@ -58,6 +58,7 @@ function hydrateIssueGuide(guide: IssueGuide) {
     guide.sources = ownershipPatched.sources;
     guide.toolLinks = ownershipPatched.toolLinks;
   }
+  if (guide.slug === "texas-border-security-operation-lone-star") lastModified = "2026-12-09";
   guideLastModified.set(guide, lastModified);
   hydratedGuides.add(guide);
   return guide;

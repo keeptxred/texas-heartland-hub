@@ -111,7 +111,14 @@ function TopicsPage() {
 
       <section className="mt-12 border-t pt-8 text-center">
         <h2 className="font-display text-3xl tracking-tight">From coverage hub to primary source</h2>
-        <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Use Topics for the ongoing news stream and Issues for durable explainers. The two systems are intentionally complementary so readers can move from a developing story to the governing law without competing duplicate pages.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Use Topics for ongoing news and Issues for durable explainers. For a specific claim, start with the relevant type of primary record: election results, bill text and votes, enacted statutes, agency data or the official budget.</p>
+        <ul className="mx-auto mt-5 max-w-2xl space-y-3 text-left text-sm">
+          <li><a href="/county-elections" className="font-semibold text-primary underline">Election offices and ballots</a> — Official county election administration and voter resources.</li>
+          <li><a href="/laws" className="font-semibold text-primary underline">Texas laws</a> — Enacted statutes and legal references; use <a href="/texas-legislature" className="text-primary underline">the Legislature</a> for proposals and votes.</li>
+          <li><a href="/data" className="font-semibold text-primary underline">Texas Data Center</a> — Public datasets, geographic definitions and source context.</li>
+          <li><a href="/texas-government" className="font-semibold text-primary underline">Government offices</a> — Authority, responsibilities and official office records.</li>
+          <li><a href="/editorial-standards" className="font-semibold text-primary underline">Editorial standards</a> — Methodology, sourcing and corrections.</li>
+        </ul>
         <a href="/issues" className="mt-5 inline-block border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary">Open Texas Issues →</a>
       </section>
     </main>
