@@ -1,5 +1,5 @@
 import type { Product } from "@/lib/products.functions";
-import { INDEXED_PRODUCT_COPY } from "@/lib/indexed-product-copy";
+import { INDEXED_PRODUCT_COPY, INDEXED_PRODUCT_BUYING_GUIDES } from "@/lib/indexed-product-copy";
 
 type ShopSeoProduct = Pick<Product, "title"> & Partial<Pick<Product, "id" | "description">>;
 function reviewedProduct(product: ShopSeoProduct) {
@@ -90,6 +90,13 @@ function plainText(value: string): string {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+export function reviewedBuyingGuide(product: ShopSeoProduct) {
+  const reviewed = reviewedProduct(product);
+  return reviewed && product.id && plainText(product.description || "").toLowerCase().includes(reviewed.anchor.toLowerCase())
+    ? INDEXED_PRODUCT_BUYING_GUIDES[product.id]
+    : undefined;
 }
 
 export function seoDescription(product: ShopSeoProduct): string {
