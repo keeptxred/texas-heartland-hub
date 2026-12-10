@@ -2,10 +2,10 @@ import type { LawTopic } from "@/data/law-topics";
 
 export const ELECTION_LAW_TOPIC: LawTopic = {
   slug: "election-law",
-  title: "Texas Election Law Explained",
-  dek: "A current primary-source guide to the Texas Election Code: registration, identification, early voting, mail ballots, polling places, counting, canvass, recounts, contests, audits, and the division of responsibility between the Secretary of State and local election officials.",
+  title: "Texas Election Law Reference: Code & Records",
+  dek: "A current primary-source guide to the Texas Election Code: registration, identification, early voting, mail ballots, polling places, counting, canvass, recounts, contests, audits, public records and election officials. Chapter-specific citations and dated election calendars.",
   updated: "2026-09-06",
-  focusedUpdate: { date: "2026-12-09", scope: "SB 2753 implementation-report trigger and historical November 2026 voting calendar" },
+  focusedUpdate: { date: "2026-12-10", scope: "SB 2753 applicability, 2026–27 calendars, voter acceptance, observers, audit and public-record procedures" },
   quickAnswer: "The Texas Election Code supplies the statewide legal framework, but Texas elections are administered through several authorities. The Secretary of State is the chief election officer and issues statewide guidance, while counties and other local election officials run polling places, maintain voter records, process early and mail voting, count ballots, conduct reconciliations and canvasses, and preserve election records. Registration, voting eligibility, ballot counting, recounts, election contests, and campaign claims are legally distinct questions.",
   appliesTo: [
     "Texas voters registering, voting in person, voting early, or applying to vote by mail",
@@ -33,15 +33,87 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
     "Primary elections add another layer because political parties have statutory roles in nominations and administration within the Election Code framework. A primary, primary runoff, special election, constitutional-amendment election, local election and November general election can have different filing, ballot, canvass and recount calendars. The relevant Secretary of State calendar should be consulted for the specific election rather than treating the deadlines for a November general election as universal.",
     "Reliable election-law analysis depends on an evidence hierarchy. Certified or canvassed official results outrank election-night dashboards for final outcomes; official voter-registration records outrank modeled party affiliation; an actual filed recount petition or court pleading outranks a campaign statement about possible litigation; and polls or forecasts never determine the legal winner. Texas does not register voters by political party, so inferred partisan registration must never be labeled as an official voter record. Every deadline should identify the election date because election-law calendars are date-specific and frequently altered by weekends, holidays or legislation.",
   ],
+  referenceSections: [
+    {
+      heading: "Registration and a missing voter record",
+      paragraphs: [
+        "Texas Election Code §13.143 generally makes an approved registration effective 30 days after submission or on the applicant’s 18th birthday, whichever occurs later. A registration effective by Election Day ordinarily qualifies for early voting. Properly addressed mailed registration applications use the mailing date; a fax filing has its own original-signature follow-up rule. That differs from the receipt deadline for a mail-ballot application.",
+        "If the polling-place list does not show your name, ask the election officer to check registration with the registrar. Sections 63.0051 and 63.006 address ways an eligible registered voter may be accepted when the list is incomplete. If eligibility cannot be established, §§63.009 and 63.011 provide provisional-ballot procedures. The ballot board—not a campaign or a poll watcher—later determines acceptance under Chapter 65. Keep the written notice and follow its instructions."
+      ],
+      sources: [
+        { label: "Election Code Chapter 13 — initial registration (§13.143)", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm" },
+        { label: "Chapter 63 — accepting voters and provisional voting", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.63.htm" },
+        { label: "Chapter 65 — ballot board review", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.65.htm" }
+      ],
+    },
+    {
+      heading: "Voter ID: address, name and provisional ballot are different issues",
+      paragraphs: [
+        "Sections 63.001 and 63.0101 distinguish the approved photo IDs from the supporting-document route for a voter who lacks acceptable photo ID and cannot reasonably obtain it. An election officer may not reject otherwise acceptable identification solely because its address differs from the registration record. For a substantially similar name, the statute provides an identity affidavit; that is not the same as establishing a new registration.",
+        "A voter who cannot satisfy the identification procedure may qualify to cast a provisional ballot. The election officer is required to provide written instructions, including where to present identification under §65.0541. A provisional ballot is not automatically accepted: the early voting ballot board must determine eligibility and whether the voter has already voted, among other statutory conditions."
+      ],
+      sources: [
+        { label: "Election Code Chapter 63 — ID and voter acceptance", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.63.htm" },
+        { label: "Chapter 65 — provisional-ballot acceptance", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.65.htm" }
+      ],
+    },
+    {
+      heading: "Upcoming elections: use the right dated calendar",
+      paragraphs: [
+        "The December 12, 2026 runoff has its own official calendar and is not a statewide election in every precinct. Check whether your local authority is holding a runoff and confirm your polling location with that authority.",
+        "The Secretary of State’s November 24, 2026 advisory for the May 1, 2027 uniform election identifies April 1 as the registration deadline, April 19–27 as the ordinary in-person early-voting period, and April 20 as the last day for the clerk to receive most mail-ballot applications. The advisory expressly excludes April 21 (San Jacinto Day) from early voting. Ordinary domestic ballots are due May 1 at 7 p.m., with qualifying timely-postmarked ballots eligible to arrive by May 3 at 5 p.m.; separate overseas and military rules apply.",
+        "These are dated official schedules, not universal deadlines for every election. The November 2027 dates in the statewide calendar anticipate SB 2753; its implementation-report and election-order conditions still control. Recheck the official calendar and the election order if the law or an advisory changes."
+      ],
+      sources: [
+        { label: "SOS Election Advisory 2026-27 — December 12 runoff", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-27" },
+        { label: "SOS Election Advisory 2026-34 — May 1, 2027 calendar", url: "https://www.sos.texas.gov/election-advisories/may-1-2027-election" },
+        { label: "SOS — important election dates", url: "https://www.sos.texas.gov/elections/important-election-dates" }
+      ],
+    },
+    {
+      heading: "Poll watchers, election inspectors and complaints",
+      paragraphs: [
+        "A poll watcher is appointed under Chapter 33 by an authorized party, candidate or measure interest. State election inspectors serve under a different appointment authority in Chapter 34. The Secretary of State requires watcher training and documentation at check-in; its watcher guide explains authorized observation and the limits on access to a voting station while a voter marks a ballot. A watcher observes, not administers the election or decides voter eligibility.",
+        "For an immediate polling-place procedural concern, contact the presiding election judge or local election official; for a statewide legal or election-administration complaint, consult the Secretary of State’s official complaint resources. Identify the election, location, time, rule and actual observed conduct. A complaint is not a finding of illegality, and it does not substitute for an election contest or extend its filing deadline."
+      ],
+      sources: [
+        { label: "SOS — authorized election observers and watcher training", url: "https://www.sos.texas.gov/elections/conduct-an-election/authorized-election-observers" },
+        { label: "SOS — election forms and complaint resources", url: "https://www.sos.state.tx.us/elections/forms/index.shtml" }
+      ],
+    },
+    {
+      heading: "Post-election checks: hand count audit versus risk-limiting audit",
+      paragraphs: [
+        "SB 827 renamed the former partial manual count and amended Election Code §127.201. The November 4, 2026 county advisory requires a post-election hand count audit (PEHCA) for electronically tabulated ballots. The sample must cover at least three election-day and three early-voting polling locations, or 1% of each category if greater, and at least three mail-ballot precincts or 1% of those precincts if greater. It is a targeted check of electronically counted ballots, not a hand recount of every ballot in every contest.",
+        "A statewide risk-limiting audit (RLA) uses statistical sampling and an outcome-verification threshold rather than that fixed minimum location sample. The November 2026 RLA advisory describes the statewide aggregation and success threshold. In an election subject to the statewide RLA, the PEHCA start is tied to certification of the RLA’s completion; the SOS supplies the applicable completion deadline. The published procedure is not proof that a particular county’s audit has finished or passed. Look for the actual audit report and any documented discrepancies."
+      ],
+      sources: [
+        { label: "SOS Advisory 2026-32 — county post-election hand count", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-32" },
+        { label: "SOS Advisory 2026-30 — risk-limiting audit procedures", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-30" },
+        { label: "SOS Advisory 2026-31 — post-election duties and audit reporting", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-31" }
+      ],
+    },
+    {
+      heading: "Inspecting records: what is available and when?",
+      paragraphs: [
+        "Texas Election Code §1.012 establishes separate availability dates. In general, electronic election records are available by the 15th day after Election Day, subject to the statute’s exceptions and a maximum $50 fee for that electronic format. Ballot images, if maintained by a county, and cast vote records become available for inspection beginning the day after final canvass. Original voted ballots have a different access date: the 61st day after Election Day. The custodian may apply reasonable safeguards, and voter-identifying information on ballots must be redacted.",
+        "For an evidence request, specify the jurisdiction, election date, record type and relevant race or location. Ask the general custodian for the canvass, reconciliation or audit report rather than assuming an election-night screenshot is a certified record. A discrepancy should be checked against the record’s definitions, completeness and timing before drawing a conclusion. Access to released records is not permission to identify individual voters or interfere with election administration."
+      ],
+      sources: [
+        { label: "Election Code Chapter 1 — inspection and records (§§1.012–1.013)", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.1.htm" },
+        { label: "SOS Advisory 2026-21 — November 2026 election calendar", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21" }
+      ],
+    },
+  ],
   keyRules: [
     "The Texas Election Code is the principal state statutory framework, while the Secretary of State serves as chief election officer and local authorities conduct most election operations.",
     "Voter registration, voter identification, early voting, mail-ballot eligibility, ballot acceptance, canvassing, recounts and election contests are separate legal stages with separate rules.",
     "Early voting by personal appearance is available to registered voters without requiring a mail-ballot excuse; the dates and minimum hours depend on the election and current Code.",
     "Mail voting is limited to statutory eligibility categories, and an ABBM must be received—not merely postmarked—by the applicable application deadline.",
-    "For the November 3, 2026 election, regular early voting runs October 19 through October 30, and the ABBM receipt deadline is October 23, according to the Secretary of State's current calendar.",
+    "For the completed November 3, 2026 election, regular early voting ran October 19 through October 30, and the ABBM receipt deadline was October 23, according to the Secretary of State's historical calendar.",
     "For November 3, 2026, the October 23 ABBM application receipt deadline is separate from the general domestic ballot-return deadline: Election Day at 7:00 p.m. or, for properly postmarked qualifying ballots, November 4 at 5:00 p.m.; statutory exceptions may apply.",
-    "For the November 3, 2026 election, the ordinary carrier-envelope correction opportunity for qualifying mail-ballot defects extends through Monday, November 9, under Election Code Sections 87.0271 and 87.0411; ID-number mismatch may be correctable using the official Ballot by Mail Tracker while other defects have separate form or in-person routes.",
-    "Election Day polls for the November 3, 2026 general election are scheduled from 7:00 a.m. to 7:00 p.m.; election-night returns remain unofficial until post-election procedures are completed.",
+    "For the November 3, 2026 election, the ordinary carrier-envelope correction opportunity for qualifying mail-ballot defects extended through Monday, November 9, under Election Code Sections 87.0271 and 87.0411; ID-number mismatch may be correctable using the official Ballot by Mail Tracker while other defects have separate form or in-person routes.",
+    "Election Day polls for the November 3, 2026 general election were scheduled from 7:00 a.m. to 7:00 p.m.; election-night returns remain unofficial until post-election procedures are completed.",
     "SB 506 requires definite, certain and facially neutral ballot-proposition language under Election Code Section 52.072(g), but Section 273.101 Secretary of State review covers only specified home-rule city propositions, not every ballot measure.",
     "A recount re-tabulates votes in the race or measure covered by the recount; it is not an election contest and is not a general inquiry into voter eligibility.",
     "Election Code Chapter 221 governs election contests, which are judicial proceedings addressing whether specified irregularities changed or obscured the true outcome.",
@@ -51,6 +123,8 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
     "Polls, forecasts, modeled partisan affiliation and campaign claims are analytical or political information, not official election results or voter-registration records.",
   ],
   questions: [
+    { q: "When can I inspect original voted ballots?", a: "Under Election Code §1.012(g), original voted ballots become available for public inspection beginning on the 61st day after Election Day. County-maintained ballot images and cast vote records have an earlier, separate date after final canvass. The custodian must protect personally identifiable voter information." },
+    { q: "Does a Texas poll watcher decide whether I can vote?", a: "No. Watchers appointed under Chapter 33 observe within statutory limits. Election officers administer voting and the ballot board reviews provisional ballots; the Secretary of State’s watcher guide describes appointment, training and observation rules." },
     { q: "Who runs elections in Texas?", a: "The Secretary of State is the state's chief election officer and provides statewide forms, guidance and oversight, but counties and other local election authorities perform most operational work, including voter registration, polling locations, early voting, mail-ballot processing, counting, reconciliation and canvassing. The responsible local office can differ by county and election type." },
     { q: "Can any Texas voter vote early in person?", a: "A registered voter may generally vote during the early-voting-by-personal-appearance period without qualifying for one of the statutory mail-ballot reasons. The dates, hours and locations are election-specific and should be verified with the current Secretary of State calendar and local election office." },
     { q: "Who can vote by mail in Texas?", a: "Texas mail voting is limited to statutory eligibility categories rather than being universal no-excuse voting. Categories include certain voters based on age, disability, expected absence from the county, confinement in jail and specified childbirth-related circumstances. Military and overseas voters can have additional federal and state procedures." },
@@ -79,6 +153,9 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
     { label: "Texas Secretary of State — Recounts", url: "https://www.sos.state.tx.us/elections/laws/recounts.shtml", note: "Official recount outlines, forms and distinction between recount procedures and election contests." },
   ],
   related: [
+    { label: "County election offices and ballot resources", href: "/county-elections" },
+    { label: "Texas election laws — voter-facing explainer", href: "/news/texas-election-laws-explained" },
+    { label: "Public information and open records law", href: "/laws/topic/open-records-public-information" },
     { label: "Texas Politics", href: "/texas-politics" },
     { label: "Texas Election Results and Voter Data", href: "/data/elections-results" },
     { label: "Election Law & Integrity Policy Tracker", href: "/policy/elections" },

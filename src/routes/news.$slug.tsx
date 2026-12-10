@@ -219,6 +219,7 @@ export const Route = createFileRoute("/news/$slug")({
       "texas-border-geography-101": "Texas Border Geography: Ports & Sectors",
       "texas-border-policy-full-guide": "Texas Border Policy: Lone Star & SB 4",
       "texas-school-finance-explained": "Texas School Finance: Recapture & Funding",
+      "texas-energy-economy-overview": "Texas Energy Economy: Oil, Gas, Power & ERCOT",
     };
     const seo = buildSeo({
       title: indexedGuideTitle[article.slug] ?? article.title,

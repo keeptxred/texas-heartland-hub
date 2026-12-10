@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getLawTopic } from "@/data/law-topics";
+import { lawTopicHead } from "@/components/law-topic-page";
 
 const page = readFileSync(new URL("../components/law-topic-page.tsx", import.meta.url), "utf8");
 const hub = readFileSync(new URL("../routes/laws.index.tsx", import.meta.url), "utf8");
@@ -11,9 +12,18 @@ describe("law topic publication and SEO provenance", () => {
     expect(older).toBeDefined();
     expect(older?.published).toBeUndefined();
     expect(page).not.toContain("datePublished: topic.updated");
-    expect(page).toContain("citation: topic.sources.map((source) => source.url)");
+    const article = JSON.parse(lawTopicHead(older!).scripts[0].children);
+    expect(article.datePublished).toBeUndefined();
+    expect(article.citation).toEqual(older!.sources.map(source => source.url));
     expect(page).toContain('isPartOf: { "@type": "CollectionPage"');
     expect(page).toContain("topic.published ? { datePublished: topic.published }");
+  });
+  it("includes and deduplicates inline reference citations in visible article schema", () => {
+    const election = getLawTopic("election-law")!;
+    const article = JSON.parse(lawTopicHead(election).scripts[0].children);
+    const cited = [...election.sources, ...election.referenceSections!.flatMap(section => section.sources)].map(source => source.url);
+    expect(article.citation).toEqual([...new Set(cited)]);
+    expect(article.citation).toContain("https://www.sos.texas.gov/election-advisories/may-1-2027-election");
   });
   it("retains known publication dates and separate review dates for new guides", () => {
     for (const slug of [

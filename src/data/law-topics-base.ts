@@ -11,6 +11,8 @@ export type LawTopic = {
   quickAnswer: string;
   appliesTo: string[];
   framework: string[];
+  /** Optional chapter-specific reference blocks, shown only when supplied. */
+  referenceSections?: { heading: string; paragraphs: string[]; sources: LawTopicSource[] }[];
   keyRules: string[];
   questions: { q: string; a: string }[];
   sources: LawTopicSource[];

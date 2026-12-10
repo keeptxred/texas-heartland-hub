@@ -29,6 +29,7 @@ export function topicsHead() {
               "@id": `${SITE_URL}/topics#page`,
               url: `${SITE_URL}/topics`,
               name: "Keep TX Red Texas Coverage Topics",
+              dateModified: "2026-12-10",
               description: "The canonical topic map for Keep TX Red's Texas politics, elections, government, law, economy, energy, border, agriculture, veterans, and public-safety coverage.",
               about: CONTENT_PILLARS.map((pillar) => ({
                 "@type": "Thing",
@@ -37,6 +38,13 @@ export function topicsHead() {
                 url: `${SITE_URL}${pillar.href}`,
                 description: pillar.description,
               })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Texas Topics", item: `${SITE_URL}/topics` },
+              ],
             },
             {
               "@type": "ItemList",
@@ -113,12 +121,13 @@ function TopicsPage() {
         <h2 className="font-display text-3xl tracking-tight">From coverage hub to primary source</h2>
         <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Use Topics for ongoing news and Issues for durable explainers. For a specific claim, start with the relevant type of primary record: election results, bill text and votes, enacted statutes, agency data or the official budget.</p>
         <ul className="mx-auto mt-5 max-w-2xl space-y-3 text-left text-sm">
-          <li><a href="/county-elections" className="font-semibold text-primary underline">Election offices and ballots</a> — Official county election administration and voter resources.</li>
-          <li><a href="/laws" className="font-semibold text-primary underline">Texas laws</a> — Enacted statutes and legal references; use <a href="/texas-legislature" className="text-primary underline">the Legislature</a> for proposals and votes.</li>
-          <li><a href="/data" className="font-semibold text-primary underline">Texas Data Center</a> — Public datasets, geographic definitions and source context.</li>
+          <li><a href="/county-elections" className="font-semibold text-primary underline">Election offices and ballots</a> — Find your local election administrator; for statewide returns consult the <a href="https://electionresults.sos.state.tx.us/results.html" className="text-primary underline">Secretary of State election results</a>. Distinguish reported returns from the official canvass.</li>
+          <li><a href="/laws" className="font-semibold text-primary underline">Texas laws</a> — Enacted statutes and legal references; use <a href="/texas-legislature" className="text-primary underline">the Legislature</a> for proposals and votes. Verify the text in the <a href="https://statutes.capitol.texas.gov/information/" className="text-primary underline">official statutes</a> and the bill history at <a href="https://capitol.texas.gov/" className="text-primary underline">Texas Legislature Online</a>.</li>
+          <li><a href="/data" className="font-semibold text-primary underline">Texas Data Center</a> — Public datasets, geographic definitions and source context. For economic conditions compare <a href="https://www.bls.gov/eag/eag.tx.htm" className="text-primary underline">BLS jobs and labor-force measures</a>; for electricity operations use <a href="https://www.ercot.com/gridmktinfo/dashboards/" className="text-primary underline">ERCOT operating dashboards</a>.</li>
           <li><a href="/texas-government" className="font-semibold text-primary underline">Government offices</a> — Authority, responsibilities and official office records.</li>
           <li><a href="/editorial-standards" className="font-semibold text-primary underline">Editorial standards</a> — Methodology, sourcing and corrections.</li>
         </ul>
+        <p className="mt-5 text-xs text-muted-foreground">Source-navigation update: <time dateTime="2026-12-10">December 10, 2026</time>. The linked records have their own reporting dates.</p>
         <a href="/issues" className="mt-5 inline-block border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary">Open Texas Issues →</a>
       </section>
     </main>

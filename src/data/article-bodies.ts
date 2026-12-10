@@ -5811,8 +5811,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-grid-ercot-explained": {
-    "updated": "2026-11-25",
-    "editorNote": "Expanded primary-source grid reference, distinguishing state oversight from federal reliability jurisdiction; unsupported counterfactual and reliability claims removed.",
+    "updated": "2026-12-10",
+    "editorNote": "Expanded primary-source grid reference, distinguishing state oversight from federal reliability jurisdiction; Added a dated ERCOT demand-record example and its settlement caveat.",
     "intro": [
       "ERCOT is the independent system operator for the electricity system serving roughly 90% of Texas's electric load. It does not operate every Texas utility, own most power plants or set an individual household's electricity rate. Some regions of Texas are served by other grid systems.",
       "Understanding grid reliability requires separating electricity generation, wholesale markets, transmission and distribution, retail billing and regulatory authority. A neighborhood outage can occur while the ERCOT system has adequate generation; a statewide reserve shortage is a different problem."
@@ -5871,6 +5871,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Read the ERCOT dashboard without confusing the numbers",
         "paragraphs": [
           "Open the [grid and market dashboard](https://www.ercot.com/gridmktinfo/dashboards). Compare actual demand and available supply for the same timestamp. A forecast line is not measured demand. Installed nameplate capacity is not the amount a resource can deliver during a particular hour. Plant outages, weather, fuel constraints, transmission constraints and storage duration can change available output.",
+          "For a real example, [ERCOT’s yearly demand record](https://www.ercot.com/static-assets/data/news/content/a-peak-demand/all-time-records.htm), updated November 6, 2026, listed 91,155 MW for July 22, 2026 as provisional. ERCOT uses demand integrated over an hour, not an instantaneous reading; settlement can revise the record. That peak is not annual energy consumption, installed generation capacity or a measure of available reserves.",
           "Power is measured in megawatts (MW) and energy in megawatt-hours (MWh). A 100 MW resource operating for two hours produces 200 MWh. A 100 MW battery with 200 MWh of usable storage has a nominal two-hour discharge duration at that output, subject to state of charge and operating limits. A capacity number alone cannot establish how long the resource can supply power."
         ]
       },
@@ -5936,6 +5937,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "ERCOT — public dashboards",
         "url": "https://www.ercot.com/gridmktinfo/dashboards/"
+      },
+      {
+        "label": "ERCOT — yearly peak demand record and methodology",
+        "url": "https://www.ercot.com/static-assets/data/news/content/a-peak-demand/all-time-records.htm"
       },
       {
         "label": "FERC — ERCOT jurisdiction overview",
