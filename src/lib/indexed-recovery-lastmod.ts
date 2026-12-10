@@ -1,9 +1,9 @@
-/** Significant public-page changes made December 7–9, 2026. Date-only precision
+/** Significant public-page changes made December 7–10, 2026. Date-only precision
  * is intentional; do not advance on a technical check or ordinary feed refresh.
  * Keep this small release ledger shared by sitemap entries for the same URL. */
 export const INDEXED_RECOVERY_LASTMOD: Readonly<Record<string, string>> = {
   "/": "2026-12-07",
   "/news": "2026-12-07",
   "/houston": "2026-12-07",
-  "/texas-economy": "2026-12-09",
+  "/texas-economy": "2026-12-10",
 };

@@ -14,7 +14,7 @@ export function lawTopicHead(topic: LawTopic) {
     meta: seo.meta,
     links: seo.links,
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: topic.title, description: topic.dek, ...(topic.published ? { datePublished: topic.published } : {}), dateModified: modified, articleSection: "Texas Law Library", citation: topic.sources.map((source) => source.url), isPartOf: { "@type": "CollectionPage", "@id": `${SITE_URL}/laws/topics` }, mainEntityOfPage: { "@type": "WebPage", "@id": url }, author: { "@type": "Organization", name: "Keep TX Red Law Desk", url: `${SITE_URL}/about` }, publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL } }) },
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: topic.title, description: topic.dek, ...(topic.published ? { datePublished: topic.published } : {}), dateModified: modified, articleSection: "Texas Law Library", citation: Array.from(new Set([...topic.sources, ...(topic.referenceSections ?? []).flatMap((section) => section.sources)].map((source) => source.url))), isPartOf: { "@type": "CollectionPage", "@id": `${SITE_URL}/laws/topics` }, mainEntityOfPage: { "@type": "WebPage", "@id": url }, author: { "@type": "Organization", name: "Keep TX Red Law Desk", url: `${SITE_URL}/about` }, publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL } }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Texas Laws", item: `${SITE_URL}/laws` }, { "@type": "ListItem", position: 3, name: "Law Topics", item: `${SITE_URL}/laws/topics` }, { "@type": "ListItem", position: 4, name: topic.title, item: url }] }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: topic.questions.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }) },
     ],
@@ -55,6 +55,7 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
             ["Quick answer", "#law-quick-answer"],
             ["Who this affects", "#law-who-affected"],
             ["Legal framework", "#law-framework"],
+            ...(topic.referenceSections?.length ? [["Practical election-law reference", "#law-reference"]] : []),
             ["Key rules", "#law-key-rules"],
             ["Common questions", "#law-questions"],
             ["Official sources", "#law-sources"],
@@ -70,6 +71,22 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
       <section id="law-who-affected" className="mt-10 scroll-mt-24"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">Who this law can affect</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{topic.appliesTo.map((item) => <div key={item} className="rounded-lg border bg-card p-4 text-sm font-semibold">{item}</div>)}</div></section>
 
       <section id="law-framework" className="mt-11 scroll-mt-24"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">Legal framework</h2><div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{topic.framework.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
+
+      {topic.referenceSections?.length ? (
+        <section id="law-reference" className="mt-11 scroll-mt-24" aria-labelledby="law-reference-heading">
+          <h2 id="law-reference-heading" className="border-b pb-2 font-display text-3xl tracking-tight">Practical election-law reference</h2>
+          <nav aria-label="Election-law reference topics" className="mt-4 grid gap-2 sm:grid-cols-2">
+            {topic.referenceSections.map((section, i) => <a href={`#law-reference-${i + 1}`} key={section.heading} className="inline-flex min-h-11 items-center rounded border px-3 font-semibold text-primary underline underline-offset-4">{section.heading}</a>)}
+          </nav>
+          {topic.referenceSections.map((section, i) => (
+            <section key={section.heading} id={`law-reference-${i + 1}`} className="mt-7 scroll-mt-24 rounded-xl border bg-card p-5 sm:p-6">
+              <h3 className="font-display text-2xl tracking-tight">{section.heading}</h3>
+              <div className="mt-3 space-y-4 font-serif leading-7">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+              <ul className="mt-4 space-y-2 border-t pt-3 text-sm">{section.sources.map((source) => <li key={source.url}><a href={source.url} className="inline-block min-h-11 py-2 font-semibold text-primary underline underline-offset-4">{source.label}</a></li>)}</ul>
+            </section>
+          ))}
+        </section>
+      ) : null}
 
       <section id="law-key-rules" className="mt-11 scroll-mt-24 rounded-xl border bg-card p-6"><h2 className="font-display text-2xl tracking-tight">Key rules to know</h2><ul className="mt-4 space-y-3 text-sm leading-6">{topic.keyRules.map((rule) => <li key={rule} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{rule}</span></li>)}</ul></section>
 

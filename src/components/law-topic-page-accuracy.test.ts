@@ -16,8 +16,8 @@ describe("Texas law template verification-date accuracy and accessible sources",
     const election = getLawTopic("election-law")!;
     expect(election.updated).toBe("2026-09-06");
     const head = lawTopicHead(election);
-    expect(head.meta).toContainEqual({ property: "article:modified_time", content: "2026-12-09" });
-    expect(JSON.parse(head.scripts[0].children).dateModified).toBe("2026-12-09");
+    expect(head.meta).toContainEqual({ property: "article:modified_time", content: "2026-12-10" });
+    expect(JSON.parse(head.scripts[0].children).dateModified).toBe("2026-12-10");
     const unchanged = getLawTopic("gun-carry") ?? getLawTopic("property-tax-law")!;
     const unchangedHead = lawTopicHead(unchanged);
     expect(unchangedHead.meta).toContainEqual({ property: "article:modified_time", content: `${unchanged.updated}T12:00:00-05:00` });
