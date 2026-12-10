@@ -1,7 +1,11 @@
+import { readFileSync } from "node:fs";
+import { texasDataHead } from "@/lib/texas-data-head";
 import { describe, expect, it } from "vitest";
 import { getAccountabilityDataSet } from "@/data/accountability-data-catalog";
 import {
   BORDER_SECURITY_AGENCY_FUNDING,
+  BORDER_SECURITY_HISTORY,
+  BORDER_SECURITY_REIMBURSEMENT_EVENTS,
   BORDER_SECURITY_GAA_2024_25_URL,
   BORDER_SECURITY_GAA_2026_27_URL,
   BORDER_SECURITY_HISTORICAL_REPORTED_EXPENDITURE,
@@ -50,6 +54,15 @@ describe("Texas border security funding dataset", () => {
     expect(csv.split("\n")).toHaveLength(14);
     expect(csv).toContain('"Texas Military Department",2265.5,1765.5');
     expect(csv).toContain('"Department of Public Safety",1234.6,1194.6');
+  });
+
+  it("exports provenance and keeps downloadable file synchronized", () => {
+    expect(readFileSync(new URL("../../public/datasets/texas-border-security-funding-2024-2027.csv", import.meta.url), "utf8").trim()).toBe(borderSecurityFundingCsv());
+    expect(borderSecurityFundingCsv()).toContain("source_2024_25,source_2026_27,reviewed");
+    expect(BORDER_SECURITY_HISTORY).toHaveLength(6);
+    expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.at(-1)?.date).toBe("2026-12-09");
+    const head = texasDataHead(getAccountabilityDataSet("border-security")!);
+    expect(head.scripts.some(script => JSON.parse(script.children)["@type"] === "Dataset")).toBe(true);
   });
 
   it("keeps primary budget links on official Texas government domains", () => {
