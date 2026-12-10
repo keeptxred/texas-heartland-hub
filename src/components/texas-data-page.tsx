@@ -21,7 +21,7 @@ export function TexasDataPage({ dataset }: { dataset: TexasDataSet }) {
     <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-primary">Keep TX Red Data Center</p>
     <h1 className="mt-3 font-display text-4xl leading-[1.03] tracking-tight md:text-6xl">{dataset.title}</h1>
     <p className="mt-5 font-serif text-lg italic leading-snug text-muted-foreground md:text-xl">{dataset.dek}</p>
-    <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Keep TX Red Data Desk</span><span className="mx-2">•</span>Source map reviewed {reviewedDisplay}</div>
+    <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><a href="/authors" className="font-semibold text-foreground underline">Keep TX Red Data Desk</a><span className="mx-2">•</span>Source map reviewed {reviewedDisplay}</div>
 
     <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6"><p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p><p className="mt-3 text-base font-semibold leading-7">{dataset.quickAnswer}</p></section>
 
@@ -29,14 +29,14 @@ export function TexasDataPage({ dataset }: { dataset: TexasDataSet }) {
     {dataset.slug === "state-budget-spending" ? <StateBudgetDataPanel /> : null}
     {dataset.slug === "elections-results" ? <ElectionTurnoutHistoryPanel /> : null}
     {dataset.slug === "energy-grid" ? <ErcotEnergyMetricsPanel /> : null}
-    {dataset.slug === "border-security" ? <BorderSecuritySpendingPanel /> : null}
+    {dataset.slug === "border-security" ? <><nav aria-label="On this page" className="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-primary">{[["agency-funding", "Agency funding"], ["funding-history", "History"], ["budget-drivers", "Budget changes"], ["actual-expenditures", "Actuals"], ["reimbursement", "Reimbursement"], ["programs", "Wall and grants"], ["official-sources", "Sources"]].map(([id, label]) => <a key={id} className="underline underline-offset-4" href={`#${id}`}>{label}</a>)}</nav><BorderSecuritySpendingPanel /></> : null}
     {dataset.slug === "crime-public-safety" ? <CrimePublicSafetyDataPanel /> : null}
 
     <section className="mt-10"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">What the official data can show</h2><ul className="mt-5 space-y-3 text-base leading-7">{dataset.whatAvailable.map((item) => <li key={item} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{item}</span></li>)}</ul></section>
 
     <section className="mt-11"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">Methodology and cautions</h2><div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{dataset.methodology.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
 
-    <section className="mt-11 rounded-xl border bg-card p-6"><h2 className="font-display text-2xl tracking-tight">How KTR can use this dataset</h2><ul className="mt-4 space-y-3 text-sm leading-6">{dataset.useCases.map((item) => <li key={item} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{item}</span></li>)}</ul></section>
+    <section className="mt-11 rounded-xl border bg-card p-6"><h2 className="font-display text-2xl tracking-tight">{dataset.slug === "border-security" ? "How to investigate border-security spending" : "How KTR can use this dataset"}</h2><ul className="mt-4 space-y-3 text-sm leading-6">{dataset.useCases.map((item) => <li key={item} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{item}</span></li>)}</ul></section>
 
     <section className="mt-12 border-t pt-8" id="official-sources"><p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-muted-foreground">Source directory</p><h2 className="mt-2 font-display text-2xl tracking-tight">Official datasets</h2><div className="mt-5 space-y-4">{dataset.sources.map((source) => <div key={source.url} className="rounded-lg border bg-card p-5"><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{source.label}</a><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{source.publisher}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{source.scope}</p></div>)}</div></section>
 
