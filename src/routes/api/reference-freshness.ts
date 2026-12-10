@@ -46,13 +46,14 @@ function dueDate(reviewed: string, days: number) {
 
 function mapDataFreshness(datasets: readonly ReviewableDataSet[], now: Date): FreshnessItem[] {
   return datasets.map((dataset) => {
-    const due = dueDate(dataset.updated, DATA_REVIEW_DAYS);
+    const reviewDays = dataset.slug === "border-security" ? 30 : DATA_REVIEW_DAYS;
+    const due = dueDate(dataset.updated, reviewDays);
     return {
       kind: "data-source-map",
       slug: dataset.slug,
       path: `/data/${dataset.slug}`,
       reviewed: dataset.updated,
-      reviewDays: DATA_REVIEW_DAYS,
+      reviewDays,
       dueAt: due.toISOString(),
       overdue: due.getTime() < now.getTime(),
     };
