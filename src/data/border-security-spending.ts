@@ -4,9 +4,9 @@ export type BorderSecurityAgencyFunding = {
   biennium2026_27Millions: number;
 };
 
-export const BORDER_SECURITY_DATA_REVIEWED_AT = "2026-09-06";
-export const BORDER_SECURITY_GAA_2026_27_URL = "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2026_2027.pdf";
-export const BORDER_SECURITY_GAA_2024_25_URL = "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2024_2025.pdf";
+export const BORDER_SECURITY_DATA_REVIEWED_AT = "2026-12-10";
+export const BORDER_SECURITY_GAA_2026_27_URL = "https://www.lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf#page=972";
+export const BORDER_SECURITY_GAA_2024_25_URL = "https://www.lbb.texas.gov/Documents/Appropriations_Bills/88/Final/General_Appropriations_Act_2024_2025.pdf";
 export const BORDER_SECURITY_FISCAL_SIZEUP_2026_27_URL = "https://lbb.texas.gov/Documents/Publications/Fiscal_SizeUp/9046_Fiscal_Size-up_26-27_Biennium.pdf";
 export const BORDER_SECURITY_HISTORICAL_EXPENDITURE_URL = "https://www.lbb.texas.gov/Documents/Publications/Presentation/Texas_Border_Security_Reporting.pdf";
 export const BORDER_SECURITY_REIMBURSEMENT_CONTEXT_URL = "https://comptroller.texas.gov/transparency/reports/certification-revenue-estimate/2026-27/";
@@ -42,7 +42,7 @@ export const BORDER_SECURITY_HISTORICAL_REPORTED_EXPENDITURE = {
 
 export const BORDER_SECURITY_REIMBURSEMENT_CONTEXT = {
   description: "The Comptroller's 2026–27 Certification Revenue Estimate does not include potential federal reimbursement for Texas border-security costs because the amount and timing were unknown when the estimate was certified.",
-  treatment: "KTR should record any reimbursement as a separate federal receipt when it is awarded or received rather than subtracting an announced or requested amount from historical state appropriations.",
+  treatment: "A reimbursement approval is not a treasury deposit. The September approval remains subject to federal documentation and payment requirements; historical state appropriations remain unchanged.",
 } as const;
 
 export function borderSecurityFundingChangePercent(): number {
@@ -50,7 +50,25 @@ export function borderSecurityFundingChangePercent(): number {
 }
 
 export function borderSecurityFundingCsv(rows: BorderSecurityAgencyFunding[] = BORDER_SECURITY_AGENCY_FUNDING): string {
-  const header = "agency,2024_25_millions,2026_27_millions";
-  const lines = rows.map((row) => `"${row.agency.replaceAll('"', '""')}",${row.biennium2024_25Millions},${row.biennium2026_27Millions}`);
+  const header = "agency,2024_25_millions,2026_27_millions,measure,source_2024_25,source_2026_27,reviewed";
+  const lines = rows.map((row) => `"${row.agency.replaceAll('"', '""')}",${row.biennium2024_25Millions},${row.biennium2026_27Millions},appropriations,${BORDER_SECURITY_GAA_2024_25_URL},${BORDER_SECURITY_GAA_2026_27_URL},${BORDER_SECURITY_DATA_REVIEWED_AT}`);
   return [header, ...lines].join("\n");
 }
+
+export const BORDER_SECURITY_CSV_PATH = "/datasets/texas-border-security-funding-2024-2027.csv";
+export const BORDER_SECURITY_HISTORY_URL = "https://www.lbb.texas.gov/Documents/Publications/Presentation/7451_Border_Security_3822.pdf#page=2";
+export const BORDER_SECURITY_HISTORY = [
+  { period: "2016–17", millions: 800, note: "LBB March 2022 historical snapshot" },
+  { period: "2018–19", millions: 800, note: "LBB March 2022 historical snapshot" },
+  { period: "2020–21", millions: 800.6, note: "LBB March 2022 historical snapshot" },
+  { period: "2022–23", millions: 2926.3, note: "March 2022 snapshot; does not capture later changes" },
+  { period: "2024–25", millions: 6571.7, note: "Enacted Article IX budget baseline" },
+  { period: "2026–27", millions: 3351.7, note: "Enacted Article IX appropriations" },
+] as const;
+export const BORDER_SECURITY_REIMBURSEMENT_EVENTS = [
+  { date: "2026-06-24", label: "Application submitted", detail: "Governor reported submitting cost documentation to DHS; claimed costs exceeded $10 billion.", url: "https://gov.texas.gov/news/post/governor-abbott-submits-request-for-reimbursement-of-state-border-security-costs" },
+  { date: "2026-09-18", label: "DHS approval announced — $7.5 billion", detail: "Governor announced approval through the State Border Security Reinforcement Fund; this was not a cash receipt.", url: "https://gov.texas.gov/news/post/governor-abbott-delivers-historic-7.5-billion-border-security-reimbursement" },
+  { date: "2026-09-21", label: "No transfer yet", detail: "Comptroller confirmed the approved funds had not been transferred to the treasury.", url: "https://comptroller.texas.gov/about/media-center/news/20260921-texas-comptroller-huffines-announces-75-billion-border-reimbursement-calls-it-step-one-in-repaying-texas-1789754054460" },
+  { date: "2026-12-04", label: "Release requested; separate DOJ application pending", detail: "Texas officials cited $11.1 billion in costs incurred since March 2021 and requested release of the approved DHS funds plus a decision on Texas's separate DOJ application. The $3.5 billion DOJ fund is nationwide, not an award to Texas.", url: "https://www.texastribune.org/wp-content/uploads/2026/12/Border-Reimbursement-Letter-Final.pdf" },
+  { date: "2026-12-09", label: "Full reimbursement not guaranteed", detail: "DHS secretary said payment depends on receipts and eligibility requirements, according to Houston Public Media. No treasury deposit was verified in this review.", url: "https://www.tpr.org/border-immigration/2026-12-09/dhs-secretary-says-texas-may-not-get-7-5-billion-in-border-security-reimbursements" },
+] as const;
