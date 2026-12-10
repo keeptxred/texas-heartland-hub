@@ -21,7 +21,7 @@ export function TexasDataPage({ dataset }: { dataset: TexasDataSet }) {
     <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-primary">Keep TX Red Data Center</p>
     <h1 className="mt-3 font-display text-4xl leading-[1.03] tracking-tight md:text-6xl">{dataset.title}</h1>
     <p className="mt-5 font-serif text-lg italic leading-snug text-muted-foreground md:text-xl">{dataset.dek}</p>
-    <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><a href="/authors" className="font-semibold text-foreground underline">Keep TX Red Data Desk</a><span className="mx-2">•</span>Source map reviewed {reviewedDisplay}</div>
+    <div className="mt-6 border-y py-3 text-xs text-muted-foreground">{dataset.slug === "border-security" ? <a href="/authors" className="font-semibold text-foreground underline">Keep TX Red Data Desk</a> : <span className="font-semibold text-foreground">Keep TX Red Data Desk</span>}<span className="mx-2">•</span>Source map reviewed {reviewedDisplay}</div>
 
     <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6"><p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p><p className="mt-3 text-base font-semibold leading-7">{dataset.quickAnswer}</p></section>
 
