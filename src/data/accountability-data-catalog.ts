@@ -106,9 +106,9 @@ export const ACCOUNTABILITY_DATA_SETS: TexasDataSet[] = [
     useCases: [
       "Compare the 2024–25 and 2026–27 border-security budgets by agency and identify where the Legislature increased, reduced, or maintained funding without mislabeling appropriations as expenditures.",
       "Track semiannual agency expenditure reports against the enacted appropriation table and surface meaningful differences in method of finance, object of expense, geographic region, or program performance.",
-      "Connect border-security spending stories to Texas Military Department, DPS, Governor grant programs, courts, corrections, and other permanent government authority pages so news strengthens durable KTR infrastructure.",
+      "Trace a funding question to the agency responsible for it: the Texas Military Department for Guard deployment, DPS for trooper operations, the Governor's Office for grants, and the relevant courts or corrections agency for criminal justice costs.",
       "Evaluate reimbursement announcements by distinguishing requested federal repayment, approved reimbursement, accounting recognition, and cash received, then show what the reimbursement actually changes in state finances.",
-      "Support reporting on border walls, barriers, local grants, prosecution, detention, National Guard deployment, trooper operations, and related programs with a consistent primary-source budget baseline.",
+      "Use the same official budget baseline to compare wall construction, local grants, prosecution, detention, Guard deployment and trooper operations, while checking each program's actual expenditures separately.",
       "Request the latest semiannual expenditure reports from the relevant agency or Legislative Budget Board. Reports for periods ending February 28 and August 31 are due March 31 and September 30, respectively. Request county, object of expense, method of finance and reporting dates, then compare the records with the budget baseline.",
     ],
     sources: [
