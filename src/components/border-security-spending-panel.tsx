@@ -94,7 +94,7 @@ export function BorderSecuritySpendingPanel() {
       <section id="reimbursement" className="mt-8 scroll-mt-24 rounded-lg border bg-background p-5">
         <h3 className="font-display text-2xl">Federal reimbursement status</h3>
         <p className="mt-2 text-sm font-semibold">Approval announced: $7.5 billion. Cash received: not verified as of December 10, 2026.</p>
-        <ol className="mt-4 space-y-4">{BORDER_SECURITY_REIMBURSEMENT_EVENTS.map(event => <li key={event.date} className="border-l-2 border-primary/40 pl-4"><time dateTime={event.date} className="text-xs font-bold text-muted-foreground">{event.date}</time><p className="font-semibold">{event.label}</p><p className="text-sm leading-6">{event.detail} <a href={event.url} className="underline">Source</a>.</p></li>)}</ol>
+        <ol className="mt-4 space-y-4">{BORDER_SECURITY_REIMBURSEMENT_EVENTS.map(event => <li key={event.date} className="border-l-2 border-primary/40 pl-4"><time dateTime={event.date} className="text-xs font-bold text-muted-foreground">{event.date}</time><p className="font-semibold">{event.label}</p><p className="text-sm leading-6">{event.detail} <a href={event.url} aria-label={`Source: ${event.label}`} className="underline">Source</a>.</p></li>)}</ol>
         <p className="mt-4 text-sm">The $11.1 billion claim spans multiple fiscal periods and is not a reconciled Article IX expenditure table. It cannot be added to the biennial totals. An approved amount is not an offset until the actual receipt and accounting treatment are established.</p>
       </section>
       <section id="programs" className="mt-8 scroll-mt-24 rounded-lg border bg-background p-5">
