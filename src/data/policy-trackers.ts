@@ -79,6 +79,7 @@ export const POLICY_TRACKERS: PolicyTracker[] = [
       { label: "Texas statutes", url: "https://statutes.capitol.texas.gov/", primary: true },
     ],
     related: [
+      { label: "Border spending and federal reimbursement tracker", href: "/data/border-security", kind: "reference" },
       { label: "The Texas Case for a Secure Border", href: "/texas-case/secure-border", kind: "editorial" },
       { label: "Border facts & framework", href: "/texas-case/facts/secure-border", kind: "facts" },
       { label: "Texas border policy explained", href: "/news/texas-border-policy-full-guide", kind: "reference" },
