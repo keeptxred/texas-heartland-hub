@@ -763,7 +763,7 @@ export const ARTICLES: Article[] = [
     category: "Energy",
     title:
       "The Texas Energy Economy: A Full Overview of Oil, Gas, ERCOT, and the Grid That Powers America",
-    dek: "How Texas became the energy capital of North America — Permian crude, Eagle Ford gas, ERCOT reliability, the Railroad Commission, and what the Houston-led oil and gas industry means for the Texas economy.",
+    dek: "Explore Texas oil and gas production, the Permian Basin, electricity generation, ERCOT, energy regulation and state tax revenue with dated official data.",
     author: "Energy Desk",
     date: "June 27, 2026",
     publishedAt: "2026-06-27T09:30:00",

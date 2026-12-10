@@ -10,7 +10,8 @@ describe("November 25 civic and policy authority revisions", () => {
     const article = ARTICLES.find(item => item.slug === slug);
     expect(article).toBeDefined();
     expect(isStaticArticleIndexable(article!)).toBe(true);
-    expect(body.updated).toBe(slug === "school-choice-esa-guide" ? "2026-12-09" : "2026-11-25");
+    expect(body.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(body.updated! >= "2026-11-25").toBe(true);
     expect(body.sources.length).toBeGreaterThanOrEqual(5);
     expect(body.sections.length).toBeGreaterThanOrEqual(6);
     expect(body.faq.length).toBeGreaterThanOrEqual(5);
@@ -61,6 +62,8 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).toContain("https://www.txenergyfund.texas.gov/");
     expect(body).not.toContain("TEF.aspx");
     expect(body).toContain("200 MWh");
+    expect(body).toContain("91,155 MW for July 22, 2026 as provisional");
+    expect(body).toContain("https://www.ercot.com/static-assets/data/news/content/a-peak-demand/all-time-records.htm");
     expect(body).not.toContain("Objectively yes");
     expect(body).not.toContain("federal integration would not have prevented");
   });

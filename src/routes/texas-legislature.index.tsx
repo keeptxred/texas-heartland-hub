@@ -24,6 +24,7 @@ function LegislatureHubRoute() {
         <p className="mt-3 max-w-4xl leading-7 text-muted-foreground">
           Use KeepTXRed's Texas Legislature bill search when you know a bill number, caption or subject. Use the Legislature hub to move between the House, Senate, current-session reference, committees, votes and lawmakers, then verify official text and actions with Texas Legislature Online.
         </p>
+        <p className="mt-3 max-w-4xl leading-7 text-muted-foreground">The <a href="https://tlc.texas.gov/docs/legref/Dates-of-Interest.pdf" className="text-primary underline">Texas Legislative Council calendar</a> identifies November 9, 2026 as the start of 90th Legislature bill filing and January 12, 2027 as the opening of its regular session. A prefiled bill is a proposal, not enacted law; verify its session, versions and action history before relying on it.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Link to="/bills" search={EMPTY_BILLS_SEARCH} className="rounded-lg border px-4 py-3 font-semibold text-primary hover:border-primary">Texas bill search →</Link>
           <Link to="/texas-legislature/current-session" className="rounded-lg border px-4 py-3 font-semibold text-primary hover:border-primary">Current session →</Link>

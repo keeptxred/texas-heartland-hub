@@ -82,7 +82,7 @@ function LawAuthorityDiscovery() {
         <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">Texas law authority network</p>
         <h2 className="mt-2 font-display text-2xl tracking-tight">Follow the law from statute to ballot</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          These core hubs connect Texas statutes, current legislation, elections, voting rules and the major law guides Keep TX Red maintains. They are deliberately cross-linked so readers and search engines can move through the same source-backed authority graph.
+          Use these references to check whether a proposal became law, when a provision takes effect, and which current statute controls. For example, a bill history shows legislative actions, while the enacted text and its effective-date clause establish when a new requirement applies.
         </p>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
           {LAW_AUTHORITY_LINKS.map(([label, href]) => (

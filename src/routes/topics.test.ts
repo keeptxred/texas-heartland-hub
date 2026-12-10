@@ -25,6 +25,12 @@ describe("Topics hub SEO", () => {
     );
   });
 
+  it("provides a canonical breadcrumb and collection hierarchy", () => {
+    const graph = JSON.parse(topicsHead().scripts[0].children)["@graph"];
+    expect(graph.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList").itemListElement.at(-1).item).toBe("https://keeptxred.com/topics");
+    expect(graph.find((node: { "@type": string }) => node["@type"] === "CollectionPage").dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it("publishes complete social preview metadata", () => {
     const head = topicsHead();
 
