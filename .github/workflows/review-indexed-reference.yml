@@ -9,6 +9,8 @@ on:
       - 'scripts/authority/indexed-reference-review.json'
       - 'scripts/authority/indexed-authority-content-evidence.json'
       - 'scripts/authority/review-indexed-reference.mjs'
+      - 'scripts/authority/review-border-spending.mjs'
+      - 'src/data/border-security-spending.ts'
       - '.github/workflows/review-indexed-reference.yml'
 permissions:
   contents: read
@@ -53,4 +55,41 @@ jobs:
           if ! grep -Fq "$marker" /tmp/ktr-reference-comments; then
             printf '\n<!-- %s -->\n' "$marker" >> artifacts/indexed-reference-review.md
             gh issue comment 3772 --body-file artifacts/indexed-reference-review.md
+          fi
+
+  border-spending-review:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Check border spending review date and source availability
+        id: border
+        run: node --experimental-strip-types scripts/authority/review-border-spending.mjs
+      - name: Keep border spending source review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: border-spending-review
+          path: artifacts/border-spending-review.*
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Flag actionable source review once per month
+        if: steps.border.outputs.actionable == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker="border-spending-review:$(date -u +%Y-%m)"
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/4138/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > /tmp/ktr-border-review-comments
+          if ! grep -Fq "$marker" /tmp/ktr-border-review-comments; then
+            printf '\n<!-- %s -->\n' "$marker" >> artifacts/border-spending-review.md
+            gh issue comment 4138 --body-file artifacts/border-spending-review.md
           fi
