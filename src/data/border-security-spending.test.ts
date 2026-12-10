@@ -62,7 +62,9 @@ describe("Texas border security funding dataset", () => {
     expect(BORDER_SECURITY_HISTORY).toHaveLength(6);
     expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.at(-1)?.date).toBe("2026-12-09");
     const head = texasDataHead(getAccountabilityDataSet("border-security")!);
-    expect(head.scripts.some(script => JSON.parse(script.children)["@type"] === "Dataset")).toBe(true);
+    const datasetSchema = head.scripts.map(script => JSON.parse(script.children)).find(schema => schema["@type"] === "Dataset");
+    expect(datasetSchema?.license).toEqual({ "@type": "CreativeWork", name: "Keep TX Red border-security dataset use terms", url: "https://keeptxred.com/data/border-security#dataset-use" });
+    expect(readFileSync(new URL("../components/border-security-spending-panel.tsx", import.meta.url), "utf8")).toContain('id="dataset-use"');
     expect(head.meta).toContainEqual({ title: "Texas Border Security Spending Tracker | Keep TX Red" });
     expect(head.scripts.filter(script => JSON.parse(script.children)["@type"] === "BreadcrumbList")).toHaveLength(1);
   });
