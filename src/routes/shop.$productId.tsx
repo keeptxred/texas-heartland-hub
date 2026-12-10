@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { buildAddPayload, useCart } from "@/lib/cart-context";
 import { availableProductVariants, initialProductVariant, variantPrice, variantOptions, chooseVariant, productOfferImage } from "@/lib/shop-product-offers";
-import { seoTitle, seoDescription, seoAlt, seoSnippetDescription } from "@/lib/shop-seo";
+import { seoTitle, seoDescription, seoAlt, seoSnippetDescription, reviewedBuyingGuide } from "@/lib/shop-seo";
 
 const productsQuery = queryOptions({
   queryKey: ["products", "listings"],
@@ -121,6 +121,7 @@ function ProductDetails({ product }: { product: Product }) {
   const { addItem } = useCart();
   const displayTitle = seoTitle(product);
   const variants = availableProductVariants(product);
+  const buyingGuide = reviewedBuyingGuide(product);
   const initial = initialProductVariant(product);
   const [variantId, setVariantId] = useState<number | null>(initial?.id ?? null);
   const [qty, setQty] = useState(1);
@@ -304,6 +305,39 @@ function ProductDetails({ product }: { product: Product }) {
           </div>
         </div>
       </section>
+
+      {buyingGuide && (
+        <section className="mx-auto max-w-[1200px] px-6 pb-14" aria-labelledby="buying-guide">
+          <h2 id="buying-guide" className="font-display text-2xl">Is this the right item for you?</h2>
+          <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed">
+            <p>{buyingGuide.choice}</p>
+            <p>{buyingGuide.check}</p>
+            <p>Compare: <Link to="/shop/$productId" params={{ productId: buyingGuide.comparison.id }} className="font-semibold text-primary underline">{buyingGuide.comparison.label}</Link>.</p>
+          </div>
+          {variants.length > 0 && (
+            <div className="mt-6">
+              <h3 className="font-semibold">Available options and prices</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Based on current enabled catalog options; select an option above to see its exact price before checkout.</p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead><tr className="border-b"><th scope="col" className="p-2">Color / option</th><th scope="col" className="p-2">Sizes</th><th scope="col" className="p-2">Price</th></tr></thead>
+                  <tbody>
+                    {[...new Set(variants.map(v => variantOptions(v).color))].map(color => {
+                      const choices = variants.filter(v => variantOptions(v).color === color);
+                      const sizes = [...new Set(choices.map(v => variantOptions(v).size ?? v.title))];
+                      const prices = choices.map(v => variantPrice(product, v));
+                      const low = Math.min(...prices);
+                      const high = Math.max(...prices);
+                      return <tr key={color ?? "default"} className="border-b"><th scope="row" className="p-2 font-medium">{color || "Standard option"}</th><td className="p-2">{sizes.join(", ")}</td><td className="p-2">{formatPrice(low, product.currency)}{high !== low ? ` – ${formatPrice(high, product.currency)}` : ""}</td></tr>;
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+          <p className="mt-4 text-xs text-muted-foreground">Buying advice compares the published product specifications; it is not a claim of hands-on testing.</p>
+        </section>
+      )}
 
       <script
         type="application/ld+json"

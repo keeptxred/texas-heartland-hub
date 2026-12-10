@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { useCart } from "@/lib/cart-context";
 import { availableProductVariants, productPriceRange } from "@/lib/shop-product-offers";
-import { seoTitle, seoAlt } from "@/lib/shop-seo";
+import { seoTitle, seoAlt, reviewedBuyingGuide } from "@/lib/shop-seo";
 
 const productsQuery = queryOptions({
   queryKey: ["products", "listings"],
@@ -414,6 +414,17 @@ function ShopPage() {
       <section className="mx-auto max-w-[900px] px-6 py-14 prose prose-neutral dark:prose-invert">
         <h2>Texas Patriotic Apparel Made for Proud Texans</h2>
         <p>Keep Texas Red offers shirts, hats, hoodies, drinkware, stickers, tote bags and accessories selected for the public website through our independent shop catalog.</p>
+        {products.some(product => reviewedBuyingGuide(product)) && (
+          <section aria-labelledby="shop-choose">
+            <h2 id="shop-choose">Compare designs and product specifications</h2>
+            <p>Start with the intended use, not only the artwork. Lightweight tees and heavier garment-dyed tees have different construction; a permanent indoor sticker is not an outdoor decal. Each reviewed listing below explains its fit, surface or use limitations and shows current catalog options and prices.</p>
+            <ul>
+              {products.filter(product => reviewedBuyingGuide(product)).map(product => (
+                <li key={product.id}><Link to="/shop/$productId" params={{ productId: product.id }} className="underline">{seoTitle(product)}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
         <h2>Frequently Asked Questions</h2>
         <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">How long does shipping take?</summary><p className="mt-2 text-sm text-muted-foreground">Most orders are produced within 3–7 business days, with delivery typically taking another 2–5 business days after shipment. These are estimates, not guarantees. See our <Link to="/shipping-policy" className="underline">shipping policy</Link> for delivery destinations and charges.</p></details>
         <details className="rounded-lg border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">Is checkout secure?</summary><p className="mt-2 text-sm text-muted-foreground">Card payments are processed through Stripe. See our <Link to="/privacy" className="underline">privacy policy</Link> for how order information is handled.</p></details>

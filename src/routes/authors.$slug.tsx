@@ -212,6 +212,7 @@ function AuthorPage() {
       {guide && <section className="mt-10 border-t pt-6" aria-labelledby="desk-verification">
         <h2 id="desk-verification" className="font-display text-2xl tracking-tight">How to verify this coverage</h2>
         <p className="mt-3 leading-7">{guide.focus}</p>
+        {guide.example && <div className="mt-5 border-l-2 border-primary pl-4"><h3 className="font-semibold">{guide.example.title}</h3><p className="mt-2 leading-7">{guide.example.explanation}</p></div>}
         <h3 className="mt-5 font-semibold">Primary-source research starting points</h3>
         <dl className="mt-3 space-y-4">{guide.sources.map((source) => <div key={source.href}><dt><a href={source.href} className="font-semibold text-primary underline underline-offset-4">{source.label}</a></dt><dd className="mt-1 text-sm leading-6 text-muted-foreground">{source.use}</dd></div>)}</dl>
         <h3 className="mt-5 font-semibold">Related reference guides</h3>

@@ -1,8 +1,9 @@
 type DeskSource = { label: string; href: string; use: string };
-type DeskGuide = { focus: string; sources: DeskSource[]; references: { label: string; href: string }[] };
+type DeskGuide = { focus: string; example?: { title: string; explanation: string }; sources: DeskSource[]; references: { label: string; href: string }[] };
 const GUIDES: Record<string, DeskGuide> = {
   "energy-desk": {
     focus: "For an electricity claim, identify the grid region, timestamp and units. Compare actual load with forecast load, and instantaneous megawatts with energy over time. An oil or gas permit is not proof of production; use production records and their reporting periods. These distinctions help readers test claims about reliability, supply and regulation without confusing the grid operator with the regulator.",
+    example: { title: "Example: a 2,000 MW reserve headline", explanation: "Suppose an ERCOT dashboard shows 2,000 MW of available reserves at a particular timestamp. It is a power figure, not 2,000 MWh of energy delivered over a day. To evaluate a claim about reliability, record the timestamp and reserve definition, then compare the forecast, actual demand and any system advisory for that same interval. A neighborhood outage may instead be a distribution issue; locate the affected utility before attributing it to statewide supply. This is an illustrative scenario, not a current grid reading." },
     sources: [
       { label: "ERCOT grid information", href: "https://www.ercot.com/gridinfo", use: "Operating conditions, outages and load forecasts versus actual demand." },
       { label: "Railroad Commission production records", href: "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/", use: "Reported oil and gas production; check the reporting period and possible revisions." },
@@ -12,6 +13,7 @@ const GUIDES: Record<string, DeskGuide> = {
   },
   "education-desk": {
     focus: "Compare school performance within the applicable accountability year and methodology. Separate a district's adopted tax rate from a state-calculated compression rate, and a program appropriation from an individual award. For a board decision, retrieve the agenda, minutes and recorded action from the district instead of inferring policy from a meeting headline.",
+    example: { title: "Example: a school tax-rate headline", explanation: "Suppose a district proposes a lower maintenance and operations rate while its taxable property values rise. The rate alone does not establish whether a particular homeowner pays less or whether the district receives less money. Retrieve the district’s adopted rate, the appraisal district’s taxable value after exemptions, and the relevant TEA school-finance figures. Separate the maintenance and operations portion from debt-service taxes and use the same tax year. This is a hypothetical example, not a reported district decision." },
     sources: [
       { label: "TEA academic accountability", href: "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/a-f-accountability", use: "Ratings and applicable school-year accountability materials." },
       { label: "TEA school report cards", href: "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/school-report-cards", use: "Campus performance, accountability and financial context." },
@@ -21,6 +23,7 @@ const GUIDES: Record<string, DeskGuide> = {
   },
   "elections-desk": {
     focus: "Record the election date, jurisdiction and office before comparing returns. Distinguish preliminary results from canvassed or certified totals, a nomination from a general-election victory, and election-night projections from the legal process that determines the result. For a voting deadline, use the current election-specific calendar rather than a previous year's dates.",
+    example: { title: "Example: two different election result totals", explanation: "Suppose a headline reports 12,000 votes for a candidate on election night but the later official canvass shows 12,150. The discrepancy does not by itself show an error or misconduct. Identify the exact election, office and jurisdiction, and compare the timestamps and status of both returns; check the canvass rather than combining figures from different versions. The figures are hypothetical and do not describe any actual election." },
     sources: [
       { label: "Secretary of State election calendars", href: "https://www.sos.texas.gov/elections/important-election-dates", use: "Dates and election-specific official guidance." },
       { label: "Secretary of State historical results", href: "https://www.sos.texas.gov/elections/research-election-data", use: "Historical results; identify the status and scope of the underlying return." },
@@ -30,6 +33,7 @@ const GUIDES: Record<string, DeskGuide> = {
   },
   "civics-desk": {
     focus: "Start with the institution that has jurisdiction over the decision. For a bill, identify the session, bill number, text version, action history and effective date. For a local public meeting, distinguish the posted agenda from the vote and approved minutes. For an open-records request, identify the records sought and the responsible public information officer.",
+    example: { title: "Example: a bill filing is not an adopted law", explanation: "Suppose a bill proposes changing a state agency requirement, and a committee later reports a substitute. Read the introduced and substitute texts, compare their operative sections and consult the official fiscal note for the corresponding version. Then inspect the action history for passage, concurrence, governor action and the effective-date clause. Until those steps establish enactment, describe it as a proposal. This is an example of the verification process, not a claim about a particular bill." },
     sources: [
       { label: "Texas Legislature Online", href: "https://capitol.texas.gov/", use: "Bill text, legislative action history and related official documents." },
       { label: "Texas Constitution and Statutes", href: "https://statutes.capitol.texas.gov/", use: "Current codified legal authority; check effective dates and amendments." },
