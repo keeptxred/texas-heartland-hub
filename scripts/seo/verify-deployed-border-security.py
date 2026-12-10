@@ -96,11 +96,11 @@ class Page(HTMLParser):
                 self.h1.append(data)
 
 
-def fetch(site_url: str) -> tuple[int, str, str]:
+def fetch(site_url: str, path: str = "/texas-border-security") -> tuple[int, str, str]:
     parsed = urlparse(site_url)
     if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
         raise ValueError("SITE_URL must be a valid HTTPS host")
-    url = site_url.rstrip("/") + "/texas-border-security"
+    url = site_url.rstrip("/") + path
     with tempfile.TemporaryDirectory(prefix="ktr-border-verify-") as directory:
         body_path = Path(directory) / "body.html"
         headers_path = Path(directory) / "headers.txt"
@@ -174,6 +174,32 @@ def main() -> int:
         "new Texas-specific content is server rendered ahead of article directory."
     )
     print(f"Site: {site_url}; HTML bytes: {len(html.encode('utf-8'))}; H1: {h1}")
+    data_status, data_html, data_headers = fetch(site_url, "/data/border-security")
+    data_page = Page()
+    data_page.feed(data_html)
+    data_text = compact(" ".join(data_page.visible))
+    data_errors = []
+    if data_status != 200 or data_page.canonicals != ["https://keeptxred.com/data/border-security"] or data_page.h1_count != 1:
+        data_errors.append("Data route must return 200 with one H1 and its self canonical")
+    if any("noindex" in tag.lower() for tag in data_page.robots) or re.search(r"(?im)^x-robots-tag:\s*.*noindex", data_headers):
+        data_errors.append("Data route must remain indexable")
+    for section in ("agency-funding", "funding-history", "budget-drivers", "actual-expenditures", "reimbursement", "programs", "local-expenditures", "official-sources"):
+        if section not in data_page.ids:
+            data_errors.append(f"Missing spending section: {section}")
+    for marker in ("Texas Border Security Spending & Accountability Tracker", "Federal reimbursement status", "Historical appropriations", "actual records", "Local Border Security Program"):
+        if marker.lower() not in data_text.lower():
+            data_errors.append(f"Missing rendered spending evidence: {marker}")
+    download_path = "/datasets/texas-border-security-funding-2024-2027.csv"
+    if download_path not in data_page.anchors:
+        data_errors.append("Missing linked downloadable dataset")
+    csv_status, csv_text, _ = fetch(site_url, download_path)
+    if csv_status != 200 or len(csv_text.strip().splitlines()) != 14 or "source_2024_25,source_2026_27,reviewed" not in csv_text:
+        data_errors.append("CSV response does not contain all 13 agency rows and provenance")
+    if data_errors:
+        for issue in data_errors:
+            print(f"::error title=Border spending SSR verification::{issue}", file=sys.stderr)
+        return 1
+    print("PASS: border spending data route, indexability, eight sections, original evidence and 13-row CSV")
     print("Caveat: this verifies the deployed Worker response, not Google-selected canonical or indexing.")
     return 0
 
