@@ -63,6 +63,8 @@ describe("Texas border security funding dataset", () => {
     expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.at(-1)?.date).toBe("2026-12-09");
     const head = texasDataHead(getAccountabilityDataSet("border-security")!);
     expect(head.scripts.some(script => JSON.parse(script.children)["@type"] === "Dataset")).toBe(true);
+    expect(head.meta).toContainEqual({ title: "Texas Border Security Spending Tracker | Keep TX Red" });
+    expect(head.scripts.filter(script => JSON.parse(script.children)["@type"] === "BreadcrumbList")).toHaveLength(1);
   });
 
   it("keeps primary budget links on official Texas government domains", () => {
