@@ -394,11 +394,11 @@ function visionFailurePreview(value: unknown): string {
   }
 }
 
-export async function validateImageMatchesArticle(bytes: Uint8Array, subject: SubjectExtract): Promise<{ matches: boolean; reason: string }> {
+export async function validateImageMatchesArticle(bytes: Uint8Array, subject: SubjectExtract): Promise<{ matches: boolean; reason: string; unavailable?: true }> {
   const provenancePrefix = generationProvenancePrefix(bytes);
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-  if (!accountId || !apiToken) return { matches: false, reason: `${provenancePrefix}Cloudflare vision validator unavailable: missing credentials` };
+  if (!accountId || !apiToken) return { matches: false, unavailable: true, reason: `${provenancePrefix}Cloudflare vision validator unavailable: missing credentials` };
 
   const image = `data:image/jpeg;base64,${bytesToBase64(bytes)}`;
   const domainGuidance = imageValidationDomainGuidance(subject);
@@ -459,7 +459,7 @@ export async function validateImageMatchesArticle(bytes: Uint8Array, subject: Su
       if (!res.ok || json.success === false) {
         lastFailure = `Cloudflare vision HTTP ${res.status}: ${json.errors?.[0]?.message || raw.slice(0, 180) || "empty response"}`;
         if (attempt < VISION_VALIDATION_ATTEMPTS && isRetryableVisionStatus(res.status)) continue;
-        return { matches: false, reason: `${provenancePrefix}${lastFailure}`.slice(0, 360) };
+        return { matches: false, unavailable: true, reason: `${provenancePrefix}${lastFailure}`.slice(0, 360) };
       }
 
       const { output, finishReason } = extractCloudflareVisionOutput(json.result);
@@ -489,6 +489,7 @@ export async function validateImageMatchesArticle(bytes: Uint8Array, subject: Su
 
   return {
     matches: false,
+    unavailable: true,
     reason: `${provenancePrefix}${lastFailure} after ${VISION_VALIDATION_ATTEMPTS} attempts`.slice(0, 360),
   };
 }
