@@ -6,6 +6,8 @@ const source = readFileSync(new URL("./featured-image.functions.ts", import.meta
 describe("featured image retry budget", () => {
   it("allows the initial image plus three validator-steered corrected compositions", () => {
     expect(source).toContain("attempt <= 3");
+    expect(source).toContain("!verdict.matches && !verdict.unavailable && attempt <= 3");
+    expect(source).toContain("Cloudflare image validation unavailable:");
     expect(source).not.toContain("attempt <= 4");
   });
 

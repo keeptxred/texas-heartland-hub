@@ -115,6 +115,39 @@ describe("Cloudflare vision validator request recovery", () => {
 
     expect(verdict.matches).toBe(false);
     expect(verdict.reason).toContain("Cloudflare vision HTTP 401");
+    expect(verdict.unavailable).toBe(true);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it("marks exhausted malformed responses as unavailable, not a story mismatch", async () => {
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(apiResponse({
+      success: true, result: { response: "not a structured verdict" },
+    })));
+    vi.stubGlobal("fetch", fetchMock);
+    const verdict = await validateImageMatchesArticle(new Uint8Array([1, 2, 3]), subject);
+    expect(verdict.matches).toBe(false);
+    expect(verdict.unavailable).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("marks exhausted quota failures as unavailable after the existing bounded validation retry", async () => {
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(apiResponse({
+      success: false, errors: [{ message: "quota exhausted" }],
+    }, 429)));
+    vi.stubGlobal("fetch", fetchMock);
+    const verdict = await validateImageMatchesArticle(new Uint8Array([1, 2, 3]), subject);
+    expect(verdict.matches).toBe(false);
+    expect(verdict.unavailable).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("marks missing credentials unavailable without spending on another request", async () => {
+    delete process.env.CLOUDFLARE_API_TOKEN;
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const verdict = await validateImageMatchesArticle(new Uint8Array([1, 2, 3]), subject);
+    expect(verdict.matches).toBe(false);
+    expect(verdict.unavailable).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
 });

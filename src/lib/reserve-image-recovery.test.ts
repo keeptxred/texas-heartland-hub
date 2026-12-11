@@ -17,6 +17,8 @@ describe("bounded second curated reserve on image story mismatch", () => {
       "Generated image request blocked by moderation",
       "missing_image_provenance",
       "Storage upload failed",
+      "Cloudflare image validation unavailable: Cloudflare vision HTTP 429: quota exhausted",
+      "Cloudflare image validation unavailable: Cloudflare vision validator returned no parseable verdict",
       "Cloudflare Workers AI recovery failed after 500: 503",
     ]) expect(canTrySecondVerifiedReserveImage(error)).toBe(false);
   });

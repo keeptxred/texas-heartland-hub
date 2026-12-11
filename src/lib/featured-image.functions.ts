@@ -517,7 +517,7 @@ async function generateAndStore(row: ArticleRow, opts: { overwrite?: boolean; be
     let verdict = await validateImageMatchesArticle(bytes, subject);
     let usedPrompt = prompt;
 
-    for (let attempt = 1; !verdict.matches && attempt <= 3; attempt += 1) {
+    for (let attempt = 1; !verdict.matches && !verdict.unavailable && attempt <= 3; attempt += 1) {
       const correction = `Retry ${attempt}. Discard the prior composition completely. Create a new physical-camera news photograph from a different camera position, with the concrete physical subject filling the frame in a believable real-world setting.`;
       const stronger = makeGenerationPrompt(correction);
       usedPrompt = stronger;
@@ -526,6 +526,8 @@ async function generateAndStore(row: ArticleRow, opts: { overwrite?: boolean; be
       verdict = await validateImageMatchesArticle(bytes, subject);
     }
 
+    // Do not spend on replacement pixels when the reviewer has not delivered a verdict.
+    if (verdict.unavailable) throw new Error(`Cloudflare image validation unavailable: ${verdict.reason}`);
     if (!verdict.matches) throw new Error(`Generated image failed Cloudflare story-match/photorealism validation: ${verdict.reason}`);
 
     const { error: upErr } = await supabase.storage.from(BUCKET).upload(filename, bytes, {
