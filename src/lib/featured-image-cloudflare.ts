@@ -256,6 +256,11 @@ export async function generateImageBytes(
     let retry = await requestCloudflareImage(accountId, apiToken, activePrompt, activeNegativePrompt, activeModel);
     if (retry.ok) return retry;
     const retryFailure = await readCloudflareImageFailure(retry);
+    // A reframe has already been attempted. Quota, access, malformed input
+    // and repeated safety rejection are terminal, not reasons to buy another image.
+    if (!isRetryableImageModelOutage(retryFailure.status)) {
+      throw cloudflareImageFailureError(activeModel, retryFailure);
+    }
 
     activeModel = CLOUDFLARE_IMAGE_FALLBACK_MODEL;
     usedFallback = true;
@@ -273,7 +278,7 @@ export async function generateImageBytes(
     let failure = await readCloudflareImageFailure(res);
     if (isCloudflareImageSafetyRejection(failure.status, failure.detail)) {
       res = await runSafetyRetry();
-    } else if (activeModel === CLOUDFLARE_IMAGE_MODEL) {
+    } else if (activeModel === CLOUDFLARE_IMAGE_MODEL && isRetryableImageModelOutage(failure.status)) {
       activeModel = CLOUDFLARE_IMAGE_FALLBACK_MODEL;
       usedFallback = true;
       res = await requestCloudflareImage(accountId, apiToken, activePrompt, activeNegativePrompt, activeModel);
