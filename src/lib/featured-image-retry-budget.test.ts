@@ -29,3 +29,16 @@ describe("featured image retry budget", () => {
     expect(source).toContain("if (!verdict.matches) throw new Error");
   });
 });
+
+
+describe("paid image generation access boundary", () => {
+  it("retains only the credential-guarded image-generation server function", () => {
+    expect(source).not.toContain("export const generateFeaturedImageForSlug =");
+    expect(source).toContain("export async function generateFeaturedImageForSlugDirect");
+    const admin = source.slice(source.indexOf("export const regenerateFeaturedImage ="), source.indexOf("export async function backfillBatch"));
+    expect(admin).toContain("const expected = process.env.ADMIN_PASSCODE;");
+    expect(admin).toContain('if (!expected || data.token !== expected) return { ok: false as const, error: "Unauthorized" };');
+    expect(admin.indexOf("if (!expected || data.token !== expected)")).toBeLessThan(admin.indexOf("await serviceClient()"));
+    expect(admin.indexOf("if (!expected || data.token !== expected)")).toBeLessThan(admin.indexOf("return generateAndStore"));
+  });
+});
