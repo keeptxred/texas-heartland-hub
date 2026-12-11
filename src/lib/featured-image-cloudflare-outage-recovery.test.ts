@@ -74,6 +74,24 @@ describe("bounded recovery from Cloudflare image-model outages", () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it.each([400, 401, 403, 404, 422, 429])("does not buy a second model on terminal primary HTTP %s", async (status) => {
+    const fetcher = vi.fn().mockResolvedValueOnce(failure(status, "terminal provider error"));
+    vi.stubGlobal("fetch", fetcher);
+    await expect(generateImageBytes("Texas Capitol", "no logos"))
+      .rejects.toThrow(new RegExp(String(status)));
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([400, 401, 403, 422, 429])("does not escalate a terminal safety-reframe HTTP %s", async (status) => {
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(failure(403, "output has been flagged"))
+      .mockResolvedValueOnce(failure(status, status === 403 ? "output has been flagged" : "terminal provider error"));
+    vi.stubGlobal("fetch", fetcher);
+    await expect(generateImageBytes("Texas Capitol", "no logos"))
+      .rejects.toThrow(new RegExp(String(status)));
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   it("retains the existing safety reframe and uses no unchecked image fallback", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(failure(403, "output has been flagged"))
       .mockResolvedValueOnce(image());

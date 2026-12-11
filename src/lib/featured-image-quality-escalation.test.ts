@@ -16,13 +16,14 @@ describe("featured-image quota-safe quality retries", () => {
     expect(source).not.toContain('form.append("steps", "25")');
   });
 
-  it("uses Schnell only as the cheap provider fallback and drops safety retries back to Klein 4B", () => {
+  it("allows provider fallback only for transient outages and drops safety retries back to Klein 4B", () => {
     const source = fs.readFileSync(new URL("./featured-image-cloudflare.ts", import.meta.url), "utf8");
     const generateStart = source.indexOf("export async function generateImageBytes");
     const validatorStart = source.indexOf("export function extractCloudflareVisionOutput");
     const generateSource = source.slice(generateStart, validatorStart);
 
-    expect(generateSource).toContain("else if (activeModel === CLOUDFLARE_IMAGE_MODEL)");
+    expect(generateSource).toContain("else if (activeModel === CLOUDFLARE_IMAGE_MODEL && isRetryableImageModelOutage(failure.status))");
+    expect(generateSource).toContain("if (!isRetryableImageModelOutage(retryFailure.status))");
     expect(generateSource).toContain("activeModel = CLOUDFLARE_IMAGE_FALLBACK_MODEL");
     expect(generateSource).toContain("activeModel = CLOUDFLARE_IMAGE_MODEL");
     expect(generateSource).toContain("buildImageSafetyRetryPrompt(prompt)");
