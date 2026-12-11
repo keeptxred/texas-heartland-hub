@@ -527,9 +527,8 @@ async function generateAndStore(row: ArticleRow, opts: { overwrite?: boolean; be
     }
 
     // Do not spend on replacement pixels when the reviewer has not delivered a verdict.
-    if (!verdict.matches) throw new Error(verdict.unavailable
-      ? `Cloudflare image validation unavailable: ${verdict.reason}`
-      : `Generated image failed Cloudflare story-match/photorealism validation: ${verdict.reason}`);
+    if (verdict.unavailable) throw new Error(`Cloudflare image validation unavailable: ${verdict.reason}`);
+    if (!verdict.matches) throw new Error(`Generated image failed Cloudflare story-match/photorealism validation: ${verdict.reason}`);
 
     const { error: upErr } = await supabase.storage.from(BUCKET).upload(filename, bytes, {
       contentType: "image/jpeg",
