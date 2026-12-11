@@ -595,15 +595,6 @@ export async function prepareFeaturedImageForUnpublishedNewsroomArticle(
 
 const SELECT_COLS = "slug,title,dek,category,keywords,seo_keywords,affected_regions,seo_headline,discover_category,texas_impact_summary,featured_image_url,image_generation_status,image_validation_note,body_json";
 
-export const generateFeaturedImageForSlug = createServerFn({ method: "POST" })
-  .validator((d) => z.object({ slug: z.string().min(1).max(200), overwrite: z.boolean().optional() }).parse(d))
-  .handler(async ({ data }) => {
-    const supabase = await serviceClient();
-    const { data: row, error } = await supabase.from("daily_articles").select(SELECT_COLS).eq("slug", data.slug).maybeSingle();
-    if (error || !row) return { ok: false as const, error: "Article not found" };
-    return generateAndStore(row as ArticleRow, { overwrite: !!data.overwrite });
-  });
-
 export async function generateFeaturedImageForSlugDirect(slug: string, overwrite = false): Promise<{ ok: true; url: string; alt: string } | { ok: false; error: string }> {
   const supabase = await serviceClient();
   const { data: row, error } = await supabase.from("daily_articles").select(SELECT_COLS).eq("slug", slug).maybeSingle();
@@ -614,8 +605,8 @@ export async function generateFeaturedImageForSlugDirect(slug: string, overwrite
 export const regenerateFeaturedImage = createServerFn({ method: "POST" })
   .validator((d) => z.object({ slug: z.string().min(1).max(200), token: z.string().min(1) }).parse(d))
   .handler(async ({ data }) => {
-    const expected = process.env.ADMIN_PASSCODE ?? "keeptxred";
-    if (data.token !== expected) return { ok: false as const, error: "Unauthorized" };
+    const expected = process.env.ADMIN_PASSCODE;
+    if (!expected || data.token !== expected) return { ok: false as const, error: "Unauthorized" };
     const supabase = await serviceClient();
     const { data: row, error } = await supabase.from("daily_articles").select(SELECT_COLS).eq("slug", data.slug).maybeSingle();
     if (error || !row) return { ok: false as const, error: "Article not found" };
