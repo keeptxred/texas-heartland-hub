@@ -28,7 +28,10 @@ describe("Phase 11 image pipeline integration", () => {
   });
 
   it("applies the same generateAndStore path to automatic generation, regeneration, and backfill", () => {
-    expect(source).toContain("return generateAndStore(row as ArticleRow, { overwrite: !!data.overwrite });");
+    // Automatic generation is now server-only; preserve the same strict grounding path.
+    const automatic = source.slice(source.indexOf("export async function generateFeaturedImageForSlugDirect"), source.indexOf("export const regenerateFeaturedImage"));
+    expect(automatic).toContain("return generateAndStore(row as ArticleRow, { overwrite });");
+    expect(source).not.toContain("export const generateFeaturedImageForSlug =");
     expect(source).toContain("return generateAndStore(row as ArticleRow, { overwrite: true });");
     expect(source).toContain("const r = await generateAndStore(row, { overwrite });");
   });
