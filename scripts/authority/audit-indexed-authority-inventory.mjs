@@ -3,6 +3,9 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 const {records} = JSON.parse(await readFile(new URL("./indexed-authority-inventory.json", import.meta.url), "utf8"));
 const { checks, dispositions } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
 const snapshot = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-07.json", import.meta.url), "utf8"));
+const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-10.json", import.meta.url), "utf8"));
+const expandedCanonical = new Set(expanded.records.filter(r => r.observedDisposition === "canonical-indexable").map(r => r.url));
+const supplemental = expanded.records.filter(r => r.historicalId === null).map((r,i) => ({id:93+i,url:r.url}));
 const KTR = "https://keeptxred.com";
 const checkById = new Map(checks.map(check => [check.id, check]));
 const dispositionById = new Map(dispositions.map(item => [item.id, item]));
@@ -38,8 +41,10 @@ if (snapshot.records.length !== 77 || snapshot.absentFromSnapshot.length !== 15 
     snapshot.records.filter(row => row.observedDisposition === "canonical-www-alias").length !== 1) {
   throw Error("December 7 Search Console snapshot does not match the historical inventory.");
 }
+const expectedExpanded = new Set([...snapshot.records.filter(r=>![50,68,79].includes(r.historicalId)).map(r=>r.url), ...["/texas-energy","/laws/constitutional-amendments","/texas-business","/happening-now","/news/texas-open-meetings-public-info","/find-representative","/news/isd-tax-burdens","/texas-case"].map(p=>KTR+p)]);
+if (expanded.records.length!==82 || expectedExpanded.size!==82 || new Set(expanded.records.map(r=>r.url)).size!==82 || expandedCanonical.size!==76 || supplemental.length!==3 || expanded.records.filter(r=>r.observedDisposition==="seasonal-404").length!==5 || expanded.records.filter(r=>r.observedDisposition==="canonical-www-alias").length!==1 || expanded.records.some(r=>!expectedExpanded.has(r.url)||(r.historicalId!==null && records[r.historicalId-1]?.url!==r.url))) throw Error("Expanded December 10 cohort mismatch");
 if (process.argv.includes("--validate")) {
-  console.log("Verified 92 distinct original URL records and the exact 77-row December 7 subset.");
+  console.log("Verified 92 distinct original URL records and the exact 77-row December 7 and 82-row December 10 subsets.");
   process.exit(0);
 }
 const decode = s => String(s).replace(/&#x([0-9a-f]+);/gi, (match, hex) => {
@@ -156,7 +161,8 @@ async function probe(record) {
       row.noindex=/\b(?:noindex|none)\b/i.test([row.headerRobots,...row.metaRobots].join(" "));
       row.mainLandmarkCount=[...visible.matchAll(/<main\b/gi)].length;
       row.mainWords=main?text(editorialMarkup).split(/\s+/).filter(Boolean).length:null;
-      if (checkById.has(record.id)) {
+      row.missingImageAlt=[...editorialMarkup.matchAll(/<img\\b[^>]*>/gi)].filter(m=>!("alt" in attrs(m[0]))).length;
+      if (checkById.has(record.id) || expandedCanonical.has(record.url)) {
         // Public editorial snapshot for substantive review; never treat text length as certification.
         row.editorialReviewEvidence = {
           headings:[...editorialMarkup.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m=>text(m[1])),
@@ -214,18 +220,20 @@ async function probe(record) {
 }
 const results=[];
 for(let i=0;i<records.length;i+=4) results.push(...await Promise.all(records.slice(i,i+4).map(probe)));
+const supplementalResults=await Promise.all(supplemental.map(probe));
+const allResults=[...results,...supplementalResults];
 const byTarget=new Map();
-for(const row of results) {
+for(const row of allResults) {
   if(row.status!==200||!row.finalUrl)continue;
   const key=canonicalKey(row.finalUrl,row.finalUrl);
   if(!byTarget.has(key))byTarget.set(key,new Set());
 }
-for(const row of results) {
+for(const row of allResults) {
   if(!row.finalUrl||!row.mainInternalLinks)continue;
   const source=canonicalKey(row.finalUrl,row.finalUrl);
   for(const target of row.mainInternalLinks) if(target!==source&&byTarget.has(target))byTarget.get(target).add(source);
 }
-for(const row of results) {
+for(const row of allResults) {
   if(row.finalUrl&&row.status===200)row.inboundCohortMainLinks=[...(byTarget.get(canonicalKey(row.finalUrl,row.finalUrl))||[])].sort();
   const check = checkById.get(row.id);
   if (check) {
@@ -290,6 +298,25 @@ const snapshotRecovery = {
   }).map(record => record.url),
 };
 console.log("INDEXED_AUTHORITY_DECEMBER_SNAPSHOT " + JSON.stringify(snapshotRecovery));
+const expandedByUrl=new Map(allResults.map(r=>[r.url,r]));
+const expandedReached=new Set([KTR+"/"]), expandedQueue=[KTR+"/"];
+while(expandedQueue.length) {
+  for(const target of expandedByUrl.get(expandedQueue.shift())?.mainInternalLinks ?? []) {
+    if(expandedCanonical.has(target)&&!expandedReached.has(target)) {expandedReached.add(target);expandedQueue.push(target);}
+  }
+}
+const expandedSnapshotRecovery={
+  reported:expanded.records.length,canonical:expandedCanonical.size,reachable:expandedReached.size,
+  unreachable:[...expandedCanonical].filter(u=>!expandedReached.has(u)),
+  technicalMismatches:expanded.records.filter(record=>{
+    const row=expandedByUrl.get(record.url);
+    if(!row)return true;
+    if(record.observedDisposition==="seasonal-404")return row.status!==404||!/\\bnoindex\\b/i.test(row.headerRobots)||row.originalSitemapSubmitted!==false;
+    if(record.observedDisposition==="canonical-www-alias")return row.status!==200||![301,308].includes(row.hops?.[0]?.status)||row.finalUrl!==canonicalKey(record.url,record.url)||row.canonicals?.length!==1||row.canonicals[0]!==row.finalUrl||row.originalSitemapSubmitted!==false||row.noindex!==false;
+    return row.status!==200||row.finalUrl!==record.url||row.canonicals?.length!==1||row.canonicals[0]!==record.url||row.noindex!==false||row.sitemapSubmitted!==true||row.h1?.length!==1||row.mainLandmarkCount!==1||row.missingImageAlt!==0||!row.title||!row.description||row.observations.includes("invalid-json-ld");
+  }).map(r=>r.url)
+};
+console.log("INDEXED_AUTHORITY_EXPANDED_SNAPSHOT "+JSON.stringify(expandedSnapshotRecovery));
 const contentChecks = results.filter(row => row.contentEvidence);
 const evidenceSummary = {
   checked: contentChecks.length,
@@ -337,7 +364,7 @@ for (let i=0;i<agencyFamily.length;i+=3) {
 console.log("AGENCY_ROUTE_FAMILY "+JSON.stringify(agencyFamilyResults));
 await mkdir("artifacts",{recursive:true});
 const summary=results.reduce((a,r)=>(a[r.disposition]=(a[r.disposition]||0)+1,a),{});
-await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,snapshotRecovery,agencyFamilyResults,results},null,2)+"\n");
+await writeFile("artifacts/indexed-authority-live.json",JSON.stringify({checkedAt:new Date().toISOString(),revision:process.env.GITHUB_SHA||null,requestCount,sitemap:{entries:sitemap.entries.size,visited:sitemap.visited,errors:sitemap.errors},summary,evidenceSummary,snapshotRecovery,expandedSnapshotRecovery,agencyFamilyResults,results,supplementalResults},null,2)+"\n");
 console.log("INDEXED_AUTHORITY_INVENTORY "+JSON.stringify({count:results.length,summary,sitemapEntries:sitemap.entries.size,sitemapErrors:sitemap.errors.length,requestCount,evidenceSummary}));
 for(const row of results) console.log("INDEXED_AUTHORITY_ROW "+JSON.stringify({id:row.id,url:row.url,finalUrl:row.finalUrl,status:row.status,disposition:row.disposition,title:row.title,words:row.mainWords,canonical:row.canonicals,noindex:row.noindex,sitemap:row.sitemapSubmitted,inbound:row.inboundCohortMainLinks?.length,external:row.mainExternalLinks?.length,observations:row.observations,contentEvidence:row.contentEvidence,dispositionEvidence:row.dispositionEvidence,responseEvidence:row.responseEvidence,cacheDiagnostic:row.cacheDiagnostic,agencyRenderEvidence:row.agencyRenderEvidence,error:row.error}));
 console.log("Observations require editorial and disposition review; this scan is not an authority grade or Google inspection.");
