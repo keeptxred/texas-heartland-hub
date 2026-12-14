@@ -10,7 +10,7 @@ const SECTIONS = [
   { title: "Texas Economy", description: "How energy connects to jobs, taxes, investment, and the broader state economy.", href: "/texas-economy" },
 ];
 
-const VERIFIED = "Reviewed against the cited official institutional sources on August 11, 2026.";
+const VERIFIED = "Reviewed against the cited official institutional sources on December 14, 2026.";
 const TEXAS_ENERGY_TITLE = "Texas Energy: ERCOT, Oil & Permian Basin";
 const TEXAS_ENERGY_DESCRIPTION = "Texas energy coverage spanning oil and gas, the Permian Basin, ERCOT, the electric grid, pipelines, refineries, LNG, regulation, and legislation.";
 
@@ -55,22 +55,26 @@ function TexasEnergyPage() {
         summary="Texas energy does not run through one agency. Grid operations, utility regulation, oil-and-gas regulation and legislation sit in different institutions. This reference separates those roles so a reader can move from an energy headline to the office or record that actually controls the issue."
         institutions={[
           { name: "ERCOT", href: "https://www.ercot.com/about", role: "Operates the ERCOT power system and wholesale-market functions for its region.", scopeNote: "ERCOT operates the grid; it is not a retail electric provider and does not own generation or transmission assets." },
-          { name: "Public Utility Commission of Texas", href: "https://www.puc.texas.gov/", role: "State utility regulator with jurisdiction over ERCOT activities and major electric-market regulatory responsibilities.", scopeNote: "Consumer utility complaints and regulatory proceedings belong with PUCT rather than ERCOT grid operations." },
+          { name: "Public Utility Commission of Texas", href: "https://www.puc.texas.gov/", role: "State utility regulator with jurisdiction over ERCOT activities and major electric-market regulatory responsibilities.", scopeNote: "For a retail billing or service complaint, start with the provider; PUCT handles matters within its regulatory jurisdiction. Municipal utilities and cooperatives may have different complaint paths." },
           { name: "Railroad Commission of Texas", href: "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction/", role: "Primary state regulator for oil and natural gas production, pipeline transporters and several related energy industries.", scopeNote: "Despite its name, the Railroad Commission no longer regulates railroads." },
+          { name: "Texas Advanced Nuclear Energy Office", href: "https://gov.texas.gov/taneo/page/tandf", role: "Administers state advanced-nuclear reimbursement grants.", scopeNote: "An award ceiling is not money paid, a federal operating license, or electricity delivered to the grid." },
           { name: "Texas Legislature", href: "/texas-legislature", role: "Creates and changes the statutes that define agency authority, market rules and energy-policy mandates.", scopeNote: "Use the bill database for filed measures and official legislative actions." },
         ]}
         questions={[
           { question: "Does ERCOT regulate electric utilities?", answer: "ERCOT operates the grid and market functions assigned to it. The Public Utility Commission of Texas is the state regulator with jurisdiction over ERCOT activities and utility regulation. Keeping those roles separate is essential when assigning responsibility for a grid or consumer issue.", href: "/news/texas-grid-ercot-explained", linkLabel: "Read the ERCOT explainer" },
           { question: "Who regulates Texas oil and gas production?", answer: "The Railroad Commission of Texas has primary state regulatory jurisdiction over oil and natural gas exploration, production and transportation, along with several related pipeline and natural-gas functions.", href: "/news/texas-energy-economy-overview", linkLabel: "Read the Texas energy economy overview" },
+          { question: "How can I check whether a nuclear project is producing power yet?", answer: "Separate the state reimbursement award from federal licensing, construction, commercial operation and actual grid output. The December 2026 first-round awards fund eligible costs; neither an award nor an application proves a reactor is operating. Use the grant program record and then verify the project’s regulatory milestones.", href: "https://gov.texas.gov/taneo/page/tandf", linkLabel: "Review the state nuclear funding program" },
           { question: "Where do Texas energy rules come from?", answer: "The Legislature establishes statutory authority and can change the policy framework; agencies and ERCOT implement responsibilities assigned by law and regulation. For a specific proposal, follow the bill record and then the responsible regulator.", href: "/bills", linkLabel: "Search Texas bills" },
         ]}
         sources={[
           { name: "ERCOT — About", url: "https://www.ercot.com/about", note: "Official description of ERCOT grid and market responsibilities." },
           { name: "Public Utility Commission of Texas", url: "https://www.puc.texas.gov/", note: "Official utility-regulation and ERCOT-oversight source." },
           { name: "Railroad Commission — Authority and Jurisdiction", url: "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction/", note: "Official description of RRC regulatory jurisdiction." },
+          { name: "Texas Utilities Code, Chapter 39", url: "https://tcss.legis.texas.gov/resources/UT/htm/UT.39.htm", note: "Section 39.151 describes independent grid organization responsibilities and commission oversight." },
+          { name: "Texas Advanced Nuclear Development Fund", url: "https://gov.texas.gov/taneo/page/tandf", note: "Official construction and supply-chain reimbursement programs." },
           { name: "Texas Legislature Online", url: "https://capitol.texas.gov/", note: "Official bills, actions, statutes and legislative records." },
         ]}
-        methodology="Keep TX Red separates operational, regulatory and legislative authority instead of treating 'Texas energy' as one institution. The descriptions above summarize institutional responsibilities from official sources and avoid live market statistics that can change daily."
+        methodology="Keep TX Red separates operations, regulation, legislation and grant administration. To assess a headline, identify the responsible institution, distinguish proposed funding from reimbursement and operating capacity, and match the period of any grid data to the claim. Institutional responsibilities are reviewed quarterly; daily grid conditions belong in the linked ERCOT records."
         lastVerified={VERIFIED}
       />
     </>
