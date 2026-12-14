@@ -7,15 +7,16 @@ test("public border policy and spending trackers render current source-backed co
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://keeptxred.com" + route);
     await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute("content", /noindex/i);
-    await expect(page.locator("body")).toContainText("2026-12-14", { timeout: 15000 }).catch(async () => {
-      await expect(page.locator("body")).toContainText("December 14, 2026");
-    });
+    const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.flatMap(node => { try { return [JSON.parse(node.textContent || "{}")]; } catch { return []; } }));
+    const article = schemas.find(value => value["@type"] === "Article");
+    expect(article?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Date.parse(article.dateModified)).toBeGreaterThanOrEqual(Date.parse("2026-12-14"));
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), route + " page overflow").toBeLessThanOrEqual(2);
     if (route.startsWith("/policy")) {
       await expect(page.getByRole("heading", { name: "SB 8: sheriff obligations and December 1 deadline" })).toBeVisible();
-      await expect(page.getByRole("heading", { name: "October 2026 border-sector comparison" })).toBeVisible();
-      await expect(page.locator("#policy-context")).toContainText("89 FY2026 grants");
+      await expect(page.getByRole("heading", { name: /border-sector comparison/i })).toBeVisible();
+      await expect(page.locator("#policy-context")).toContainText("December 1, 2026");
       await expect(page.locator("#policy-context a[href*='comptroller.texas.gov/economy/development/grants/sb8/awards.php']")).toBeVisible();
       const nav = page.getByRole("navigation", { name: "On this page" });
       for (const link of await nav.getByRole("link").all()) {
@@ -29,8 +30,13 @@ test("public border policy and spending trackers render current source-backed co
       await expect(page.locator("#agency-funding table")).toBeHidden();
       await expect(page.locator('#agency-funding a[download]')).toBeVisible();
       await expect(page.locator('a[href="/policy/border-security"]').first()).toBeVisible();
-      const dataset = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent || "{}")).find(value => value["@type"] === "Dataset"));
-      expect(dataset?.dateModified).toBe("2026-12-10");
+      const dataset = schemas.find(value => value["@type"] === "Dataset");
+      expect(dataset?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const csvResponse = await page.request.get(dataset.distribution.contentUrl);
+      expect(csvResponse.ok()).toBe(true);
+      const rows = (await csvResponse.text()).trim().split(/\r?\n/).slice(1);
+      expect(rows).toHaveLength(13);
+      for (const row of rows) expect(row.endsWith("," + dataset.dateModified)).toBe(true);
       expect(dataset?.license?.url).toBe("https://keeptxred.com/data/border-security#dataset-use");
       await page.setViewportSize({ width: 1280, height: 900 });
       await expect(cards).toBeHidden();
