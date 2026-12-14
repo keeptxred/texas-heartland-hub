@@ -92,11 +92,9 @@ export async function handleDistrictLookup(request: Request) {
       districts: { congressional, texasSenate, texasHouse },
     };
     return json(result, 200);
-  } catch (error) {
-    console.error(
-      "District lookup failed:",
-      error instanceof Error ? error.message : "unknown upstream error",
-    );
+  } catch {
+    // Do not log the request address or upstream error text containing request URLs.
+    console.error("District lookup upstream failure.");
     return json(
       {
         error:
@@ -168,7 +166,7 @@ async function lookupDistrict(
   const payload = (await response.json()) as TigerQueryResponse;
   if (payload.error) {
     throw new Error(
-      `TIGERweb layer ${layer} error: ${"upstream query failure"}.`,
+      `TIGERweb layer ${layer} returned a query error.`,
     );
   }
   const districts = new Set((payload.features ?? []).map(feature =>
