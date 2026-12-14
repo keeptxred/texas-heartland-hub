@@ -6,6 +6,8 @@ const allowed = new Set(["www.rrc.texas.gov","www.glo.texas.gov","www.cbp.gov","
 // First-party site links are operational review references, not evidence of external facts.
 for (const host of ["keeptxred.com","texasdefined.com","senate.texas.gov","www.govinfo.gov","www.tmcec.com","www.cornyn.senate.gov","www.cruz.senate.gov","www.ltgov.texas.gov","texasagriculture.gov","president.unt.edu","vpaa.unt.edu","www.bloomsbury.com","www.bls.gov","www.bea.gov","gov.texas.gov","house.texas.gov","www.house.texas.gov","www.census.gov","sll.texas.gov","www.ethics.state.tx.us","www.ethics.texas.gov","www.sunset.texas.gov","tea2.tea.texas.gov","www.axiomspace.com","tlc.texas.gov","www.txcourts.gov","www.sll.texas.gov","lrl.texas.gov","www.sec.gov","policies.google.com"]) allowed.add(host);
 const { checks } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
+const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-10.json", import.meta.url), "utf8"));
+allowed.add("lmi.twc.texas.gov");
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {
@@ -19,7 +21,7 @@ for (const row of records) {
     urls.add(url);
   }
 }
-const expectedPaths = new Set(checks.map(check => new URL(check.url).pathname));
+const expectedPaths = new Set([...checks.map(check => new URL(check.url).pathname),...expanded.records.filter(r=>r.observedDisposition==="canonical-indexable").map(r=>new URL(r.url).pathname)]);
 if (paths.size !== expectedPaths.size || [...expectedPaths].some(path => !paths.has(path))) throw Error("Refresh inventory must cover every retained indexed authority destination exactly once.");
 if (process.argv.includes("--validate")) {
   console.log("Review inventory validated: " + records.length + " destinations");
