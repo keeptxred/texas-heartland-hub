@@ -81,6 +81,7 @@ type ArticleRow = DailyArticle;
 
 function StoryCard({ article }: { article: ArticleRow }) {
   const image = verifiedNewsroomImage(article);
+  const summary = article.cardDek ?? article.dek;
 
   return (
     <article className="overflow-hidden border-2 border-foreground/10 bg-card transition-colors hover:border-primary">
@@ -107,8 +108,8 @@ function StoryCard({ article }: { article: ArticleRow }) {
             {article.title}
           </a>
         </h2>
-        {article.dek ? (
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.dek}</p>
+        {summary ? (
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{summary}</p>
         ) : null}
         {article.source_name ? (
           <p className="mt-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -205,8 +206,8 @@ function HappeningNowPage() {
                     {lead.title}
                   </a>
                 </h2>
-                {lead.dek ? (
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">{lead.dek}</p>
+                {(lead.cardDek ?? lead.dek) ? (
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">{lead.cardDek ?? lead.dek}</p>
                 ) : null}
                 {lead.source_name ? (
                   <p className="mt-5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
