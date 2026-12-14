@@ -1,15 +1,22 @@
 // Scheduled review only: does not update editorial dates or publish unsupported facts.
 import { mkdir, writeFile } from "node:fs/promises";
-import { BORDER_SECURITY_DATA_REVIEWED_AT, BORDER_SECURITY_GAA_2026_27_URL, BORDER_SECURITY_REIMBURSEMENT_EVENTS } from "../../src/data/border-security-spending.ts";
+import { BORDER_SECURITY_SOURCE_REVIEWED_AT, BORDER_SECURITY_POLICY_REVIEWED_AT, BORDER_SECURITY_GAA_2026_27_URL, BORDER_SECURITY_REIMBURSEMENT_EVENTS } from "../../src/data/border-security-spending.ts";
 
-const reviewed = Date.parse(BORDER_SECURITY_DATA_REVIEWED_AT);
+const reviewed = Date.parse(BORDER_SECURITY_SOURCE_REVIEWED_AT);
 if (!Number.isFinite(reviewed)) throw new Error("Border spending review date is invalid");
 const now = new Date();
 const due = new Date(reviewed + 30 * 86400000);
-const overdue = now >= due;
+const policyDue = new Date(Date.parse(BORDER_SECURITY_POLICY_REVIEWED_AT) + 30 * 86400000);
+if (!Number.isFinite(policyDue.getTime())) throw new Error("Border policy review date is invalid");
+const overdue = now >= due || now >= policyDue;
 const sources = [
   BORDER_SECURITY_GAA_2026_27_URL,
-  ...BORDER_SECURITY_REIMBURSEMENT_EVENTS.filter(event => event.date === "2026-09-21").map(event => event.url),
+  ...BORDER_SECURITY_REIMBURSEMENT_EVENTS.filter(event => ["2026-09-21", "2026-12-04"].includes(event.date)).map(event => event.url),
+  "https://www.tmcec.com/resources/sb4/",
+  "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf",
+  "https://lrl.texas.gov/currentissues/clips/resultsLinkclip.cfm?clipID=449789",
+  "https://www.lbb.texas.gov/Public_Safety_Criminal_Justice.aspx",
+  "https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters",
   "https://gov.texas.gov/news",
   "https://comptroller.texas.gov/about/media-center/news/",
   "https://web.tfc.texas.gov/government/programs-construction-projects/texas-border-wall-construction-status",
@@ -24,16 +31,17 @@ const results = await Promise.all(sources.map(async url => {
 const summary = [
   "## Texas border spending source review",
   "",
-  "Page: https://keeptxred.com/data/border-security",
+  "Pages: https://keeptxred.com/data/border-security and https://keeptxred.com/policy/border-security",
   "Editorial review: " + BORDER_SECURITY_DATA_REVIEWED_AT,
-  "Next source review due: " + due.toISOString().slice(0,10),
-  overdue ? "**Editorial review due.** Verify new DHS and DOJ status, treasury receipts, current agency expenditure reports, wall and local award records before changing facts." : "Editorial review is within 30-day window.",
+  "Next spending source review due: " + due.toISOString().slice(0,10),
+  "Policy review: " + BORDER_SECURITY_POLICY_REVIEWED_AT + "; next due: " + policyDue.toISOString().slice(0,10),
+  overdue ? "**Editorial review due.** Verify new DHS and DOJ status, treasury receipts, current agency expenditure reports, wall and local award records, SB 4 orders and enforcement outcomes before changing facts." : "Editorial review is within 30-day window.",
   "Source availability is not evidence of continued accuracy; no editorial date is advanced automatically.",
   ...results.map(result => "- " + result.url + ": " + (result.available ? "reachable" : "manual check needed") + (result.status ? " (HTTP " + result.status + ")" : "")),
 ].join("\n");
 await mkdir("artifacts", { recursive: true });
 await writeFile("artifacts/border-spending-review.md", summary + "\n");
-await writeFile("artifacts/border-spending-review.json", JSON.stringify({ checkedAt: now.toISOString(), reviewed: BORDER_SECURITY_DATA_REVIEWED_AT, dueAt: due.toISOString(), overdue, results }, null, 2) + "\n");
+await writeFile("artifacts/border-spending-review.json", JSON.stringify({ checkedAt: now.toISOString(), reviewed: BORDER_SECURITY_DATA_REVIEWED_AT, dueAt: due.toISOString(), policyReviewed: BORDER_SECURITY_POLICY_REVIEWED_AT, policyDueAt: policyDue.toISOString(), overdue, results }, null, 2) + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n", { flag: "a" });
 if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, "actionable=" + (overdue || results.some(r => !r.available)) + "\n", { flag: "a" });
 console.log(summary);

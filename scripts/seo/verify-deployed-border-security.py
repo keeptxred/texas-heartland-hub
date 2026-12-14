@@ -200,6 +200,31 @@ def main() -> int:
             print(f"::error title=Border spending SSR verification::{issue}", file=sys.stderr)
         return 1
     print("PASS: border spending data route, indexability, eight sections, original evidence and 13-row CSV")
+    policy_status, policy_html, policy_headers = fetch(site_url, "/policy/border-security")
+    policy_page = Page()
+    policy_page.feed(policy_html)
+    policy_text = compact(" ".join(policy_page.visible))
+    policy_errors = []
+    if policy_status != 200 or policy_page.canonicals != ["https://keeptxred.com/policy/border-security"] or policy_page.h1_count != 1:
+        policy_errors.append("Policy route must return 200 with one H1 and its self canonical")
+    if any("noindex" in tag.lower() for tag in policy_page.robots) or re.search(r"(?im)^x-robots-tag:\s*.*noindex", policy_headers):
+        policy_errors.append("Policy route must remain indexable")
+    for section in ("current-status", "key-facts", "policy-context", "watch-for", "official-sources"):
+        if section not in policy_page.ids or "#" + section not in policy_page.anchors:
+            policy_errors.append(f"Missing policy section or navigation: {section}")
+    for href in ("/data/border-security", "https://www.cruz.senate.gov/imo/media/doc/2026.pdf#page=1", "https://www.ca5.uscourts.gov/Opinions/pub/24/24-50149-CV2.pdf#page=7"):
+        if href not in policy_page.anchors:
+            policy_errors.append(f"Missing policy evidence link: {href}")
+    for marker in ("26-50418", "Policy and litigation timeline", "not a final constitutional ruling"):
+        if marker.lower() not in policy_text.lower():
+            policy_errors.append(f"Missing rendered policy evidence: {marker}")
+    if "https://www.cruz.senate.gov/imo/media/doc/2026.pdf#page=1" not in data_page.anchors:
+        policy_errors.append("Missing official Senate letter on spending tracker")
+    if policy_errors:
+        for issue in policy_errors:
+            print(f"::error title=Border policy SSR verification::{issue}", file=sys.stderr)
+        return 1
+    print("PASS: border policy route, self-canonical, indexability, dated litigation evidence and source navigation")
     print("Caveat: this verifies the deployed Worker response, not Google-selected canonical or indexing.")
     return 0
 
