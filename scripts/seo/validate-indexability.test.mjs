@@ -22,15 +22,23 @@ async function run(base, strict = true) {
   }
 }
 
-async function withFixture(broken, check) {
+async function withFixture(broken, check, imageFixture = null) {
   const server = createServer((req, res) => {
     const path = req.url;
     if (path === "/sitemap.xml") {
-      return res.end("<sitemapindex><sitemap><loc>" + origin + "/sitemap-pages.xml</loc></sitemap></sitemapindex>");
+      const files = ["/sitemap-pages.xml", ...(imageFixture ? ["/sitemap-evergreen.xml", "/sitemap-images.xml"] : [])];
+      return res.end("<sitemapindex>" + files.map(file => "<sitemap><loc>" + origin + file + "</loc></sitemap>").join("") + "</sitemapindex>");
     }
     if (path === "/sitemap-pages.xml") {
       const paths = broken ? [...required, "/shop/$productId"] : required;
       return res.end("<urlset>" + paths.map((p) => "<url><loc>" + origin + p + "</loc></url>").join("") + "</urlset>");
+    }
+    if (path === "/sitemap-evergreen.xml" || path === "/sitemap-images.xml") {
+      const image = path === "/sitemap-images.xml";
+      const slug = image && imageFixture.orphan ? "orphan" : "border-guide";
+      const lastmod = image && imageFixture.stale ? "2026-05-27T21:00:00.000Z" : "2026-12-03T00:00:00.000Z";
+      const extension = image ? "<image:image><image:loc>" + origin + "/assets/border.jpg</image:loc></image:image>" : "";
+      return res.end("<urlset><url><loc>" + origin + "/news/" + slug + "</loc><lastmod>" + lastmod + "</lastmod>" + extension + "</url></urlset>");
     }
     if (path === "/robots.txt") {
       return res.end("User-agent: *\nDisallow: /admin\nSitemap: " + origin + "/sitemap.xml\n");
@@ -72,6 +80,23 @@ describe("production indexability guard", () => {
       expect(result.output).toContain("/laws returns HTTP 200 with a not-found heading");
       expect(result.output).toContain("links to unresolved route template /news/$slug");
     });
+  }, 30_000);
+
+  it("accepts article image discovery only with matching canonical article ownership and lastmod", async () => {
+    for (const imageFixture of [{}, { stale: true }, { orphan: true }]) {
+      await withFixture(false, async (base) => {
+        const result = await run(base);
+        if (imageFixture.stale) {
+          expect(result.code, result.output).toBe(1);
+          expect(result.output).toContain("Image sitemap article lastmod disagrees with primary sitemap");
+        } else if (imageFixture.orphan) {
+          expect(result.code, result.output).toBe(1);
+          expect(result.output).toContain("Image sitemap article has no primary owner");
+        } else {
+          expect(result.code, result.output).toBe(0);
+        }
+      }, imageFixture);
+    }
   }, 30_000);
 
   it("fails required unreachable checks but preserves optional local checks", async () => {

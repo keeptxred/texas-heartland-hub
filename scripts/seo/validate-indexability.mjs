@@ -120,7 +120,10 @@ for (const child of childSitemaps) {
     errors.push(`${child} returned ${res.status}`);
     continue;
   }
-  for (const loc of locs(res.body)) all.push({ sitemap: child, loc });
+  for (const row of res.body.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)) {
+    const lastmod = row[1].match(/<lastmod>([^<]+)<\/lastmod>/i)?.[1].trim();
+    for (const loc of locs(row[1])) all.push({ sitemap: child, loc, lastmod });
+  }
 }
 
 const primary = all.filter((entry) => !DERIVATIVE_SITEMAPS.has(entry.sitemap));
@@ -135,6 +138,16 @@ if (new Set(priorityUrls).size !== priorityUrls.length) {
 const primaryOwners = new Set(primary.map((entry) => entry.loc));
 for (const loc of priorityUrls) {
   if (!primaryOwners.has(loc)) errors.push(`Priority sitemap URL has no primary owner: ${loc}`);
+}
+
+// Article image records are discovery overlays, not independent pages.
+// Their content modification date must agree with the canonical article owner.
+const articleOwners = new Map(primary.filter((entry) => entry.sitemap === "/sitemap-evergreen.xml")
+  .map((entry) => [entry.loc, entry.lastmod]));
+for (const { loc, lastmod } of all.filter((entry) => entry.sitemap === "/sitemap-images.xml"
+  && entry.loc.startsWith(CANONICAL_HOST + "/news/"))) {
+  if (!articleOwners.has(loc)) errors.push(`Image sitemap article has no primary owner: ${loc}`);
+  else if (articleOwners.get(loc) !== lastmod) errors.push(`Image sitemap article lastmod disagrees with primary sitemap: ${loc}`);
 }
 
 // 1. duplicate canonical ownership across primary URL sitemaps. Discovery
