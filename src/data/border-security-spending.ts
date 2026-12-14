@@ -5,6 +5,8 @@ export type BorderSecurityAgencyFunding = {
 };
 
 export const BORDER_SECURITY_DATA_REVIEWED_AT = "2026-12-10";
+export const BORDER_SECURITY_SOURCE_REVIEWED_AT = "2026-12-14";
+export const BORDER_SECURITY_POLICY_REVIEWED_AT = "2026-12-14";
 export const BORDER_SECURITY_GAA_2026_27_URL = "https://www.lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf#page=972";
 export const BORDER_SECURITY_GAA_2024_25_URL = "https://www.lbb.texas.gov/Documents/Appropriations_Bills/88/Final/General_Appropriations_Act_2024_2025.pdf";
 export const BORDER_SECURITY_FISCAL_SIZEUP_2026_27_URL = "https://lbb.texas.gov/Documents/Publications/Fiscal_SizeUp/9046_Fiscal_Size-up_26-27_Biennium.pdf";
