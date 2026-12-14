@@ -45,6 +45,9 @@ describe("unified policy tracker registry", () => {
   it("retains a reviewed indexable border policy tracker and correct financial companion", () => {
     const tracker = ALL_POLICY_TRACKERS.find(item => item.slug === "border-security");
     expect(tracker?.updated).toBe(BORDER_SECURITY_POLICY_REVIEWED_AT);
+    expect(tracker?.keyFacts.some(fact => fact.includes("December 1, 2026") && fact.includes("753.051"))).toBe(true);
+    expect(tracker?.context.some(paragraph => paragraph.includes("89 FY2026 grants") && paragraph.includes("$7.42 million"))).toBe(true);
+    expect(tracker?.context.some(paragraph => paragraph.includes("3,726 events") && paragraph.includes("partial regional total"))).toBe(true);
     expect(isPolicyTrackerIndexable(tracker)).toBe(true);
     expect(tracker?.related.some(item => item.href === "/data/border-security")).toBe(true);
     expect(tracker?.sources.some(source => source.primary && source.url.includes("24-50149-CV2.pdf"))).toBe(true);
