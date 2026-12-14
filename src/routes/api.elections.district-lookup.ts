@@ -38,7 +38,9 @@ export const Route = createFileRoute("/api/elections/district-lookup")({
 
         let input: Record<string, unknown>;
         try {
-          input = JSON.parse(raw) as Record<string, unknown>;
+          const parsed: unknown = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return json({ error: "Request body must be a JSON object." }, 400);
+          input = parsed as Record<string, unknown>;
         } catch {
           return json({ error: "Request body must be valid JSON." }, 400);
         }
@@ -57,7 +59,7 @@ export const Route = createFileRoute("/api/elections/district-lookup")({
             return json(
               {
                 error:
-                  "The U.S. Census Bureau could not match that address. Check the street, city, and ZIP code and try again.",
+                  "The U.S. Census Bureau could not establish one address match. Check the street, city, and ZIP code and try again, or use the official lookup.",
               },
               404,
             );
@@ -110,11 +112,14 @@ async function geocode(address: string) {
     benchmark: "Public_AR_Current",
     format: "json",
   }).toString();
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`Census geocoder returned HTTP ${response.status}.`);
 
   const payload = (await response.json()) as CensusGeocoderResponse;
-  const match = payload.result?.addressMatches?.[0];
+  const matches = payload.result?.addressMatches ?? [];
+  // Never silently select an ambiguous location; address-range geocodes are approximate.
+  if (matches.length !== 1) return null;
+  const match = matches[0];
   const longitude = Number(match?.coordinates?.x);
   const latitude = Number(match?.coordinates?.y);
   if (!match?.matchedAddress || !Number.isFinite(longitude) || !Number.isFinite(latitude)) {
@@ -126,7 +131,7 @@ async function geocode(address: string) {
 
 
 async function resolveLegislativeLayers() {
-  const response = await fetch(TIGERWEB_LEGISLATIVE + "?f=json");
+  const response = await fetch(TIGERWEB_LEGISLATIVE + "?f=json", { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error("Legislative map metadata unavailable.");
   const payload = await response.json() as { layers?: { id: number; name: string }[] };
   return selectLegislativeLayers(payload.layers ?? [], new Date());
@@ -154,13 +159,14 @@ async function lookupDistrict(
   });
   const response = await fetch(
     `${TIGERWEB_LEGISLATIVE}/${layer}/query?${params.toString()}`,
+    { signal: AbortSignal.timeout(8000) },
   );
   if (!response.ok) throw new Error(`TIGERweb layer ${layer} returned HTTP ${response.status}.`);
 
   const payload = (await response.json()) as TigerQueryResponse;
   if (payload.error) {
     throw new Error(
-      `TIGERweb layer ${layer} error: ${payload.error.message ?? "unknown error"}.`,
+      `TIGERweb layer ${layer} error: ${"upstream query failure"}.`,
     );
   }
   const districts = new Set((payload.features ?? []).map(feature =>
