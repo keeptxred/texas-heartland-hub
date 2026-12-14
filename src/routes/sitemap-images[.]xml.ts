@@ -7,6 +7,7 @@ import {
   toIsoDate,
   latestIsoDate,
   sitemapImageUrl,
+  isArticleSlugDateConsistent,
   type UrlEntry,
 } from "@/lib/sitemap-shared";
 import { ARTICLES, isPublished } from "@/data/articles";
@@ -14,6 +15,7 @@ import { ARTICLE_BODIES } from "@/data/article-bodies";
 import { listSitemapArticles } from "@/lib/evergreen.functions";
 import { getProducts } from "@/lib/products.functions";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
+import { isKeepTxRedSearchOwnedStory } from "@/lib/ktr-search-ownership";
 
 const PRODUCT_CATALOG_LASTMOD = toIsoDate("2026-07-01T00:00:00-05:00");
 const TOMBSTONED_ARTICLE_SLUGS = new Set([
@@ -28,6 +30,7 @@ export const Route = createFileRoute("/sitemap-images.xml")({
       GET: async () => {
         const entries: UrlEntry[] = [];
         const seenImg = new Set<string>();
+        const staticArticleOwners = new Set<string>();
 
         const push = (
           loc: string,
@@ -47,18 +50,27 @@ export const Route = createFileRoute("/sitemap-images.xml")({
         for (const a of ARTICLES.filter(
           (a) => isPublished(a) && isStaticArticleIndexable(a) && Boolean(ARTICLE_BODIES[a.slug]),
         )) {
-          if (TOMBSTONED_ARTICLE_SLUGS.has(a.slug)) continue;
+          if (TOMBSTONED_ARTICLE_SLUGS.has(a.slug) || !isArticleSlugDateConsistent(a.slug, a.publishedAt)) continue;
+          staticArticleOwners.add(a.slug);
           push(
             `${BASE_URL}/news/${a.slug}`,
             a.image,
-            toIsoDate(a.publishedAt),
+            latestIsoDate(a.publishedAt, ARTICLE_BODIES[a.slug]?.updated),
           );
         }
 
         try {
           const { articles } = await listSitemapArticles();
           for (const a of articles) {
-            if (TOMBSTONED_ARTICLE_SLUGS.has(a.slug)) continue;
+            // The primary article sitemap gives an eligible static article precedence.
+            if (staticArticleOwners.has(a.slug) || TOMBSTONED_ARTICLE_SLUGS.has(a.slug) || !isArticleSlugDateConsistent(a.slug, a.published_at)) continue;
+            if (!isKeepTxRedSearchOwnedStory({
+              title: a.title,
+              description: a.dek,
+              category: a.category,
+              source: a.source_name,
+              kind: a.kind,
+            })) continue;
             push(
               `${BASE_URL}/news/${a.slug}`,
               a.image_url,
@@ -76,7 +88,7 @@ export const Route = createFileRoute("/sitemap-images.xml")({
           } else {
             for (const p of products) {
               const id = String(p.id ?? "").trim();
-              if (!id) continue;
+              if (!id || !String(p.title ?? "").trim()) continue;
               push(
                 `${BASE_URL}/shop/${encodeURIComponent(id)}`,
                 p.image,
