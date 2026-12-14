@@ -9,6 +9,12 @@ if (records.length !== 92 || checks.length !== 75 || new Set(checks.map(x => x.i
 }
 const agencySlugs = ["", "texas-education-agency", "texas-department-public-safety", "public-utility-commission", "ercot", "texas-department-transportation", "texas-commission-environmental-quality", "health-human-services-commission", "railroad-commission", "texas-water-development-board"];
 const targets = [...checks.map(x => ({id:x.id,url:x.url}))];
+const expanded=JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-10.json",import.meta.url),"utf8"));
+if(expanded.records.length!==82||expanded.records.filter(r=>r.observedDisposition==="canonical-indexable").length!==76)throw Error("Expanded cohort mismatch");
+for(const r of expanded.records.filter(r=>r.observedDisposition==="canonical-indexable")){
+  if(new URL(r.url).origin!=="https://keeptxred.com")throw Error("Unexpected expanded URL");
+  if(!targets.some(x=>x.url===r.url))targets.push({id:r.historicalId,url:r.url});
+}
 for (const slug of agencySlugs) {
   const url = "https://keeptxred.com/texas-government/agencies" + (slug ? "/" + slug : "");
   if (!targets.some(x => x.url === url)) targets.push({id:null,url});
