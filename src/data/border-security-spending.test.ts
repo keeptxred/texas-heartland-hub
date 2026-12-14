@@ -61,6 +61,7 @@ describe("Texas border security funding dataset", () => {
     expect(borderSecurityFundingCsv()).toContain("source_2024_25,source_2026_27,reviewed");
     expect(BORDER_SECURITY_HISTORY).toHaveLength(6);
     expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.at(-1)?.date).toBe("2026-12-09");
+    expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.find(event => event.date === "2026-12-04")?.url).toMatch(/^https:\/\/www\.cruz\.senate\.gov\//);
     const head = texasDataHead(getAccountabilityDataSet("border-security")!);
     const datasetSchema = head.scripts.map(script => JSON.parse(script.children)).find(schema => schema["@type"] === "Dataset");
     expect(datasetSchema?.license).toEqual({ "@type": "CreativeWork", name: "Keep TX Red border-security dataset use terms", url: "https://keeptxred.com/data/border-security#dataset-use" });
