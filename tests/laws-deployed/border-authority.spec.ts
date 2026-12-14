@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+// A PR is tested against the previous public release; new-content checks belong to the protected deployment job.
+// Existing law UX checks still run in every PR, and this test runs in every production deployment.
 test("public border policy and spending trackers render current source-backed content on mobile", async ({ page }) => {
+  test.skip(process.env.GITHUB_EVENT_NAME === "pull_request", "Requires the newly deployed public revision");
   for (const route of ["/policy/border-security", "/data/border-security"]) {
     const response = await page.goto(route, { waitUntil: "domcontentloaded" });
     expect(response?.status(), route).toBe(200);
