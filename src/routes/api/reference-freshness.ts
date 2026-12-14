@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { POLITICAL_SEARCH_GUIDES, type PoliticalSearchGuideCategory } from "@/data/political-search-guides";
-import { POLICY_TRACKERS } from "@/data/policy-trackers";
+import { ALL_POLICY_TRACKERS } from "@/data/policy-trackers-all";
 import { issueGuides } from "@/data/issue-guides";
 import { LAW_TOPICS } from "@/data/law-topics";
 import { TEXAS_DATA_SETS } from "@/data/texas-data-catalog";
@@ -86,7 +86,7 @@ function handler() {
         overdue: due.getTime() < now.getTime(),
       };
     }),
-    ...POLICY_TRACKERS.map((tracker) => {
+    ...ALL_POLICY_TRACKERS.map((tracker) => {
       const due = dueDate(tracker.updated, POLICY_REVIEW_DAYS);
       return { kind: "policy-tracker" as const, slug: tracker.slug, path: `/policy/${tracker.slug}`, reviewed: tracker.updated, reviewDays: POLICY_REVIEW_DAYS, dueAt: due.toISOString(), overdue: due.getTime() < now.getTime() };
     }),
