@@ -1,4 +1,5 @@
 import { POLICY_TRACKERS, type PolicyTracker } from "@/data/policy-trackers";
+import { BORDER_SECURITY_POLICY_REVIEWED_AT } from "@/data/border-security-spending";
 
 function requireBaseTracker(slug: string): PolicyTracker {
   const tracker = POLICY_TRACKERS.find((item) => item.slug === slug);
@@ -55,10 +56,10 @@ const propertyTaxes: PolicyTracker = {
 
 const borderSecurity: PolicyTracker = {
   ...borderSecurityBase,
-  updated: "2026-12-14",
+  updated: BORDER_SECURITY_POLICY_REVIEWED_AT,
   description: "Texas border policy as of December 2026: Operation Lone Star, SB 4 court orders, enforcement data, state spending and federal reimbursement.",
   quickAnswer: "Texas conducts border-related criminal enforcement through Operation Lone Star and cooperates with federal immigration agencies. As of December 14, 2026, the Fifth Circuit's May 29 stay permits enforcement of the challenged SB 4 provisions while litigation continues. Texas has $3.3517 billion in 2026–27 border appropriations; the announced $7.5 billion federal reimbursement is not a verified cash receipt.",
-  currentStatus: "The most consequential developments are the return of SB 4 enforcement in May, the transition from emergency deployments toward ongoing state and federal cooperation, and the unresolved federal reimbursement. The December 4 bipartisan letter confirms that Texas was still awaiting DHS funds and a separate DOJ decision. Recent reporting on December 10 describes uneven use of SB 4 by local police. No final merits ruling in the current SB 4 appeal or subsequent treasury receipt was verified in this review.",
+  currentStatus: "The most consequential developments are the return of SB 4 enforcement in May, the separate sheriff cooperation framework enacted in SB 8, and the unresolved federal reimbursement. The December 4 bipartisan letter confirms that Texas was still awaiting DHS funds and a separate DOJ decision. Recent reporting on December 10 describes uneven use of SB 4 by local police. No final merits ruling in the current SB 4 appeal or subsequent treasury receipt was verified in this review.",
   keyFacts: [
     "March 2021 — Operation Lone Star began with Texas DPS and National Guard deployments. State criminal investigations and federal immigration processing remain different functions (Governor's Operation Lone Star program).",
     "December 2023 — SB 4, enacted in the 88th Legislature's fourth called session, created Penal Code Chapter 51 offenses involving illegal entry, reentry and refusal to obey certain return orders. Read the enrolled act, including Code of Criminal Procedure Chapter 5B; it is not a general authorization to arrest someone simply because of immigration status.",
