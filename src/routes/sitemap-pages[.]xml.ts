@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { BASE_URL, renderUrlset, xmlResponse, toIsoDate, type UrlEntry } from "@/lib/sitemap-shared";
 import { INDEXED_RECOVERY_LASTMOD } from "@/lib/indexed-recovery-lastmod";
-import { TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
 import { ALL_GUIDES } from "@/data/all-guides";
 import { isSupportingGuideIndexable } from "@/lib/supporting-guide-indexability";
 import { TEXAS_CASE_POSITIONS } from "@/data/texas-case-all";
@@ -69,7 +68,6 @@ const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide
 
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   ...INDEXED_RECOVERY_LASTMOD,
-  "/texas-business": toIsoDate(TEXAS_BUSINESS_SOURCE_REVIEWED_AT),
   "/keep-texas-red": "2026-12-09",
   "/privacy": "2026-12-09",
   "/editorial-standards": "2026-12-09",
@@ -160,13 +158,10 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-political-reference": POLITICAL_REFERENCE_REFRESH,
   "/policy": POLICY_REFRESH,
   "/texas-border-security": GUIDE_LASTMOD,
-  "/texas-energy": GUIDE_LASTMOD,
   "/texas-agriculture": GUIDE_LASTMOD,
   "/texas-veterans": GUIDE_LASTMOD,
   "/texas-law-enforcement": GUIDE_LASTMOD,
-  "/texas-case": TEXAS_CASE_REFRESH,
   "/texas-case/facts": TEXAS_CASE_REFRESH,
-  "/happening-now": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/news/isd-tax-burdens": toIsoDate("2026-11-15T00:00:00-06:00"), // Dedicated rebuilt route, not the retired static article fixture.
   "/find-representative": toIsoDate("2026-11-24T00:00:00-06:00"),
   ...GUIDE_LASTMOD_BY_PATH,
