@@ -68,6 +68,7 @@ function TexasCaseHub() {
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-primary">How this section works</p>
             <h2 className="mt-2 font-display text-4xl tracking-tight">Opinion on top. Evidence underneath.</h2>
             <p className="mt-4 leading-7 text-muted-foreground">KTR does not pretend to be viewpoint-free. The Texas Case is where the editorial position is explicit. But the position does not get to rewrite the statute, invent a vote, alter a budget number, or ignore a court ruling. The factual layer remains independently labeled and verifiable.</p>
+            <p className="mt-3 leading-7 text-muted-foreground">To evaluate a case, read the factual companion first. Check the date and status of the cited law, distinguish an enacted law from a proposal, and compare evidence with the editorial conclusion. See our <a href="/editorial-standards" className="text-primary underline">editorial standards</a> for sourcing and corrections.</p>
           </div>
           <div className="rounded-xl border bg-card p-6">
             <h3 className="font-display text-2xl tracking-tight">Our editorial rules</h3>
