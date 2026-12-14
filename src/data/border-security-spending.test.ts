@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { getAccountabilityDataSet } from "@/data/accountability-data-catalog";
 import {
   BORDER_SECURITY_AGENCY_FUNDING,
+  BORDER_SECURITY_DATA_REVIEWED_AT,
   BORDER_SECURITY_HISTORY,
   BORDER_SECURITY_REIMBURSEMENT_EVENTS,
   BORDER_SECURITY_GAA_2024_25_URL,
@@ -64,6 +65,8 @@ describe("Texas border security funding dataset", () => {
     expect(BORDER_SECURITY_REIMBURSEMENT_EVENTS.find(event => event.date === "2026-12-04")?.url).toMatch(/^https:\/\/www\.cruz\.senate\.gov\//);
     const head = texasDataHead(getAccountabilityDataSet("border-security")!);
     const datasetSchema = head.scripts.map(script => JSON.parse(script.children)).find(schema => schema["@type"] === "Dataset");
+    expect(datasetSchema?.dateModified).toBe(BORDER_SECURITY_DATA_REVIEWED_AT);
+    expect(head.scripts.map(script => JSON.parse(script.children)).find(schema => schema["@type"] === "Article")?.dateModified).toBe(getAccountabilityDataSet("border-security")?.updated);
     expect(datasetSchema?.license).toEqual({ "@type": "CreativeWork", name: "Keep TX Red border-security dataset use terms", url: "https://keeptxred.com/data/border-security#dataset-use" });
     expect(readFileSync(new URL("../components/border-security-spending-panel.tsx", import.meta.url), "utf8")).toContain('id="dataset-use"');
     expect(head.meta).toContainEqual({ title: "Texas Border Security Spending Tracker | Keep TX Red" });
