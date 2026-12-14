@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TEXAS_DATA_SETS } from "@/data/texas-data-catalog";
 import { ACCOUNTABILITY_DATA_SETS } from "@/data/accountability-data-catalog";
 import districtRates from "@/data/tea-2026-final-mcr.json";
+import { summarizeSchoolRates } from "@/lib/school-rate-comparison";
 import { isDataDetailIndexable } from "@/lib/data-detail-indexability";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
@@ -51,21 +52,16 @@ function DataHub() {
 
 /** Reproducible comparison from the official 2026 final dataset, not a bill estimate. */
 function SchoolRateComparison() {
-  const rates = districtRates.districts;
-  const rateUnits = rates.map(row => Math.round(Number(row.mcr) * 10000));
-  const low = Math.min(...rateUnits);
-  const high = Math.max(...rateUnits);
-  const countAt = (units: number) => rateUnits.filter(rate => rate === units).length;
-  const taxableValue = 250000;
-  const money = (units: number) => (units * taxableValue / 1000000).toLocaleString("en-US", { style: "currency", currency: "USD" });
-  const rate = (units: number) => (units / 10000).toFixed(4);
+  const summary = summarizeSchoolRates(districtRates.districts, 250000);
+  const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const rate = (value: number) => value.toFixed(4);
   return <section className="mt-10 rounded-xl border bg-card p-6" aria-labelledby="school-rate-comparison">
     <h2 id="school-rate-comparison" className="font-display text-3xl">Worked data comparison: Texas school tax compression</h2>
-    <p className="mt-3 leading-7">Our calculation uses all {rates.length.toLocaleString("en-US")} district entries in TEA’s August 27, 2026 final maximum compressed rate file. Hold school-taxable value at $250,000 and compare only the Tier One component. This isolates the rate difference rather than confusing it with differences in home values or adopted total tax rates.</p>
+    <p className="mt-3 leading-7">Our calculation uses all {summary.count.toLocaleString("en-US")} district entries in TEA’s August 27, 2026 final maximum compressed rate file. Hold school-taxable value at $250,000 and compare only the Tier One component. This isolates the rate difference rather than confusing it with differences in home values or adopted total tax rates.</p>
     <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-      <div className="rounded-lg border p-4"><dt>Lowest listed MCR per $100</dt><dd className="mt-1 text-2xl font-bold">${rate(low)}</dd><dd className="mt-1 text-sm">{countAt(low)} district entries · illustrative {money(low)}</dd></div>
-      <div className="rounded-lg border p-4"><dt>Highest listed MCR per $100</dt><dd className="mt-1 text-2xl font-bold">${rate(high)}</dd><dd className="mt-1 text-sm">{countAt(high)} district entries · illustrative {money(high)}</dd></div>
-      <div className="rounded-lg border p-4 sm:col-span-2"><dt>Difference on the same taxable value</dt><dd className="mt-1 text-2xl font-bold">{money(high-low)}</dd><dd className="mt-1 text-sm">Calculation: $250,000 ÷ 100 × ({rate(high)} − {rate(low)}).</dd></div>
+      <div className="rounded-lg border p-4"><dt>Lowest listed MCR per $100</dt><dd className="mt-1 text-2xl font-bold">${rate(summary.low)}</dd><dd className="mt-1 text-sm">{summary.lowCount} district entries · illustrative {money(summary.lowAmount)}</dd></div>
+      <div className="rounded-lg border p-4"><dt>Highest listed MCR per $100</dt><dd className="mt-1 text-2xl font-bold">${rate(summary.high)}</dd><dd className="mt-1 text-sm">{summary.highCount} district entries · illustrative {money(summary.highAmount)}</dd></div>
+      <div className="rounded-lg border p-4 sm:col-span-2"><dt>Difference on the same taxable value</dt><dd className="mt-1 text-2xl font-bold">{money(summary.difference)}</dd><dd className="mt-1 text-sm">Calculation: $250,000 ÷ 100 × ({rate(summary.high)} − {rate(summary.low)}).</dd></div>
     </dl>
     <p className="mt-4 text-sm leading-6">This is an unweighted comparison of listed district rates, not the distribution of households or a ranking of actual school tax burdens. Tier Two enrichment, debt service and exemptions can change the final bill. Use the <a className="font-semibold text-primary underline" href="/news/isd-tax-burdens">district rate finder and calculator</a> for individual lookup, and the <a className="font-semibold text-primary underline" href="https://tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026">official TEA final notice</a> and <a className="font-semibold text-primary underline" href={districtRates.source}>original district dataset</a> to reproduce the comparison.</p>
   </section>;
