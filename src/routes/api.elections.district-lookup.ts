@@ -32,78 +32,80 @@ type TigerQueryResponse = {
 export const Route = createFileRoute("/api/elections/district-lookup")({
   server: {
     handlers: {
-      POST: async ({ request }) => {
-        const raw = await request.text();
-        if (raw.length > 2_000) return json({ error: "Request body is too large." }, 413);
-
-        let input: Record<string, unknown>;
-        try {
-          const parsed: unknown = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return json({ error: "Request body must be a JSON object." }, 400);
-          input = parsed as Record<string, unknown>;
-        } catch {
-          return json({ error: "Request body must be valid JSON." }, 400);
-        }
-
-        const address = typeof input.address === "string" ? input.address.trim() : "";
-        if (address.length < 8 || address.length > 250) {
-          return json(
-            { error: "Enter a full Texas street address, including city or ZIP code." },
-            400,
-          );
-        }
-
-        try {
-          const geocoded = await geocode(address);
-          if (!geocoded) {
-            return json(
-              {
-                error:
-                  "The U.S. Census Bureau could not establish one address match. Check the street, city, and ZIP code and try again, or use the official lookup.",
-              },
-              404,
-            );
-          }
-
-          const layers = await resolveLegislativeLayers();
-          const [congressional, texasSenate, texasHouse] = await Promise.all([
-            lookupDistrict(layers.congressional, layers.congressField, geocoded.longitude, geocoded.latitude),
-            lookupDistrict(layers.upper, "SLDU", geocoded.longitude, geocoded.latitude),
-            lookupDistrict(layers.lower, "SLDL", geocoded.longitude, geocoded.latitude),
-          ]);
-
-          if (!congressional || !texasSenate || !texasHouse) {
-            return json(
-              {
-                error:
-                  "The address matched, but it did not resolve to all three current Texas legislative districts. Confirm the address is in Texas.",
-              },
-              422,
-            );
-          }
-
-          const result: DistrictLookup = {
-            matchedAddress: geocoded.matchedAddress,
-            districts: { congressional, texasSenate, texasHouse },
-          };
-          return json(result, 200);
-        } catch (error) {
-          console.error(
-            "District lookup failed:",
-            error instanceof Error ? error.message : "unknown upstream error",
-          );
-          return json(
-            {
-              error:
-                "The district lookup service is temporarily unavailable. Use the official Texas Legislature address lookup below.",
-            },
-            502,
-          );
-        }
-      },
+      POST: ({ request }) => handleDistrictLookup(request),
     },
   },
 });
+
+export async function handleDistrictLookup(request: Request) {
+  const raw = await request.text();
+  if (raw.length > 2_000) return json({ error: "Request body is too large." }, 413);
+
+  let input: Record<string, unknown>;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return json({ error: "Request body must be a JSON object." }, 400);
+    input = parsed as Record<string, unknown>;
+  } catch {
+    return json({ error: "Request body must be valid JSON." }, 400);
+  }
+
+  const address = typeof input.address === "string" ? input.address.trim() : "";
+  if (address.length < 8 || address.length > 250) {
+    return json(
+      { error: "Enter a full Texas street address, including city or ZIP code." },
+      400,
+    );
+  }
+
+  try {
+    const geocoded = await geocode(address);
+    if (!geocoded) {
+      return json(
+        {
+          error:
+            "The U.S. Census Bureau could not establish one address match. Check the street, city, and ZIP code and try again, or use the official lookup.",
+        },
+        404,
+      );
+    }
+
+    const layers = await resolveLegislativeLayers();
+    const [congressional, texasSenate, texasHouse] = await Promise.all([
+      lookupDistrict(layers.congressional, layers.congressField, geocoded.longitude, geocoded.latitude),
+      lookupDistrict(layers.upper, "SLDU", geocoded.longitude, geocoded.latitude),
+      lookupDistrict(layers.lower, "SLDL", geocoded.longitude, geocoded.latitude),
+    ]);
+
+    if (!congressional || !texasSenate || !texasHouse) {
+      return json(
+        {
+          error:
+            "The address matched, but it did not resolve to all three current Texas legislative districts. Confirm the address is in Texas.",
+        },
+        422,
+      );
+    }
+
+    const result: DistrictLookup = {
+      matchedAddress: geocoded.matchedAddress,
+      districts: { congressional, texasSenate, texasHouse },
+    };
+    return json(result, 200);
+  } catch (error) {
+    console.error(
+      "District lookup failed:",
+      error instanceof Error ? error.message : "unknown upstream error",
+    );
+    return json(
+      {
+        error:
+          "The district lookup service is temporarily unavailable. Use the official Texas Legislature address lookup below.",
+      },
+      502,
+    );
+  }
+}
 
 async function geocode(address: string) {
   const url = new URL(CENSUS_GEOCODER);
