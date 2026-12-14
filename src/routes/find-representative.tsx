@@ -81,9 +81,9 @@ function FindRepPage() {
     const stateHouse = findMember(TEXAS_HOUSE_MEMBERS, lookup.districts.texasHouse);
     const stateSenate = findMember(TEXAS_SENATE_MEMBERS, lookup.districts.texasSenate);
     return [
-      { title: "U.S. House", district: lookup.districts.congressional, rep: congressional, official: "https://www.house.gov/representatives", isVacant: US_HOUSE_VACANCIES.some((v) => v.district === `TX-${lookup.districts.congressional}`) },
-      { title: "Texas House", district: lookup.districts.texasHouse, rep: stateHouse, official: "https://house.texas.gov/members", isVacant: !stateHouse },
-      { title: "Texas Senate", district: lookup.districts.texasSenate, rep: stateSenate, official: "https://senate.texas.gov/members.php", isVacant: !stateSenate },
+      { title: "U.S. House", district: lookup.districts.congressional, rep: congressional, official: "https://www.house.gov/representatives", isVacant: US_HOUSE_VACANCIES.some((v) => normalizeDistrictNumber(v.district.replace(/^TX-/, "")) === normalizeDistrictNumber(lookup.districts.congressional)) },
+      { title: "Texas House", district: lookup.districts.texasHouse, rep: stateHouse, official: "https://house.texas.gov/members", isVacant: false },
+      { title: "Texas Senate", district: lookup.districts.texasSenate, rep: stateSenate, official: "https://senate.texas.gov/members.php", isVacant: false },
     ];
   }, [lookup]);
 
@@ -174,6 +174,8 @@ function FindRepPage() {
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <input
               id="address"
+              maxLength={250}
+              aria-describedby="lookup-privacy"
               required
               value={address}
               onChange={(event) => setAddress(event.target.value)}
@@ -189,12 +191,12 @@ function FindRepPage() {
               {isLookingUp ? "Finding…" : ELECTION_FEATURE_FLAGS.homepagePromotion ? "Find My Races →" : "Find My Representatives →"}
             </button>
           </div>
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">
+          <p id="lookup-privacy" className="mt-4 text-xs leading-5 text-muted-foreground">
             This lookup sends the address to the U.S. Census Bureau geocoder to identify legislative
             districts. Coordinates are checked against Census district map services; KTR does not create a stored address record in its application database. See our <Link to="/privacy" className="text-primary underline">privacy policy</Link>. Congressional election maps can differ from the districts currently represented; use the official chamber lookup to confirm your sitting member.
           </p>
           {lookupError ? (
-            <p className="mt-4 border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">
+            <p role="alert" className="mt-4 border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">
               {lookupError}
             </p>
           ) : null}
@@ -205,7 +207,14 @@ function FindRepPage() {
           <p className="mt-3 leading-7">One residence can belong to a U.S. House district, a Texas House district and a Texas Senate district at the same time. Enter a complete street address to identify those three districts. The two U.S. senators represent the entire state, rather than a single congressional district.</p>
           <p className="mt-3 leading-7">District boundaries may change between elections and the start of a new term. For congressional lookup, KTR selects the Census map for the seated Congress, not a future election map. Member directories and vacancies may change separately. Confirm the officeholder through the chamber's official directory before sending correspondence or requesting casework.</p>
           <h3 className="mt-5 font-bold">Official alternatives if an address does not match</h3>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">A ZIP code alone may cover several districts. If the Census geocoder cannot match your address, use the Texas Legislature's official lookup. For city, school board or county offices, consult the appropriate local government. Verify your polling place and ballot with the election authority, not this district tool.</p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">The Census geocoder estimates coordinates from address ranges; a match is not proof that a building exists or that a boundary-near address is correctly assigned. A ZIP code alone may cover several districts. If the Census geocoder cannot match your address, use the Texas Legislature's official lookup. For city, school board or county offices, consult the appropriate local government. Verify your polling place and ballot with the election authority, not this district tool.</p>
+          <h3 className="mt-5 font-bold">Which office can actually help?</h3>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2 text-sm leading-6">
+            <div className="rounded border p-3"><dt className="font-semibold">Federal benefits or a passport delay</dt><dd>Contact a U.S. House or U.S. Senate constituent-services office about the federal agency. They can make inquiries, not guarantee an outcome.</dd></div>
+            <div className="rounded border p-3"><dt className="font-semibold">A state law or a state agency issue</dt><dd>Start with your Texas House or Senate office; use the responsible agency’s appeal or service process for individual decisions.</dd></div>
+            <div className="rounded border p-3"><dt className="font-semibold">City street repairs or school board policy</dt><dd>Identify the city, county or school district responsible for the issue. A legislative district lookup does not identify those local boundaries.</dd></div>
+            <div className="rounded border p-3"><dt className="font-semibold">Unconfirmed or vacant seat</dt><dd>Check the official chamber roster. A missing directory entry alone is not evidence of a vacancy; the chamber can provide the correct contact path.</dd></div>
+          </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
             <a href="https://wrm.capitol.texas.gov/" className="font-semibold text-primary underline">Texas Legislature: Who Represents Me?</a>
             <a href="https://www.house.gov/representatives/find-your-representative" className="font-semibold text-primary underline">Official U.S. House lookup</a>
@@ -347,8 +356,9 @@ function FindRepPage() {
           className="mt-8"
           title="District lookup sources and limitations"
           lastVerified="November 24, 2026"
-          methodology="KTR uses the Census Bureau address geocoder and named TIGERweb legislative map layers. If the required vintage is missing or district matches are ambiguous, the lookup cannot establish the district. The official chamber and Texas Legislature tools are the controlling references for current representation."
+          methodology="KTR uses the Census Bureau address geocoder and named TIGERweb legislative map layers. Address-range coordinates are approximate. If the required vintage is missing or district matches are ambiguous, the lookup cannot establish the district. The official chamber and Texas Legislature tools are the controlling references for current representation."
           sources={[
+            { name: "U.S. Census Bureau — address range and coordinate limitations", url: "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html" },
             { name: "U.S. Census Bureau — geocoding service", url: "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html" },
             { name: "U.S. Census Bureau — legislative map layers", url: "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer" },
             { name: "Texas Legislature — official address lookup", url: "https://wrm.capitol.texas.gov/" },
