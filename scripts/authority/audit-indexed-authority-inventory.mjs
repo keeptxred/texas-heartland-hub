@@ -161,7 +161,7 @@ async function probe(record) {
       row.noindex=/\b(?:noindex|none)\b/i.test([row.headerRobots,...row.metaRobots].join(" "));
       row.mainLandmarkCount=[...visible.matchAll(/<main\b/gi)].length;
       row.mainWords=main?text(editorialMarkup).split(/\s+/).filter(Boolean).length:null;
-      row.missingImageAlt=[...editorialMarkup.matchAll(/<img\\b[^>]*>/gi)].filter(m=>!("alt" in attrs(m[0]))).length;
+      row.missingImageAlt=[...editorialMarkup.matchAll(/<img\b[^>]*>/gi)].filter(m=>!("alt" in attrs(m[0]))).length;
       if (checkById.has(record.id) || expandedCanonical.has(record.url)) {
         // Public editorial snapshot for substantive review; never treat text length as certification.
         row.editorialReviewEvidence = {
@@ -311,7 +311,7 @@ const expandedSnapshotRecovery={
   technicalMismatches:expanded.records.filter(record=>{
     const row=expandedByUrl.get(record.url);
     if(!row)return true;
-    if(record.observedDisposition==="seasonal-404")return row.status!==404||!/\\bnoindex\\b/i.test(row.headerRobots)||row.originalSitemapSubmitted!==false;
+    if(record.observedDisposition==="seasonal-404")return row.status!==404||!/\bnoindex\b/i.test(row.headerRobots)||row.originalSitemapSubmitted!==false;
     if(record.observedDisposition==="canonical-www-alias")return row.status!==200||![301,308].includes(row.hops?.[0]?.status)||row.finalUrl!==canonicalKey(record.url,record.url)||row.canonicals?.length!==1||row.canonicals[0]!==row.finalUrl||row.originalSitemapSubmitted!==false||row.noindex!==false;
     return row.status!==200||row.finalUrl!==record.url||row.canonicals?.length!==1||row.canonicals[0]!==record.url||row.noindex!==false||row.sitemapSubmitted!==true||row.h1?.length!==1||row.mainLandmarkCount!==1||row.missingImageAlt!==0||!row.title||!row.description||row.observations.includes("invalid-json-ld");
   }).map(r=>r.url)
