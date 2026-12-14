@@ -82,7 +82,7 @@
       "group": "constitutional-reference",
       "sources": [
         "https://www.sos.texas.gov/elections/important-election-dates",
-        "https://www.sos.texas.gov/texreg/pdf/backview/1205/1205is.pdf",
+        "https://www.sos.texas.gov/sites/default/files/register/issue-3bc897f4-2025-12-05/html/December52025/The%20Governor/The%20Governor.html",
         "https://www.lrl.texas.gov/legis/billsearch/amendmentdetails.cfm?amendmentID=734&billNumberDetail=3&billSuffixDetail=&billtypeDetail=SJR&legSession=89-0",
         "https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15"
       ]
@@ -958,6 +958,43 @@
       "sources": [
         "https://keeptxred.com/shipping-policy",
         "https://keeptxred.com/return-refund-policy"
+      ]
+    },
+    {
+      "path": "/texas-energy",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "energy-authority",
+      "sources": [
+        "https://www.ercot.com/about",
+        "https://www.puc.texas.gov/",
+        "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction/",
+        "https://tcss.legis.texas.gov/resources/UT/htm/UT.39.htm",
+        "https://gov.texas.gov/taneo/page/tandf"
+      ]
+    },
+    {
+      "path": "/texas-business",
+      "reviewed": "2026-12-03",
+      "reviewDays": 30,
+      "group": "economic-policy",
+      "sources": [
+        "https://lmi.twc.texas.gov/",
+        "https://www.bea.gov/data/income-saving/personal-income-by-state",
+        "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/",
+        "https://www.ercot.com/gridmktinfo/dashboards/",
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://capitol.texas.gov/"
+      ]
+    },
+    {
+      "path": "/texas-case",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-disclosure",
+      "sources": [
+        "https://keeptxred.com/texas-case/facts",
+        "https://keeptxred.com/editorial-standards"
       ]
     }
   ]

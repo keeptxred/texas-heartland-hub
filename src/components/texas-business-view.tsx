@@ -50,8 +50,8 @@ const IMAGE_OVERRIDES: Record<string, string> = {
 
 const COPY_OVERRIDES: Record<string, { title: string; dek: string }> = {
   "isd-tax-burdens": {
-    title: "Texas School Tax Rates: What the 2025 Data Shows — and Why 2026 Is Not Final Yet",
-    dek: "The latest complete statewide school-district tax-rate data is for 2025. Here is what changed for 2026 and why a final 2026 ranking would be premature.",
+    title: "Texas School Tax Rates: Final 2026 Compression Rates vs. Adopted Rates",
+    dek: "Texas has published final 2026 maximum compressed rates. Those are not total adopted school tax rates; compare the appropriate dataset before ranking districts.",
   },
 };
 
@@ -169,7 +169,7 @@ export function TexasBusinessView({ topic }: { topic: string }) {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-sans text-2xl font-semibold tracking-tight text-foreground">
-              {activeSection ? `${activeSection.title} coverage` : "Latest Texas business coverage"}
+              {activeSection ? `${activeSection.title} coverage` : "Selected Texas business reporting and reference guides"}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {activeSection ? activeSection.description : "Energy, taxes, jobs, regulation, and legislation shaping the Texas economy."}

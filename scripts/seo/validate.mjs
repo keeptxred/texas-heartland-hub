@@ -66,6 +66,7 @@ for (const [file, source] of contents) {
     // Exact original URL inputs, including WWW variants, used by the read-only live audit.
     "scripts/authority/indexed-authority-inventory.json",
     "scripts/authority/indexed-authority-snapshot-2026-12-07.json",
+    "scripts/authority/indexed-authority-snapshot-2026-12-10.json",
     "scripts/authority/indexed-authority-content-evidence.json",
   ].includes(file);
   if (!isApiRoute && !isHistoricalRedirectProbe && /https:\/\/www\.keeptxred\.com/i.test(source)) {

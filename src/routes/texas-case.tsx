@@ -3,8 +3,8 @@ import { LeafOnlyHub } from "@/lib/leaf-only-hub";
 import { TEXAS_CASE_POSITIONS } from "@/data/texas-case-all";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "The Texas Case | Keep TX Red Editorial Positions";
-const DESCRIPTION = "Keep TX Red's permanent editorial case for life, liberty, gun rights, lower taxes, property rights, public safety, election integrity, energy abundance, federalism, free speech, and limited government.";
+const TITLE = "The Texas Case: Editorial Positions";
+const DESCRIPTION = "Explore Keep TX Red’s editorial positions alongside separately labeled factual guides, primary sources, counterarguments and public records.";
 
 export const Route = createFileRoute("/texas-case")({
   head: () => {
@@ -54,8 +54,8 @@ function TexasCaseHub() {
               <h2 className="mt-2 font-display text-3xl tracking-tight group-hover:text-primary">{position.shortTitle}</h2>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{position.dek}</p>
               <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
-                <a href={`/texas-case/${position.slug}`} className="text-primary hover:underline">Read the case →</a>
-                <a href={`/texas-case/facts/${position.slug}`} className="text-muted-foreground hover:text-primary">Facts →</a>
+                <a href={`/texas-case/${position.slug}`} aria-label={`Read the case: ${position.shortTitle}`} className="text-primary hover:underline">Read the case →</a>
+                <a href={`/texas-case/facts/${position.slug}`} aria-label={`Facts and framework: ${position.shortTitle}`} className="text-muted-foreground hover:text-primary">Facts →</a>
               </div>
             </article>
           ))}
@@ -68,6 +68,7 @@ function TexasCaseHub() {
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-primary">How this section works</p>
             <h2 className="mt-2 font-display text-4xl tracking-tight">Opinion on top. Evidence underneath.</h2>
             <p className="mt-4 leading-7 text-muted-foreground">KTR does not pretend to be viewpoint-free. The Texas Case is where the editorial position is explicit. But the position does not get to rewrite the statute, invent a vote, alter a budget number, or ignore a court ruling. The factual layer remains independently labeled and verifiable.</p>
+            <p className="mt-3 leading-7 text-muted-foreground">To evaluate a case, read the factual companion first. Check the date and status of the cited law, distinguish an enacted law from a proposal, and compare evidence with the editorial conclusion. See our <a href="/editorial-standards" className="text-primary underline">editorial standards</a> for sourcing and corrections.</p>
           </div>
           <div className="rounded-xl border bg-card p-6">
             <h3 className="font-display text-2xl tracking-tight">Our editorial rules</h3>

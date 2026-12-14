@@ -4,7 +4,7 @@ import { TexasBusinessView } from "@/components/texas-business-view";
 import { buildSeo } from "@/lib/seo";
 
 const TEXAS_BUSINESS_TITLE = "Texas Business, Regulation & Economic Policy";
-const TEXAS_BUSINESS_DESCRIPTION = "Source-grounded Texas reporting on jobs, energy, business taxes, regulation, state spending and legislation, with official public-record links and economic data.";
+const TEXAS_BUSINESS_DESCRIPTION = "Texas business news and policy: jobs, energy, taxes, regulation and state spending, with official economic data and public records.";
 
 export function texasBusinessHead(topic = "") {
   return buildSeo({

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TEXAS_BUSINESS_PRIMARY_SOURCES, TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "../data/texas-business-authority";
 
+import { INDEXED_RECOVERY_LASTMOD } from "./indexed-recovery-lastmod";
+
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 describe("Texas business authority hub", () => {
@@ -13,13 +15,16 @@ describe("Texas business authority hub", () => {
     expect(TEXAS_BUSINESS_SOURCE_REVIEWED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it("uses an editorial review date in both the hub and sitemap", () => {
+  it("preserves source review provenance separately from substantive page revision dates", () => {
     const view = read("../components/texas-business-view.tsx");
     expect(view).toContain("dateTime={TEXAS_BUSINESS_SOURCE_REVIEWED_AT}");
     expect(view).not.toContain("new Date().toLocaleDateString");
     expect(view).toContain("{!topic && (");
     expect(view).toContain("TEXAS_BUSINESS_PRIMARY_SOURCES.map");
-    expect(read("../routes/sitemap-pages[.]xml.ts")).toContain('"/texas-business": toIsoDate(TEXAS_BUSINESS_SOURCE_REVIEWED_AT)');
+    expect(INDEXED_RECOVERY_LASTMOD["/texas-business"]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(INDEXED_RECOVERY_LASTMOD["/texas-business"] >= TEXAS_BUSINESS_SOURCE_REVIEWED_AT).toBe(true);
+    expect(read("../routes/sitemap-pages[.]xml.ts")).toContain("...INDEXED_RECOVERY_LASTMOD");
+    expect(read("../routes/sitemap-priority[.]xml.ts")).toContain("lastmod: INDEXED_RECOVERY_LASTMOD[path]");
   });
 
   it("preserves the root canonical and noindex topic variants", () => {
