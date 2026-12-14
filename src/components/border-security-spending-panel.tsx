@@ -100,7 +100,7 @@ export function BorderSecuritySpendingPanel() {
 
       <section id="reimbursement" className="mt-8 scroll-mt-24 rounded-lg border bg-background p-5">
         <h3 className="font-display text-2xl">Federal reimbursement status</h3>
-        <p className="mt-2 text-sm font-semibold">Approval announced: $7.5 billion. Cash received: not verified as of December 10, 2026.</p>
+        <p className="mt-2 text-sm font-semibold">Approval announced: $7.5 billion. Cash received: not verified as of December 14, 2026.</p>
         <ol className="mt-4 space-y-4">{BORDER_SECURITY_REIMBURSEMENT_EVENTS.map(event => <li key={event.date} className="border-l-2 border-primary/40 pl-4"><time dateTime={event.date} className="text-xs font-bold text-muted-foreground">{event.date}</time><p className="font-semibold">{event.label}</p><p className="text-sm leading-6">{event.detail} <a href={event.url} aria-label={`Source: ${event.label}`} className="underline">Source</a>.</p></li>)}</ol>
         <p className="mt-4 text-sm">The $11.1 billion claim spans multiple fiscal periods and is not a reconciled Article IX expenditure table. It cannot be added to the biennial totals. An approved amount is not an offset until the actual receipt and accounting treatment are established.</p>
       </section>
@@ -128,10 +128,10 @@ export function BorderSecuritySpendingPanel() {
         <SourceLink href={BORDER_SECURITY_REIMBURSEMENT_CONTEXT_URL} label="Certification Revenue Estimate" note="Comptroller treatment of uncertain federal border-security reimbursement." />
       </div>
       <div id="dataset-use" className="mt-4 scroll-mt-24 rounded-lg border bg-background p-4 text-sm leading-6"><h3 className="font-semibold">Dataset use terms</h3><p className="mt-1 text-muted-foreground">The CSV is available without payment for personal reference. Keep TX Red’s <a className="font-semibold text-primary underline" href="/terms-of-service">Terms of Service</a> govern use of its original protected materials; reproduction or commercial republication of protected material requires permission except where lawful. This notice does not restrict lawful use of the public-source facts or official records and does not grant additional rights to protected site content.</p></div>
-      <p className="mt-3 text-xs"><a href={BORDER_SECURITY_GAA_2024_25_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">2024–25 GAA comparison source</a></p>
+      <p className="mt-3 text-xs"><a href={BORDER_SECURITY_GAA_2024_25_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">2024–25 GAA comparison source (printed p. IX-40)</a></p>
 
       <aside className="mt-5 border-l-2 border-primary/40 pl-4 text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Methodology:</strong> Figures use nominal dollars and the source publication’s reporting period. For a reproducible comparison, retain the CSV source columns and measure label. Do not combine grant pass-throughs with state totals or subtract federal approvals before a receipt is verified.</aside>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">Border-security funding dataset reviewed {BORDER_SECURITY_DATA_REVIEWED_AT}. The reimbursement timeline is reviewed every 30 days; no balance is presented as live.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Agency CSV budget data reviewed {BORDER_SECURITY_DATA_REVIEWED_AT}; spending and reimbursement sources reviewed December 14, 2026. The reimbursement timeline is reviewed every 30 days; no balance is presented as live.</p>
     </section>
   );
 }
