@@ -5,7 +5,7 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
   title: "Texas Election Law Reference: Code & Records",
   dek: "A current primary-source guide to the Texas Election Code: registration, identification, early voting, mail ballots, polling places, counting, canvass, recounts, contests, audits, public records and election officials. Chapter-specific citations and dated election calendars.",
   updated: "2026-09-06",
-  focusedUpdate: { date: "2026-12-10", scope: "SB 2753 applicability, 2026–27 calendars, voter acceptance, observers, audit and public-record procedures" },
+  focusedUpdate: { date: "2026-12-14", scope: "2026–27 calendar status, identification and provisional-ballot cure, limited ballots, voter assistance and litigation, recount deadlines" },
   quickAnswer: "The Texas Election Code supplies the statewide legal framework, but Texas elections are administered through several authorities. The Secretary of State is the chief election officer and issues statewide guidance, while counties and other local election officials run polling places, maintain voter records, process early and mail voting, count ballots, conduct reconciliations and canvasses, and preserve election records. Registration, voting eligibility, ballot counting, recounts, election contests, and campaign claims are legally distinct questions.",
   appliesTo: [
     "Texas voters registering, voting in person, voting early, or applying to vote by mail",
@@ -50,7 +50,8 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
       heading: "Voter ID: address, name and provisional ballot are different issues",
       paragraphs: [
         "Sections 63.001 and 63.0101 distinguish the approved photo IDs from the supporting-document route for a voter who lacks acceptable photo ID and cannot reasonably obtain it. An election officer may not reject otherwise acceptable identification solely because its address differs from the registration record. For a substantially similar name, the statute provides an identity affidavit; that is not the same as establishing a new registration.",
-        "A voter who cannot satisfy the identification procedure may qualify to cast a provisional ballot. The election officer is required to provide written instructions, including where to present identification under §65.0541. A provisional ballot is not automatically accepted: the early voting ballot board must determine eligibility and whether the voter has already voted, among other statutory conditions."
+        "For in-person voting, §63.0101(a) lists a Texas driver license, Texas election identification certificate, Texas personal identification card, U.S. military photo ID, U.S. citizenship certificate with a photograph, U.S. passport book or card, and Texas license to carry a handgun. For voters under 70, the applicable expiring photo IDs generally must be current or no more than four years expired; the citizenship certificate with photograph has no such expiration requirement. At 70 or older, an otherwise valid listed ID may be expired for any length of time. A voter who lacks and cannot reasonably obtain a listed photo ID may use a Reasonable Impediment Declaration with a supporting document listed in §63.0101(b), such as a qualifying government document showing name and address, utility bill, bank statement, paycheck, government check or certified birth record.",
+        "If identification is the reason for a provisional ballot, §65.0541 provides a six-day correction period after Election Day at the county voter registrar, not the early-voting clerk. Depending on the circumstances, the voter may present qualifying photo ID, follow the supporting-ID and reasonable-impediment procedure, or qualify for an applicable exemption. Retain the written instructions and check the date in the official calendar. The ballot board must still determine whether the voter was eligible and had not already voted. This differs from a missing-registration provisional ballot and the mail-ballot carrier-envelope cure process."
       ],
       sources: [
         { label: "Election Code Chapter 63 — ID and voter acceptance", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.63.htm" },
@@ -58,9 +59,9 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
       ],
     },
     {
-      heading: "Upcoming elections: use the right dated calendar",
+      heading: "Election calendars: completed and upcoming elections",
       paragraphs: [
-        "The December 12, 2026 runoff has its own official calendar and is not a statewide election in every precinct. Check whether your local authority is holding a runoff and confirm your polling location with that authority.",
+        "The December 12, 2026 runoff date has passed. That calendar is retained as a historical reference for jurisdictions that held a runoff; it was not a statewide election in every precinct. Consult the local canvassing authority for official returns and the applicable post-election deadlines.",
         "The Secretary of State’s November 24, 2026 advisory for the May 1, 2027 uniform election identifies April 1 as the registration deadline, April 19–27 as the ordinary in-person early-voting period, and April 20 as the last day for the clerk to receive most mail-ballot applications. The advisory expressly excludes April 21 (San Jacinto Day) from early voting. Ordinary domestic ballots are due May 1 at 7 p.m., with qualifying timely-postmarked ballots eligible to arrive by May 3 at 5 p.m.; separate overseas and military rules apply.",
         "These are dated official schedules, not universal deadlines for every election. The November 2027 dates in the statewide calendar anticipate SB 2753; its implementation-report and election-order conditions still control. Recheck the official calendar and the election order if the law or an advisory changes."
       ],
@@ -78,7 +79,7 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
       ],
       sources: [
         { label: "SOS — authorized election observers and watcher training", url: "https://www.sos.texas.gov/elections/conduct-an-election/authorized-election-observers" },
-        { label: "SOS — election forms and complaint resources", url: "https://www.sos.state.tx.us/elections/forms/index.shtml" }
+        { label: "SOS — election forms and complaint resources", url: "https://www.sos.texas.gov/elections/election-form-index" }
       ],
     },
     {
@@ -104,6 +105,41 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
         { label: "SOS Advisory 2026-21 — November 2026 election calendar", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21" }
       ],
     },
+    {
+      heading: "Moving between Texas counties: limited ballots",
+      paragraphs: [
+        "Under Election Code Chapter 112, a voter moving to another Texas county may qualify for a limited ballot when the voter would have been eligible in the former county, was registered there when offering to vote or applying in the new county, and the new registration will not take effect by Election Day. The limited ballot contains contests shared by the former and new residence, not every local contest.",
+        "An eligible person seeking a limited ballot in person must go to the main early-voting location in the new county during early voting. A mailed limited ballot also requires statutory eligibility for voting by mail. The November 2026 Secretary of State advisory illustrates this procedure; use the corresponding calendar and contact the early-voting clerk for the next election. A limited ballot is not available on Election Day."
+      ],
+      sources: [
+        { label: "SOS Advisory 2026-24 — limited ballots and district chart", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-24" },
+        { label: "Election Code Chapter 112 — limited ballot", url: "https://tcss.legis.texas.gov/resources/EL/htm/EL.112.htm" }
+      ],
+    },
+    {
+      heading: "Accessible voting, curbside assistance and court orders",
+      paragraphs: [
+        "Election Code §§1.022 and 64.009 protect the applicable accommodation and curbside-voting procedures. A voter unable to enter without assistance or risk to health may request curbside voting. HB 521, effective September 1, 2025, added a voter statement, updated officer procedures and a separate 20-foot electioneering restriction around a designated curbside parking space. See the current Secretary of State instructions for the form and accommodation procedures.",
+        "Federal voting-assistance rights coexist with Texas law. The Secretary of State's August 17, 2026 litigation bulletin reports that the Fifth Circuit reversed the March 2025 injunction in the SB 1 mail-identification and assistance litigation, mostly on standing grounds; it also rejected the disability-law challenge to the compensation provisions. The bulletin separately directs election officials not to enforce the ballot-reading-and-marking-only portion of the assistance oath under the June 6, 2022 OCA Greater Houston order. The bulletin describes the agency's instructions on that date, not a determination that all challenges to SB 1 have ended. Check current official guidance and operative court orders before relying on a disputed provision."
+      ],
+      sources: [
+        { label: "SOS Advisory 2025-12 — HB 521 curbside and assistance", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-12" },
+        { label: "SOS — voter access and assistance resources", url: "https://www.sos.texas.gov/elections/conduct-an-election/voter-access-assistance" },
+        { label: "SOS August 17, 2026 — SB 1 litigation bulletin", url: "https://content.govdelivery.com/accounts/TXSOS/bulletins/4255865" }
+      ],
+    },
+    {
+      heading: "Recount requests: identify the canvass and filing clock",
+      paragraphs: [
+        "For the ordinary initial candidate recount procedure under Chapter 212, the Secretary of State distinguishes plurality elections and two-candidate races from elections requiring a majority with more than two candidates. The regular deadline is 5 p.m. on the third business day after the applicable canvass. For the expedited procedure, it is 2 p.m. on the second day after the local canvass. The Code also provides weekend and holiday adjustments; the request is filed when received, not when sent.",
+        "Before calculating a deadline, identify the office or measure, applicable canvassing authority, actual canvass date, governing recount procedure, authorized petitioner, statutory grounds and required deposit. Do not use a county canvass date for a race whose applicable final canvass is at state level. The November 2026 federal/state/county and local-election advisories give separate dated examples. A recount petition does not replace an election contest."
+      ],
+      sources: [
+        { label: "SOS — recount procedure and filing requirements", url: "https://www.sos.texas.gov/elections/conduct-an-election/recount" },
+        { label: "SOS Advisory 2026-28 — federal, state and county canvass/recount", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28" },
+        { label: "SOS Advisory 2026-29 — local canvass/recount", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-29" }
+      ],
+    },
   ],
   keyRules: [
     "The Texas Election Code is the principal state statutory framework, while the Secretary of State serves as chief election officer and local authorities conduct most election operations.",
@@ -123,6 +159,9 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
     "Polls, forecasts, modeled partisan affiliation and campaign claims are analytical or political information, not official election results or voter-registration records.",
   ],
   questions: [
+    { q: "How long do I have to fix a provisional ballot cast because of missing ID?", a: "Election Code §65.0541 provides six calendar days after Election Day to follow the applicable identification or exemption procedure at the county voter registrar. Follow the written notice; a provisional ballot is not automatically counted." },
+    { q: "Can I cast a limited ballot on Election Day after moving to another Texas county?", a: "No. Eligible limited-ballot voters must use the early-voting period in their new county, at the main early-voting site if voting in person. Mail voting requires additional eligibility. Consult Chapter 112 and the new county early-voting clerk." },
+    { q: "Does a recount filing deadline run from election night?", a: "No. It depends on the applicable canvass and statutory recount procedure. The Secretary of State identifies regular and expedited filing clocks, including holiday adjustments. Consult the recount authority and current advisory." },
     { q: "When can I inspect original voted ballots?", a: "Under Election Code §1.012(g), original voted ballots become available for public inspection beginning on the 61st day after Election Day. County-maintained ballot images and cast vote records have an earlier, separate date after final canvass. The custodian must protect personally identifiable voter information." },
     { q: "Does a Texas poll watcher decide whether I can vote?", a: "No. Watchers appointed under Chapter 33 observe within statutory limits. Election officers administer voting and the ballot board reviews provisional ballots; the Secretary of State’s watcher guide describes appointment, training and observation rules." },
     { q: "Who runs elections in Texas?", a: "The Secretary of State is the state's chief election officer and provides statewide forms, guidance and oversight, but counties and other local election authorities perform most operational work, including voter registration, polling locations, early voting, mail-ballot processing, counting, reconciliation and canvassing. The responsible local office can differ by county and election type." },
@@ -150,7 +189,7 @@ export const ELECTION_LAW_TOPIC: LawTopic = {
     { label: "November 3, 2026 Election Law Calendar", url: "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21", note: "Historical date-specific statutory calendar for the completed November 2026 general election, including early voting, mail-ballot, election-day and post-election deadlines." },
     { label: "VoteTexas — Early Voting FAQs", url: "https://www.votetexas.gov/faq/early-voting", note: "Voter-facing early-voting and mail-ballot timing guidance maintained by the Secretary of State." },
     { label: "VoteTexas.gov", url: "https://www.votetexas.gov/", note: "Official voter-facing registration, identification, voting-method and election-information portal." },
-    { label: "Texas Secretary of State — Recounts", url: "https://www.sos.state.tx.us/elections/laws/recounts.shtml", note: "Official recount outlines, forms and distinction between recount procedures and election contests." },
+    { label: "Texas Secretary of State — Recounts", url: "https://www.sos.texas.gov/elections/conduct-an-election/recounts", note: "Official recount outlines, forms and distinction between recount procedures and election contests." },
   ],
   related: [
     { label: "County election offices and ballot resources", href: "/county-elections" },
