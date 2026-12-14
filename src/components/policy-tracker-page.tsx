@@ -47,13 +47,14 @@ function policyIsStale(tracker: PolicyTracker) {
 
 export function policyTrackerHead(tracker: PolicyTracker) {
   const path = `/policy/${tracker.slug}`;
+  const published = tracker.slug === "border-security" ? "2026-08-20" : tracker.updated;
   const url = `${SITE_URL}${path}`;
   const seo = buildSeo({
     title: tracker.title,
     description: tracker.description,
     path,
     type: "article",
-    publishedTime: `${tracker.updated}T12:00:00-05:00`,
+    publishedTime: `${published}T12:00:00-05:00`,
     modifiedTime: `${tracker.updated}T12:00:00-05:00`,
     section: "Texas Policy Trackers",
     author: "Keep TX Red Policy Desk",
@@ -70,7 +71,7 @@ export function policyTrackerHead(tracker: PolicyTracker) {
           "@id": `${url}#article`,
           headline: tracker.title,
           description: tracker.description,
-          datePublished: tracker.updated,
+          datePublished: published,
           dateModified: tracker.updated,
           articleSection: "Texas Policy Trackers",
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -101,6 +102,7 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
   const broaderIssueGuides = relatedIssueGuidesForTracker(tracker);
   const practicalCompanion = texasDefinedPolicyHandoffFor(tracker.slug);
   const stale = policyIsStale(tracker);
+  const border = tracker.slug === "border-security";
   return (
     <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
       <nav aria-label="Breadcrumb" className="mb-6 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -119,36 +121,37 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
 
       {stale ? <aside className="mt-5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm leading-6"><strong>Freshness notice:</strong> This tracker has passed KTR's {POLICY_REVIEW_DAYS}-day policy review window. Use the official sources below for the latest controlling law, agency action, or data while the Policy Desk refreshes the page.</aside> : null}
 
+      {border ? <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-3 text-sm">{[{ id: "current-status", label: "Current status" }, { id: "key-facts", label: "Policy timeline" }, { id: "policy-context", label: "Law and outcomes" }, { id: "watch-for", label: "Next developments" }, { id: "official-sources", label: "Sources" }].map(item => <a key={item.id} className="rounded-md border px-3 py-2 font-medium underline" href={`#${item.id}`}>{item.label}</a>)}</nav> : null}
       <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p>
         <p className="mt-3 text-base font-semibold leading-7">{tracker.quickAnswer}</p>
       </section>
 
-      <section className="mt-7 rounded-xl border bg-muted/20 p-6">
+      <section id="current-status" className="mt-7 scroll-mt-24 rounded-xl border bg-muted/20 p-6">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted-foreground">Current policy status</p>
         <p className="mt-2 text-sm leading-7">{tracker.currentStatus}</p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="border-b pb-2 font-display text-3xl tracking-tight">Key facts</h2>
+      <section id="key-facts" className="mt-10 scroll-mt-24">
+        <h2 className="border-b pb-2 font-display text-3xl tracking-tight">{border ? "Policy and litigation timeline" : "Key facts"}</h2>
         <ul className="mt-5 space-y-3 text-base leading-7">
           {tracker.keyFacts.map((fact) => <li key={fact} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{fact}</span></li>)}
         </ul>
       </section>
 
-      <section className="mt-11">
-        <h2 className="border-b pb-2 font-display text-3xl tracking-tight">How to read this issue</h2>
+      <section id="policy-context" className="mt-11 scroll-mt-24">
+        <h2 className="border-b pb-2 font-display text-3xl tracking-tight">{border ? "Authority, enforcement and measurable outcomes" : "How to read this issue"}</h2>
         <div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{tracker.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       </section>
 
-      <section className="mt-11 rounded-xl border bg-card p-6">
+      <section id="watch-for" className="mt-11 scroll-mt-24 rounded-xl border bg-card p-6">
         <h2 className="font-display text-2xl tracking-tight">What KTR is watching</h2>
         <ul className="mt-4 space-y-3 text-sm leading-6">{tracker.watchFor.map((item) => <li key={item} className="flex gap-3"><span className="font-bold text-primary">•</span><span>{item}</span></li>)}</ul>
       </section>
 
-      <section className="mt-12 border-t pt-8">
+      <section id="official-sources" className="mt-12 scroll-mt-24 border-t pt-8">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-muted-foreground">Primary record</p>
-        <h2 className="mt-2 font-display text-2xl tracking-tight">Official sources</h2>
+        <h2 className="mt-2 font-display text-2xl tracking-tight">{border ? "Official records and supporting reporting" : "Official sources"}</h2>
         <ul className="mt-4 space-y-3 text-sm">
           {tracker.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">{source.label}</a>{source.primary ? <span className="ml-2 rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Primary</span> : null}</li>)}
         </ul>
@@ -185,7 +188,7 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">{guides.map((guide) => <a key={guide.slug} href={`/texas-political-reference/${guide.slug}`} className="rounded-lg border bg-background p-4 text-sm font-semibold hover:border-primary hover:text-primary">{guide.title} →</a>)}</div>
       </section> : null}
 
-      <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Tracker standard:</strong> KTR's editorial position is labeled separately under The Texas Case. This page is the permanent factual and institutional layer: controlling law, government responsibility, official data, current disputes, and what changes next.</aside>
+      <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Reader note:</strong> This reference distinguishes factual records from opinions. For commentary, see the separately labeled Texas Case series. Court orders and reported statistics can change; consult the dated sources for the latest controlling record.</aside>
     </article>
   );
 }
