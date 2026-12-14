@@ -17,6 +17,9 @@ const sources = [
   "https://lrl.texas.gov/currentissues/clips/resultsLinkclip.cfm?clipID=449789",
   "https://www.lbb.texas.gov/Public_Safety_Criminal_Justice.aspx",
   "https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters",
+  "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00008F.htm",
+  "https://comptroller.texas.gov/economy/development/grants/sb8/awards.php",
+  "https://usafacts.org/answers/how-many-migrant-encounters-are-there-along-the-us-mexico-border/country/united-states/",
   "https://gov.texas.gov/news",
   "https://comptroller.texas.gov/about/media-center/news/",
   "https://web.tfc.texas.gov/government/programs-construction-projects/texas-border-wall-construction-status",
@@ -32,16 +35,16 @@ const summary = [
   "## Texas border spending source review",
   "",
   "Pages: https://keeptxred.com/data/border-security and https://keeptxred.com/policy/border-security",
-  "Editorial review: " + BORDER_SECURITY_DATA_REVIEWED_AT,
+  "Editorial review: " + BORDER_SECURITY_SOURCE_REVIEWED_AT,
   "Next spending source review due: " + due.toISOString().slice(0,10),
   "Policy review: " + BORDER_SECURITY_POLICY_REVIEWED_AT + "; next due: " + policyDue.toISOString().slice(0,10),
-  overdue ? "**Editorial review due.** Verify new DHS and DOJ status, treasury receipts, current agency expenditure reports, wall and local award records, SB 4 orders and enforcement outcomes before changing facts." : "Editorial review is within 30-day window.",
+  overdue ? "**Editorial review due.** Verify new DHS and DOJ status, treasury receipts, current agency expenditure reports, wall and local award records, SB 4 orders, SB 8 compliance and grant records, and comparable regional CBP outcomes before changing facts." : "Editorial review is within 30-day window.",
   "Source availability is not evidence of continued accuracy; no editorial date is advanced automatically.",
   ...results.map(result => "- " + result.url + ": " + (result.available ? "reachable" : "manual check needed") + (result.status ? " (HTTP " + result.status + ")" : "")),
 ].join("\n");
 await mkdir("artifacts", { recursive: true });
 await writeFile("artifacts/border-spending-review.md", summary + "\n");
-await writeFile("artifacts/border-spending-review.json", JSON.stringify({ checkedAt: now.toISOString(), reviewed: BORDER_SECURITY_DATA_REVIEWED_AT, dueAt: due.toISOString(), policyReviewed: BORDER_SECURITY_POLICY_REVIEWED_AT, policyDueAt: policyDue.toISOString(), overdue, results }, null, 2) + "\n");
+await writeFile("artifacts/border-spending-review.json", JSON.stringify({ checkedAt: now.toISOString(), reviewed: BORDER_SECURITY_SOURCE_REVIEWED_AT, dueAt: due.toISOString(), policyReviewed: BORDER_SECURITY_POLICY_REVIEWED_AT, policyDueAt: policyDue.toISOString(), overdue, results }, null, 2) + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n", { flag: "a" });
 if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, "actionable=" + (overdue || results.some(r => !r.available)) + "\n", { flag: "a" });
 console.log(summary);

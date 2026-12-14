@@ -97,6 +97,33 @@ export function policyTrackerHead(tracker: PolicyTracker) {
   };
 }
 
+// The border tracker links each topic directly to its supporting record, not just the source directory.
+const BORDER_CONTEXT_TOPICS = [
+  { prefix: "Who controls what?", title: "State and federal responsibilities", sourceLabels: ["Texas Governor — Operation Lone Star program", "88th Legislature, fourth called session — SB 4 enrolled act, Chapters 5B and 51"] },
+  { prefix: "SB 4's return-order", title: "SB 4: legal scope and court orders", sourceLabels: ["88th Legislature, fourth called session — SB 4 enrolled act, Chapters 5B and 51", "Fifth Circuit — April 24 en banc opinion, No. 24-50149, pp. 6–7", "Fifth Circuit — May 29 stay, No. 26-50418 (court-filed order)"] },
+  { prefix: "SB 8 (89th", title: "SB 8: sheriff obligations and December 1 deadline", sourceLabels: ["89th Legislature — SB 8 enrolled act, sheriff agreements"] },
+  { prefix: "SB 8 implementation", title: "Implementation and grant awards", sourceLabels: ["Texas Comptroller — SB 8 FY2026 grant awards", "Texas Comptroller — SB 8 grant eligibility and allowable costs", "Travis County Sheriff — November 19, 2026 agreement announcement"] },
+  { prefix: "Measuring enforcement:", title: "Operation Lone Star: reported enforcement counts", sourceLabels: ["Governor — June 20, 2025 OLS cumulative enforcement report"] },
+  { prefix: "The Texas Indigent Defense", title: "Pending criminal cases and defense costs", sourceLabels: ["Texas Indigent Defense Commission — 2028–29 LAR, printed p. 7"] },
+  { prefix: "SB 4 implementation", title: "Arrests, legal disputes and evaluation limits", sourceLabels: ["Texas Tribune — December 10, 2026 DPS-records analysis of SB 4 arrests", "Texas Tribune — December 10 investigation of arrests during injunctions"] },
+  { prefix: "Funding and accountability:", title: "State budget and federal reimbursement", sourceLabels: ["LBB — enacted 2026–27 GAA, Article IX, p. IX-42", "Texas leaders — signed December 4 reimbursement letter (Senate copy)"] },
+  { prefix: "Border infrastructure", title: "Infrastructure and local costs", sourceLabels: ["Texas Facilities Commission — border barrier construction status", "Governor's Public Safety Office — FY2027 Operation Lone Star grant program"] },
+  { prefix: "Recent regional comparison:", title: "October 2026 border-sector comparison", sourceLabels: ["USAFacts — CBP sector comparisons, October 2026", "U.S. Customs and Border Protection — Southwest Land Border Encounters"] },
+  { prefix: "How to evaluate results:", title: "Interpreting and comparing outcomes", sourceLabels: ["U.S. Customs and Border Protection — Southwest Land Border Encounters", "LBB — Public Safety and Criminal Justice report directory"] },
+];
+
+function BorderContext({ tracker }: { tracker: PolicyTracker }) {
+  return <div className="mt-5 space-y-6">{tracker.context.map(paragraph => {
+    const topic = BORDER_CONTEXT_TOPICS.find(item => paragraph.startsWith(item.prefix));
+    const sources = topic ? tracker.sources.filter(source => topic.sourceLabels.includes(source.label)) : [];
+    return <div key={paragraph} className="space-y-2">
+      {topic && <h3 className="font-display text-xl tracking-tight">{topic.title}</h3>}
+      <p className="font-serif text-base leading-8 md:text-[17px]">{paragraph}</p>
+      {sources.length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-2 text-sm leading-6"><span className="font-semibold">Supporting records:</span>{sources.map(source => <a key={source.url} href={source.url} className="break-words text-primary underline underline-offset-4">{source.label}</a>)}</p>}
+    </div>;
+  })}</div>;
+}
+
 export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
   const guides = relatedGuides(tracker);
   const broaderIssueGuides = relatedIssueGuidesForTracker(tracker);
@@ -115,13 +142,13 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
       <h1 className="mt-3 font-display text-4xl leading-[1.03] tracking-tight md:text-6xl">{tracker.title}</h1>
       <p className="mt-5 font-serif text-lg italic leading-snug text-muted-foreground md:text-xl">{tracker.description}</p>
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-y py-3 text-xs text-muted-foreground">
-        <span className="font-semibold text-foreground">Keep TX Red Policy Desk</span><span>•</span>
+        <a href="/about" className="font-semibold text-foreground underline">Keep TX Red Policy Desk</a><span>•</span>
         <span>Reviewed <time dateTime={tracker.updated}>{new Date(`${tracker.updated}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></span>
       </div>
 
       {stale ? <aside className="mt-5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm leading-6"><strong>Freshness notice:</strong> This tracker has passed KTR's {POLICY_REVIEW_DAYS}-day policy review window. Use the official sources below for the latest controlling law, agency action, or data while the Policy Desk refreshes the page.</aside> : null}
 
-      {border ? <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-3 text-sm">{[{ id: "current-status", label: "Current status" }, { id: "key-facts", label: "Policy timeline" }, { id: "policy-context", label: "Law and outcomes" }, { id: "watch-for", label: "Next developments" }, { id: "official-sources", label: "Sources" }].map(item => <a key={item.id} className="rounded-md border px-3 py-2 font-medium underline" href={`#${item.id}`}>{item.label}</a>)}</nav> : null}
+      {border ? <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-3 text-sm">{[{ id: "current-status", label: "Current status" }, { id: "key-facts", label: "Policy timeline" }, { id: "policy-context", label: "Law and outcomes" }, { id: "watch-for", label: "Next developments" }, { id: "official-sources", label: "Sources" }].map(item => <a key={item.id} className="inline-flex min-h-11 items-center rounded-md border px-3 py-2 font-medium underline" href={`#${item.id}`}>{item.label}</a>)}</nav> : null}
       <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p>
         <p className="mt-3 text-base font-semibold leading-7">{tracker.quickAnswer}</p>
@@ -141,7 +168,7 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
 
       <section id="policy-context" className="mt-11 scroll-mt-24">
         <h2 className="border-b pb-2 font-display text-3xl tracking-tight">{border ? "Authority, enforcement and measurable outcomes" : "How to read this issue"}</h2>
-        <div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{tracker.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        {border ? <BorderContext tracker={tracker} /> : <div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{tracker.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>}
       </section>
 
       <section id="watch-for" className="mt-11 scroll-mt-24 rounded-xl border bg-card p-6">
@@ -188,6 +215,7 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">{guides.map((guide) => <a key={guide.slug} href={`/texas-political-reference/${guide.slug}`} className="rounded-lg border bg-background p-4 text-sm font-semibold hover:border-primary hover:text-primary">{guide.title} →</a>)}</div>
       </section> : null}
 
+      {border && <aside className="mt-10 rounded-lg border p-4 text-sm leading-6"><h2 className="font-semibold">Who prepared this reference</h2><p className="mt-2">The Policy Desk is Keep TX Red’s organizational byline, not a claim of individual legal credentials. This reference compares enacted legislation, court orders, official fiscal records and dated reporting. It is not legal advice. See our <a className="underline text-primary" href="/editorial-standards">editorial standards and corrections process</a> and <a className="underline text-primary" href="/authors">editorial desk directory</a>. Send factual corrections to <a className="underline text-primary" href="mailto:corrections@keeptxred.com">corrections@keeptxred.com</a>.</p></aside>}
       <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Reader note:</strong> This reference distinguishes factual records from opinions. For commentary, see the separately labeled Texas Case series. Court orders and reported statistics can change; consult the dated sources for the latest controlling record.</aside>
     </article>
   );
