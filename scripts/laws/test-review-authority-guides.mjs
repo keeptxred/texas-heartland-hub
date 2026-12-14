@@ -72,6 +72,8 @@ test("flags completed election calendars at the November review before 90 days p
   const election = inventoryAuthorityFiles(root).find((record) => record.slug === "election-law");
   assert.ok(election, "Current election authority must remain in inventory");
   assert.ok(election.calendarEvents.includes("2026-11-03"));
+  assert.ok(election.calendarEvents.includes("2027-05-01"));
+  assert.ok(election.calendarEvents.includes("2026-12-12"));
   assert.equal(reviewQueue([election], new Date("2026-10-26T14:00:00Z"))[0].reviewNeeded, false);
   // The dedicated November 4 GitHub run must flag this guide immediately after Election Day.
   const dayAfter = reviewQueue([election], new Date("2026-11-04T14:00:00Z"))[0];
@@ -96,6 +98,12 @@ test("a new date-specific election guide enters monthly review automatically", (
   const record = parseAuthority(sample, "new.ts");
   assert.deepEqual(record.calendarEvents, ["2026-11-03"]);
   assert.equal(reviewQueue([record], new Date("2026-11-20T14:00:00Z"))[0].reviewNeeded, true);
+});
+
+test("discovers uniform elections and runoff dates without certifying the guide", () => {
+  const record = parseAuthority('slug: "sample"\nupdated: "2026-12-01"\nframework: ["The December 12, 2026 runoff has passed. For the May 1, 2027 uniform election, see the calendar."]', "sample.ts");
+  assert.deepEqual(record.calendarEvents, ["2026-12-12", "2027-05-01"]);
+  assert.match(reviewQueue([record], new Date("2026-12-13T14:00:00Z"))[0].reason, /2026-12-12/);
 });
 
 test("primary legal claim certification is independent of calendar re-review age", () => {
