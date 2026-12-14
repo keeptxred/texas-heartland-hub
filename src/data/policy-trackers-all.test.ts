@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ALL_POLICY_TRACKERS } from "@/data/policy-trackers-all";
+import { isPolicyTrackerIndexable } from "@/lib/policy-tracker-indexability";
+import { BORDER_SECURITY_POLICY_REVIEWED_AT } from "@/data/border-security-spending";
 import { POLICY_TRACKERS } from "@/data/policy-trackers";
 import { POLICY_TRACKERS_WAVE2 } from "@/data/policy-trackers-wave2";
 import { POLICY_TRACKERS_WAVE3 } from "@/data/policy-trackers-wave3";
@@ -40,6 +42,16 @@ const expectedCount = [
 ].reduce((sum, wave) => sum + wave.length, 0);
 
 describe("unified policy tracker registry", () => {
+  it("retains a reviewed indexable border policy tracker and correct financial companion", () => {
+    const tracker = ALL_POLICY_TRACKERS.find(item => item.slug === "border-security");
+    expect(tracker?.updated).toBe(BORDER_SECURITY_POLICY_REVIEWED_AT);
+    expect(isPolicyTrackerIndexable(tracker)).toBe(true);
+    expect(tracker?.related.some(item => item.href === "/data/border-security")).toBe(true);
+    expect(tracker?.sources.some(source => source.primary && source.url.includes("24-50149-CV2.pdf"))).toBe(true);
+    expect(tracker?.sources.some(source => source.primary && source.url.includes("gov.uscourts.ca5.230230.50.1.pdf"))).toBe(true);
+    expect(readFileSync(new URL("../routes/api/reference-freshness.ts", import.meta.url), "utf8")).toContain("...ALL_POLICY_TRACKERS.map");
+  });
+
   it("contains every tracker exactly once", () => {
     expect(ALL_POLICY_TRACKERS).toHaveLength(expectedCount);
     const slugs = ALL_POLICY_TRACKERS.map((tracker) => tracker.slug);
