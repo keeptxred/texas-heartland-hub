@@ -49,7 +49,7 @@ describe("civic Law Library authorities", () => {
       q.a.includes("Section 1.006")
     )).toBe(true);
     expect(election.sources.some((s) =>
-      s.url === "https://www.sos.texas.gov/elections/laws/advisory2026-06.shtml"
+      s.url === "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-06"
     )).toBe(true);
     expect(election.updated).toBe("2026-09-06");
   });
