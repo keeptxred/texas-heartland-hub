@@ -959,6 +959,43 @@
         "https://keeptxred.com/shipping-policy",
         "https://keeptxred.com/return-refund-policy"
       ]
+    },
+    {
+      "path": "/texas-energy",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "energy-authority",
+      "sources": [
+        "https://www.ercot.com/about",
+        "https://www.puc.texas.gov/",
+        "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction/",
+        "https://tcss.legis.texas.gov/resources/UT/htm/UT.39.htm",
+        "https://gov.texas.gov/taneo/page/tandf"
+      ]
+    },
+    {
+      "path": "/texas-business",
+      "reviewed": "2026-12-03",
+      "reviewDays": 30,
+      "group": "economic-policy",
+      "sources": [
+        "https://lmi.twc.texas.gov/",
+        "https://www.bea.gov/data/income-saving/personal-income-by-state",
+        "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/",
+        "https://www.ercot.com/gridmktinfo/dashboards/",
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://capitol.texas.gov/"
+      ]
+    },
+    {
+      "path": "/texas-case",
+      "reviewed": null,
+      "reviewDays": 90,
+      "group": "editorial-disclosure",
+      "sources": [
+        "https://keeptxred.com/texas-case/facts",
+        "https://keeptxred.com/editorial-standards"
+      ]
     }
   ]
 }
