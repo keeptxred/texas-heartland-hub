@@ -1,6 +1,7 @@
 import {
   BORDER_SECURITY_AGENCY_FUNDING,
   BORDER_SECURITY_DATA_REVIEWED_AT,
+  BORDER_SECURITY_SOURCE_REVIEWED_AT,
   BORDER_SECURITY_FISCAL_SIZEUP_2026_27_URL,
   BORDER_SECURITY_GAA_2024_25_URL,
   BORDER_SECURITY_GAA_2026_27_URL,
@@ -131,7 +132,8 @@ export function BorderSecuritySpendingPanel() {
       <p className="mt-3 text-xs"><a href={BORDER_SECURITY_GAA_2024_25_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">2024–25 GAA comparison source (printed p. IX-40)</a></p>
 
       <aside className="mt-5 border-l-2 border-primary/40 pl-4 text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Methodology:</strong> Figures use nominal dollars and the source publication’s reporting period. For a reproducible comparison, retain the CSV source columns and measure label. Do not combine grant pass-throughs with state totals or subtract federal approvals before a receipt is verified.</aside>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">Agency CSV budget data reviewed {BORDER_SECURITY_DATA_REVIEWED_AT}; spending and reimbursement sources reviewed December 14, 2026. The reimbursement timeline is reviewed every 30 days; no balance is presented as live.</p>
+      <aside className="mt-4 rounded-lg border bg-background p-4 text-sm leading-6"><h3 className="font-semibold">Research and corrections</h3><p className="mt-2">Keep TX Red Data Desk is an organizational editorial byline, not an independent auditor. The comparisons use enacted budget schedules, agency records and selected audited local reports. See our <a href="/editorial-standards" className="text-primary underline">editorial standards</a> and <a href="/about" className="text-primary underline">publisher information</a>. Report a source or calculation error to <a href="mailto:corrections@keeptxred.com" className="text-primary underline">corrections@keeptxred.com</a>.</p></aside>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Agency CSV budget data reviewed {BORDER_SECURITY_DATA_REVIEWED_AT}; spending and reimbursement sources reviewed {BORDER_SECURITY_SOURCE_REVIEWED_AT}. The reimbursement timeline is reviewed every 30 days; no balance is presented as live.</p>
     </section>
   );
 }
