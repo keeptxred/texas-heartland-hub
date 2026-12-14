@@ -148,7 +148,7 @@ export function PolicyTrackerPage({ tracker }: { tracker: PolicyTracker }) {
 
       {stale ? <aside className="mt-5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm leading-6"><strong>Freshness notice:</strong> This tracker has passed KTR's {POLICY_REVIEW_DAYS}-day policy review window. Use the official sources below for the latest controlling law, agency action, or data while the Policy Desk refreshes the page.</aside> : null}
 
-      {border ? <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-3 text-sm">{[{ id: "current-status", label: "Current status" }, { id: "key-facts", label: "Policy timeline" }, { id: "policy-context", label: "Law and outcomes" }, { id: "watch-for", label: "Next developments" }, { id: "official-sources", label: "Sources" }].map(item => <a key={item.id} className="rounded-md border px-3 py-2 font-medium underline" href={`#${item.id}`}>{item.label}</a>)}</nav> : null}
+      {border ? <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-3 text-sm">{[{ id: "current-status", label: "Current status" }, { id: "key-facts", label: "Policy timeline" }, { id: "policy-context", label: "Law and outcomes" }, { id: "watch-for", label: "Next developments" }, { id: "official-sources", label: "Sources" }].map(item => <a key={item.id} className="inline-flex min-h-11 items-center rounded-md border px-3 py-2 font-medium underline" href={`#${item.id}`}>{item.label}</a>)}</nav> : null}
       <section className="mt-8 border-l-4 border-primary bg-primary/5 p-6">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p>
         <p className="mt-3 text-base font-semibold leading-7">{tracker.quickAnswer}</p>
