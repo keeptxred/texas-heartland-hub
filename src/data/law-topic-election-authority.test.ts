@@ -29,7 +29,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
 
   it("provides sourced, separately navigable practical reference sections", () => {
     const sections = topic.referenceSections!;
-    expect(sections).toHaveLength(11);
+    expect(sections).toHaveLength(12);
     expect(sections.every(section => section.sources.length >= 2 && section.paragraphs.length >= 2)).toBe(true);
     const text = JSON.stringify(sections);
     expect(text).toContain("April 21 (San Jacinto Day)");
@@ -37,6 +37,60 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("61st day after Election Day");
     expect(text).toContain("2026-32");
     expect(text).toContain("§13.143");
+  });
+
+  it("preserves a reproducible official county reconciliation example and its limitations", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("How to read a Texas election reconciliation"))!;
+    const example = section.workedExample!;
+    expect(example.caption).toContain("November 10");
+    const [voters, rejected, adjusted, counted, difference, percent] = example.rows.map(row => Number(row.value.replace(/[,%]/g, "")));
+    expect([voters, rejected, counted]).toEqual([338433, 1996, 336301]);
+    expect(adjusted).toBe(voters - rejected);
+    expect(difference).toBe(voters - rejected - counted);
+    expect(percent).toBe(Number((difference / adjusted * 100).toFixed(2)));
+    expect(example.explanation).toContain("not a recount or an independent ballot audit");
+    expect(section.sources.some(s => s.url.includes("fortbendcountytx.gov") && s.url.endsWith("Election-Reconciliation---Official-Totals_2.pdf"))).toBe(true);
+    const text = section.paragraphs.join(" ");
+    for (const marker of ["§127.131(f)", "§66.005", "§66.006", "within 30 days", "Form 12-3", "not an independent determination", "field P"]) {
+      expect(text).toContain(marker);
+    }
+    expect(topic.questions.some(({ q, a }) => q.includes("number of voters differ") && a.includes("0.04%"))).toBe(true);
+  });
+
+  it("distinguishes record retention and access, and contest timing from recount deadlines", () => {
+    const records = topic.referenceSections!.find(s => s.heading.startsWith("Inspecting records:"))!;
+    const contest = topic.referenceSections!.find(s => s.heading.startsWith("Recount deadlines"))!;
+    const recordsText = records.paragraphs.join(" ");
+    for (const marker of ["Section 66.001", "at least 22 months", "52 USC §20701", "not mean all materials are immediately inspectable", "Example of a narrow records request"]) {
+      expect(recordsText).toContain(marker);
+    }
+    const contestText = contest.paragraphs.join(" ");
+    for (const marker of ["§232.008", "45-day", "15-day", "§221.005", "new canvass after a recount", "copy must be delivered to the Secretary of State"]) {
+      expect(contestText).toContain(marker);
+    }
+    expect(contest.sources.some(s => s.url.endsWith("EL.232.htm"))).toBe(true);
+  });
+
+  it("distinguishes same-county moves, limited ballots, the multi-county exception and provisional follow-up", () => {
+    const registration = topic.referenceSections!.find(s => s.heading.startsWith("Registration and"))!;
+    const text = registration.paragraphs.join(" ");
+    for (const marker of ["§63.0011", "Statement of Residence", "§§112.002, 112.004 and 112.006", "only at the main early-voting polling place", "§112.003", "§65.059", "without charge", "within 30 days", "§65.0581", "§65.060"]) {
+      expect(text).toContain(marker);
+    }
+    expect(registration.sources.some(s => s.url.endsWith("election-advisory-no-2026-24"))).toBe(true);
+    expect(registration.sources.some(s => s.url.endsWith("ELECTIONCODE.pdf#page=522"))).toBe(true);
+    expect(topic.questions.some(({ q, a }) => q.includes("moved but my registration") && a.includes("not available on Election Day"))).toBe(true);
+    expect(topic.questions.some(({ q, a }) => q.includes("provisional ballot counted") && a.includes("free access"))).toBe(true);
+  });
+
+  it("distinguishes the separate June 2022 assistance order from the August 2026 SB 1 appeal", () => {
+    const assistance = topic.referenceSections!.find(s => s.heading.startsWith("Voting assistance"))!;
+    const text = assistance.paragraphs.join(" ");
+    for (const marker of ["June 6, 2022", "OCA Greater Houston", "prohibits enforcement of §§64.031 and 64.0321", "portion of §64.034", "not confined", "August 12, 2026", "25-50246", "largely on standing grounds", "August 17, 2026", "separate 2022 order"]) {
+      expect(text).toContain(marker);
+    }
+    expect(assistance.sources.some(s => s.url.endsWith("/25-50246-CV0.pdf"))).toBe(true);
+    expect(assistance.sources.some(s => s.url.endsWith("/bulletins/4255865"))).toBe(true);
   });
 
   it("covers all Chapter 82 mail voting grounds and the confidential program exception", () => {
@@ -104,6 +158,10 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("below 1%");
     expect(text).toContain("not a conclusion that every race or ballot");
     expect(text).toContain("first business day after certification");
+    expect(text).toContain("Section 129.003");
+    expect(text).toContain("September 1, 2026");
+    expect(text).toContain("Subsection (i) expressly permits");
+    expect(text).toContain("paper record controls for recounts, election contests");
     expect(topic.questions.some(({ q, a }) => q.includes("risk-limiting audit establish") && a.includes("audited race"))).toBe(true);
   });
 

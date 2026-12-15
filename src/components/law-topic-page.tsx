@@ -68,6 +68,19 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
 
       <section id="law-quick-answer" className="mt-8 scroll-mt-24 border-l-4 border-primary bg-primary/5 p-6"><p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p><p className="mt-3 text-base font-semibold leading-7">{topic.quickAnswer}</p></section>
 
+      {topic.referenceSections?.length ? (
+        <nav aria-label="Election-law reference topics" className="mt-8 rounded-xl border bg-card p-5">
+          <h2 className="font-display text-xl tracking-tight">Find your election-law question</h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {topic.referenceSections.map((section, i) => (
+              <li key={section.heading}>
+                <a href={`#law-reference-${i + 1}`} className="flex min-h-11 items-center rounded border px-3 py-2 font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{section.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
       <section id="law-who-affected" className="mt-10 scroll-mt-24"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">Who this law can affect</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{topic.appliesTo.map((item) => <div key={item} className="rounded-lg border bg-card p-4 text-sm font-semibold">{item}</div>)}</div></section>
 
       <section id="law-framework" className="mt-11 scroll-mt-24"><h2 className="border-b pb-2 font-display text-3xl tracking-tight">Legal framework</h2><div className="mt-5 space-y-5 font-serif text-base leading-8 md:text-[17px]">{topic.framework.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
@@ -75,13 +88,33 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
       {topic.referenceSections?.length ? (
         <section id="law-reference" className="mt-11 scroll-mt-24" aria-labelledby="law-reference-heading">
           <h2 id="law-reference-heading" className="border-b pb-2 font-display text-3xl tracking-tight">Practical election-law reference</h2>
-          <nav aria-label="Election-law reference topics" className="mt-4 grid gap-2 sm:grid-cols-2">
-            {topic.referenceSections.map((section, i) => <a href={`#law-reference-${i + 1}`} key={section.heading} className="inline-flex min-h-11 items-center rounded border px-3 font-semibold text-primary underline underline-offset-4">{section.heading}</a>)}
-          </nav>
+
           {topic.referenceSections.map((section, i) => (
             <section key={section.heading} id={`law-reference-${i + 1}`} className="mt-7 scroll-mt-24 rounded-xl border bg-card p-5 sm:p-6">
               <h3 className="font-display text-2xl tracking-tight">{section.heading}</h3>
               <div className="mt-3 space-y-4 font-serif leading-7">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+              {section.workedExample ? (
+                <figure className="mt-6 rounded-lg border bg-background p-3 sm:p-5">
+                  <table className="w-full border-collapse text-sm leading-6">
+                    <caption className="mb-3 text-left font-semibold text-foreground">{section.workedExample.caption}</caption>
+                    <thead>
+                      <tr className="border-b">
+                        <th scope="col" className="pb-2 pr-3 text-left font-semibold">Reconciliation field</th>
+                        <th scope="col" className="pb-2 text-right font-semibold">Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.workedExample.rows.map((row) => (
+                        <tr key={row.label} className="border-b last:border-0">
+                          <th scope="row" className="py-2 pr-3 text-left font-medium">{row.label}</th>
+                          <td className="whitespace-nowrap py-2 text-right font-semibold tabular-nums">{row.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">{section.workedExample.explanation}</figcaption>
+                </figure>
+              ) : null}
               <ul className="mt-4 space-y-2 border-t pt-3 text-sm">{section.sources.map((source) => <li key={source.url}><a href={source.url} className="inline-block min-h-11 py-2 font-semibold text-primary underline underline-offset-4">{source.label}</a></li>)}</ul>
             </section>
           ))}
