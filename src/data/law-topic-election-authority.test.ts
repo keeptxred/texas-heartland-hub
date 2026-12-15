@@ -71,6 +71,18 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(contest.sources.some(s => s.url.endsWith("EL.232.htm"))).toBe(true);
   });
 
+  it("distinguishes same-county moves, limited ballots, the multi-county exception and provisional follow-up", () => {
+    const registration = topic.referenceSections!.find(s => s.heading.startsWith("Registration and"))!;
+    const text = registration.paragraphs.join(" ");
+    for (const marker of ["§63.0011", "Statement of Residence", "§§112.002, 112.004 and 112.006", "only at the main early-voting polling place", "§112.003", "§65.059", "without charge", "within 30 days", "§65.0581", "§65.060"]) {
+      expect(text).toContain(marker);
+    }
+    expect(registration.sources.some(s => s.url.endsWith("election-advisory-no-2026-24"))).toBe(true);
+    expect(registration.sources.some(s => s.url.endsWith("ELECTIONCODE.pdf#page=522"))).toBe(true);
+    expect(topic.questions.some(({ q, a }) => q.includes("moved but my registration") && a.includes("not available on Election Day"))).toBe(true);
+    expect(topic.questions.some(({ q, a }) => q.includes("provisional ballot counted") && a.includes("free access"))).toBe(true);
+  });
+
   it("covers all Chapter 82 mail voting grounds and the confidential program exception", () => {
     const section = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"));
     expect(section).toBeDefined();
@@ -136,6 +148,10 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("below 1%");
     expect(text).toContain("not a conclusion that every race or ballot");
     expect(text).toContain("first business day after certification");
+    expect(text).toContain("Section 129.003");
+    expect(text).toContain("September 1, 2026");
+    expect(text).toContain("Subsection (i) expressly permits");
+    expect(text).toContain("paper record controls for recounts, election contests");
     expect(topic.questions.some(({ q, a }) => q.includes("risk-limiting audit establish") && a.includes("audited race"))).toBe(true);
   });
 
