@@ -25,6 +25,15 @@ describe("law topic publication and SEO provenance", () => {
     expect(article.citation).toEqual([...new Set(cited)]);
     expect(article.citation).toContain("https://www.sos.texas.gov/election-advisories/may-1-2027-election");
   });
+  it("exposes direct reference navigation before the long framework and a semantic worked-example table", () => {
+    expect(page.indexOf('aria-label="Election-law reference topics"')).toBeLessThan(page.indexOf('id="law-framework"'));
+    expect(page).toContain("section.workedExample.caption");
+    expect(page).toContain('scope="row"');
+    expect(page).toContain("section.workedExample.explanation");
+    const election = getLawTopic("election-law")!;
+    const article = JSON.parse(lawTopicHead(election).scripts[0].children);
+    expect(article.citation.some((url: string) => url.includes("fortbendcountytx.gov") && url.endsWith(".pdf"))).toBe(true);
+  });
   it("retains known publication dates and separate review dates for new guides", () => {
     for (const slug of [
       "driving-traffic-insurance-law",
