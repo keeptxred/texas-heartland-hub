@@ -12,7 +12,17 @@ export type LawTopic = {
   appliesTo: string[];
   framework: string[];
   /** Optional chapter-specific reference blocks, shown only when supplied. */
-  referenceSections?: { heading: string; paragraphs: string[]; sources: LawTopicSource[] }[];
+  referenceSections?: {
+    heading: string;
+    paragraphs: string[];
+    /** Optional original worked example with a visible source and reproducible calculation. */
+    workedExample?: {
+      caption: string;
+      rows: { label: string; value: string }[];
+      explanation: string;
+    };
+    sources: LawTopicSource[];
+  }[];
   keyRules: string[];
   questions: { q: string; a: string }[];
   sources: LawTopicSource[];
