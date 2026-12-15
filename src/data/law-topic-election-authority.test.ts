@@ -150,6 +150,12 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(topic.updated).toBe("2026-09-06");
   });
 
+  it("uses a complete search description and a navigation label that covers mail-ballot procedures", () => {
+    expect(topic.dek.length <= 157).toBe(true);
+    expect(topic.dek.endsWith(".")).toBe(true);
+    expect(topic.referenceSections?.find(s => s.heading.startsWith("Voting by mail:"))?.heading).toContain("corrections and cancellation");
+  });
+
   it("explains the SB 2964 clerk notice duties separately from committee and board cure", () => {
     const mail = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"))!;
     const text = mail.paragraphs.join(" ");
