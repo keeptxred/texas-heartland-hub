@@ -29,7 +29,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
 
   it("provides sourced, separately navigable practical reference sections", () => {
     const sections = topic.referenceSections!;
-    expect(sections).toHaveLength(6);
+    expect(sections).toHaveLength(10);
     expect(sections.every(section => section.sources.length >= 2 && section.paragraphs.length >= 2)).toBe(true);
     const text = JSON.stringify(sections);
     expect(text).toContain("April 21 (San Jacinto Day)");
@@ -37,6 +37,19 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("61st day after Election Day");
     expect(text).toContain("2026-32");
     expect(text).toContain("§13.143");
+  });
+
+  it("corrects contest jurisdiction and supplies current post-election deadlines", () => {
+    const text = JSON.stringify(topic);
+    expect(text).toContain("joint legislative session");
+    expect(text).toContain("governor for presidential elector contests");
+    expect(text).toContain("December 12, 2026 local runoff voting period has ended");
+    expect(text).toContain("December 18 is also the deadline");
+    expect(text).toContain("sixth day following the election");
+    expect(text).toContain("17 years and 10 months");
+    expect(text).toContain("§208");
+    expect(text).toContain("third business day");
+    expect(text).not.toContain("An election contest is a judicial proceeding");
   });
 
   it("preserves 2026 network limits only for covered voting systems", () => {
@@ -59,7 +72,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     const text = topic.framework.join(" ");
     expect(text).toContain("on or after publication");
     expect(text).toContain("Texas Register");
-    expect(topic.focusedUpdate?.date).toBe("2026-12-10");
+    expect(topic.focusedUpdate?.date).toBe("2026-12-14");
     expect(topic.updated).toBe("2026-09-06");
     expect(text).toContain("August 1, 2027");
     expect(topic.sources.some(source => source.url.includes("SB02753F.HTM"))).toBe(true);

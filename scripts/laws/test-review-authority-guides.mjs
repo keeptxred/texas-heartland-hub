@@ -98,6 +98,18 @@ test("a new date-specific election guide enters monthly review automatically", (
   assert.equal(reviewQueue([record], new Date("2026-11-20T14:00:00Z"))[0].reviewNeeded, true);
 });
 
+test("recognizes a dated local runoff and future uniform election", () => {
+  const sample = [
+    'slug: "runoff-example"',
+    'updated: "2026-12-10"',
+    'framework: ["The December 12, 2026 local runoff has its own calendar.", "For the May 1, 2027 uniform election, check the advisory."]'
+  ].join("\n");
+  const record = parseAuthority(sample, "runoff.ts");
+  assert.deepEqual(record.calendarEvents, ["2026-12-12", "2027-05-01"]);
+  assert.equal(reviewQueue([record], new Date("2026-12-12T14:00:00Z"))[0].reviewNeeded, false);
+  assert.match(reviewQueue([record], new Date("2026-12-13T14:00:00Z"))[0].reason, /2026-12-12/);
+});
+
 test("primary legal claim certification is independent of calendar re-review age", () => {
   const q = String.fromCharCode(96);
   const ledger = [
