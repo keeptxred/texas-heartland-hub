@@ -71,6 +71,16 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(topic.questions.find(({ q }) => q === "What photo ID can I use to vote in Texas?")?.a).toContain("cannot reasonably obtain");
   });
 
+  it("links the signed canvass and qualifies the dated recount addendum", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Inspecting records:"))!;
+    expect(section.sources.some(s => s.url.endsWith("governor-statement-of-canvass-nov-3-2026-general-elec.pdf"))).toBe(true);
+    expect(section.sources.some(s => s.url.endsWith("county-by-county-canvass-report-nov-3-2026-general-elec.pdf"))).toBe(true);
+    const text = section.paragraphs.join(" ");
+    expect(text).toContain("December 4, 2026");
+    expect(text).toContain("§§212.033 and 212.0331");
+    expect(text).toContain("not a claim about whether the recount has since concluded");
+  });
+
   it("corrects contest jurisdiction and supplies current post-election deadlines", () => {
     const text = JSON.stringify(topic);
     expect(text).toContain("joint legislative session");
