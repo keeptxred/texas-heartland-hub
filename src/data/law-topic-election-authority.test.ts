@@ -83,6 +83,16 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(topic.questions.some(({ q, a }) => q.includes("provisional ballot counted") && a.includes("free access"))).toBe(true);
   });
 
+  it("distinguishes the separate June 2022 assistance order from the August 2026 SB 1 appeal", () => {
+    const assistance = topic.referenceSections!.find(s => s.heading.startsWith("Voting assistance"))!;
+    const text = assistance.paragraphs.join(" ");
+    for (const marker of ["June 6, 2022", "OCA Greater Houston", "prohibits enforcement of §§64.031 and 64.0321", "portion of §64.034", "not confined", "August 12, 2026", "25-50246", "largely on standing grounds", "August 17, 2026", "separate 2022 order"]) {
+      expect(text).toContain(marker);
+    }
+    expect(assistance.sources.some(s => s.url.endsWith("/25-50246-CV0.pdf"))).toBe(true);
+    expect(assistance.sources.some(s => s.url.endsWith("/bulletins/4255865"))).toBe(true);
+  });
+
   it("covers all Chapter 82 mail voting grounds and the confidential program exception", () => {
     const section = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"));
     expect(section).toBeDefined();
