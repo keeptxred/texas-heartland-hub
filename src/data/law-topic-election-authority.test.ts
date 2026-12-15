@@ -112,7 +112,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("publishes the proposition language in the election order");
     expect(text).toContain("https://uscode.house.gov/us/usc/t52/s10508/");
     expect(text).toContain("https://tcss.legis.texas.gov/resources/EL/htm/EL.273.htm");
-    expect(text).toContain("artSec=11.002");
+    expect(text).toContain("https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf#page=34");
   });
 
   it("preserves 2026 network limits only for covered voting systems", () => {
@@ -148,5 +148,43 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("November 3, 2026");
     expect(text).toContain("November 4");
     expect(topic.updated).toBe("2026-09-06");
+  });
+
+  it("uses a complete search description and a navigation label that covers mail-ballot procedures", () => {
+    expect(topic.dek.length <= 157).toBe(true);
+    expect(topic.dek.endsWith(".")).toBe(true);
+    expect(topic.referenceSections?.find(s => s.heading.startsWith("Voting by mail:"))?.heading).toContain("corrections and cancellation");
+  });
+
+  it("explains the SB 2964 clerk notice duties separately from committee and board cure", () => {
+    const mail = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"))!;
+    const text = mail.paragraphs.join(" ");
+    for (const marker of ["SB 2964", "§86.011", "second day after discovery", "before that delivery", "common or contract carrier", "§§87.0271 and 87.0411", "not every defect can be fixed online"]) {
+      expect(text).toContain(marker);
+    }
+    expect(mail.sources.some(s => s.url.endsWith("SB02964F.HTM"))).toBe(true);
+    expect(mail.sources.some(s => s.url.endsWith("overview-corrective-action.pdf"))).toBe(true);
+    expect(topic.questions.find(({ q }) => q.includes("already-returned mail ballot after"))?.a).toContain("which has now ended");
+    expect(topic.framework.join(" ")).toContain("historical November 9 deadline has passed");
+  });
+
+  it("gives the cancellation and provisional routes without promising a second regular ballot", () => {
+    const mail = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"))!;
+    for (const marker of ["§§84.032 and 84.035", "signed written cancellation", "surrender", "provisional voting", "does not reopen in-person voting"]) {
+      expect(mail.paragraphs.join(" ")).toContain(marker);
+    }
+    expect(mail.sources.some(s => s.url.endsWith("primary-cancellation-mail-ballots.pdf"))).toBe(true);
+    expect(mail.sources.some(s => s.url.endsWith("ELECTIONCODE.pdf#page=398"))).toBe(true);
+    expect(topic.questions.find(({ q }) => q.includes("if I requested a Texas mail ballot"))?.a).toContain("provisional ballot");
+  });
+
+  it("uses accessible primary statute and current SOS resource links instead of legacy redirects", () => {
+    const text = JSON.stringify(topic);
+    for (const marker of ["ELECTIONCODE.pdf#page=34", "ELECTIONCODE.pdf#page=374", "ELECTIONCODE.pdf#page=391", "voter-access-assistance", "https://www.sos.texas.gov/contact", "https://www.sos.texas.gov/elections/conduct-an-election/recount"]) {
+      expect(text).toContain(marker);
+    }
+    for (const marker of ["artSec=11.002", "votetexas.gov/voting-by-mail/corrective-action.html", "votetexas.gov/faq/early-voting", "votetexas.gov/voters-with-special-needs/index.html", "sos.state.tx.us/elections/laws/recounts.shtml", "sos.state.tx.us/elections/forms/index.shtml"]) {
+      expect(text).not.toContain(marker);
+    }
   });
 });
