@@ -29,7 +29,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
 
   it("provides sourced, separately navigable practical reference sections", () => {
     const sections = topic.referenceSections!;
-    expect(sections).toHaveLength(10);
+    expect(sections).toHaveLength(11);
     expect(sections.every(section => section.sources.length >= 2 && section.paragraphs.length >= 2)).toBe(true);
     const text = JSON.stringify(sections);
     expect(text).toContain("April 21 (San Jacinto Day)");
@@ -37,6 +37,48 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).toContain("61st day after Election Day");
     expect(text).toContain("2026-32");
     expect(text).toContain("§13.143");
+  });
+
+  it("covers all Chapter 82 mail voting grounds and the confidential program exception", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"));
+    expect(section).toBeDefined();
+    const text = section!.paragraphs.join(" ");
+    for (const marker of ["65 or older on Election Day", "three weeks before or after Election Day", "§82.001", "outside the county", "§82.004", "§82.007", "§82.008", "Chapter 841 civil commitment", "§13.002(e)", "restriction on in-person voting"]) {
+      expect(text).toContain(marker);
+    }
+    expect(section!.sources.some(s => s.url.endsWith("election-advisory-no-2026-01"))).toBe(true);
+    expect(topic.questions.find(({ q }) => q === "Who can vote by mail in Texas?")?.a).toContain("§82.008");
+    expect(topic.questions.find(({ q }) => q === "Can any Texas voter vote early in person?")?.a).toContain("confidential mail application remains valid");
+  });
+
+  it("distinguishes mailed originals, ordinary receipt deadlines, annual ABBMs and FPCA exceptions", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"))!;
+    const text = section.paragraphs.join(" ");
+    for (const marker of ["§84.007(c)", "preceding regular business day", "§84.007(b-1)", "fourth business day", "an emailed FPCA does not", "§86.0015", "age or disability", "§86.008", "carrier-envelope cure does not automatically cure"]) {
+      expect(text).toContain(marker);
+    }
+    expect(section.sources.some(s => s.url.endsWith("/6-1f.pdf"))).toBe(true);
+    expect(topic.questions.find(({ q }) => q.includes("emailing a Texas mail-ballot"))?.a).toContain("fourth business day");
+  });
+
+  it("gives voters the accepted ID choices without treating the RID as universal", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Voter ID:"))!;
+    const text = section.paragraphs.join(" ");
+    for (const marker of ["driver license", "election identification certificate", "personal identification card", "handgun license", "military identification card", "citizenship certificate", "passport book or card", "four years", "70 or older", "cannot reasonably obtain", "Reasonable Impediment Declaration", "current utility bill", "permanent disability exemption"]) {
+      expect(text).toContain(marker);
+    }
+    expect(section.sources.some(s => s.url.endsWith("acceptable-forms-Identification.pdf"))).toBe(true);
+    expect(topic.questions.find(({ q }) => q === "What photo ID can I use to vote in Texas?")?.a).toContain("cannot reasonably obtain");
+  });
+
+  it("links the signed canvass and qualifies the dated recount addendum", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Inspecting records:"))!;
+    expect(section.sources.some(s => s.url.endsWith("governor-statement-of-canvass-nov-3-2026-general-elec.pdf"))).toBe(true);
+    expect(section.sources.some(s => s.url.endsWith("county-by-county-canvass-report-nov-3-2026-general-elec.pdf"))).toBe(true);
+    const text = section.paragraphs.join(" ");
+    expect(text).toContain("December 4, 2026");
+    expect(text).toContain("§§212.033 and 212.0331");
+    expect(text).toContain("not a claim about whether the recount has since concluded");
   });
 
   it("corrects contest jurisdiction and supplies current post-election deadlines", () => {
