@@ -52,6 +52,27 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(text).not.toContain("An election contest is a judicial proceeding");
   });
 
+  it("distinguishes published statewide audit evidence from a jurisdiction-wide ballot count", () => {
+    const section = topic.referenceSections!.find(s => s.heading.includes("hand count audit"));
+    expect(section?.sources.some(s => s.url.endsWith("/risk-limiting-audit-2026"))).toBe(true);
+    const text = section?.paragraphs.join(" ") ?? "";
+    expect(text).toContain("1,200");
+    expect(text).toContain("254 counties");
+    expect(text).toContain("10% risk limit");
+    expect(text).toContain("below 1%");
+    expect(text).toContain("not a conclusion that every race or ballot");
+    expect(text).toContain("first business day after certification");
+    expect(topic.questions.some(({ q, a }) => q.includes("risk-limiting audit establish") && a.includes("audited race"))).toBe(true);
+  });
+
+  it("links primary authorities and uses the publication-triggered proposition deadline", () => {
+    const text = JSON.stringify(topic);
+    expect(text).toContain("publishes the proposition language in the election order");
+    expect(text).toContain("https://uscode.house.gov/us/usc/t52/s10508/");
+    expect(text).toContain("https://tcss.legis.texas.gov/resources/EL/htm/EL.273.htm");
+    expect(text).toContain("artSec=11.002");
+  });
+
   it("preserves 2026 network limits only for covered voting systems", () => {
     const text = [...topic.framework, ...topic.keyRules].join(" ");
     expect(text).toContain("Section 129.054");
