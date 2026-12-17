@@ -38,6 +38,10 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
       <p className="mt-5 font-serif text-lg italic leading-snug text-muted-foreground md:text-xl">{topic.dek}</p>
       <div className="mt-6 border-y py-3 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Keep TX Red Law Desk</span><span className="mx-2">•</span>{topic.focusedUpdate ? <>Recorded guide-level review <time dateTime={topic.updated}>{new Intl.DateTimeFormat("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"}).format(new Date(topic.updated))}</time><span className="mx-2">•</span>Focused update <time dateTime={topic.focusedUpdate.date}>{new Intl.DateTimeFormat("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"}).format(new Date(topic.focusedUpdate.date))}</time>: {topic.focusedUpdate.scope}</> : <>Last updated {new Date(`${topic.updated}T12:00:00-05:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</>}</div>
 
+      <aside aria-label="Legal information disclaimer" className="mt-5 rounded-lg border border-border bg-muted/20 px-4 py-3 text-sm leading-6 text-foreground">
+        <strong>Informational only — not legal advice.</strong>{" "}Keep TX Red provides general legal information for educational purposes. Laws, court rulings and individual circumstances can change the applicable requirements. Consult the linked official sources and seek advice from a qualified attorney when necessary, especially for legal disputes, rights or filing deadlines. Reading this guide does not create an attorney-client relationship.
+      </aside>
+
       <nav aria-label="Related Texas law resources" className="mt-7 flex flex-wrap gap-3 text-sm">
         <Link to="/laws" className="inline-flex min-h-11 items-center rounded-lg border px-4 py-2 font-semibold hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Texas laws hub</Link>
         <Link to="/laws/topics" className="inline-flex min-h-11 items-center rounded-lg border px-4 py-2 font-semibold hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">All law topics</Link>
@@ -161,7 +165,7 @@ export function LawTopicPage({ topic }: { topic: LawTopic }) {
 
       <LegalHelpResources />
 
-      <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Legal-information standard:</strong> This page explains the statutory framework and is not legal advice. Statutes, court decisions, agency rules, and facts can change the result in an individual matter. Use the linked official law and qualified counsel for case-specific advice.</aside>
+      <aside className="mt-10 border-t pt-6 text-xs leading-6 text-muted-foreground"><strong className="text-foreground">Legal-information standard:</strong> This page explains the statutory framework and is not legal advice. Statutes, court decisions, agency rules, and facts can change the result in an individual matter. Use the linked official law and seek advice from a qualified attorney when necessary. The legal-help resources above include free or low-cost options.</aside>
     </article>
   );
 }

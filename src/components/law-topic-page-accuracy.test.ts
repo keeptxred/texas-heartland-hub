@@ -23,6 +23,16 @@ describe("Texas law template verification-date accuracy and accessible sources",
     expect(unchangedHead.meta).toContainEqual({ property: "article:modified_time", content: `${unchanged.updated}T12:00:00-05:00` });
     expect(JSON.parse(unchangedHead.scripts[0].children).dateModified).toBe(unchanged.updated);
   });
+  it("displays the legal-information disclaimer before substantive guidance", () => {
+    const notice = topic.indexOf('aria-label="Legal information disclaimer"');
+    expect(notice).toBeGreaterThan(topic.indexOf("<h1"));
+    expect(notice).toBeLessThan(topic.indexOf('aria-label="On this page"'));
+    expect(notice).toBeLessThan(topic.indexOf('id="law-quick-answer"'));
+    expect(topic).toContain("Informational only — not legal advice.");
+    expect(topic).toContain("seek advice from a qualified attorney when necessary");
+    expect(topic).toContain("does not create an attorney-client relationship");
+    expect(topic).toContain("<LegalHelpResources />");
+  });
   it("keeps law hub authority text links keyboard-focusable and at least 44px tall", () => {
     expect(hub).toContain('className="inline-flex min-h-11 items-center rounded px-2 font-semibold text-foreground underline');
     expect(hub).toContain("focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary");
