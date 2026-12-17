@@ -11,7 +11,8 @@ describe("Phase 2A — Texas school board civic authority recovery", () => {
     const meta = ARTICLES.find((a) => a.slug === slug);
     expect(meta?.publishedAt).toBe("2026-05-27T16:00:00");
     expect(meta?.date).toBe("May 27, 2026");
-    expect(body.updated).toBe("2026-11-25");
+    expect(body.updated).toBe("2026-12-17");
+    expect(body.editorNote).toContain("November 25 review");
   });
 
   it("has substantial distinct civic research value and verifiable primary law", () => {
@@ -23,6 +24,14 @@ describe("Phase 2A — Texas school board civic authority recovery", () => {
     expect(body.sources.some(s => s.url === "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm")).toBe(true);
     expect(body.sources.some(s => s.url.includes("candidates-guide-for-local-political-subdivisions#changing-election-dates"))).toBe(true);
     expect(body.sources.some(s => s.url.includes("tea2.tea.texas.gov"))).toBe(true);
+  });
+
+  it("separates a dated adopted calendar from a future district objective", () => {
+    const text = JSON.stringify(body);
+    expect(text).toContain("May 21, 2026 regular voting meeting");
+    expect(text).toContain("increasing the count from 169 to 171");
+    expect(text).toContain("175 days as a future objective");
+    expect(body.sources.some(s => s.url.endsWith("2026-2027_Calendar_Revised_0.pdf"))).toBe(true);
   });
 
   it("does not assert universal May elections, seven trustees, or invented turnout", () => {
