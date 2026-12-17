@@ -204,7 +204,7 @@ try {
       assert.equal(head.schemas.filter(x => x["@id"] === publisherId).length, 1);
       const types = head.schemas.filter(x => x["@id"] !== publisherId).flatMap(x => x["@graph"]?.map(y => y["@type"]) ?? [x["@type"]]);
       assert.deepEqual(types, expectedTypes, path);
-      assert.match(head.robots[0], /^index,follow\\b/);
+      assert.match(head.robots[0], /^index,\s*follow\b/);
       assert.ok(head.trackingFallback);
       return [head, ids];
     }
