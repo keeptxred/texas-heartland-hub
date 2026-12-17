@@ -93,7 +93,8 @@ describe("citation magnet discovery and extraction contracts", () => {
   });
 
   it("keeps the constitutional amendment reference fresh, source-rich, and connected", () => {
-    expect(amendments).toContain("reviewed November 24, 2026");
+    expect(amendments).toContain("const REVIEWED_DATE = 'December 17, 2026';");
+    expect(amendments).toContain("Election status · reviewed {REVIEWED_DATE}");
     expect(amendments).toContain("Article XVII of the Texas Constitution");
     expect(amendments).toContain("covers 16 of the 17 measures");
     expect(amendments).toContain("2,016,281 votes for Proposition 14 and 924,001 against");
@@ -108,9 +109,9 @@ describe("citation magnet discovery and extraction contracts", () => {
       "election-advisory-no-2026-21",
       "CN.17.pdf",
       "resource-hub/document-library?search=constitutional+amendment+election",
-      "canvasdt.shtml",
+      "lrl.texas.gov/legis/constamends/index.cfm",
       "analyses25.pdf",
-      "062525.shtml",
+      "results.cfm?electionDate=2025-11-04",
       "December52025/The%20Governor/The%20Governor.html",
     ]) {
       expect(amendments).toContain(officialSource);

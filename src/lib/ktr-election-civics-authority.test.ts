@@ -11,7 +11,7 @@ describe("Phase 2A Texas election civic reference repairs", () => {
     const meta = ARTICLES.find(article => article.slug === slug);
     expect(meta?.publishedAt).toBe(slug === "primary-vs-general-election" ? "2026-06-12T13:00:00" : "2026-05-27T15:00:00");
     expect(meta?.date).toBe(slug === "primary-vs-general-election" ? "June 12, 2026" : "May 27, 2026");
-    expect(ARTICLE_BODIES[slug].updated).toBe("2026-11-05");
+    expect(ARTICLE_BODIES[slug].updated).toBe(slug === "primary-vs-general-election" ? "2026-12-17" : "2026-11-05");
   });
 
   it.each(guideSlugs)("%s is substantive and grounded in multiple official sources", slug => {
