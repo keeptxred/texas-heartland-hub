@@ -4049,8 +4049,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "why-texas-has-no-income-tax": {
-    "updated": "2026-12-03",
-    "editorNote": "December 3 revision adds the separate 2025 capital-gains provision and direct constitutional text. Updated with official fiscal 2026 state tax collections and the current franchise tax threshold. State and local revenue bases are separated; unsupported causal and percentage claims removed.",
+    "updated": "2026-12-17",
+    "editorNote": "December 3 revision adds the separate 2025 capital-gains provision and direct constitutional text. Updated with official fiscal 2026 state tax collections and the current franchise tax threshold. State and local revenue bases are separated; unsupported causal and percentage claims removed. December 17 update adds a franchise tax reporting example.",
     "intro": [
       "Texas does not impose a state personal income tax. Article VIII, Section 24-a of the Texas Constitution prohibits a tax on the net incomes of individuals, including their shares of partnership and unincorporated association income. Voters adopted that prohibition in 2019 through Proposition 4.",
       "That does not mean Texans pay no taxes. State sales taxes, business franchise taxes and other state revenue sources help finance state services. Local property taxes support local governments and schools. Federal income tax obligations are separate."
@@ -4110,8 +4110,31 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "How sales and franchise taxes work",
         "paragraphs": [
           "Texas's state sales and use tax rate is 6.25%. Local jurisdictions may add up to 2 percentage points, bringing the maximum combined rate to 8.25%. A taxable $100 purchase at the maximum combined rate therefore incurs $8.25 in sales tax. Exemptions and the actual local rate affect individual transactions.",
-          "For the 2026 franchise tax report, the Comptroller lists a no-tax-due threshold of $2.65 million in annualized total revenue. The standard tax rates are 0.375% for qualifying retail or wholesale entities and 0.75% for other taxable entities. These rates apply under the statutory franchise-tax calculation, not simply to all gross receipts. An entity at or below the no-tax-due threshold generally does not file a No Tax Due Report, but may still need to file a Public Information Report or Ownership Information Report. Thresholds, exemptions, deductions and reporting obligations depend on the entity and report year."
+          "For 2026 and 2027 franchise tax reports, the Comptroller lists a no-tax-due threshold of $2.65 million in annualized total revenue. The standard tax rates are 0.375% for qualifying retail or wholesale entities and 0.75% for other taxable entities. These rates apply under the statutory franchise-tax calculation, not simply to all gross receipts. An entity at or below the no-tax-due threshold generally does not file a No Tax Due Report, but may still need to file a Public Information Report or Ownership Information Report. Thresholds, exemptions, deductions and reporting obligations depend on the entity and report year."
         ]
+      },
+      {
+        "heading": "A worked example: no tax due does not mean no paperwork",
+        "paragraphs": [
+          "Compare two hypothetical standalone taxable entities. The amounts are annualized total revenue for a 2026 or 2027 report, not profit, taxable margin or an owner’s personal income. The table tests the revenue threshold only; it does not calculate liability.",
+          "The [Comptroller’s rate table](https://comptroller.texas.gov/taxes/franchise/) supplies the cutoff, and its [no-tax-due reporting instructions](https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php) explain information reports. Confirm the report type and entity treatment with the Comptroller or a qualified tax professional. This example is general information, not tax advice."
+        ],
+        "table": {
+          "headers": [
+            "Hypothetical annualized total revenue",
+            "What the revenue threshold tells you"
+          ],
+          "rows": [
+            [
+              "Exactly $2,650,000",
+              "At the cutoff: no No Tax Due Report; the applicable Public Information Report or Ownership Information Report is still required."
+            ],
+            [
+              "$2,650,001",
+              "One dollar above the cutoff: this threshold no longer establishes no tax due. The amount owed, if any, depends on the applicable franchise tax calculation and any separate statutory exception."
+            ]
+          ]
+        }
       },
       {
         "heading": "Why local property taxes are a separate question",
@@ -4200,6 +4223,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {"label":"Comptroller — filing when no franchise tax is due","url":"https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php"},
       {
         "label": "Comptroller — fiscal 2026 state revenue, September 11",
         "url": "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074"
@@ -4247,7 +4271,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       "The constitution prohibits a state tax on personal net incomes.",
       "Fiscal 2026 state tax collections totaled $88.23 billion.",
       "Local property taxes and federal income taxes are distinct.",
-      "The 2026 franchise tax threshold is $2.65 million."
+      "The franchise tax threshold is $2.65 million for 2026 and 2027 reports."
     ]
   },
   "texas-attorney-general-powers": {
