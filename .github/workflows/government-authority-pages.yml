@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "src/routes/__root.tsx"
       - "src/lib/texas-government.ts"
       - "src/routes/texas-government*"
       - "src/routes/sitemap-government*"
@@ -25,7 +26,7 @@ jobs:
   validate:
     name: Validate authority pages
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -39,3 +40,23 @@ jobs:
         run: bun scripts/government/validate-authority-pages.mjs
       - name: Lint government authority files
         run: bunx eslint src/lib/texas-government.ts 'src/routes/texas-government*' 'src/routes/sitemap-government*'
+      - name: Install Chromium for structured data lifecycle
+        run: bunx playwright install --only-shell chromium
+      - name: Check authority metadata locally before publication
+        env:
+          CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
+          HEAD_TEST_ORIGIN: "http://127.0.0.1:4175"
+        run: |
+          set -euo pipefail
+          bun run dev --host 127.0.0.1 --port 4175 --strictPort > /tmp/authority-head-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS --max-time 3 "$HEAD_TEST_ORIGIN/editorial-standards" >/dev/null; then
+              bun scripts/government/verify-authority-head.mjs || { cat /tmp/authority-head-vite.log; exit 1; }
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/authority-head-vite.log
+          exit 1

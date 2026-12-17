@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { chromium } from "@playwright/test";
+
+const origin = process.env.HEAD_TEST_ORIGIN || "http://127.0.0.1:4175";
+const publisherId = "https://keeptxred.com/#organization";
+const officialOrigin = "https://keeptxred.com";
+const officePaths = ["/texas-government/land-commissioner", "/texas-government/comptroller"];
+const sentinelPath = "/editorial-standards";
+const browser = await chromium.launch({ headless: true });
+const newContext = async javascript => {
+  const context = await browser.newContext({
+    javaScriptEnabled: javascript,
+    viewport: { width: 390, height: 844 },
+    userAgent: "KeepTXRed-Authority-head-smoke",
+  });
+  await context.route("**/*", route =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+  );
+  return context;
+};
+const getHead = page => page.evaluate(() => ({
+  schemas: [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+    .map(node => JSON.parse(node.textContent)),
+  canonical: [...document.head.querySelectorAll('link[rel="canonical"]')].map(el => el.href),
+  robots: [...document.head.querySelectorAll('meta[name="robots"]')].map(el => el.content),
+  viewport: [...document.head.querySelectorAll('meta[name="viewport"]')].map(el => el.content),
+  verification: [...document.head.querySelectorAll('meta[name="google-site-verification"]')].map(el => el.content),
+  trackingFallback: !!document.querySelector('noscript iframe[title="Google Tag Manager"]') ||
+    document.querySelector("noscript")?.textContent.includes("GTM-PFLVR74X"),
+}));
+const check = (facts, path, phase) => {
+  const label = phase + " " + path;
+  const publisher = facts.schemas.filter(value => value["@id"] === publisherId);
+  assert.equal(publisher.length, 1, label + " must preserve one publisher entity");
+  assert.ok(publisher[0]["@type"].includes("NewsMediaOrganization"), label);
+  const graphCount = path === sentinelPath ? 0 : 1;
+  const graphs = facts.schemas.filter(value => Array.isArray(value["@graph"]));
+  assert.equal(graphs.length, graphCount, label + " office graph count");
+  assert.equal(facts.schemas.length, 1 + graphCount, label + " unexpected data script count");
+  if (graphCount) {
+    const nodeId = officialOrigin + path;
+    const graph = graphs[0]["@graph"];
+    assert.equal(graph.filter(node => node["@id"] === nodeId + "#entity").length, 1, label);
+    assert.equal(graph.filter(node => node["@id"] === nodeId + "#webpage").length, 1, label);
+    assert.equal(graph.filter(node => node["@type"] === "FAQPage").length, 1, label);
+  }
+  assert.deepEqual(facts.canonical, [officialOrigin + path], label + " canonical");
+  assert.equal(facts.robots.length, 1, label + " robots");
+  assert.match(facts.robots[0], /^index,follow\b/, label);
+  assert.deepEqual(facts.viewport, ["width=device-width, initial-scale=1"], label + " viewport");
+  assert.equal(facts.verification.length, 1, label + " untouched verification marker");
+  assert.ok(facts.trackingFallback, label + " untouched tracking fallback");
+};
+try {
+  const raw = await newContext(false);
+  const client = await newContext(true);
+  const ssr = await raw.newPage();
+  const hydrated = await client.newPage();
+  for (const path of [...officePaths, sentinelPath]) {
+    assert.equal((await ssr.goto(origin + path, { waitUntil: "domcontentloaded" })).status(), 200);
+    const ssrHead = await getHead(ssr);
+    check(ssrHead, path, "SSR");
+    assert.equal((await hydrated.goto(origin + path, { waitUntil: "load" })).status(), 200);
+    await hydrated.getByRole("button", { name: "Open menu", exact: true }).click();
+    await hydrated.getByRole("button", { name: "Close menu", exact: true }).waitFor();
+    await hydrated.getByRole("button", { name: "Close menu", exact: true }).click();
+    await hydrated.getByRole("button", { name: "Open menu", exact: true }).waitFor();
+    const clientHead = await getHead(hydrated);
+    check(clientHead, path, "hydrated Chromium");
+    assert.deepEqual(clientHead, ssrHead, path + " head should not mutate across hydration");
+    if (path === sentinelPath) continue;
+    // The footer uses TanStack Link. A retained DOM node proves this is client
+    // navigation rather than a fresh request that would hide a cleanup defect.
+    await hydrated.evaluate(() => { window.__headTestDocument = document.documentElement; });
+    await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
+    await hydrated.waitForURL(origin + sentinelPath);
+    assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
+    check(await getHead(hydrated), sentinelPath, "client navigation");
+    await hydrated.goBack();
+    await hydrated.waitForURL(origin + path);
+    check(await getHead(hydrated), path, "client history");
+    assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
+  }
+  console.log("Publisher entity, office graphs, and unrelated head tags passed SSR, hydration and client navigation.");
+} finally {
+  await browser.close();
+}
