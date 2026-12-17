@@ -27,6 +27,16 @@ describe("exact indexed originality repair", () => {
     expect(cases.every(Boolean)).toBe(true);
     expect(new Set(cases.map(c => c?.title)).size).toBe(4);
     for (const c of cases.slice(0, 3)) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    const education = getEditorialDeskGuide("education-desk");
+    expect(education?.example?.title).toMatch(/^Worked example:.*Leander ISD/);
+    for (const marker of ["$0.7569", "$0.3300", "$1.0869", "$1.1169", "$3,260.70", "$3,350.70", "$3,586.77", "after applicable exemptions", "November 12"]) {
+      expect(education?.example?.explanation).toContain(marker);
+    }
+    expect(education?.sources.map(({ href }) => href)).toEqual(expect.arrayContaining([
+      "https://www.leanderisd.org/financialtransparency/",
+      "https://news.leanderisd.org/board-briefs-aug-17-2026/",
+      "https://tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026",
+    ]));
     const civics = getEditorialDeskGuide("civics-desk");
     expect(civics?.example?.title).toMatch(/^Worked example:.*HB 1056/);
     expect(civics?.example?.explanation).toMatch(/§2116\.101.*September 1, 2026.*May 1, 2027/);
