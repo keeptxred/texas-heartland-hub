@@ -24,6 +24,13 @@ describe("Texas energy economy source integrity", () => {
     expect(body.sources.some((s) => s.url.includes("ferc.gov"))).toBe(true);
     expect(body.related).not.toContain("permian-energy");
   });
+  it("names ERCOT accurately without implying its grid powers the entire United States", () => {
+    const article = ARTICLES.find((a) => a.slug === "texas-energy-economy-overview");
+    expect(article?.title).toBe("Texas Energy Economy: Oil, Gas and the ERCOT Grid");
+    expect(article?.dek).toContain("electricity generation, ERCOT");
+    expect(text).toContain("About 90% of Texas load is served by ERCOT");
+    expect(text).toContain("the El Paso area, parts of East Texas, and the Panhandle sit on other grids");
+  });
   it("sets a ninety-day policy refresh using actual review date", () => {
     const article = ARTICLES.find((a) => a.slug === "texas-energy-economy-overview");
     expect(article?.lastReviewedDate).toBe("2026-12-03");
