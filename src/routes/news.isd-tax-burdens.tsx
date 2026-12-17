@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
 import { buildSeo, ORGANIZATION_ID, personJsonLd, SITE_URL, webPageJsonLd, WEBSITE_ID } from "@/lib/seo";
 import { useMemo, useState } from "react";
+import { estimateSchoolTax, type SchoolTaxValueBasis } from "@/lib/school-tax-estimate";
 import teaMcr2026 from "@/data/tea-2026-final-mcr.json";
 
 const TEA_2026_MCR_URL = "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates";
@@ -17,6 +18,7 @@ const SCHOOL_TAX_PATH = "/news/isd-tax-burdens";
 const SCHOOL_TAX_HEADLINE = "Texas School Property Taxes in 2026: Official District Compression Rates and Homeowner Calculator";
 const SCHOOL_TAX_DESCRIPTION = "Review official 2026 district compression rates, distinguish them from adopted total tax rates, and estimate a school property-tax bill.";
 const SCHOOL_TAX_RESEARCH_DATE = "2026-11-15";
+const SCHOOL_TAX_MODIFIED_DATE = "2026-12-16";
 const SCHOOL_TAX_BREADCRUMBS = [
   { name: "Home", item: `${SITE_URL}/` },
   { name: "Newsroom", item: `${SITE_URL}/news` },
@@ -29,7 +31,7 @@ export function schoolTaxArticleHead() {
     description: SCHOOL_TAX_DESCRIPTION,
     path: SCHOOL_TAX_PATH,
     type: "article",
-    modifiedTime: SCHOOL_TAX_RESEARCH_DATE,
+    modifiedTime: SCHOOL_TAX_MODIFIED_DATE,
     section: "Tax & Spending",
     author: "Data Desk",
     noindex: false,
@@ -41,7 +43,7 @@ export function schoolTaxArticleHead() {
     url: seo.url,
     headline: SCHOOL_TAX_HEADLINE,
     description: SCHOOL_TAX_DESCRIPTION,
-    dateModified: SCHOOL_TAX_RESEARCH_DATE,
+    dateModified: SCHOOL_TAX_MODIFIED_DATE,
     author: personJsonLd({ name: "Data Desk", url: `${SITE_URL}/authors/data-desk` }),
     publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": WEBSITE_ID },
@@ -63,7 +65,7 @@ export function schoolTaxArticleHead() {
       name: SCHOOL_TAX_HEADLINE,
       description: SCHOOL_TAX_DESCRIPTION,
       path: SCHOOL_TAX_PATH,
-      dateModified: SCHOOL_TAX_RESEARCH_DATE,
+      dateModified: SCHOOL_TAX_MODIFIED_DATE,
     })].map((schema) => ({ type: "application/ld+json", children: JSON.stringify(schema) })),
   };
 }
@@ -79,22 +81,13 @@ function SchoolTaxRatesArticle() {
     const query = districtQuery.trim().toLowerCase();
     return teaMcr2026.districts.filter((district) => !query || district.name.toLowerCase().includes(query) || district.id.includes(query));
   }, [districtQuery]);
+  const [valueBasis, setValueBasis] = useState<SchoolTaxValueBasis>("appraised");
+  const [certifiedValue, setCertifiedValue] = useState("210000");
   const [homeValue, setHomeValue] = useState("350000");
   const [exemption, setExemption] = useState("140000");
   const [maintenanceRate, setMaintenanceRate] = useState("0.7254");
   const [debtRate, setDebtRate] = useState("0.20");
-  const estimate = useMemo(() => {
-    const fields = [homeValue, exemption, maintenanceRate, debtRate];
-    // Number("") is zero: a cleared rate or exemption field must not silently
-    // become a valid $0 estimate while the homeowner is editing inputs.
-    if (fields.some((field) => field.trim() === "")) return null;
-    const nums = fields.map(Number);
-    if (nums.some((n) => !Number.isFinite(n) || n < 0)) return null;
-    const [value, exempt, mo, debt] = nums;
-    if (mo > 5 || debt > 5) return null;
-    const taxable = Math.max(0, value - exempt);
-    return { taxable, moTax: taxable * mo / 100, debtTax: taxable * debt / 100, total: taxable * (mo + debt) / 100 };
-  }, [homeValue, exemption, maintenanceRate, debtRate]);
+  const estimate = useMemo(() => estimateSchoolTax(valueBasis, valueBasis === "taxable" ? certifiedValue : homeValue, exemption, maintenanceRate, debtRate), [valueBasis, certifiedValue, homeValue, exemption, maintenanceRate, debtRate]);
   const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
   return (
     <article className="mx-auto max-w-3xl px-4 py-14">
@@ -117,7 +110,7 @@ function SchoolTaxRatesArticle() {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-y border-border py-3">
         <Link to="/authors/$slug" params={{ slug: "data-desk" }} className="font-semibold text-foreground hover:underline">By Keep TX Red Data Desk</Link>
         <span>•</span>
-        <span>Research expanded <time dateTime={SCHOOL_TAX_RESEARCH_DATE}>November 15, 2026</time></span>
+        <span>Research expanded <time dateTime={SCHOOL_TAX_RESEARCH_DATE}>November 15, 2026</time>; calculator updated <time dateTime={SCHOOL_TAX_MODIFIED_DATE}>December 16, 2026</time></span>
         <span>•</span>
         <span>Tax &amp; Spending</span>
       </div>
@@ -164,7 +157,7 @@ function SchoolTaxRatesArticle() {
                 <tr>
                   <td>Maximum M&amp;O rate for most districts</td>
                   <td><strong>$0.7954</strong></td>
-                  <td>The $0.6254 statewide MCR plus up to 17 Tier Two enrichment pennies; locally compressed districts can have a lower maximum.</td>
+                  <td>The $0.6254 statewide MCR plus up to 17 Tier Two enrichment pennies; locally compressed districts have a lower maximum. TEA identifies certain specially authorized Harris County districts as exceptions.</td>
                 </tr>
               </tbody>
             </table>
@@ -174,11 +167,17 @@ function SchoolTaxRatesArticle() {
 
         <section className="mt-10" aria-labelledby="homeowner-calculator">
           <h2 id="homeowner-calculator" className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Estimate your school property-tax bill</h2>
-          <p>This is an illustrative calculator, not a quote or a district tax lookup. Enter your home's appraised value, applicable school exemptions, and your district's <strong>adopted</strong> M&amp;O and I&amp;S rates per $100 of taxable value. The starting example rates are hypothetical, not attributed to any district. The $140,000 starting exemption is the 2026 general school-district residence-homestead exemption for an eligible owner, <a href={COMPTROLLER_EXEMPTIONS_URL} target="_blank" rel="noreferrer">confirmed by the Texas Comptroller</a>; change it if your actual school-taxable value or eligibility differs.</p>
+          <p>This is an illustrative calculator, not a quote or a district tax lookup. Choose either your appraised value before exemptions or your certified school-taxable value after exemptions. Enter your district's <strong>adopted</strong> M&amp;O and I&amp;S rates per $100 of taxable value. The starting example rates are hypothetical, not attributed to any district. The $140,000 starting exemption is the 2026 general school-district residence-homestead exemption for an eligible owner, <a href={COMPTROLLER_EXEMPTIONS_URL} target="_blank" rel="noreferrer">confirmed by the Texas Comptroller</a>; change it if your exemption eligibility differs. If you already have the certified school-taxable value, use the second option to avoid deducting exemptions twice.</p>
+          <fieldset className="my-5 space-y-2"><legend className="font-semibold">Which property value are you entering?</legend>
+            <label className="flex items-center gap-2"><input type="radio" name="school-value-basis" checked={valueBasis === "appraised"} onChange={() => setValueBasis("appraised")} /> Appraised value before exemptions</label>
+            <label className="flex items-center gap-2"><input type="radio" name="school-value-basis" checked={valueBasis === "taxable"} onChange={() => setValueBasis("taxable")} /> Certified school-taxable value after exemptions</label>
+          </fieldset>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
             {([
-              ["Home value ($)", homeValue, setHomeValue],
-              ["Applicable school exemptions ($)", exemption, setExemption],
+              ...(valueBasis === "appraised" ? [
+                ["Appraised value before exemptions ($)", homeValue, setHomeValue],
+                ["Applicable school exemptions ($)", exemption, setExemption],
+              ] as const : [["Certified school-taxable value ($)", certifiedValue, setCertifiedValue]] as const),
               ["Adopted M&O rate per $100", maintenanceRate, setMaintenanceRate],
               ["Adopted I&S rate per $100", debtRate, setDebtRate],
             ] as const).map(([label, value, setter]) => (
@@ -193,7 +192,7 @@ function SchoolTaxRatesArticle() {
             <p>I&amp;S estimate: <strong>{money(estimate.debtTax)}</strong></p>
             <p className="text-lg">Estimated annual school tax: <strong>{money(estimate.total)}</strong></p>
           </div> : <p role="alert">Enter nonnegative values and plausible rates (no more than $5 per $100).</p>}
-          <p className="text-sm text-muted-foreground mt-3">Formula: max(0, home value − applicable exemptions) × (adopted M&amp;O + adopted I&amp;S rate) ÷ 100. This simplified formula does not implement the <a href={COMPTROLLER_LIMITATIONS_URL} target="_blank" rel="noreferrer">Texas appraisal cap or age/disability school-tax ceiling</a>; the input must reflect the relevant certified school-taxable value where those rules apply. Actual tax bills can differ due to appraisal caps, special exemptions, separate taxable values, tax ceilings and other adjustments. Confirm your taxable value and rates with your appraisal district and school district.</p>
+          <p className="text-sm text-muted-foreground mt-3">Formula: school-taxable value × (adopted M&amp;O + adopted I&amp;S rate) ÷ 100. In appraised-value mode, taxable value is max(0, appraised value − applicable exemptions). In certified-value mode, no further exemption is deducted. This simplified formula does not implement the <a href={COMPTROLLER_LIMITATIONS_URL} target="_blank" rel="noreferrer">Texas appraisal cap or age/disability school-tax ceiling</a>; use certified-value mode if appraisal limitations are already reflected in the school-taxable value. A tax ceiling limits tax due, not property value; neither mode computes that ceiling. Actual tax bills can differ due to appraisal caps, special exemptions, separate taxable values, tax ceilings and other adjustments. Confirm your taxable value and rates with your appraisal district and school district.</p>
         </section>
 
         <section className="mt-10" aria-labelledby="rate-comparison">
@@ -279,7 +278,7 @@ function SchoolTaxRatesArticle() {
           <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Research methodology and corrections</h2>
           <p>Research by Keep TX Red Data Desk. We compare the TEA June 18, 2026 statewide compression framework with its August 27 final district determinations, keeping statutory Tier One MCRs separate from district-adopted M&amp;O and I&amp;S rates. The arithmetic examples above are original calculations using stated assumptions, not observed household bills.</p>
           <p>District-specific final MCRs are available through TEA's planning tools. TEA's historical adopted-rate spreadsheets currently cover through tax year 2025; we will not silently substitute them for 2026. TEA expects its 2026 total M&amp;O data to be updated by February 2027. Corrections should cite the official district, year, rate type and source document; we will update this page when a verified comparable dataset becomes available.</p>
-          <p>Last source review: November 15, 2026. Primary sources are linked below. Read our <Link to="/editorial-standards" className="text-primary hover:underline">editorial standards</Link> and <Link to="/contact" className="text-primary hover:underline">send a correction</Link> when a source changes. This page is an editorial explanation, not legal or tax advice.</p>
+          <p>Full source review: November 15, 2026. Calculator and exemption guidance revised December 16, 2026, after checking TEA’s June 18 methodology and the Comptroller’s exemption and tax-limitation guidance. Primary sources are linked below. Read our <Link to="/editorial-standards" className="text-primary hover:underline">editorial standards</Link> and <Link to="/contact" className="text-primary hover:underline">send a correction</Link> when a source changes. This page is an editorial explanation, not legal or tax advice.</p>
         </section>
         <section className="mt-10">
           <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Official sources</h2>
