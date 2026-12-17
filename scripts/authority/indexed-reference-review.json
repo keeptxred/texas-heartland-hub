@@ -362,7 +362,7 @@
     },
     {
       "path": "/texas-government/land-commissioner",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
@@ -372,7 +372,11 @@
         "https://www.glo.texas.gov/archives-and-heritage/search-our-collections",
         "https://www.glo.texas.gov/veterans/loans-veterans",
         "https://www.glo.texas.gov/disaster-recovery/apply",
-        "https://www.glo.texas.gov/about-glo/press-releases/commissioner-buckingham-applauds-successful-save-texas-history-symposium"
+        "https://www.glo.texas.gov/about-glo/press-releases/commissioner-buckingham-applauds-successful-save-texas-history-symposium",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=11",
+        "https://www.glo.texas.gov/maps/beach-access-points",
+        "https://www.myspi.org/egov/apps/document/center.egov?id=10254&view=item",
+        "https://www.glo.texas.gov/about-glo/press-releases/land-commissioner-buckingham-announces-completion-accessibility"
       ]
     },
     {
@@ -446,7 +450,7 @@
     },
     {
       "path": "/texas-government/comptroller",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "statewide-office",
       "sources": [
@@ -455,7 +459,10 @@
         "https://tcss.legis.texas.gov/resources/cn/htm/cn.4.htm",
         "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.403.htm",
-        "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796"
+        "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=10",
+        "https://comptroller.texas.gov/transparency/reports/biennial-revenue-estimate/2026-27/",
+        "https://comptroller.texas.gov/transparency/reports/certification-revenue-estimate/2026-27/"
       ]
     },
     {
