@@ -66,13 +66,13 @@ try {
       assert.equal(await appraised.evaluate(input => input.checked && input === document.activeElement), true, name + " keyboard restores basis and focus");
       await result.filter({ hasText: "$1,943.34" }).waitFor({ state: "visible" });
       await search.fill("043905");
-      await finder.getByText("1 matching districts", { exact: true }).waitFor();
+      await finder.locator("[aria-live=polite]").filter({ hasText: /^1 matching districts\./ }).waitFor();
       const row = finder.locator("tbody tr");
       assert.equal(await row.count(), 1);
       assert.match(await row.innerText(), /043905/);
       assert.match(await row.innerText(), /0\.6110/);
       await search.fill("ZZZ-NO-DISTRICT-RESULT");
-      await finder.getByText("0 matching districts", { exact: true }).waitFor();
+      await finder.locator("[aria-live=polite]").filter({ hasText: /^0 matching districts\./ }).waitFor();
       assert.equal(await row.count(), 0);
       console.log("SCHOOL_TAX_HYDRATION_ACCEPT " + JSON.stringify({ name, paused, bothValueBases: true, keyboardFocus: true, districtFilter: true }));
     } finally {
