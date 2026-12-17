@@ -35,7 +35,7 @@ describe("indexed statewide office records", () => {
     const land = getStatewideOfficeRecords("land-commissioner")!;
     const comptroller = getStatewideOfficeRecords("comptroller")!;
     expect(land.examples.find(x => x.url === "https://www.myspi.org/egov/apps/document/center.egov?id=10254&view=item")?.description).toContain("Beach Access #16");
-    expect(land.examples.find(x => x.url === "https://www.glo.texas.gov/about-glo/press-releases/land-commissioner-buckingham-announces-completion-accessibility")?.description).toContain("partial funder");
+    expect(land.examples.find(x => x.url === "https://www.glo.texas.gov/about-glo/press-releases/land-commissioner-buckingham-announces-completion-accessibility")?.description).toContain("supplied part of the funding");
     expect(comptroller.examples.find(x => x.url === "https://comptroller.texas.gov/transparency/reports/biennial-revenue-estimate/2026-27/")?.description).toContain("$194.60 billion");
     const check = comptroller.examples.find(x => x.url === "https://comptroller.texas.gov/transparency/reports/certification-revenue-estimate/2026-27/")?.description;
     expect(check).toContain("$" + ((20363 - 19460) / 100).toFixed(2) + " billion");
