@@ -9,7 +9,12 @@ BEGIN
    RAISE EXCEPTION 'Invalid direct feed shard or limit';
  END IF;
  PERFORM private.direct_cold_check_fk_contract();
- WITH distinct_arrays AS MATERIALIZED (
+ WITH candidates AS MATERIALIZED (
+   SELECT t.id, t.created_at, t.link FROM public.texas_news_feed t
+   WHERE t.id % 32 = p_shard
+    AND t.created_at < now() - interval '21 days' AND t.pub_date < now() - interval '21 days'
+    AND t.internal_slug IS NULL AND t.texasdefined_slug IS NULL
+  ), distinct_arrays AS MATERIALIZED (
    -- 94k fact rows repeat ~6k exact source arrays; deduplicate arrays
    -- before expanding. Set semantics and every protected ID remain identical.
    SELECT DISTINCT source_feed_item_ids FROM public.news_event_facts
@@ -22,11 +27,8 @@ BEGIN
  SELECT coalesce(array_agg(selected.id::text ORDER BY selected.id), ARRAY[]::text[])
  INTO ids
  FROM (
-   SELECT f.id FROM public.texas_news_feed f
-   WHERE f.id % 32 = p_shard
-    AND f.created_at < now() - interval '21 days' AND f.pub_date < now() - interval '21 days'
-    AND f.internal_slug IS NULL AND f.texasdefined_slug IS NULL
-    AND NOT EXISTS(SELECT 1 FROM protected_soft p WHERE p.id=f.id)
+   SELECT f.id FROM candidates f
+   WHERE NOT EXISTS(SELECT 1 FROM protected_soft p WHERE p.id=f.id)
     AND NOT EXISTS(SELECT 1 FROM public.daily_articles d WHERE d.source_url=f.link)
     AND NOT EXISTS(SELECT 1 FROM public.texasdefined_articles d WHERE d.source_feed_id=f.id)
     AND NOT EXISTS(SELECT 1 FROM public.news_story_cluster_items d WHERE d.feed_item_id=f.id)
