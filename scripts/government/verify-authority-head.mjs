@@ -21,11 +21,15 @@ const newContext = async javascript => {
       // No analytics, advertising, or fixture traffic leaves the isolated browser.
       return route.fulfill({
         contentType: "text/javascript",
-        body: "window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script'));",
+        body: "window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script')); const adChild = document.createElement('script'); adChild.src = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/synthetic-head-test.js'; adChild.setAttribute('fetchpriority', 'high'); adChild.dataset.headTestSentinel = 'ads-child'; document.head.insertBefore(adChild, document.head.querySelector('script'));",
       });
     }
     if (requestUrl.origin === "https://www.googletagmanager.com" && requestUrl.pathname === "/gtag/js") {
       return route.fulfill({ contentType: "text/javascript", body: "" });
+    }
+    if (requestUrl.origin === "https://pagead2.googlesyndication.com" &&
+      requestUrl.pathname === "/pagead/managed/js/adsense/synthetic-head-test.js") {
+      return route.fulfill({ contentType: "text/javascript", body: "window.__headTestAdsFixture = true;" });
     }
     if (requestUrl.origin !== origin) return route.abort();
     return route.continue({
@@ -119,6 +123,8 @@ try {
     await openMenu.waitFor();
     assert.equal(await hydrated.evaluate(() => window.__headTestGtmFixture === true), true,
       path + " must exercise the enabled instrumentation path");
+    assert.equal(await hydrated.evaluate(() => window.__headTestAdsFixture === true), true,
+      path + " must exercise the observed implicitly async injected script");
     const clientHead = await getHead(hydrated);
     check(clientHead, path, "hydrated Chromium");
     assert.deepEqual(clientHead, ssrHead, path + " head should not mutate across hydration");
