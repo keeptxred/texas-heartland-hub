@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { PageHero } from "@/components/page-hero";
 import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 import {
@@ -51,6 +51,8 @@ function FindRepRoute() {
 }
 
 function FindRepPage() {
+  const [lookupReady, setLookupReady] = useState(false);
+  useEffect(() => setLookupReady(true), []);
   const [address, setAddress] = useState("");
   const [lookup, setLookup] = useState<DistrictLookupResult | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
@@ -119,6 +121,7 @@ function FindRepPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!lookupReady) return;
     const normalized = address.trim();
     if (normalized.length < 8) {
       setLookup(null);
@@ -175,6 +178,7 @@ function FindRepPage() {
             <input
               id="address"
               maxLength={250}
+              disabled={!lookupReady}
               aria-describedby="lookup-privacy"
               required
               value={address}
@@ -185,12 +189,13 @@ function FindRepPage() {
             />
             <button
               type="submit"
-              disabled={isLookingUp}
+              disabled={!lookupReady || isLookingUp}
               className="h-12 bg-primary px-6 text-xs font-bold uppercase tracking-widest text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isLookingUp ? "Finding…" : ELECTION_FEATURE_FLAGS.homepagePromotion ? "Find My Races →" : "Find My Representatives →"}
+              {!lookupReady ? "Loading lookup…" : isLookingUp ? "Finding…" : ELECTION_FEATURE_FLAGS.homepagePromotion ? "Find My Races →" : "Find My Representatives →"}
             </button>
           </div>
+          <noscript><p className="mt-4 text-sm">This interactive lookup requires JavaScript. Use <a href="https://wrm.capitol.texas.gov/" className="font-semibold text-primary underline">the official Texas Legislature address lookup</a> instead.</p></noscript>
           <p id="lookup-privacy" className="mt-4 text-xs leading-5 text-muted-foreground">
             This lookup sends the address to the U.S. Census Bureau geocoder to identify legislative
             districts. Coordinates are checked against Census district map services; KTR does not create a stored address record in its application database. See our <Link to="/privacy" className="text-primary underline">privacy policy</Link>. Congressional election maps can differ from the districts currently represented; use the official chamber lookup to confirm your sitting member.
