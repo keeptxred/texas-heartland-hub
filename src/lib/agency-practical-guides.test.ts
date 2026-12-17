@@ -40,7 +40,7 @@ describe("reviewed agency practical authority", () => {
     }
   });
   it("provides a records fallback without treating a missing map hit as no permit", () => {
-    const tceq = getAgencyPracticalGuide("texas-commission-on-environmental-quality");
+    const tceq = getAgencyPracticalGuide("texas-commission-environmental-quality");
     expect(tceq.find(g => g.url.endsWith("/airpermit-applications-notices"))?.explanation).toContain("Its Title V Operating Permits section");
     const fallback = tceq.find(g => g.url === "https://www.tceq.texas.gov/agency/data/records-services");
     for (const marker of ["Central File Room Online", "Public Information Request", "do not send a duplicate", "do not assume a records request changes the deadline"]) {
