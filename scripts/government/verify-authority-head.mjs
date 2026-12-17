@@ -188,6 +188,45 @@ try {
   await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
   assert.deepEqual(await taxFacts(hydrated), rawTax, "property SSR and hydrated guide remain identical");
   console.log("Property-tax policy SSR and settled Chromium retain identical single sections and sources.");
+  for (const [path, title, expectedOwners, expectedTypes] of [
+    ["/texas-economy", "Texas Economy & Small Business", ["economy-hub-jsonld"], ["CollectionPage", "BreadcrumbList"]],
+    ["/data", "Texas Data Center", ["data-collection-jsonld", "data-item-list-jsonld"], ["CollectionPage", "ItemList"]],
+  ]) {
+    async function hubFacts(page) {
+      const ids = await page.evaluate(() => ({
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
+        executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
+      }));
+      assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
+      assert.equal(ids.executable, 0, path);
+      const head = await getHead(page);
+      assert.deepEqual(head.canonical, [officialOrigin + path]);
+      assert.equal(head.schemas.filter(x => x["@id"] === publisherId).length, 1);
+      const types = head.schemas.filter(x => x["@id"] !== publisherId).flatMap(x => x["@graph"]?.map(y => y["@type"]) ?? [x["@type"]]);
+      assert.deepEqual(types, expectedTypes, path);
+      assert.match(head.robots[0], /^index,\s*follow\b/);
+      assert.ok(head.trackingFallback);
+      return [head, ids];
+    }
+    assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
+    const rawHub = await hubFacts(ssr);
+    assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
+    await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
+    await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
+    await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
+    assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
+    await hydrated.evaluate(() => { window.__hubTestDocument = document.documentElement; });
+    await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
+    await hydrated.waitForURL(origin + sentinelPath);
+    await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
+    check(await getHead(hydrated), sentinelPath, "hub away");
+    assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"]').count(), 0);
+    await hydrated.goBack();
+    await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
+    assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");
+    console.log("Settled owned collection schema: " + path);
+  }
   console.log("Publisher entity, office and Legislature graphs, and unrelated head tags passed SSR, hydration and client navigation.");
 } finally {
   await browser.close();

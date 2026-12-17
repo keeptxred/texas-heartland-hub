@@ -26,14 +26,17 @@ export function texasEconomyHead() {
   return { ...seo, scripts: collectionPageScripts({ url: seo.url, title: TEXAS_ECONOMY_TITLE, description: TEXAS_ECONOMY_DESCRIPTION, modifiedAt: "2026-12-17", sources: ["https://www.bls.gov/news.release/archives/laus_11202026.htm", "https://www.bls.gov/eag/eag.tx.htm", "https://www.bea.gov/data/gdp/gdp-state", "https://comptroller.texas.gov/transparency/revenue/watch/", "https://comptroller.texas.gov/transparency/reports/cash-report/2025/96-368.pdf"] }) };
 }
 
+const { scripts: economyStructuredData, ...economyMeta } = texasEconomyHead();
+
 export const Route = createFileRoute("/texas-economy")({
-  head: texasEconomyHead,
+  head: () => economyMeta,
   component: TexasEconomyPage,
 });
 
 function TexasEconomyPage() {
   return (
     <HubView hub={HUB} sections={SECTIONS}>
+      <script id="economy-hub-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: economyStructuredData[0].children.replace(/</g, "\\u003c") }} />
       <section className="mt-10 max-w-3xl">
         <h2 className="font-display text-2xl tracking-tight mb-3">Inside Texas Economic Policy</h2>
         <div className="space-y-4 font-serif text-base text-foreground/90 leading-relaxed">
