@@ -26,7 +26,17 @@ describe("exact indexed originality repair", () => {
     const cases = slugs.map(slug => getEditorialDeskGuide(slug)?.example);
     expect(cases.every(Boolean)).toBe(true);
     expect(new Set(cases.map(c => c?.title)).size).toBe(4);
-    for (const c of cases.slice(0, 3)) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    for (const c of cases.slice(0, 2)) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    const elections = getEditorialDeskGuide("elections-desk");
+    expect(elections?.example?.title).toMatch(/^Worked example:.*Fort Bend County/);
+    for (const marker of ["Form 12-1", "Form 12-2", "334,989", "336,301", "1,312", "not votes for a candidate or measure"]) {
+      expect(elections?.example?.explanation).toContain(marker);
+    }
+    expect(elections?.sources.map(({ href }) => href)).toEqual(expect.arrayContaining([
+      "https://www.fortbendcountytx.gov/government/departments/elections-voter-registration/2026-election-results",
+      "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/elections-documents/statistics/2026/PER.pdf",
+      "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/elections-documents/elections-results/2026/Election-Reconciliation---Official-Totals_2.pdf",
+    ]));
     const education = getEditorialDeskGuide("education-desk");
     expect(education?.example?.title).toMatch(/^Worked example:.*Leander ISD/);
     for (const marker of ["$0.7569", "$0.3300", "$1.0869", "$1.1169", "$3,260.70", "$3,350.70", "$3,586.77", "after applicable exemptions", "November 12"]) {
