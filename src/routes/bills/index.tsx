@@ -102,7 +102,7 @@ export const Route = createFileRoute('/bills/')({
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="rounded-xl border border-destructive/40 bg-card p-8">
         <h1 className="text-2xl font-bold">Texas bills are temporarily unavailable</h1>
-        <p className="mt-3 text-muted-foreground">The bills database could not be loaded in this environment. Refresh the page or open the published site.</p>
+        <p className="mt-3 text-muted-foreground">The synchronized bill records could not be loaded. Try again shortly, or use <a href="https://capitol.texas.gov/billlookup/billnumber.aspx" className="font-semibold text-primary underline underline-offset-4">Texas Legislature Online’s official bill lookup</a> for the authoritative record.</p>
         {import.meta.env.DEV ? <pre className="mt-4 overflow-auto rounded bg-muted p-3 text-xs">{error instanceof Error ? error.message : String(error)}</pre> : null}
       </div>
     </div>
