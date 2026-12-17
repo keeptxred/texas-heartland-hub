@@ -12,6 +12,12 @@ allowed.add("www.nrc.gov");
 allowed.add("ferc.gov");
 // Official Harris County service and Austin City Clerk records.
 for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.austintexas.gov"]) allowed.add(host);
+// Exact public PDF issued by Leander ISD on its BoardBook meeting portal.
+const approvedBoardPacket = "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668";
+function isApprovedSource(url) {
+  return url.protocol === "https:" && (allowed.has(url.hostname) ||
+    `${url.origin}${url.pathname}${url.search}` === approvedBoardPacket);
+}
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {
@@ -21,7 +27,7 @@ for (const row of records) {
   if (!row.sources.length) throw Error("No source references: " + row.path);
   for (const url of row.sources) {
     const u = new URL(url);
-    if (u.protocol !== "https:" || !allowed.has(u.hostname)) throw Error("Unexpected source host: " + u.hostname);
+    if (!isApprovedSource(u)) throw Error("Unexpected source host: " + u.hostname);
     urls.add(url);
   }
 }
@@ -39,7 +45,7 @@ async function probe(url) {
       const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "user-agent": "KTR-Reference-Source-Review/1.0" } });
       const final = new URL(response.url);
       const body = await response.text();
-      const valid = response.ok && final.protocol === "https:" && allowed.has(final.hostname) && !(final.hostname === "www.sos.texas.gov" && final.pathname === "/redirect") && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
+      const valid = response.ok && isApprovedSource(final) && !(final.hostname === "www.sos.texas.gov" && final.pathname === "/redirect") && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
       const result = { url, final: response.url, status: response.status, valid };
       if (valid || attempt === 1) return result;
       last = result;
