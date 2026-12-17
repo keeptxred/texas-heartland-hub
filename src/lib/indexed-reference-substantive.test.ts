@@ -55,6 +55,14 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).toContain("2027 guidelines");
     expect(body).toContain("2027-28-TEFA-Webinar.pdf");
   });
+  it("shows a reproducible hypothetical retail comparison rather than a quote", () => {
+    const body = ARTICLE_BODIES["texas-grid-ercot-explained"];
+    expect(body.updated).toBe("2026-12-17");
+    const comparison = body.sections.find(x => x.heading === "Electricity bills versus wholesale prices");
+    expect(comparison?.table?.rows).toEqual([["500 kWh", "$75", "$70"], ["1,000 kWh", "$130", "$140"], ["2,000 kWh", "$240", "$280"]]);
+    expect(comparison?.paragraphs?.join(" ")).toContain("not current rates, supplier rankings, or a complete bill");
+    expect(body.sources.some(s => s.url.endsWith("/25.475.pdf#page=8"))).toBe(true);
+  });
   it("distinguishes ERCOT wholesale jurisdiction from reliability and retail bills", () => {
     const body = JSON.stringify(ARTICLE_BODIES["texas-grid-ercot-explained"]);
     expect(body).toContain("sections 203, 205 and 206");
