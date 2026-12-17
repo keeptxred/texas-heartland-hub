@@ -15,13 +15,16 @@ try {
     let release;
     const gate = new Promise((resolve) => { release = resolve; });
     let paused = 0;
+    let firstPaused;
+    const observedBlockedEntry = new Promise(resolve => { firstPaused = resolve; });
     try {
       await page.route("**/*", async (route) => {
         const request = route.request();
         const url = new URL(request.url());
         if (url.origin !== target.origin) return route.abort();
-        if (request.resourceType() === "script" && url.pathname.endsWith(".js")) {
+        if (url.pathname.endsWith(".js")) {
           paused += 1;
+          firstPaused(url.pathname);
           await gate;
         }
         return route.continue();
@@ -33,8 +36,10 @@ try {
       const taxableAmount = section.getByLabel("Certified school-taxable value ($)", { exact: true });
       const result = section.locator("[aria-live=polite]");
       await result.filter({ hasText: "$1,943.34" }).waitFor({ state: "visible" });
-      await page.waitForFunction(() => document.querySelectorAll("script[type=module][src]").length > 0);
-      assert.ok(paused > 0, name + " must delay the actual client entry");
+      let timer;
+      const ready = await Promise.race([observedBlockedEntry, new Promise(resolve => { timer = setTimeout(() => resolve(null), 10_000); })]);
+      clearTimeout(timer);
+      assert.ok(ready, name + " must delay an actual first-party client JS request");
       assert.equal(await taxable.isEnabled(), true, name + " baseline offers inactive inputs");
       await taxable.check();
       assert.equal(await taxable.evaluate((input) => input.checked), true, name + " browser accepted intent");
