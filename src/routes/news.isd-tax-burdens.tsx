@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { estimateSchoolTax, type SchoolTaxValueBasis } from "@/lib/school-tax-estimate";
 import teaMcr2026 from "@/data/tea-2026-final-mcr.json";
 
+const TEA_2025_MCR_URL = "https://tea.texas.gov/taa-letters/tax-year-2025-maximum-compressed-tax-rates";
 const TEA_2026_MCR_URL = "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates";
 const TEA_FINAL_2026_URL = "https://tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026";
 const TEA_FINAL_DISTRICT_PDF_URL = "https://tea.texas.gov/about-tea/state-funding/ty2026-final-mcrs.pdf";
@@ -50,7 +51,7 @@ export function schoolTaxArticleHead() {
     mainEntityOfPage: { "@type": "WebPage", "@id": `${seo.url}#webpage` },
     articleSection: "Tax & Spending",
     inLanguage: "en-US",
-    citation: [TEA_2026_MCR_URL, TEA_FINAL_2026_URL, TEA_FINAL_DISTRICT_PDF_URL, TEA_STATE_FUNDING_URL,
+    citation: [TEA_2025_MCR_URL, TEA_2026_MCR_URL, TEA_FINAL_2026_URL, TEA_FINAL_DISTRICT_PDF_URL, TEA_STATE_FUNDING_URL,
       TEA_HISTORIC_RATES_URL, COMPTROLLER_RATES_URL, COMPTROLLER_EXEMPTIONS_URL, COMPTROLLER_LIMITATIONS_URL],
   };
   const breadcrumb = {
@@ -202,7 +203,7 @@ function SchoolTaxRatesArticle() {
             <tr><td>90% local-compression floor</td><td>$0.5689</td><td>$0.5628</td><td>−$0.0061</td></tr>
             <tr><td>Maximum M&amp;O for most districts</td><td>$0.8022</td><td>$0.7954</td><td>−$0.0068</td></tr>
           </tbody></table></div>
-          <p>The statewide Tier One ceiling decreased by about <strong>1.08%</strong> ($0.0068 ÷ $0.6322). For an illustrative $210,000 taxable value, a $0.0068 rate reduction would equal <strong>$14.28 per year</strong> if every other factor remained unchanged. This is a comparison of statutory ceilings, <strong>not</strong> a prediction of an individual homeowner's tax savings.</p>
+          <p>Compare the <a href={TEA_2025_MCR_URL} target="_blank" rel="noreferrer">June 12, 2025 TEA notice</a> and the <a href={TEA_2026_MCR_URL} target="_blank" rel="noreferrer">June 18, 2026 TEA notice</a> for the official statewide limits. The statewide Tier One ceiling decreased by about <strong>1.08%</strong> ($0.0068 ÷ $0.6322). For an illustrative $210,000 taxable value, a $0.0068 rate reduction would equal <strong>$14.28 per year</strong> if every other factor remained unchanged. This is a comparison of statutory ceilings, <strong>not</strong> a prediction of an individual homeowner's tax savings.</p>
         </section>
 
         <section className="mt-10">
@@ -283,6 +284,7 @@ function SchoolTaxRatesArticle() {
         <section className="mt-10">
           <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Official sources</h2>
           <ul>
+            <li><a href={TEA_2025_MCR_URL} target="_blank" rel="noreferrer">Texas Education Agency — Tax Year 2025 Maximum Compressed Tax Rates</a></li>
             <li><a href={TEA_2026_MCR_URL} target="_blank" rel="noreferrer">Texas Education Agency — Tax Year 2026 Maximum Compressed Tax Rates</a></li>
             <li><a href={TEA_FINAL_2026_URL} target="_blank" rel="noreferrer">Texas Education Agency — Final 2026 MCR Determinations (August 27, 2026)</a></li>
             <li><a href={TEA_FINAL_DISTRICT_PDF_URL} target="_blank" rel="noreferrer">TEA — Final 2026 District MCRs (official PDF)</a></li>
