@@ -1,5 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { TEXAS_LEGISLATIVE_SEATS } from "../../src/data/texas-legislators.generated.ts";
+import { officialSenateStartYear, preserveSenateTransition } from "./preserve-senate-transition.mjs";
 import { preserveLegislatorProfileIdentity } from "./preserve-legislator-profile-identity.mjs";
 import { selectLrlSessionParty } from "./select-lrl-session-party.mjs";
 import { normalizeHouseCommitteePayload } from "./normalize-house-committees.mjs";
@@ -292,7 +294,7 @@ function electionHistory(chamber, serviceHistory, officialLegislativeExperience 
   const first = serviceHistory[0];
   const milestones = [];
   const officialStartYear = chamber === "senate"
-    ? Number(/\b(19\d{2}|20\d{2})\b/.exec(officialLegislativeExperience)?.[1] ?? 0)
+    ? officialSenateStartYear(officialLegislativeExperience)
     : 0;
   const startYear = officialStartYear || (first ? new Date(first.date).getFullYear() : 0);
   if (startYear && Number.isFinite(startYear))
@@ -386,6 +388,7 @@ function parseSenatePage(html) {
     biography,
     education: field("Education"),
     legislativeExperience: field("Legislative Experience"),
+    home: field("Hometown"),
     party: field("Party"),
     committees,
   };
@@ -564,7 +567,7 @@ async function main() {
           .map((item) => item.trim())
           .filter(Boolean)
       : educationFromBiography(parsed.biography, "Texas Senate");
-    return {
+    const profile = {
       slug: slugify(seat.name),
       name: seat.name,
       chamber: "senate",
@@ -623,6 +626,7 @@ async function main() {
         ],
       },
     };
+    return preserveSenateTransition(profile, parsed, TEXAS_LEGISLATIVE_SEATS);
   });
 
   const seats = [...houseProfiles, ...houseVacancies, ...senateProfiles].map(preserveLegislatorProfileIdentity)
