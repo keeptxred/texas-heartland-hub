@@ -11,12 +11,23 @@ const newContext = async javascript => {
   const context = await browser.newContext({
     javaScriptEnabled: javascript,
     viewport: { width: 390, height: 844 },
-    userAgent: "KeepTXRed-Authority-head-smoke",
   });
   // Model the production proxy on loopback only. Without these trusted-edge
   // values, canonical middleware sends the browser to production instead of the fixture.
   await context.route("**/*", route => {
-    if (new URL(route.request().url()).origin !== origin) return route.abort();
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.origin === "https://www.googletagmanager.com" && requestUrl.pathname === "/gtm.js") {
+      // Keep the production bootstrap active and emulate its early child insertion.
+      // No analytics, advertising, or fixture traffic leaves the isolated browser.
+      return route.fulfill({
+        contentType: "text/javascript",
+        body: "window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script'));",
+      });
+    }
+    if (requestUrl.origin === "https://www.googletagmanager.com" && requestUrl.pathname === "/gtag/js") {
+      return route.fulfill({ contentType: "text/javascript", body: "" });
+    }
+    if (requestUrl.origin !== origin) return route.abort();
     return route.continue({
       headers: {
         ...route.request().headers(),
@@ -28,8 +39,14 @@ const newContext = async javascript => {
   return context;
 };
 const getHead = page => page.evaluate(() => ({
-  schemas: [...document.head.querySelectorAll('script[type="application/ld+json"]')]
-    .map(node => JSON.parse(node.textContent)),
+  schemas: [...document.querySelectorAll('script[type="application/ld+json"]')]
+    .map(node => {
+      try { return JSON.parse(node.textContent); }
+      catch { return { invalidDataScript: true, isAdBootstrap: node.textContent.includes("window.navigator") }; }
+    }),
+  executableOfficeData: [...document.scripts].filter(node =>
+    node.type !== "application/ld+json" && node.textContent.includes('"@type":"GovernmentOrganization"') &&
+    node.textContent.trimStart().startsWith("{")).length,
   canonical: [...document.head.querySelectorAll('link[rel="canonical"]')].map(el => el.href),
   robots: [...document.head.querySelectorAll('meta[name="robots"]')].map(el => el.content),
   viewport: [...document.head.querySelectorAll('meta[name="viewport"]')].map(el => el.content),
@@ -39,6 +56,14 @@ const getHead = page => page.evaluate(() => ({
 }));
 const check = (facts, path, phase) => {
   const label = phase + " " + path;
+  console.log(label, JSON.stringify({
+    publisher: facts.schemas.filter(value => value["@id"] === publisherId).length,
+    graphCount: facts.schemas.filter(value => Array.isArray(value["@graph"])).length,
+    invalidDataScripts: facts.schemas.filter(value => value.invalidDataScript),
+    executableOfficeData: facts.executableOfficeData,
+  }));
+  assert.equal(facts.schemas.filter(value => value.invalidDataScript).length, 0, label + " invalid data script");
+  assert.equal(facts.executableOfficeData, 0, label + " office data must never become executable");
   const publisher = facts.schemas.filter(value => value["@id"] === publisherId);
   assert.equal(publisher.length, 1, label + " must preserve one publisher entity");
   assert.ok(publisher[0]["@type"].includes("NewsMediaOrganization"), label);
@@ -92,6 +117,8 @@ try {
     }
     await closeMenu.click();
     await openMenu.waitFor();
+    assert.equal(await hydrated.evaluate(() => window.__headTestGtmFixture === true), true,
+      path + " must exercise the enabled instrumentation path");
     const clientHead = await getHead(hydrated);
     check(clientHead, path, "hydrated Chromium");
     assert.deepEqual(clientHead, ssrHead, path + " head should not mutate across hydration");
