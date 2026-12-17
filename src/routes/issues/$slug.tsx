@@ -85,6 +85,39 @@ const GUIDE_AUTHORITY_LINKS: Record<string, Array<{ label: string; href: string 
   ],
 };
 
+function issueGuideSchemaScripts(guide: IssueGuide) {
+  const pageUrl = `${SITE_URL}/issues/${guide.slug}`;
+  return [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: guide.title,
+          description: guide.dek,
+          url: pageUrl,
+          publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL },
+          ...(["texas-property-tax-relief", "texas-border-security-operation-lone-star"].includes(guide.slug) ? {
+            author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Keep TX Red", url: `${SITE_URL}/about` },
+            "@id": `${pageUrl}#article`,
+            mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+          } : {}),
+          ...(guide.slug === "texas-border-security-operation-lone-star" && guide.reviewedAt ? { dateModified: guide.reviewedAt, citation: guide.sources.map(source => source.url) } : {}),
+          about: guide.category,
+          isPartOf: { "@type": "CollectionPage", name: "Texas Issues & Policy Guides", url: `${SITE_URL}/issues` },
+        }),
+      }, ...(["texas-property-tax-relief", "texas-border-security-operation-lone-star"].includes(guide.slug) ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Texas Issues", item: `${SITE_URL}/issues` },
+            { "@type": "ListItem", position: 3, name: guide.slug === "texas-property-tax-relief" ? "Texas Property Tax Policy & Relief" : guide.title, item: pageUrl },
+          ],
+        }),
+      }] : [])];
+}
+
 export const Route = createFileRoute("/issues/$slug")({
   loader: ({ params }): IssueGuide => {
     const guide = issueGuideBySlug[params.slug];
@@ -118,35 +151,7 @@ export const Route = createFileRoute("/issues/$slug")({
         { property: "og:url", content: pageUrl },
       ],
       links: [{ rel: "canonical", href: pageUrl }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: guide.title,
-          description: guide.dek,
-          url: pageUrl,
-          publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL },
-          ...(["texas-property-tax-relief", "texas-border-security-operation-lone-star"].includes(guide.slug) ? {
-            author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Keep TX Red", url: `${SITE_URL}/about` },
-            "@id": `${pageUrl}#article`,
-            mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-          } : {}),
-          ...(guide.slug === "texas-border-security-operation-lone-star" && guide.reviewedAt ? { dateModified: guide.reviewedAt, citation: guide.sources.map(source => source.url) } : {}),
-          about: guide.category,
-          isPartOf: { "@type": "CollectionPage", name: "Texas Issues & Policy Guides", url: `${SITE_URL}/issues` },
-        }),
-      }, ...(["texas-property-tax-relief", "texas-border-security-operation-lone-star"].includes(guide.slug) ? [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org", "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Texas Issues", item: `${SITE_URL}/issues` },
-            { "@type": "ListItem", position: 3, name: guide.slug === "texas-property-tax-relief" ? "Texas Property Tax Policy & Relief" : guide.title, item: pageUrl },
-          ],
-        }),
-      }] : [])],
+      scripts: guide.slug === "texas-property-tax-relief" ? [] : issueGuideSchemaScripts(guide),
     };
   },
   component: IssueGuidePage,
@@ -170,6 +175,14 @@ function IssueGuidePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      {slug === "texas-property-tax-relief" ? issueGuideSchemaScripts(guide).map((script, index) => (
+        <script
+          key={index === 0 ? "article" : "breadcrumbs"}
+          id={index === 0 ? "property-policy-article-jsonld" : "property-policy-breadcrumb-jsonld"}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: script.children.replace(/</g, "\\u003c") }}
+        />
+      )) : null}
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0">
           <nav className="text-xs font-semibold uppercase tracking-wider text-muted-foreground" aria-label="Breadcrumb">
