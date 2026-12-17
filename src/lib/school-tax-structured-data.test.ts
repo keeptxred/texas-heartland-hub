@@ -13,7 +13,7 @@ describe("rebuilt school-tax guide search identity", () => {
     const article = schemas.find((schema) => schema["@type"] === "Article");
     expect(article).toBeDefined();
     expect(article.headline).toContain("Official District Compression Rates");
-    expect(article.dateModified).toBe("2026-11-15");
+    expect(article.dateModified).toBe("2026-12-16");
     expect(article.datePublished).toBeUndefined();
     expect(article.author).toMatchObject({ "@type": "Organization", name: "Data Desk", url: "https://keeptxred.com/authors/data-desk" });
     expect(article.citation).toHaveLength(8);
