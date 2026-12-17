@@ -219,7 +219,7 @@
     },
     {
       "path": "/news/texas-water-rights-explained",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-17",
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
@@ -230,7 +230,8 @@
         "https://tcss.legis.texas.gov/resources/WA/htm/WA.11.htm",
         "https://www.twdb.texas.gov/groundwater/conservation_districts/",
         "https://www.tceq.texas.gov/response/drought/waterrights.html/",
-        "https://www.ibwc.gov/water-data/mexico-deliveries/"
+        "https://www.ibwc.gov/water-data/mexico-deliveries/",
+        "https://www.tceq.texas.gov/downloads/permitting/water-rights/cf-015-c-san-saba-river-report-092026.pdf#page=5"
       ]
     },
     {
@@ -874,7 +875,7 @@
     },
     {
       "path": "/news/texas-school-finance-explained",
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "school-finance",
       "sources": [
@@ -882,7 +883,8 @@
         "https://tea2.tea.texas.gov/taa-letters/final-maximum-compressed-tax-rates-mcr-and-adoption-tax-rate-tax-year-2026",
         "https://tcss.legis.texas.gov/resources/ED/htm/ED.49.htm",
         "https://tea.texas.gov/taa-letters/tax-year-2026-maximum-compressed-tax-rates",
-        "https://tea.texas.gov/finance-and-grants/state-funding/foundation-school-program/summary-of-finances"
+        "https://tea.texas.gov/finance-and-grants/state-funding/foundation-school-program/summary-of-finances",
+        "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668#page=96"
       ]
     },
     {

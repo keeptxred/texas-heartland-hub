@@ -3165,8 +3165,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-school-finance-explained": {
-    "updated": "2026-12-03",
-    "editorNote": "December 3 revision distinguishes compression effects on funding shares and charter applicability. Substantively revised November 2026 to reflect the current Education Code Chapter 48 funding framework, TEA Summary of Finances and the distinction between formula entitlement, local tax collections and recapture. Unsupported statewide recapture-dollar claims removed.",
+    "updated": "2026-12-17",
+    "editorNote": "December 3 revision distinguishes compression effects on funding shares and charter applicability. Substantively revised November 2026 to reflect the current Education Code Chapter 48 funding framework, TEA Summary of Finances and the distinction between formula entitlement, local tax collections and recapture. Unsupported statewide recapture-dollar claims removed. December 17 adds a worked district budget-revision comparison.",
     "intro": [
       "Texas public-school finance combines state funding formulas, local property taxes and different program allotments. Two districts can adopt similar tax rates yet receive different revenue per student because their enrollment, attendance, student needs, property wealth, debt and statutory formula entitlements differ. A single statewide spending-per-pupil number does not explain a district's actual finances.",
       "The Foundation School Program (FSP), established in Texas Education Code Chapter 48, is a central mechanism for calculating many school districts' operating resources. The Texas Education Agency publishes district-specific Summary of Finances (SOF) reports showing the figures behind those calculations. A credible comparison starts with a district's own year and report rather than the slogan 'Robin Hood' or an unexplained statewide dollar total."
@@ -3220,6 +3220,43 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "TEA's Summary of Finances reports contain district-level ADA and WADA, funding entitlements, local property values, tax rates and collections, and projected state aid. Several reports may be issued during a school year as inputs are revised. The exact SOF version and certification date matter when a figure changes.",
           "Start with TEA's FSP and Summary of Finances pages, then locate your district's adopted budget, current tax-rate documents, official board minutes and annual audit or financial accountability reports. Write down the district number and fiscal or school year. Comparing a 2025–2026 forecast for one district with a 2026–2027 audited result from another is not an apples-to-apples analysis."
         ]
+      },
+      {
+        "heading": "Worked example: reconcile a Leander ISD budget revision",
+        "paragraphs": [
+          "The [December 10, 2026 board packet](https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668#page=96) shows the 2026–27 original, previously amended and proposed columns for Leander ISD’s General Fund (Fund 199). Read the first two columns before attributing changes to the December proposal.",
+          "Subtract previously amended total revenue of $461,999,469 from original budget revenue of $465,934,821: the plan was already $3,935,352 lower. The local-source line declined $1,028,287 and the state-source line declined $2,907,065; federal sources were unchanged at $2,757,000. The two declines add back to the total change. The December item itself proposed no additional Fund 199 revenue change in this table.",
+          "These are fund-level budget estimates, not money received or spent, and the amended-column change does not by itself explain the cause. The state-source line is not a standalone TEA aid payment or Tier One entitlement. Use the same-year TEA Summary of Finances to check the formula claim; use the board minutes to verify adoption of a proposed amendment, and use the year-end financial report for actual results."
+        ],
+        "table": {
+          "headers": [
+            "Fund 199 revenue",
+            "Original budget",
+            "Previously amended budget"
+          ],
+          "rows": [
+            [
+              "Local sources",
+              "$340,798,514",
+              "$339,770,227"
+            ],
+            [
+              "State sources",
+              "$122,379,307",
+              "$119,472,242"
+            ],
+            [
+              "Federal sources",
+              "$2,757,000",
+              "$2,757,000"
+            ],
+            [
+              "Total",
+              "$465,934,821",
+              "$461,999,469"
+            ]
+          ]
+        }
       },
       {
         "heading": "Why equal tax rates can produce different school services",
@@ -3278,6 +3315,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {
+        "label": "Leander ISD trustees — December 10, 2026 FY27 Budget Amendment #5, Fund 199 comparison (packet p. 96)",
+        "url": "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668#page=96"
+      },
       {
         "label": "Texas Education Code Chapter 48 — Foundation School Program",
         "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.48.htm"
@@ -3609,8 +3650,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-water-rights-explained": {
-    "updated": "2026-11-25",
-    "editorNote": "Expanded with statutory distinctions, qualified exemptions, source pathways and worked examples.",
+    "updated": "2026-12-17",
+    "editorNote": "Expanded with statutory distinctions, qualified exemptions, source pathways and worked examples. December 17 adds the San Saba permit-versus-flow example.",
     "intro": [
       "Texas regulates water according to its legal source, not simply whether it is visible above or below ground. State water in natural watercourses is generally held by the state; groundwater ownership is recognized as a real-property interest, subject to statutory and local restrictions. Rainfall before it reaches a defined watercourse can be treated differently from state water.",
       "A rancher installing a well, a city buying a supply contract and a farmer diverting from a river face different authorization requirements. Before spending money or relying on a seller's assertion about water, identify the source, proposed use and responsible regulator."
@@ -3678,6 +3719,14 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         ]
       },
       {
+        "heading": "San Saba example: a senior right is not a delivery forecast",
+        "paragraphs": [
+          "In its [September 2026 San Saba River report](https://www.tceq.texas.gov/downloads/permitting/water-rights/cf-015-c-san-saba-river-report-092026.pdf#page=5), TCEQ compared two photographs and measurements at the same FM 1311 crossing: 0.07 cubic feet per second on July 1, 2013, and 42.41 on April 29, 2026. These are two dated observations at one place. Neither is today's flow, a downstream delivery measurement or the amount any permit allows.",
+          "The agency also monitored some earlier suspensions of upstream rights after priority calls. It did not find more water reaching the calling users during those suspensions; much of the flow was lost along the dry river reach. That is what makes a permit and a flow reading answer different questions: priority helps determine who may divert in a shortage; it does not tell you how much will physically reach an intake.",
+          "For a San Saba diversion, keep three records together: the actual right and its priority date, any applicable TCEQ shortage order and the place and time of a recent flow reading. Compare the location of that reading with the diversion point before relying on it. This example explains a public report, not whether a particular property may divert water."
+        ]
+      },
+      {
         "heading": "Rio Grande water and the international boundary",
         "paragraphs": [
           "The 1944 treaty allocates waters in the international reach of the Rio Grande from Fort Quitman to the Gulf of Mexico, as well as other covered rivers. The International Boundary and Water Commission maintains treaty and delivery records. Interstate or international allocation does not itself grant an individual Texas property owner a diversion permit.",
@@ -3718,6 +3767,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {
+        "label": "TCEQ — San Saba River Report, September 2026, Priority Calls and FM 1311 field observations (printed p. 3)",
+        "url": "https://www.tceq.texas.gov/downloads/permitting/water-rights/cf-015-c-san-saba-river-report-092026.pdf#page=5"
+      },
       {
         "label": "Texas Water Code Chapter 36",
         "url": "https://tcss.legis.texas.gov/resources/wa/htm/wa.36.htm"
