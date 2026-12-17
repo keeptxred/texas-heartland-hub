@@ -30,6 +30,15 @@ MARKERS = {
     "MCR limitation": "not adopted total school-tax rates",
 }
 
+# PR checks observe the existing production baseline. Require the new
+# value-basis controls only for an exact verified production revision.
+if os.environ.get("SCHOOL_TAX_REQUIRE_VALUE_BASIS") == "true":
+    MARKERS.update({
+        "value basis selector": "Which property value are you entering?",
+        "certified taxable value option": "Certified school-taxable value after exemptions",
+        "no double deduction": "no further exemption is deducted",
+    })
+
 # Verify the complete shipped source dataset separately from the bounded SSR UI.
 # The finder intentionally renders at most 30 rows at a time, but searches
 # the entire imported dataset after hydration. Do not mistake a displayed

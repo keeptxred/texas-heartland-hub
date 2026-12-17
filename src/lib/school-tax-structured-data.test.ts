@@ -13,10 +13,11 @@ describe("rebuilt school-tax guide search identity", () => {
     const article = schemas.find((schema) => schema["@type"] === "Article");
     expect(article).toBeDefined();
     expect(article.headline).toContain("Official District Compression Rates");
-    expect(article.dateModified).toBe("2026-11-15");
+    expect(article.dateModified).toBe("2026-12-16");
     expect(article.datePublished).toBeUndefined();
     expect(article.author).toMatchObject({ "@type": "Organization", name: "Data Desk", url: "https://keeptxred.com/authors/data-desk" });
-    expect(article.citation).toHaveLength(8);
+    expect(article.citation).toHaveLength(9);
+    expect(article.citation).toContain("https://tea.texas.gov/taa-letters/tax-year-2025-maximum-compressed-tax-rates");
     expect(article.citation).toContain("https://tea.texas.gov/about-tea/state-funding/ty2026-final-mcrs.pdf");
     expect(article.image).toBeUndefined();
     expect(schemas.some((schema) => schema["@type"] === "NewsArticle")).toBe(false);
