@@ -7,13 +7,22 @@ const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", bil
 const title = "Texas Legislature: House, Senate & Bills";
 const description = "Understand the Texas House and Senate, find bills and lawmakers, follow committee work, and locate current and past legislative session records.";
 
+const { scripts: legislatureStructuredData, ...legislatureHead } = legislatureSeo({
+  title, description, path: "/texas-legislature", breadcrumb: title,
+});
+
 export const Route = createFileRoute("/texas-legislature/")({
-  head: () => legislatureSeo({ title, description, path: "/texas-legislature", breadcrumb: title }),
+  head: () => legislatureHead,
   component: LegislatureHubRoute,
 });
 
 function LegislatureHubRoute() {
   return <>
+    <script
+      id="legislature-hub-jsonld"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: legislatureStructuredData[0].children.replace(/</g, "\\u003c") }}
+    />
     <TexasLegislaturePage page="hub" />
     <section className="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="legislature-search-reference">
       <div className="rounded-xl border bg-card p-6">
