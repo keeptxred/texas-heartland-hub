@@ -162,7 +162,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-veterans": GUIDE_LASTMOD,
   "/texas-law-enforcement": GUIDE_LASTMOD,
   "/texas-case/facts": TEXAS_CASE_REFRESH,
-  "/news/isd-tax-burdens": toIsoDate("2026-11-15T00:00:00-06:00"), // Dedicated rebuilt route, not the retired static article fixture.
+  "/news/isd-tax-burdens": toIsoDate("2026-12-16T00:00:00-06:00"), // Dedicated rebuilt route, not the retired static article fixture.
   "/find-representative": toIsoDate("2026-11-24T00:00:00-06:00"),
   ...GUIDE_LASTMOD_BY_PATH,
   ...TEXAS_CASE_LASTMOD,
