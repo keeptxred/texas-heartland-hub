@@ -13,11 +13,18 @@ describe("Indexed civic decision guidance", () => {
       "texas-school-board-powers": "2026-12-17",
       "texas-governor-powers": "2026-12-17",
       "texas-attorney-general-powers": "2026-12-17",
-      "what-local-governments-control": "2026-11-25",
+      "what-local-governments-control": "2026-12-17",
     } as const;
     expect(body.updated).toBe(verifiedDates[slug]);
     expect(body.sections.some(section => section.heading === heading)).toBe(true);
     expect(JSON.stringify(body)).toContain(marker);
     expect(body.sources.some(item => item.url === source)).toBe(true);
+  });
+  it("routes nonemergency road requests by maintenance authority", () => {
+    const body = ARTICLE_BODIES["what-local-governments-control"];
+    expect(JSON.stringify(body)).toContain("A Houston mailing address is not proof");
+    for (const url of ["https://www.txdot.gov/about/contact-us/report-an-issue/roadneedsrepair.html","https://www.houstontx.gov/311/about","https://hcus.harriscountytx.gov/HCUS-Services/Harris-County-311"]) {
+      expect(body.sources.some(source => source.url === url)).toBe(true);
+    }
   });
 });

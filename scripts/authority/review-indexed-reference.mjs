@@ -10,6 +10,8 @@ const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot
 allowed.add("lmi.twc.texas.gov");
 allowed.add("www.nrc.gov");
 allowed.add("ferc.gov");
+// Official Harris County service and Austin City Clerk records.
+for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.austintexas.gov"]) allowed.add(host);
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {

@@ -207,12 +207,14 @@
       "reviewDays": 90,
       "group": "legal-reference",
       "sources": [
-        "https://statutes.capitol.texas.gov/?chapter=GV.551&code=GV&tab=1",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.552.htm",
         "https://www.texasattorneygeneral.gov/open-government/members-public/overview-public-information-act",
         "https://www.texasattorneygeneral.gov/open-government/members-public/requestors-rights",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm",
-        "https://tcss.legis.texas.gov/resources/gv/htm/gv.552.htm"
+        "https://tcss.legis.texas.gov/resources/gv/htm/gv.552.htm",
+        "https://www.austintexas.gov/council/2026/20260716-reg",
+        "https://services.austintexas.gov/edims/document.cfm?id=476625",
+        "https://www.austintexas.gov/council/2026/20260812-reg"
       ]
     },
     {
@@ -436,7 +438,10 @@
         "https://www.tceq.texas.gov/gis/iwudview.html",
         "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm",
         "https://comptroller.texas.gov/taxes/property-tax/basics.php",
-        "https://comptroller.texas.gov/taxes/property-tax/truth-in-taxation/"
+        "https://comptroller.texas.gov/taxes/property-tax/truth-in-taxation/",
+        "https://www.txdot.gov/about/contact-us/report-an-issue/roadneedsrepair.html",
+        "https://www.houstontx.gov/311/about",
+        "https://hcus.harriscountytx.gov/HCUS-Services/Harris-County-311"
       ]
     },
     {

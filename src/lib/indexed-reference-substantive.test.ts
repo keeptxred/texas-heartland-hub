@@ -26,6 +26,19 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).not.toContain("Written notice posted at least 72 hours");
     expect(body).not.toContain("has 10 business days to produce records");
   });
+  it("separates the Austin budget proposal estimates from the executed budget", () => {
+    const body = ARTICLE_BODIES["texas-open-meetings-public-info"];
+    const text = body.sections.find(section => section.heading === "Read the meeting notice before attending")?.paragraphs?.join(" ");
+    expect(body.updated).toBe("2026-12-17");
+    expect(text).toContain("$" + ((224815 - 207428) / 100).toFixed(2));
+    expect(text).toContain("not a personalized bill or evidence of adoption");
+    expect(text).toContain("Ordinance No. 20260812-007");
+    expect(text).toContain("does not establish exactly when notice was continuously available");
+    for (const url of ["https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm","https://www.austintexas.gov/council/2026/20260716-reg","https://services.austintexas.gov/edims/document.cfm?id=476625","https://www.austintexas.gov/council/2026/20260812-reg"]) {
+      expect(body.sources.some(source => source.url === url)).toBe(true);
+    }
+    expect(JSON.stringify(body)).toContain("not advice about a particular dispute");
+  });
   it("qualifies groundwater ownership and exemption", () => {
     const body = JSON.stringify(ARTICLE_BODIES["texas-water-rights-explained"]);
     expect(body).toContain("larger than ten acres");
