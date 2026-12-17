@@ -9,7 +9,13 @@ const checks = [
 describe("Indexed civic decision guidance", () => {
   it.each(checks)("%s includes distinct procedural guidance and official sources", (slug, heading, marker, source) => {
     const body = ARTICLE_BODIES[slug];
-    expect(body.updated).toBe(slug === "texas-school-board-powers" ? "2026-12-17" : "2026-11-25");
+    const verifiedDates = {
+      "texas-school-board-powers": "2026-12-17",
+      "texas-governor-powers": "2026-12-17",
+      "texas-attorney-general-powers": "2026-12-17",
+      "what-local-governments-control": "2026-11-25",
+    } as const;
+    expect(body.updated).toBe(verifiedDates[slug]);
     expect(body.sections.some(section => section.heading === heading)).toBe(true);
     expect(JSON.stringify(body)).toContain(marker);
     expect(body.sources.some(item => item.url === source)).toBe(true);

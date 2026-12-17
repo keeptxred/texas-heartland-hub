@@ -14,7 +14,7 @@ describe("Phase 2A — Texas executive authority guides", () => {
       const article = ARTICLES.find((row) => row.slug === slug);
       const body = ARTICLE_BODIES[slug];
       expect(article?.publishedAt).toBe(publishedAt);
-      expect(body.updated).toBe("2026-11-25");
+      expect(body.updated).toBe("2026-12-17");
       expect(articleMainWordCount(body)).toBeGreaterThanOrEqual(950);
       expect(hasMeaningfulArticleStructure(body)).toBe(true);
       expect(hasValidArticleSources(body)).toBe(true);
@@ -32,6 +32,12 @@ describe("Phase 2A — Texas executive authority guides", () => {
     expect(bodyText).toContain("418");
     expect(bodyText).not.toContain("1,500 appointments per term");
     expect(guide.sources.some(s => s.url === "https://tcss.legis.texas.gov/resources/GV/htm/GV.418.htm")).toBe(true);
+    expect(bodyText).toContain("reported enrolled on may 20");
+    expect(bodyText).toContain("the twentieth day after adjournment at june 22");
+    expect(bodyText).toContain("final disposition as vetoed");
+    expect(guide.sources.some(s => s.url === "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4885&LegSess=89R")).toBe(true);
+    expect(guide.sources.some(s => s.url.startsWith("https://gov.texas.gov/uploads/files/press/VETO_proclamations_SCANS_2025-06-22_"))).toBe(true);
+    expect(new Set(guide.sources.map(s => s.url)).size).toBe(guide.sources.length);
   });
 
   it("does not mistake attorney general opinions for binding statutes or unlimited prosecutions", () => {
@@ -43,5 +49,9 @@ describe("Phase 2A — Texas executive authority guides", () => {
     expect(bodyText).toContain("local");
     expect(bodyText).toContain("visitation");
     expect(guide.sources.some(s => s.url === "https://www.texasattorneygeneral.gov/attorney-general-opinions")).toBe(true);
+    expect(bodyText).toContain("it does not decide disputed facts about actual control");
+    expect(bodyText).toContain("not a blanket answer for all counties");
+    expect(guide.sources.some(s => s.url === "https://www.texasattorneygeneral.gov/requests/ken-paxton/rq-0643-kp")).toBe(true);
+    expect(guide.sources.some(s => s.url === "https://www.texasattorneygeneral.gov/opinions/ken-paxton/kp-0547")).toBe(true);
   });
 });
