@@ -101,10 +101,16 @@ try {
     await hydrated.evaluate(() => { window.__headTestDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
     await hydrated.waitForURL(origin + sentinelPath);
+    await hydrated.getByRole("heading", { level: 1, name: "Editorial Standards", exact: true }).waitFor();
     assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
     check(await getHead(hydrated), sentinelPath, "client navigation");
     await hydrated.goBack();
     await hydrated.waitForURL(origin + path);
+    await hydrated.getByRole("heading", {
+      level: 1,
+      name: path.endsWith("/comptroller") ? "Texas Comptroller of Public Accounts" : "Texas General Land Office",
+      exact: true,
+    }).waitFor();
     check(await getHead(hydrated), path, "client history");
     assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
   }
