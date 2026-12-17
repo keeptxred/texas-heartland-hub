@@ -26,7 +26,17 @@ describe("exact indexed originality repair", () => {
     const cases = slugs.map(slug => getEditorialDeskGuide(slug)?.example);
     expect(cases.every(Boolean)).toBe(true);
     expect(new Set(cases.map(c => c?.title)).size).toBe(4);
-    for (const c of cases.slice(0, 2)) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    expect(cases[1]?.explanation).toMatch(/hypothetical/);
+    const energy = getEditorialDeskGuide("energy-desk");
+    expect(energy?.example?.title).toMatch(/^Worked example:.*not a live alert/);
+    for (const marker of ["8 a.m. Central Standard Time", "75,148 MW", "2.95%", "not measured demand", "not an alert ERCOT issued"]) {
+      expect(energy?.example?.explanation).toContain(marker);
+    }
+    expect(energy?.sources.map(({ href }) => href)).toEqual(expect.arrayContaining([
+      "https://www.ercot.com/files/docs/2026/10/02/MORA_December2026.pdf#page=2",
+      "https://www.ercot.com/gridmktinfo/dashboards/supplyanddemand",
+      "https://www.ercot.com/services/comm/mkt_notices/opsmessages",
+    ]));
     const elections = getEditorialDeskGuide("elections-desk");
     expect(elections?.example?.title).toMatch(/^Worked example:.*Fort Bend County/);
     for (const marker of ["Form 12-1", "Form 12-2", "334,989", "336,301", "1,312", "not votes for a candidate or measure"]) {
