@@ -2,7 +2,7 @@
 
 > This inventory is generated from the same six-gate calculation as the site. It is a source-level disposition, **not** a production deployment certificate or a Google indexing decision.
 
-Official Texas roster last source review: 2026-12-03.
+Official Texas roster last source review: 2026-12-17.
 
 - Current profiles: **222**
 - Authority-ready source candidates: **145**
