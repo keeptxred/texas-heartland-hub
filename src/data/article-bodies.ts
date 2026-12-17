@@ -3410,7 +3410,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-political-terminology": {
-    "updated": "2026-11-25",
+    "updated": "2026-12-17",
     "editorNote": "Substantively expanded November 2026 as a practical interpretation guide to Texas legislative and election terminology. Definitions checked against Texas Legislative Council, House and Secretary of State glossaries; historic date remains unchanged.",
     "intro": [
       "A Texas political headline can use familiar words that describe very different legal steps. A bill 'filed' is not a law passed, a 'committee substitute' can replace the text voters first read, and a 'proposition' on a ballot is not necessarily a constitutional amendment. Those distinctions determine whether a news report accurately describes what government has done.",
@@ -3451,6 +3451,32 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "When the House and Senate approve different versions, the originating chamber may concur in amendments or other legislative procedures may be used to reconcile differences. A conference committee is one possible route, but not a universal requirement for every enacted law. A conference report describes the negotiated proposed text under applicable rules.",
           "An enrolled bill is the final legislative text prepared after the necessary chamber approvals. Governor action and effective-date provisions must still be checked. 'Enrolled' should not be used interchangeably with 'effective'; those are different milestones and can occur on different dates."
         ]
+      },
+      {
+        "heading": "Read one action history from calendar to effective date",
+        "paragraphs": [
+          "The official [89th Second Called Session HB 8 history](https://capitol.texas.gov/billlookup/History.aspx?Bill=HB8&LegSess=892) records a public-school accountability bill. Read the date and action columns together; the [official stages page](https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB8&LegSess=892) is a second way to navigate its record. This historical example demonstrates terminology, not an interpretation of a current school obligation."
+        ],
+        "table": {
+          "headers": [
+            "Recorded milestone",
+            "What it establishes"
+          ],
+          "rows": [
+            [
+              "August 24–26, 2025: committee report sent to Calendars, then Major State Calendar and House passage as amended",
+              "Calendar placement and one chamber’s passage are separate actions. Engrossment on August 26 reflects the House version, not the final enactment."
+            ],
+            [
+              "September 3, 2025: House concurred in Senate amendments; bill reported enrolled",
+              "The House accepted the Senate changes in this case. The enrolled version is the resulting legislative text, not a governor signature."
+            ],
+            [
+              "September 17, 2025: governor signed",
+              "Read the history’s Remarks and enrolled effective-date clause: the act took effect December 4, 2025, except Section 4.020, which took effect September 1, 2026. The signature date is neither effective date."
+            ]
+          ]
+        }
       },
       {
         "heading": "Regular session, called session and special session",
@@ -3525,6 +3551,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {"label":"Texas Legislature Online — HB 8 action history (89th Second Called Session)","url":"https://capitol.texas.gov/billlookup/History.aspx?Bill=HB8&LegSess=892"},
+      {"label":"Texas Legislature Online — HB 8 stages","url":"https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB8&LegSess=892"},
       {
         "label": "Texas Legislative Council — Legislative Glossary",
         "url": "https://tlc.texas.gov/glossary"
