@@ -1,5 +1,35 @@
 import fs from 'node:fs';
 
+
+// Citation-only maintenance is not an image update. Recognize only the entire
+// reviewed, idempotent append shape: no arbitrary SET targets, extra statements,
+// unscoped predicates, or index/quality/image flags. Parse both JSON payloads.
+function isExactSourceCitationAppend(sql) {
+  const statement = sql.replace(/^\s*--[^\n]*$/gm, '').trim();
+  const shape = /^UPDATE\s+public\.daily_articles\s+SET\s+body_json\s*=\s*jsonb_set\(\s*body_json\s*,\s*'\{sources\}'\s*,\s*body_json->'sources'\s*\|\|\s*\$sources\$([\s\S]+?)\$sources\$::jsonb\s*,\s*false\s*\)\s*,\s*updated_at\s*=\s*now\(\)\s+WHERE\s+slug\s*=\s*'((?:live-)?20\d{2}-\d{2}-\d{2}-[a-z0-9-]+)'\s+AND\s+source_url\s*=\s*'(https:\/\/[^'\s]+)'\s+AND\s+jsonb_typeof\(body_json->'sources'\)\s*=\s*'array'\s+AND\s+NOT\s*\(body_json->'sources'\s*@>\s*'([^']+)'\s*::jsonb\)\s*;$/i;
+  const match = statement.match(shape);
+  if (!match) return false;
+  try {
+    const sources = JSON.parse(match[1]);
+    const guard = JSON.parse(match[4]);
+    const safeUrl = value => {
+      if (typeof value !== 'string' || /\s/.test(value)) return false;
+      const parsed = new URL(value);
+      return parsed.protocol === 'https:' && !!parsed.hostname && !parsed.username && !parsed.password;
+    };
+    if (!safeUrl(match[3]) || !Array.isArray(sources) || sources.length === 0 ||
+        !sources.every(source => source && typeof source === 'object' &&
+          Object.keys(source).sort().join(',') === 'label,url' &&
+          typeof source.label === 'string' && source.label.trim() && safeUrl(source.url)) ||
+        new Set(sources.map(source => source.url)).size !== sources.length ||
+        !Array.isArray(guard) || guard.length !== 1 || !guard[0] ||
+        Object.keys(guard[0]).join(',') !== 'url' || !safeUrl(guard[0].url)) return false;
+    return sources.some(source => source.url === guard[0].url);
+  } catch {
+    return false;
+  }
+}
+
 const files = process.argv.slice(2);
 if (!files.length) {
   console.error('Usage: node scripts/news/validate-daily-news-migration.mjs <migration.sql> [...]');
@@ -99,7 +129,8 @@ for (const file of files) {
     if (!safelyScoped) errors.push('BULK_IMAGE_ALT_LABEL_MAINTENANCE must be update-only, change only governed-ready image_alt_text medium labels to an allowed editorial label, require Cloudflare visual-readiness provenance, and must not replace featured_image_url');
   }
 
-  const contentOnlyRemediation = isBulkCategoryReclassification || isBulkContentStructureRemediation || isBulkArticleMaintenance || isBulkImageFieldMaintenance || isBulkImageAltLabelMaintenance;
+  const isSourceCitationAppend = isUpdate && !isInsert && isExactSourceCitationAppend(sql);
+  const contentOnlyRemediation = isSourceCitationAppend || isBulkCategoryReclassification || isBulkContentStructureRemediation || isBulkArticleMaintenance || isBulkImageFieldMaintenance || isBulkImageAltLabelMaintenance;
   if (!contentOnlyRemediation && (!/featured_image_url/i.test(sql) || !/image_alt_text/i.test(sql))) {
     errors.push('published article image changes must include featured_image_url and image_alt_text');
   }
