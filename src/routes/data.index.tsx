@@ -17,19 +17,24 @@ const SOURCE_PATHS = [
 const TITLE = "Texas Data Center: Taxes, Budget, Elections & Energy";
 const DESCRIPTION = "Find official Texas tax, budget, election and energy records, with worked data comparisons and guidance on interpreting public figures.";
 
+const dataHubStructuredData = [
+      { type: "application/ld+json", children: JSON.stringify(webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/data", type: "CollectionPage", dateModified: "2026-12-17" })) },
+      ...(INDEXABLE_DATA_SETS.length > 0 ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Reviewed Texas data guides", numberOfItems: INDEXABLE_DATA_SETS.length, itemListElement: INDEXABLE_DATA_SETS.map((dataset, index) => ({ "@type": "ListItem", position: index + 1, name: dataset.title, url: `${SITE_URL}/data/${dataset.slug}` })) }) }] : []),
+    ];
+
 export const Route = createFileRoute("/data/")({
   head: () => {
     const seo = buildSeo({ title: TITLE, description: DESCRIPTION, path: "/data" });
-    return { meta: seo.meta, links: seo.links, scripts: [
-      { type: "application/ld+json", children: JSON.stringify(webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/data", type: "CollectionPage", dateModified: "2026-12-17" })) },
-      ...(INDEXABLE_DATA_SETS.length > 0 ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Reviewed Texas data guides", numberOfItems: INDEXABLE_DATA_SETS.length, itemListElement: INDEXABLE_DATA_SETS.map((dataset, index) => ({ "@type": "ListItem", position: index + 1, name: dataset.title, url: `${SITE_URL}/data/${dataset.slug}` })) }) }] : []),
-    ] };
+    return { meta: seo.meta, links: seo.links };
   },
   component: DataHub,
 });
 
 function DataHub() {
   return <div className="bg-background">
+    {dataHubStructuredData.map((graph, index) => (
+      <script key={index === 0 ? "collection" : "item-list"} id={index === 0 ? "data-collection-jsonld" : "data-item-list-jsonld"} type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph.children.replace(/</g, "\\u003c") }} />
+    ))}
     <section className="border-b bg-secondary text-secondary-foreground"><div className="mx-auto max-w-[1180px] px-6 py-16 md:py-20"><p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Data Desk</p><h1 className="mt-4 max-w-5xl font-display text-5xl leading-none tracking-tight md:text-7xl">Texas Data Center</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80 md:text-xl">Find official Texas public records, understand what each dataset measures and check its limitations before drawing conclusions.</p><p className="mt-5 max-w-3xl text-sm leading-7 text-white/65">This directory connects readers to primary public records and separately reviewed reference guides. It does not claim to host a live copy of every underlying dataset.</p></div></section>
     <section className="mx-auto max-w-[1180px] px-6 py-12" aria-labelledby="official-data-start">
       <h2 id="official-data-start" className="font-display text-3xl">Where to find Texas public data</h2>
