@@ -36,7 +36,7 @@ export const Route = createFileRoute("/texas-case/facts")({
 
 function TexasCaseFactsHub() {
   return (
-    <main className="bg-background">
+    <div className="bg-background">
       <section className="border-b bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-[1100px] px-6 py-16 md:py-20">
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Reference</p>
@@ -53,11 +53,11 @@ function TexasCaseFactsHub() {
             return (
               <article key={facts.slug} className="rounded-xl border bg-card p-6">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Facts & Framework</p>
-                <h2 className="mt-2 font-display text-2xl tracking-tight">{position?.shortTitle ?? facts.title}</h2>
+                <h2 className="mt-2 font-display text-2xl tracking-tight">{facts.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{facts.dek}</p>
                 <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
-                  <a href={`/texas-case/facts/${facts.slug}`} className="text-primary hover:underline">Facts →</a>
-                  <a href={`/texas-case/${facts.slug}`} className="text-muted-foreground hover:text-primary">Editorial →</a>
+                  <a href={`/texas-case/facts/${facts.slug}`} aria-label={`Facts and framework: ${facts.title}`} className="text-primary hover:underline">Facts →</a>
+                  <a href={`/texas-case/${facts.slug}`} aria-label={`Separate editorial: ${position?.shortTitle ?? facts.title}`} className="text-muted-foreground hover:text-primary">Editorial →</a>
                 </div>
               </article>
             );
@@ -75,6 +75,6 @@ function TexasCaseFactsHub() {
           <Link to="/texas-case" className="mt-6 inline-flex rounded-md border px-4 py-2.5 text-sm font-bold hover:border-primary md:mt-0">Back to The Texas Case</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
