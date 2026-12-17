@@ -583,8 +583,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "note": "Official definition, statutory basis and resources."
       },
       {
-        "name": "Legislative Budget Board — Guide to Fiscal Notes for State Agencies",
-        "url": "https://lbb.texas.gov/Fiscal_Notes/Guide_to_Fiscal_Notes_Agencies.pdf",
+        "name": "Legislative Budget Board — November 2026 Guide to Fiscal Notes for State Agencies",
+        "url": "https://www.lbb.texas.gov/Fiscal_Notes/9633_Guide%20to%20Fiscal%20Notes_Agencies_2027.pdf",
         "note": "Fiscal impact worksheet instructions distinguish estimated implementation timing from a bill’s effective date."
       },
       {
