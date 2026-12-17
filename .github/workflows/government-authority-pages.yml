@@ -65,7 +65,11 @@ jobs:
             if [[ "$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' \
               -H 'X-Forwarded-Host: keeptxred.com' -H 'X-Forwarded-Proto: https' \
               "$HEAD_TEST_ORIGIN/editorial-standards")" == 200 ]]; then
-              bun scripts/government/verify-authority-head.mjs || { cat /tmp/authority-head-vite.log; exit 1; }
+              # Start a fresh browser for each pass to cover initialization timing.
+              for pass in 1 2; do
+                echo "Isolated structured-data browser pass $pass/2"
+                bun scripts/government/verify-authority-head.mjs || { cat /tmp/authority-head-vite.log; exit 1; }
+              done
               exit 0
             fi
             sleep 2
