@@ -67,7 +67,6 @@ export const Route = createFileRoute("/texas-government/$entitySlug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: canonical }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify(governmentJsonLd(entity)).replace(/</g, "\\u003c") }],
     };
   },
   component: GovernmentEntityRoutePage,
@@ -91,6 +90,12 @@ function GovernmentEntityPage() {
   const overviewDetail = firstSentenceEnd < 0 ? "" : entity.overview.slice(firstSentenceEnd + 2);
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* This inert data follows the route component, not mutable head script slots. */}
+      <script
+        id="government-entity-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(governmentJsonLd(entity)).replace(/</g, "\\u003c") }}
+      />
       <nav className="mb-5 text-sm text-muted-foreground" aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to="/texas-government">Texas Government</Link> / {entity.name}</nav>
       <header className="rounded-2xl border bg-card p-6 md:p-10">
         <div className="flex flex-wrap items-center gap-3"><span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">{entity.branch} branch</span><span className="rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide">{entity.entityType}</span></div>

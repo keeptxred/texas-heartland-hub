@@ -18,7 +18,7 @@ import { organizationJsonLd } from "../lib/seo";
 
 const ADSENSE_CLIENT = "ca-pub-1891256141359926";
 const ADSENSE_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
-// Site-wide identity belongs to the document shell, not to per-route head reconciliation.
+// Keep this inert site identity beside the body shell, outside third-party head insertions.
 const SITE_ORGANIZATION_JSON_LD = {
   __html: JSON.stringify({
     ...organizationJsonLd(),
@@ -135,11 +135,11 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script id="site-organization-jsonld" type="application/ld+json" dangerouslySetInnerHTML={SITE_ORGANIZATION_JSON_LD} />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: ADSENSE_BOOTSTRAP }} />
       </head>
       <body>
+        <script id="site-organization-jsonld" type="application/ld+json" dangerouslySetInnerHTML={SITE_ORGANIZATION_JSON_LD} />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PFLVR74X"
