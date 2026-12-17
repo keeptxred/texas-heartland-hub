@@ -13,9 +13,18 @@ const newContext = async javascript => {
     viewport: { width: 390, height: 844 },
     userAgent: "KeepTXRed-Authority-head-smoke",
   });
-  await context.route("**/*", route =>
-    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
-  );
+  // Model the production proxy on loopback only. Without these trusted-edge
+  // values, canonical middleware sends the browser to production instead of the fixture.
+  await context.route("**/*", route => {
+    if (new URL(route.request().url()).origin !== origin) return route.abort();
+    return route.continue({
+      headers: {
+        ...route.request().headers(),
+        "x-forwarded-host": "keeptxred.com",
+        "x-forwarded-proto": "https",
+      },
+    });
+  });
   return context;
 };
 const getHead = page => page.evaluate(() => ({
@@ -62,9 +71,13 @@ try {
   });
   for (const path of [...officePaths, sentinelPath]) {
     assert.equal((await ssr.goto(origin + path, { waitUntil: "domcontentloaded" })).status(), 200);
+    assert.equal(ssr.url(), origin + path, "SSR must stay on the candidate's loopback server");
+    assert.equal(await ssr.locator('head script[id="site-organization-jsonld"]').count(), 1,
+      "SSR must render the candidate's one explicit organization script");
     const ssrHead = await getHead(ssr);
     check(ssrHead, path, "SSR");
     assert.equal((await hydrated.goto(origin + path, { waitUntil: "load" })).status(), 200);
+    assert.equal(hydrated.url(), origin + path, "Hydration must stay on the candidate's loopback server");
     const openMenu = hydrated.getByRole("button", { name: "Open menu", exact: true });
     const closeMenu = hydrated.getByRole("button", { name: "Close menu", exact: true });
     // An SSR button can be visible before the application attaches event handlers.
