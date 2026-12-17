@@ -4130,8 +4130,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ]
   },
   "texas-attorney-general-powers": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026 against the Texas Constitution, Government Code Chapter 402 and Texas OAG guidance. Corrects earlier claims that attorney general opinions create binding law or that the office has unlimited criminal jurisdiction. November 25 review adds specific decision pathways and official records or procedural guidance.",
+    "updated": "2026-12-17",
+    "editorNote": "Substantively revised November 2026 against the Texas Constitution, Government Code Chapter 402 and Texas OAG guidance. Corrects earlier claims that attorney general opinions create binding law or that the office has unlimited criminal jurisdiction. November 25 review adds specific decision pathways. December 17 adds a paired opinion and request showing where the OAG’s factual assumptions matter.",
     "intro": [
       "The Texas Attorney General is a separately elected constitutional officer and the chief legal officer for the State of Texas. The office represents the state's legal interests in many disputes and operates statutory programs involving consumer protection, child support, legal opinions and other responsibilities. That does not make the Attorney General the personal lawyer of individual Texans, the supervisor of every local prosecutor or an appellate judge who can change the law by opinion.",
       "To understand a specific headline, first ask which type of action is involved: a civil lawsuit on behalf of the state, formal interpretation of existing law, consumer enforcement, child-support case, public-information ruling or criminal prosecution within granted jurisdiction. The governing authority varies, and news coverage can mislead when those duties are presented as one unlimited power."
@@ -4155,7 +4155,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Formal Attorney General opinions are legal interpretations, not new laws",
         "paragraphs": [
           "Under the Texas Constitution and Government Code §§402.042–.043, authorized public officials can request formal Attorney General opinions on legal questions. The OAG states that these opinions interpret existing law; they do not enact a new statute, correct defects in law or resolve disputed underlying facts. They also do not replace a court judgment.",
-          "Only requesters designated by law can obtain a formal opinion. Ordinary residents generally cannot demand a formal opinion by sending an email asking for personalized advice. Read the question posed, the governing legal text and the full opinion before claiming the document settles a separate factual dispute. Courts may consider such reasoning, but an Attorney General opinion does not automatically bind the judiciary."
+          "Only requesters designated by law can obtain a formal opinion. Ordinary residents generally cannot demand a formal opinion by sending an email asking for personalized advice. Read the question posed, the governing legal text and the full opinion before claiming the document settles a separate factual dispute. Courts may consider such reasoning, but an Attorney General opinion does not automatically bind the judiciary.",
+          "Worked example: compare [request RQ-0643-KP](https://www.texasattorneygeneral.gov/requests/ken-paxton/rq-0643-kp) with the [issued opinion KP-0547](https://www.texasattorneygeneral.gov/opinions/ken-paxton/kp-0547) dated December 16, 2026. The request, received April 10, concerned whether a Dimmit County commissioner could also serve as that county’s fire department chief. The opinion addresses an independent, member-operated department; it does not decide disputed facts about actual control. In the [signed opinion](https://www.texasattorneygeneral.gov/sites/default/files/opinion-files/opinion/2026/kp-0547.pdf), find the discussion of ratification: acknowledging members’ choice is different from having the power to reject that choice or install a different chief. Match both record numbers and carry that condition forward. The example is not a blanket answer for all counties or a ruling about what actually happened."
         ]
       },
       {
@@ -4253,6 +4254,18 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "url": "https://www.texasattorneygeneral.gov/attorney-general-opinions"
       },
       {
+        "label": "Texas Attorney General — April 10, 2026 request RQ-0643-KP",
+        "url": "https://www.texasattorneygeneral.gov/requests/ken-paxton/rq-0643-kp"
+      },
+      {
+        "label": "Texas Attorney General — December 16, 2026 opinion KP-0547",
+        "url": "https://www.texasattorneygeneral.gov/opinions/ken-paxton/kp-0547"
+      },
+      {
+        "label": "Texas Attorney General — signed KP-0547 opinion and factual limitations",
+        "url": "https://www.texasattorneygeneral.gov/sites/default/files/opinion-files/opinion/2026/kp-0547.pdf"
+      },
+      {
         "label": "Texas Attorney General — What the Office Can Do",
         "url": "https://www5.texasattorneygeneral.gov/agency/what-the-attorney-general-can-do-for-you"
       },
@@ -4285,8 +4298,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-governor-powers": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026 to distinguish constitutional governor powers from the independent elected officers, Senate confirmation, budget veto, legislative sessions and statutory emergency powers. Historic publication date unchanged. November 25 review adds specific decision pathways and official records or procedural guidance.",
+    "updated": "2026-12-17",
+    "editorNote": "Substantively revised November 2026 to distinguish constitutional governor powers from the independent elected officers, Senate confirmation, budget veto, legislative sessions and statutory emergency powers. Historic publication date unchanged. November 25 review adds specific decision pathways. December 17 adds a worked veto record; the underlying constitutional rule and publication date are unchanged.",
     "intro": [
       "Texas has an independently elected governor, but the office does not supervise every other elected statewide officer. The Texas Constitution divides executive responsibilities among several offices, and the Legislature, courts and other elected bodies exercise their own authority. That arrangement is commonly called the plural executive. It makes the governor's actual powers important to understand rather than assuming the office functions like a president directing a cabinet.",
       "The most consequential tools include appointing certain state officials, vetoing legislation within constitutional rules, calling special legislative sessions, issuing lawful executive orders and exercising powers assigned by disaster and emergency statutes. Each tool has limits. Texans assessing an announcement should identify the law authorizing it, the date it takes effect and the body responsible for implementation."
@@ -4353,7 +4366,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "paragraphs": [
           "Article IV §14 gives the governor ten days, excluding Sundays, after presentation to return an ordinary bill with objections. If adjournment prevents return, the governor must file objections with the Secretary of State and publicly proclaim them within twenty days after adjournment to prevent the bill from becoming law. A bill can become law without a signature. The override threshold is two-thirds of members present in each chamber, subject to constitutional reconsideration procedures.",
           "Article III §40 limits a special session to thirty days and restricts legislation to subjects designated in the governor's proclamation or later presented by the governor. Another proclamation can convene a new session, but the governor does not gain legislative voting power.",
-          "Example: if a bill is returned with a veto during a session, inspect both chamber journals for votes on reconsideration. If the Legislature has adjourned and the bill is vetoed during the post-adjournment window, do not imply legislators can immediately vote on an override. Check recorded dates and final disposition in the [legislative records](/texas-legislature) and use our [bill-reading guide](/texas-government/reference/how-to-read-a-texas-bill)."
+          "Worked example: the [89(R) HB 4885 history](https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4885&LegSess=89R) shows the bill reported enrolled on May 20 and sent to the governor on May 22, 2025. Neither is a law-in-force date. The [Legislative Reference Library’s session timeline](https://lrl.texas.gov/whatsNew/client/index.cfm/2025/6/3/Whats-Next-PostSession-FAQ-and-Bill-Statistics-89th-RS) puts final adjournment at June 2 and the twentieth day after adjournment at June 22. The governor’s [June 22 veto proclamation](https://gov.texas.gov/uploads/files/press/VETO_proclamations_SCANS_2025-06-22_%282%29.pdf#page=12) records that adjournment prevented return and the governor filed objections with the Secretary of State. The bill history records the final disposition as vetoed. This was a veto of the whole bill, not a line-item veto or a law that took effect.",
+          "For a bill returned to the Legislature while it is in session, read the two chamber journals to find any recorded reconsideration. For an adjournment veto like HB 4885, do not infer an override from the earlier passage votes. Use the [bill-reading guide](/texas-government/reference/how-to-read-a-texas-bill) to distinguish enrollment from the final executive action."
         ]
       },
       {
@@ -4417,8 +4431,16 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "url": "https://www.lbb.texas.gov/"
       },
       {
-        "label": "Texas Constitution — Article III §40, special sessions",
-        "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm"
+        "label": "Texas Legislature Online — 89(R) HB 4885 action history",
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4885&LegSess=89R"
+      },
+      {
+        "label": "Legislative Reference Library — 89th regular session adjournment and veto dates",
+        "url": "https://lrl.texas.gov/whatsNew/client/index.cfm/2025/6/3/Whats-Next-PostSession-FAQ-and-Bill-Statistics-89th-RS"
+      },
+      {
+        "label": "Office of the Texas Governor — June 22, 2025 HB 4885 veto proclamation",
+        "url": "https://gov.texas.gov/uploads/files/press/VETO_proclamations_SCANS_2025-06-22_%282%29.pdf#page=12"
       }
     ],
     "related": [
