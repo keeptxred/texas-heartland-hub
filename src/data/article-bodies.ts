@@ -2851,8 +2851,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "what-local-governments-control": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026 to distinguish county, municipal, school-district, and special-district authority with statutory sources and a jurisdiction-checking procedure. November 25 review adds specific decision pathways and official records or procedural guidance.",
+    "updated": "2026-12-17",
+    "editorNote": "Substantively revised November 2026 to distinguish county, municipal, school-district, and special-district authority with statutory sources and a jurisdiction-checking procedure. November 25 review adds specific decision pathways. December 17 adds current Houston-area routes to the right road-maintenance office.",
     "intro": [
       "A Texas address can fall within several governments at once. The county, a city, an independent school district, and one or more special districts can have different elected boards and legal powers. The quickest way to get a problem resolved is to identify which entity controls the service or decision, not simply which office is geographically closest.",
       "Each type of government has powers set by the Texas Constitution, state laws, and—where permitted—local charters or enabling acts. Home-rule cities have broader local self-government authority than general-law cities, but neither can ignore applicable state law. Counties operate under powers granted by law; an elected county officer's duties are not interchangeable with those of the commissioners court."
@@ -2904,6 +2904,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Worked example: a road, a water bill and a school tax notice",
         "paragraphs": [
           "Suppose a resident sees a pothole on a numbered farm-to-market road, receives a water bill from a district and wants to protest a home's assessed value. Even near the same address, these matters may belong to different public bodies. Check TxDOT's [departmental map](https://www.txdot.gov/data-maps/reference-maps/departmental-map.html) for the state-maintained network and confirm responsibility with the district office. For a non-state road, check city and county records.",
+          "Use the Houston area as a worked routing example. On a TxDOT-maintained segment, use [TxDOT’s repair form](https://www.txdot.gov/about/contact-us/report-an-issue/roadneedsrepair.html) and pin the road problem, not your home. For a street maintained by the City of Houston, use [Houston 311](https://www.houstontx.gov/311/about). For a road maintained by Harris County in an unincorporated area, [Harris County 311](https://hcus.harriscountytx.gov/HCUS-Services/Harris-County-311) lists Road Repair, then Pothole. If you cannot tell who maintains a frontage road, ramp or boundary street, ask the relevant agency to confirm the segment before filing. A Houston mailing address is not proof of who maintains a road. These are routes for nonemergency requests.",
           "Use the [TCEQ Water Districts Map Viewer](https://www.tceq.texas.gov/gis/iwudview.html) to identify potential district boundaries, then confirm the provider named on the bill and its governing documents. The map is a starting point, not proof that a district operates each connection. A water charge and district property tax are separate items.",
           "An appraisal protest normally concerns the appraisal district's valuation and appraisal review process, while objections to a taxing unit's budget or adopted rate belong to its public proceedings. Our [Texas school tax rate and district lookup guide](/news/isd-tax-burdens) provides a specific school-finance application. These examples illustrate how to identify authority; they do not establish responsibility for an actual address."
         ]
@@ -2952,6 +2953,18 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {
+        "label": "TxDOT — Road repairs on state-maintained segments",
+        "url": "https://www.txdot.gov/about/contact-us/report-an-issue/roadneedsrepair.html"
+      },
+      {
+        "label": "City of Houston — Houston 311 nonemergency services",
+        "url": "https://www.houstontx.gov/311/about"
+      },
+      {
+        "label": "Harris County — 311 road-repair service catalog",
+        "url": "https://hcus.harriscountytx.gov/HCUS-Services/Harris-County-311"
+      },
       {
         "label": "Texas Local Government Code Chapter 51 — Municipal Powers",
         "url": "https://tcss.legis.texas.gov/resources/LG/htm/LG.51.htm"
@@ -3792,8 +3805,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-open-meetings-public-info": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantive legal reference revision. Corrects the obsolete 72-hour rule and distinguishes prompt disclosure from the Attorney General ruling deadline.",
+    "updated": "2026-12-17",
+    "editorNote": "Substantive legal reference revision. Corrects the obsolete 72-hour rule and distinguishes prompt disclosure from the Attorney General ruling deadline. December 17 adds an actual budget meeting and the later adoption records.",
     "intro": [
       "Texas has two separate public-access laws. Government Code Chapter 551, the Open Meetings Act, governs meetings of covered governmental bodies. Chapter 552, the Public Information Act, governs access to existing government records. Neither requires a government to answer every question a resident asks.",
       "The ordinary local meeting-notice requirement is now three business days, not 72 hours. House Bill 1522 changed Government Code §551.043 effective September 1, 2025. The Public Information Act separately requires prompt production of disclosable records, with procedural deadlines if records cannot be released immediately. This distinction matters when following school-board, city-council and county decisions."
@@ -3803,7 +3816,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Read the meeting notice before attending",
         "paragraphs": [
           "Under §551.043, the general rule is continuous public accessibility of notice for at least three business days before the scheduled meeting. Check the actual statutory exceptions: statewide bodies ordinarily have a seven-day posting requirement, and a qualifying emergency or urgent public necessity can permit at least one hour of notice under §551.045. Other special provisions apply to legislative committees and certain university boards.",
-          "Notice identifies the time, place and subject of the meeting. When a covered body will discuss or adopt a budget, the 2025 amendment generally requires the proposed budget to be physically available with the notice unless clearly accessible from the body's homepage, plus a taxpayer-impact statement. Check the university-board exception in the statute. Do not substitute a press release for the actual notice."
+          "Notice identifies the time, place and subject of the meeting. When a covered body will discuss or adopt a budget, the 2025 amendment generally requires the proposed budget to be physically available with the notice unless clearly accessible from the body's homepage, plus a taxpayer-impact statement. Check the university-board exception in the statute. Do not substitute a press release for the actual notice.",
+          "Worked example: [Austin’s July 16, 2026 council budget meeting](https://www.austintexas.gov/council/2026/20260716-reg) lists the presentation of the FY 2026–27 proposal under Item 1. Its backup links the proposed budget and [taxpayer impact statement](https://services.austintexas.gov/edims/document.cfm?id=476625). For the estimated FY 2026–27 median-valued homestead, the statement lists $2,071.46 at the no-new-revenue rate and $2,248.15 at the proposed budget rate, a $176.69 difference for that example. The prior-year $2,074.28 is in a separate column, not the same-year baseline. These are estimated city property-tax amounts, not a personalized bill or evidence of adoption. Check the [August 12 budget adoption record](https://www.austintexas.gov/council/2026/20260812-reg) for executed budget Ordinance No. 20260812-007 under Item 7. Item 1 on that later agenda is the separate tax-rate ordinance. The archive identifies the records; it does not establish exactly when notice was continuously available."
         ]
       },
       {
@@ -3891,8 +3905,20 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     "sources": [
       {
+        "label": "Austin City Council — July 16, 2026 budget meeting",
+        "url": "https://www.austintexas.gov/council/2026/20260716-reg"
+      },
+      {
+        "label": "City of Austin — FY 2026–27 proposed budget taxpayer impact statement",
+        "url": "https://services.austintexas.gov/edims/document.cfm?id=476625"
+      },
+      {
+        "label": "Austin City Council — August 12, 2026 budget and tax-rate records",
+        "url": "https://www.austintexas.gov/council/2026/20260812-reg"
+      },
+      {
         "label": "Texas Government Code Chapter 551",
-        "url": "https://statutes.capitol.texas.gov/?chapter=GV.551&code=GV&tab=1"
+        "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.551.htm"
       },
       {
         "label": "Texas Government Code Chapter 552",
