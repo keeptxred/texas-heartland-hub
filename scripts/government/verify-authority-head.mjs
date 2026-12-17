@@ -56,15 +56,29 @@ try {
   const client = await newContext(true);
   const ssr = await raw.newPage();
   const hydrated = await client.newPage();
+  hydrated.on("pageerror", error => console.error("Browser page error:", error.message));
+  hydrated.on("console", message => {
+    if (message.type() === "error") console.error("Browser console error:", message.text());
+  });
   for (const path of [...officePaths, sentinelPath]) {
     assert.equal((await ssr.goto(origin + path, { waitUntil: "domcontentloaded" })).status(), 200);
     const ssrHead = await getHead(ssr);
     check(ssrHead, path, "SSR");
     assert.equal((await hydrated.goto(origin + path, { waitUntil: "load" })).status(), 200);
-    await hydrated.getByRole("button", { name: "Open menu", exact: true }).click();
-    await hydrated.getByRole("button", { name: "Close menu", exact: true }).waitFor();
-    await hydrated.getByRole("button", { name: "Close menu", exact: true }).click();
-    await hydrated.getByRole("button", { name: "Open menu", exact: true }).waitFor();
+    const openMenu = hydrated.getByRole("button", { name: "Open menu", exact: true });
+    const closeMenu = hydrated.getByRole("button", { name: "Close menu", exact: true });
+    // An SSR button can be visible before the application attaches event handlers.
+    // Require a genuine client response, with one bounded retry for early input.
+    await openMenu.click();
+    try {
+      await closeMenu.waitFor({ timeout: 5_000 });
+    } catch (error) {
+      if (!(await openMenu.isVisible())) throw error;
+      await openMenu.click();
+      await closeMenu.waitFor({ timeout: 15_000 });
+    }
+    await closeMenu.click();
+    await openMenu.waitFor();
     const clientHead = await getHead(hydrated);
     check(clientHead, path, "hydrated Chromium");
     assert.deepEqual(clientHead, ssrHead, path + " head should not mutate across hydration");

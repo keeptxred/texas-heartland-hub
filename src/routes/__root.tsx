@@ -18,8 +18,8 @@ import { organizationJsonLd } from "../lib/seo";
 
 const ADSENSE_CLIENT = "ca-pub-1891256141359926";
 const ADSENSE_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
-// The publisher belongs to the document shell, not to per-route head reconciliation.
-const PUBLISHER_JSON_LD = {
+// Site-wide identity belongs to the document shell, not to per-route head reconciliation.
+const SITE_ORGANIZATION_JSON_LD = {
   __html: JSON.stringify({
     ...organizationJsonLd(),
     "@type": ["Organization", "NewsMediaOrganization"],
@@ -135,7 +135,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script id="site-publisher-jsonld" type="application/ld+json" dangerouslySetInnerHTML={PUBLISHER_JSON_LD} />
+        <script id="site-organization-jsonld" type="application/ld+json" dangerouslySetInnerHTML={SITE_ORGANIZATION_JSON_LD} />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: ADSENSE_BOOTSTRAP }} />
       </head>

@@ -42,16 +42,19 @@ jobs:
         run: bunx eslint src/lib/texas-government.ts 'src/routes/texas-government*' 'src/routes/sitemap-government*'
       - name: Install Chromium for structured data lifecycle
         run: bunx playwright install --only-shell chromium
-      - name: Check authority metadata locally before publication
+      - name: Check authority metadata on a local production build
         env:
           CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
-          # Only the locked local workerd is one day behind production. Do not change
-          # wrangler.jsonc or the compatibility date of any shipped Worker.
-          CLOUDFLARE_VITE_COMPATIBILITY_DATE: "2026-08-11"
+          CI: "true"
+          WRANGLER_SEND_METRICS: "false"
           HEAD_TEST_ORIGIN: "http://127.0.0.1:4175"
         run: |
           set -euo pipefail
-          bun run dev --host 127.0.0.1 --port 4175 --strictPort > /tmp/authority-head-vite.log 2>&1 &
+          bun run build
+          # The locked local workerd is one day behind production. This flag
+          # only affects the local test process, not the build or shipping configuration.
+          bunx wrangler dev --config dist/server/wrangler.json --local --ip 127.0.0.1 --port 4175 \
+            --compatibility-date 2026-08-11 > /tmp/authority-head-vite.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
