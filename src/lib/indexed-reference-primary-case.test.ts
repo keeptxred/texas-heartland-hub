@@ -7,10 +7,16 @@ describe("indexed legislative source comparison", () => {
   it("documents like-for-like official fiscal estimates and limitations", () => {
     const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-bill-fiscal-notes"];
     const body = guide.sections.flatMap(section => section.paragraphs).join(" ");
-    expect(guide.updated).toBe("2026-12-08");
+    expect(guide.updated).toBe("2026-12-17");
     expect(body).toContain("$7,568,572,060");
     expect(body).toContain("$8,381,506,751");
     expect(body).toContain("$" + (8381506751 - 7568572060).toLocaleString("en-US"));
+    const differences = [4033729029 - 3626701227, 4347777722 - 3941870833];
+    for (const difference of differences) {
+      expect(body).toContain("$" + difference.toLocaleString("en-US"));
+    }
+    expect(differences[0] + differences[1]).toBe(8381506751 - 7568572060);
+    expect(body).toContain("do not pull in columns from the separate All Funds table");
     expect(body).toContain("Do not treat the difference as actual money spent");
     expect(guide.sources.some(source => source.url.endsWith("HB00002I.HTM"))).toBe(true);
     expect(guide.sources.some(source => source.url.endsWith("HB00002A.pdf"))).toBe(true);
@@ -22,7 +28,13 @@ describe("indexed legislative source comparison", () => {
   });
   it("identifies the actual session and records the governor's action", () => {
     const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["how-to-read-a-texas-bill"];
-    expect(guide.sections.flatMap(section => section.paragraphs).join(" ")).toContain("June 20, 2025");
+    const body = guide.sections.flatMap(section => section.paragraphs).join(" ");
+    expect(guide.updated).toBe("2026-12-17");
+    expect(body).toContain("June 20, 2025");
+    expect(body).toContain("§48.1581 (support staff retention allotment) took effect September 1, 2025");
+    expect(body).toContain("§48.112(c) and (d) took effect September 1, 2026");
+    expect(guide.sources.some(source => source.url.endsWith("HB00002F.HTM"))).toBe(true);
+    expect(guide.sources.some(source => source.url.includes("BillStages.aspx?Bill=HB2&LegSess=89R"))).toBe(true);
     expect(guide.sources.some(source => source.url.includes("Bill=HB2&LegSess=89R"))).toBe(true);
   });
   it("provides a clearly hypothetical property-tax policy calculation instead of draft instructions", () => {

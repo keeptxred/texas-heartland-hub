@@ -56,6 +56,8 @@
         "https://lbb.texas.gov/Fiscal_Notes.aspx",
         "https://www.lrl.texas.gov/sessions/billStatistics.cfm",
         "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00002F.HTM",
+        "https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB2&LegSess=89R",
         "https://capitol.texas.gov/tlodocs/89R/fiscalNotes/html/HB00002I.HTM",
         "https://capitol.texas.gov/tlodocs/89R/fiscalnotes/pdf/HB00002A.pdf"
       ]
@@ -67,7 +69,7 @@
       "group": "legislative-reference",
       "sources": [
         "https://lbb.texas.gov/Fiscal_Notes.aspx",
-        "https://lbb.texas.gov/Fiscal_Notes/Guide_to_Fiscal_Notes_Agencies.pdf",
+        "https://www.lbb.texas.gov/Fiscal_Notes/9633_Guide%20to%20Fiscal%20Notes_Agencies_2027.pdf",
         "https://capitol.texas.gov/billlookup/billnumber.aspx",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.314.htm",
         "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&LegSess=89R",
