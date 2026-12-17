@@ -11,7 +11,14 @@ const CANONICAL_INTERNAL_HREFS: Record<string, string> = {
 
 const canonicalInternalHref = (href: string) => CANONICAL_INTERNAL_HREFS[href] ?? href;
 
-export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
+// Keep the proven routes' inert graph under the page component rather than
+// positional document-head reconciliation. Other template routes are unchanged.
+const BODY_OWNED_POLITICAL_HISTORY = new Set([
+  "south-texas-rio-grande-valley-political-history",
+  "texas-political-geography-history",
+]);
+
+function politicalHistoryAuthorityScripts(page: PoliticalHistoryPageData) {
   const canonical = `${SITE_URL}/texas-politics/${page.slug}`;
   const breadcrumbItems = [
     { name: "Home", item: SITE_URL },
@@ -19,6 +26,71 @@ export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
     { name: page.title, item: canonical },
   ];
 
+  return [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: page.title,
+        description: page.description,
+        url: canonical,
+        dateModified: page.reviewed,
+        author: {
+          "@type": "Organization",
+          name: "Keep TX Red Editorial Desk",
+          url: `${SITE_URL}/about`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Keep TX Red",
+          url: SITE_URL,
+        },
+        citation: page.sources.map((source) => ({
+          "@type": "CreativeWork",
+          name: source.label,
+          url: source.href,
+        })),
+        isPartOf: {
+          "@type": "WebSite",
+          name: "KeepTXRed",
+          url: SITE_URL,
+        },
+      }).replace(/</g, "\\u003c"),
+    },
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: item.item,
+        })),
+      }).replace(/</g, "\\u003c"),
+    },
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: page.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      }).replace(/</g, "\\u003c"),
+    },
+  ];
+}
+
+export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
+  const canonical = `${SITE_URL}/texas-politics/${page.slug}`;
   return {
     meta: [
       { title: page.seoTitle },
@@ -32,73 +104,23 @@ export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonical }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: page.title,
-          description: page.description,
-          url: canonical,
-          dateModified: page.reviewed,
-          author: {
-            "@type": "Organization",
-            name: "Keep TX Red Editorial Desk",
-            url: `${SITE_URL}/about`,
-          },
-          publisher: {
-            "@type": "Organization",
-            name: "Keep TX Red",
-            url: SITE_URL,
-          },
-          citation: page.sources.map((source) => ({
-            "@type": "CreativeWork",
-            name: source.label,
-            url: source.href,
-          })),
-          isPartOf: {
-            "@type": "WebSite",
-            name: "KeepTXRed",
-            url: SITE_URL,
-          },
-        }).replace(/</g, "\\u003c"),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: breadcrumbItems.map((item, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: item.name,
-            item: item.item,
-          })),
-        }).replace(/</g, "\\u003c"),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: page.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        }).replace(/</g, "\\u003c"),
-      },
-    ],
+    ...(BODY_OWNED_POLITICAL_HISTORY.has(page.slug)
+      ? {}
+      : { scripts: politicalHistoryAuthorityScripts(page) }),
   };
 }
 
 export function PoliticalHistoryAuthorityPage({ page }: { page: PoliticalHistoryPageData }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      {BODY_OWNED_POLITICAL_HISTORY.has(page.slug) && politicalHistoryAuthorityScripts(page).map((graph, index) => (
+        <script
+          key={`${page.slug}-${index}`}
+          id={`${page.slug}-owned-jsonld-${index}`}
+          type={graph.type}
+          dangerouslySetInnerHTML={{ __html: graph.children }}
+        />
+      ))}
       <nav className="mb-6 text-sm text-muted-foreground" aria-label="Breadcrumb">
         <a href="/" className="hover:text-primary">Home</a>
         <span aria-hidden="true"> / </span>
