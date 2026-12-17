@@ -1,14 +1,14 @@
 name: Verify live school-tax authority page
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
     paths:
       - .github/workflows/verify-school-tax-live.yml
       - scripts/authority/verify-school-tax-production.py
       - src/routes/news.isd-tax-burdens.tsx
+      - src/lib/school-tax-estimate.ts
+      - src/lib/school-tax-estimate.test.ts
       - src/data/tea-2026-final-mcr.json
   workflow_run:
     workflows:
@@ -27,40 +27,68 @@ permissions:
 
 jobs:
   live-school-tax:
-    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Identify checked commit and deployed source
+        id: revision
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          echo "Checked out commit: $(git rev-parse HEAD)"
-          echo "Trigger: ${{ github.event_name }}"
-          echo "Upstream deploy SHA: ${{ github.event.workflow_run.head_sha }}"
-          if [[ "${{ github.event_name }}" == "workflow_run" && "${{ github.event.workflow_run.head_sha }}" != "$(git rev-parse HEAD)" ]]; then
-            echo "::error title=Deployment SHA mismatch::Checked-out main does not equal triggering deploy SHA; refusing to certify an unverified deployment."
+          set -euo pipefail
+          checked_sha="$(git rev-parse HEAD)"
+          echo "Checked out commit: $checked_sha; trigger: $EVENT; upstream: $DEPLOY_SHA"
+          if [[ "$EVENT" == "pull_request" ]]; then
+            echo "run_live=true" >> "$GITHUB_OUTPUT"
+            echo "certify=false" >> "$GITHUB_OUTPUT"
+            echo "PR checks observe the existing public baseline; no release certification."
+            exit 0
+          fi
+          current_main="$(gh api "repos/$REPOSITORY/commits/main" --jq '.sha')"
+          if [[ "$checked_sha" != "$current_main" || ( -n "$DEPLOY_SHA" && "$checked_sha" != "$DEPLOY_SHA" ) ]]; then
+            echo "run_live=false" >> "$GITHUB_OUTPUT"
+            echo "certify=false" >> "$GITHUB_OUTPUT"
+            echo "Superseded deployment: no live acceptance or status will be published."
+            exit 0
+          fi
+          production_status="$(gh api "repos/$REPOSITORY/commits/$checked_sha/status" --jq '[.statuses[] | select(.context == "keeptxred-production-current")] | first | .state // "missing"')"
+          if [[ "$production_status" != "success" ]]; then
+            echo "::error title=Production revision not verified::Exact current SHA has production status $production_status; no live certification."
             exit 1
           fi
+          echo "run_live=true" >> "$GITHUB_OUTPUT"
+          echo "certify=true" >> "$GITHUB_OUTPUT"
 
       - name: Verify production Worker renders complete TEA district directory
+        if: steps.revision.outputs.run_live == 'true'
         env:
           SITE_URL: https://keeptxred-site.freddy-coppola.workers.dev
         run: python3 scripts/authority/verify-school-tax-production.py
 
       - name: Verify public browser SSR authority content
+        if: steps.revision.outputs.run_live == 'true'
         env:
           SITE_URL: https://keeptxred.com
           SCHOOL_TAX_USER_AGENT: Mozilla/5.0 (compatible; KeepTXRed-QA/1.0)
         run: python3 scripts/authority/verify-school-tax-production.py
 
       - name: Verify public Googlebot SSR authority content
+        if: steps.revision.outputs.run_live == 'true'
         env:
           SITE_URL: https://keeptxred.com
           SCHOOL_TAX_USER_AGENT: Googlebot
         run: python3 scripts/authority/verify-school-tax-production.py
 
       - name: Diagnose public custom-domain article response
+        if: steps.revision.outputs.run_live == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -82,6 +110,7 @@ jobs:
           done
 
       - name: Inspect exact live SEO canonical and robots for browser and Googlebot
+        if: steps.revision.outputs.run_live == 'true'
         shell: bash
         run: |
           python3 - <<'PY'
@@ -128,11 +157,13 @@ jobs:
         shell: bash
         env:
           JOB_RESULT: ${{ job.status }}
+          RUN_LIVE: ${{ steps.revision.outputs.run_live }}
+          CERTIFY: ${{ steps.revision.outputs.certify }}
         run: |
           {
             echo "## School-tax live acceptance"
             echo ""
-            echo "- Result: **$JOB_RESULT**"
+            echo "- Job result: **$JOB_RESULT**; live checks executed: $RUN_LIVE; certification eligible: $CERTIFY"
             echo "- Checked commit: \`$(git rev-parse HEAD)\`"
             echo "- Trigger: \`${{ github.event_name }}\`"
             echo "- Triggering deployment SHA: \`${{ github.event.workflow_run.head_sha }}\`"
@@ -143,7 +174,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish exact-SHA live acceptance status
-        if: always() && (github.event_name == 'push' || github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: always() && steps.revision.outputs.certify == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -163,25 +194,10 @@ jobs:
             echo "Not publishing status: checked=$checked_sha triggering_deploy=$DEPLOY_SHA"
             exit 0
           fi
-          # Scheduled/manual fallback must not certify a SHA without verified deployment.
-          # The status endpoint returns the authoritative protected production-current context.
-          production_status=missing
-          # A completed deployment event may arrive before its final status becomes visible.
-          # Wait briefly rather than silently discarding an otherwise passing live check.
-          for attempt in {1..60}; do
-            production_status="$(gh api "repos/$REPOSITORY/commits/$checked_sha/status" --jq '[.statuses[] | select(.context == "keeptxred-production-current")] | first | .state // "missing"')"
-            if [[ "$production_status" == "success" ]]; then
-              break
-            fi
-            if [[ "$production_status" == "failure" || "$production_status" == "error" ]]; then
-              echo "::error title=Production deployment failed::Exact-SHA production-current is $production_status"
-              exit 1
-            fi
-            echo "Waiting for exact-SHA production-current (attempt $attempt/60; status=$production_status)"
-            sleep 10
-          done
+          # Recheck production-current after all live assertions; never certify a moved revision.
+          production_status="$(gh api "repos/$REPOSITORY/commits/$checked_sha/status" --jq '[.statuses[] | select(.context == "keeptxred-production-current")] | first | .state // "missing"')"
           if [[ "$production_status" != "success" ]]; then
-            echo "::error title=Production status unavailable::No successful exact-SHA deployment after 600 seconds; live acceptance not certified"
+            echo "::error title=Production status changed::Exact-SHA deployment no longer verified; no status published."
             exit 1
           fi
           state=failure
