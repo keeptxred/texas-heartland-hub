@@ -18,6 +18,13 @@ import { organizationJsonLd } from "../lib/seo";
 
 const ADSENSE_CLIENT = "ca-pub-1891256141359926";
 const ADSENSE_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+// Site-wide identity belongs to the document shell, not to per-route head reconciliation.
+const SITE_ORGANIZATION_JSON_LD = {
+  __html: JSON.stringify({
+    ...organizationJsonLd(),
+    "@type": ["Organization", "NewsMediaOrganization"],
+  }).replace(/</g, "\\u003c"),
+};
 const ICON_VERSION = "20261029";
 const ADSENSE_EXCLUDED_PATH_PREFIXES = [
   "/admin",
@@ -116,13 +123,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children:
           "(function(w,d,s,l,i){var u=(w.navigator&&w.navigator.userAgent)||'';if(u.indexOf('KeepTXRed-')!==-1&&/smoke/i.test(u))return;w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PFLVR74X');",
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          ...organizationJsonLd(),
-          "@type": ["Organization", "NewsMediaOrganization"],
-        }),
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -135,6 +135,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script id="site-organization-jsonld" type="application/ld+json" dangerouslySetInnerHTML={SITE_ORGANIZATION_JSON_LD} />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: ADSENSE_BOOTSTRAP }} />
       </head>
