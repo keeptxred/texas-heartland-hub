@@ -212,4 +212,18 @@ describe("property-tax site ownership", () => {
     expect(topic).not.toContain('{ label: "Property Tax Calculator", href: "/tools/property-tax-calculator" }');
   });
 
+
+  it("keeps the serialized property policy guide unchanged and indexable", () => {
+    const guide = issueGuides.find(row => row.slug === "texas-property-tax-relief")!;
+    expect(isIssueGuideIndexable(guide)).toBe(true);
+    const sections = JSON.stringify(guide.sections);
+    const sources = JSON.stringify(guide.sources);
+    const browserCopy = JSON.parse(JSON.stringify(guide)) as typeof guide;
+    expect(isIssueGuideIndexable(browserCopy)).toBe(true);
+    expect(JSON.stringify(browserCopy.sections)).toBe(sections);
+    expect(JSON.stringify(browserCopy.sources)).toBe(sources);
+    expect(browserCopy.sections.filter(s => s.heading.includes("Proposition 9 changed"))).toHaveLength(1);
+    expect(browserCopy.sources.filter(s => s.url.includes("HB00009F.HTM"))).toHaveLength(1);
+    expect(issueGuideContentLastModified(browserCopy)).toBe(issueGuideContentLastModified(guide));
+  });
 });

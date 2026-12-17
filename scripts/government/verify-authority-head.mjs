@@ -157,6 +157,33 @@ try {
     check(await getHead(hydrated), path, "client history");
     assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
   }
+  const taxPath = "/issues/texas-property-tax-relief";
+  const taxFacts = async page => {
+    const facts = await page.evaluate(() => ({
+      sections: Array.from(document.querySelectorAll("main h2"), el => el.textContent.trim()),
+      sources: document.querySelectorAll('main a[href*="HB00009F.HTM"]').length,
+      handoff: document.querySelectorAll('main a[href="https://texasdefined.com/learn/property-taxes"]').length,
+      review: [...document.querySelectorAll("main time")].map(x => x.dateTime),
+    }));
+    for (const name of ["Proposition 9 changed a business property tax base, not the rate", "KTR covers policy; TexasDefined covers homeowner tasks", "The bill starts with an appraisal but ends with several taxing units"]) {
+      assert.equal(facts.sections.filter(x => x === name).length, 1, name);
+    }
+    assert.equal(facts.sources, 1, "one exact official HB 9 link");
+    assert.equal(facts.handoff, 1, "preserve TexasDefined handoff");
+    assert.ok(facts.review.includes("2026-12-17"));
+    const head = await getHead(page);
+    assert.deepEqual(head.canonical, [officialOrigin + taxPath]);
+    assert.equal(head.schemas.filter(x => x["@id"] === publisherId).length, 1);
+    assert.deepEqual(head.schemas.filter(x => x["@id"] !== publisherId).map(x => x["@type"]), ["Article", "BreadcrumbList"]);
+    return facts;
+  };
+  assert.equal((await ssr.goto(origin + taxPath, {waitUntil: "domcontentloaded"})).status(), 200);
+  const rawTax = await taxFacts(ssr);
+  assert.equal((await hydrated.goto(origin + taxPath, {waitUntil: "load"})).status(), 200);
+  await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
+  await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
+  assert.deepEqual(await taxFacts(hydrated), rawTax, "property SSR and hydrated guide remain identical");
+  console.log("Property-tax policy SSR and settled Chromium retain identical single sections and sources.");
   console.log("Publisher entity, office and Legislature graphs, and unrelated head tags passed SSR, hydration and client navigation.");
 } finally {
   await browser.close();

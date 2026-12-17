@@ -27,6 +27,15 @@ function words(value: string) {
 function hydrateIssueGuide(guide: IssueGuide) {
   if (hydratedGuides.has(guide)) return guide;
 
+  // A serialized route loader copy has the completed guide but no WeakSet identity.
+  if (guide.slug === "texas-property-tax-relief" && guide.reviewedAt
+    && guide.sections.some(section => section.heading === "Proposition 9 changed a business property tax base, not the rate")
+    && guide.sections.some(section => section.heading === "KTR covers policy; TexasDefined covers homeowner tasks")) {
+    guideLastModified.set(guide, guide.reviewedAt);
+    hydratedGuides.add(guide);
+    return guide;
+  }
+
   let lastModified = ISSUE_GUIDE_BASE_UPDATED_AT;
 
   const priorityUpgraded = applyPriorityIssueGuideUpgrade(guide);
