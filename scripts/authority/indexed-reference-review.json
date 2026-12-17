@@ -38,12 +38,16 @@
     },
     {
       "path": "/texas-legislature",
-      "reviewed": "2026-12-08",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "legislative-reference",
       "sources": [
         "https://capitol.texas.gov/",
-        "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm"
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm",
+        "https://tlc.texas.gov/docs/legref/Dates-of-Interest.pdf",
+        "https://lrl.texas.gov/sessions/sessionYears.cfm",
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB1&LegSess=89R&Sort=A",
+        "https://capitol.texas.gov/reports/Report.aspx?ID=senatefiled&LegSess=892"
       ]
     },
     {
@@ -791,7 +795,7 @@
     },
     {
       "path": "/news/why-texas-has-no-income-tax",
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-17",
       "reviewDays": 90,
       "group": "tax-reference",
       "sources": [
@@ -800,7 +804,9 @@
         "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
         "https://tcss.legis.texas.gov/resources/CN/htm/CN.17.htm",
         "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php",
-        "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074"
+        "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074",
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php"
       ]
     },
     {
@@ -1008,7 +1014,11 @@
         "https://www.puc.texas.gov/",
         "https://www.rrc.texas.gov/about-us/faqs/rrc-authority-and-jurisdiction/",
         "https://tcss.legis.texas.gov/resources/UT/htm/UT.39.htm",
-        "https://gov.texas.gov/taneo/page/tandf", "https://www.ercot.com/about/contact", "https://www.nrc.gov/regulations-legislation/how-we-regulate/licensing", "https://www.nrc.gov/facilities-safety/new-reactors/how-we-regulate/regulatory-oversight", "https://capitol.texas.gov/"
+        "https://gov.texas.gov/taneo/page/tandf",
+        "https://www.ercot.com/about/contact",
+        "https://www.nrc.gov/regulations-legislation/how-we-regulate/licensing",
+        "https://www.nrc.gov/facilities-safety/new-reactors/how-we-regulate/regulatory-oversight",
+        "https://capitol.texas.gov/"
       ]
     },
     {
