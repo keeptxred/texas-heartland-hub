@@ -48,6 +48,8 @@ const getHead = page => page.evaluate(() => ({
       try { return JSON.parse(node.textContent); }
       catch { return { invalidDataScript: true, isAdBootstrap: node.textContent.includes("window.navigator") }; }
     }),
+  ownedType: [...document.querySelectorAll('body script[id="site-organization-jsonld"], body script[id="government-entity-jsonld"]')]
+    .map(node => node.type),
   executableOfficeData: [...document.scripts].filter(node =>
     node.type !== "application/ld+json" && node.textContent.includes('"@type":"GovernmentOrganization"') &&
     node.textContent.trimStart().startsWith("{")).length,
@@ -60,6 +62,8 @@ const getHead = page => page.evaluate(() => ({
 }));
 const check = (facts, path, phase) => {
   const label = phase + " " + path;
+  assert.deepEqual(facts.ownedType, ["application/ld+json", ...(path === sentinelPath ? [] : ["application/ld+json"])],
+    label + " both data owners must keep their inert type and client cleanup");
   console.log(label, JSON.stringify({
     publisher: facts.schemas.filter(value => value["@id"] === publisherId).length,
     graphCount: facts.schemas.filter(value => Array.isArray(value["@graph"])).length,
@@ -101,7 +105,7 @@ try {
   for (const path of [...officePaths, sentinelPath]) {
     assert.equal((await ssr.goto(origin + path, { waitUntil: "domcontentloaded" })).status(), 200);
     assert.equal(ssr.url(), origin + path, "SSR must stay on the candidate's loopback server");
-    assert.equal(await ssr.locator('head script[id="site-organization-jsonld"]').count(), 1,
+    assert.equal(await ssr.locator('body script[id="site-organization-jsonld"][type="application/ld+json"]').count(), 1,
       "SSR must render the candidate's one explicit organization script");
     const ssrHead = await getHead(ssr);
     check(ssrHead, path, "SSR");
