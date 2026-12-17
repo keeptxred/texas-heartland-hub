@@ -352,7 +352,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "How to Read a Texas Bill: Bill Text, Amendments, Fiscal Notes, Committee Reports and Votes",
     "dek": "A document-by-document guide to Texas Legislature Online so readers can tell what a bill says now, what changed, what it may cost, where it is in the process and what lawmakers actually voted on.",
     "eyebrow": "Texas legislative research guide",
-    "updated": "2026-12-08",
+    "updated": "2026-12-17",
     "keyTakeaways": [
       "A Texas bill number is only unambiguous when the legislative session is known because numbers are reused across sessions.",
       "The latest text may differ materially from the filed version because substitutes and amendments can change a bill.",
@@ -400,7 +400,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Step five: separate action history from votes",
         "paragraphs": [
           "The action history provides the procedural timeline: filing, referrals, hearings, committee action, chamber passage, concurrence, enrollment and executive action when applicable. It is the best place to answer where a bill stands.",
-          "Votes answer a narrower question: how members voted at a particular stage. The official 89(R) HB 2 history identifies the enrolled version and records the governor's signature on June 20, 2025. A committee or amendment vote is not the same as final passage. For each recorded vote, retain the chamber, date and stage; for legal effect, consult the enacted text and effective-date provision."
+          "Votes answer a narrower question: how members voted at a particular stage. The official 89(R) HB 2 history identifies the enrolled version and records the governor's signature on June 20, 2025. A committee or amendment vote is not the same as final passage. For each recorded vote, retain the chamber, date and stage; for legal effect, consult the enacted text and effective-date provision.",
+          "Try it with the enrolled HB 2. The signature date is not the start date of every provision. Find Section 1.12(b): the newly added Education Code §48.1581 (support staff retention allotment) took effect September 1, 2025. In Section 1.12(c), changes to Education Code §48.112(c) and (d) took effect September 1, 2026. The official bill stages corroborate the split. To verify a claim about one provision, note the exact code subsection and its date, then check the current code for later changes. Do not copy either date to the bill as a whole."
         ],
         "bullets": [
           "Capture Legislature, session, bill type and bill number.",
@@ -451,6 +452,16 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "note": "Historical action dates, enrolled version and governor's signature."
       },
       {
+        "name": "Texas Legislature Online — Enrolled 89(R) HB 2, Section 1.12",
+        "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00002F.HTM",
+        "note": "Subsections (b) and (c) give distinct dates for the worked example."
+      },
+      {
+        "name": "Texas Legislature Online — 89(R) HB 2 bill stages",
+        "url": "https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB2&LegSess=89R",
+        "note": "Official effective-date remarks provide a cross-check, not a substitute for the enrolled text."
+      },
+      {
         "name": "LBB — 89(R) HB 2 as introduced, March 4, 2025",
         "url": "https://capitol.texas.gov/tlodocs/89R/fiscalNotes/html/HB00002I.HTM",
         "note": "Original fiscal note and two-year General Revenue-related estimate."
@@ -479,14 +490,14 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "href": "/texas-government/reference/texas-bill-fiscal-notes"
       }
     ],
-    "methodology": "This guide uses Texas Legislature Online for the official bill history and document versions, and the Legislative Budget Board for fiscal-note methodology. The HB 2 example identifies the actual 89th regular-session record and the dates and versions of two official notes. The example is historical, not a claim about a 90th Legislature proposal."
+    "methodology": "This guide uses Texas Legislature Online for the official bill history and document versions, and the Legislative Budget Board for fiscal-note methodology. The HB 2 example identifies the actual 89th regular-session record and the dates and versions of two official notes, and traces two provision-level dates to Section 1.12 of the enrolled act. The example is historical, not a claim about a 90th Legislature proposal."
   },
   "texas-bill-fiscal-notes": {
     "slug": "texas-bill-fiscal-notes",
     "title": "What Does a Texas Bill Cost? How to Read Fiscal Notes and Legislative Budget Estimates",
     "dek": "A guide to Legislative Budget Board fiscal notes, five-year estimates, state and local impacts, assumptions, indeterminate effects and the difference between a projected fiscal effect and an actual future cost.",
     "eyebrow": "Texas fiscal research guide",
-    "updated": "2026-12-08",
+    "updated": "2026-12-17",
     "keyTakeaways": [
       "The Legislative Budget Board defines a fiscal note as a written estimate of costs, savings, revenue gains or revenue losses that may result from a bill or joint resolution.",
       "Fiscal notes are estimates built on assumptions; they are not invoices and do not guarantee actual future spending or revenue.",
@@ -535,6 +546,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "A substitute or amendment can change eligibility, dates, enforcement duties, fees or program scope. Any of those changes can alter the estimate. A useful comparison asks what changed in the bill, what changed in the assumptions and what changed in the fiscal effect.",
           "A real comparison: the March 4, 2025 fiscal note for 89(R) HB 2, as introduced, projected a $7,568,572,060 negative net impact on General Revenue-related funds for the 2026–27 biennium. The May 24 note for the version passed by the second chamber projected a negative net impact of $8,381,506,751 for the same period and fund category. The later projection was $812,934,691 greater in magnitude.",
+          "Replicate that difference using the first two rows under General Revenue-Related Funds, Five-Year Impact in each note. For fiscal 2026, the projected negative impact changed from $3,626,701,227 to $4,033,729,029: $407,027,802 larger. For fiscal 2027, it changed from $3,941,870,833 to $4,347,777,722: $405,906,889 larger. Add the two increases to get $812,934,691. Parentheses in those tables indicate a negative impact; do not pull in columns from the separate All Funds table.",
           "Calculation: subtract 7,568,572,060 from 8,381,506,751. Both notes explicitly distinguish fiscal impact estimates from an appropriation. The later note also identifies uncertainty over special-education costs for fiscal years 2028–30 because the eventual tiers and weights were not known. Do not treat the difference as actual money spent or attribute it to a specific provision without comparing the analyses and bill text."
         ],
         "bullets": [
@@ -619,7 +631,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "href": "/laws"
       }
     ],
-    "methodology": "KeepTXRed reports fiscal-note figures as estimates, preserves the note date and bill version, separates state from local effects and carries forward material assumptions. Derived comparisons link each source note and do not convert indeterminate effects into invented numbers."
+    "methodology": "KeepTXRed reports fiscal-note figures as estimates, preserves the note date and bill version, separates state from local effects and carries forward material assumptions. The year-by-year HB 2 calculation uses the same General Revenue-related funds column from each dated note, not the All Funds table. Derived comparisons link each source note and do not convert indeterminate effects into invented numbers."
   },
   "texas-state-budget-2026-27": {
     "slug": "texas-state-budget-2026-27",
