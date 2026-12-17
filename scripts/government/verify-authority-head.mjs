@@ -164,6 +164,8 @@ try {
       sources: document.querySelectorAll('main a[href*="HB00009F.HTM"]').length,
       handoff: document.querySelectorAll('main a[href="https://texasdefined.com/learn/property-taxes"]').length,
       review: [...document.querySelectorAll("main time")].map(x => x.dateTime),
+      owned: [...document.querySelectorAll('body script[id^="property-policy-"]')].map(x => [x.id, x.type]),
+      executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
     }));
     for (const name of ["Proposition 9 changed a business property tax base, not the rate", "KTR covers policy; TexasDefined covers homeowner tasks", "The bill starts with an appraisal but ends with several taxing units"]) {
       assert.equal(facts.sections.filter(x => x === name).length, 1, name);
@@ -171,6 +173,8 @@ try {
     assert.equal(facts.sources, 1, "one exact official HB 9 link");
     assert.equal(facts.handoff, 1, "preserve TexasDefined handoff");
     assert.ok(facts.review.includes("2026-12-17"));
+    assert.deepEqual(facts.owned, [["property-policy-article-jsonld", "application/ld+json"], ["property-policy-breadcrumb-jsonld", "application/ld+json"]]);
+    assert.equal(facts.executable, 0);
     const head = await getHead(page);
     assert.deepEqual(head.canonical, [officialOrigin + taxPath]);
     assert.equal(head.schemas.filter(x => x["@id"] === publisherId).length, 1);
