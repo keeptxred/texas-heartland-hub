@@ -21,11 +21,18 @@ describe("exact indexed originality repair", () => {
     expect(choices.size).toBe(7);
   });
 
-  it("provides clearly hypothetical, distinct record-reading cases for the four indexed editorial desks", () => {
+  it("provides distinct record-reading cases with labeled hypotheticals or exact official evidence", () => {
     const slugs = ["energy-desk", "education-desk", "elections-desk", "civics-desk"];
     const cases = slugs.map(slug => getEditorialDeskGuide(slug)?.example);
     expect(cases.every(Boolean)).toBe(true);
     expect(new Set(cases.map(c => c?.title)).size).toBe(4);
-    for (const c of cases) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    for (const c of cases.slice(0, 3)) expect(c?.explanation).toMatch(/hypothetical|illustrative scenario|not a claim/);
+    const civics = getEditorialDeskGuide("civics-desk");
+    expect(civics?.example?.title).toMatch(/^Worked example:.*HB 1056/);
+    expect(civics?.example?.explanation).toMatch(/§2116\.101.*September 1, 2026.*May 1, 2027/);
+    expect(civics?.sources.map(({ href }) => href)).toEqual(expect.arrayContaining([
+      "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB1056&LegSess=89R",
+      "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB01056F.HTM",
+    ]));
   });
 });
