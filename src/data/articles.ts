@@ -762,7 +762,7 @@ export const ARTICLES: Article[] = [
     slug: "texas-energy-economy-overview",
     category: "Energy",
     title:
-      "The Texas Energy Economy: A Full Overview of Oil, Gas, ERCOT, and the Grid That Powers America",
+      "Texas Energy Economy: Oil, Gas and the ERCOT Grid",
     dek: "Explore Texas oil and gas production, the Permian Basin, electricity generation, ERCOT, energy regulation and state tax revenue with dated official data.",
     author: "Energy Desk",
     date: "June 27, 2026",
