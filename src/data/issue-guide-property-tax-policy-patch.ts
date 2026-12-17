@@ -20,7 +20,7 @@ export function applyPropertyTaxPolicyOwnershipPatch(guide: IssueGuide): IssueGu
 
   return {
     ...guide,
-    updated: "2026-12-17",
+    reviewedAt: "2026-12-17",
     title: "Texas Property Tax Policy & Relief: Legislature, Rates and School Finance",
     dek: "How Texas lawmakers, constitutional rules, school-finance policy and local taxing authority shape property-tax relief. Practical homeowner tools and filing guidance live on TexasDefined.",
     quickAnswer: "Keep TX Red tracks Texas property-tax policy: legislation, constitutional amendments, school-finance changes, rate compression, appraisal-law changes and the implementation of state relief. Practical homeowner questions such as exemptions, appraisal protests, calculators, county offices and payment steps belong on TexasDefined; this guide explains the policy and government decisions behind them.",

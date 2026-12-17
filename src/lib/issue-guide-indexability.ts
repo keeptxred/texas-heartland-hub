@@ -48,7 +48,10 @@ function hydrateIssueGuide(guide: IssueGuide) {
   if (currentWave4 !== wave4Upgraded) lastModified = ISSUE_GUIDE_CURRENT_PATCH_UPDATED_AT;
 
   const ownershipPatched = applyPropertyTaxPolicyOwnershipPatch(currentWave4);
-  if (ownershipPatched !== currentWave4) lastModified = ISSUE_GUIDE_PROPERTY_TAX_POLICY_UPDATED_AT;
+  if (ownershipPatched !== currentWave4) {
+    lastModified = ownershipPatched.reviewedAt ?? ISSUE_GUIDE_PROPERTY_TAX_POLICY_UPDATED_AT;
+    guide.reviewedAt = ownershipPatched.reviewedAt;
+  }
 
   if (ownershipPatched !== guide) {
     guide.title = ownershipPatched.title;
