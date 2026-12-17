@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/authority/audit-indexed-cohort-browser.mjs'
+      - 'scripts/authority/audit-indexed-cohort-interactive.mjs'
       - 'scripts/authority/indexed-reference-review.json'
       - 'scripts/authority/review-indexed-reference.mjs'
       - '.github/workflows/audit-indexed-cohort-browser.yml'
@@ -29,12 +30,17 @@ jobs:
       - run: bunx playwright install --with-deps chromium
       - name: Measure production mobile rendering and contextual links
         run: node scripts/authority/audit-indexed-cohort-browser.mjs
+      - name: Exercise deployed calculator, factual navigation and district lookup
+        if: always()
+        run: node scripts/authority/audit-indexed-cohort-interactive.mjs
       - name: Retain per-page and link observations
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: indexed-cohort-browser
-          path: artifacts/indexed-cohort-browser.json
+          path: |
+            artifacts/indexed-cohort-browser.json
+            artifacts/indexed-cohort-interactive.json
           if-no-files-found: error
           retention-days: 30
   sources:
