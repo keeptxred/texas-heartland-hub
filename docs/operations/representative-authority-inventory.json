@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "Exhaustive internal KTR representative authority and indexability disposition, not Google's indexing verdict.",
-  "officialTexasRosterReviewedAt": "2026-12-03",
+  "officialTexasRosterReviewedAt": "2026-12-17",
   "policy": "Six independent evidence/identity/editorial gates A-F; excluded pages remain available with SSR noindex,follow and outside the representative XML sitemap.",
   "productionVerification": "NOT ASSERTED: verify the exact main release, dual-host server HTML, actual sitemap and Chromium in GitHub Actions before counting deployed certification.",
   "googleSearchConsole": "NOT ASSERTED: a technical readiness state is not a GSC coverage/ranking signal.",
