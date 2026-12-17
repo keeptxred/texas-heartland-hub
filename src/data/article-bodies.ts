@@ -2493,8 +2493,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     }
   },
   "texas-school-board-powers": {
-    "updated": "2026-11-25",
-    "editorNote": "Substantively revised November 2026. Removed unsupported statewide turnout and uniform board-size claims; school district governance, election scheduling and independent record checking now reference official state materials. November 25 review adds specific decision pathways and official records or procedural guidance.",
+    "updated": "2026-12-17",
+    "editorNote": "Substantively revised November 2026. Removed unsupported statewide turnout and uniform board-size claims; school district governance, election scheduling and independent record checking now reference official state materials. November 25 review adds specific decision pathways and official records or procedural guidance. December 17 adds a documented local calendar decision as a worked example.",
     "intro": [
       "Texas independent school districts are governed by boards of trustees. These boards adopt policy, oversee finances and evaluate the superintendent, but do not personally run classrooms or the district's day-to-day operations. State law also sets requirements that local boards cannot simply ignore. For a voter evaluating a trustee candidate, the most useful distinction is between decisions a board can lawfully change and those that belong to the superintendent, Texas Education Agency, State Board of Education or other authorities.",
       "Texas Education Code Chapter 11 provides much of the legal framework. The Texas Education Agency's school-board guidance describes trustees as a collective governing body responsible for setting direction, financial and academic oversight, and accountability. This page explains those roles, the public records to check and the election questions that vary among districts."
@@ -2539,6 +2539,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "How to verify a contested board decision",
         "paragraphs": [
           "First identify the district, policy issue and precise meeting date. Search the official board agenda for the proposed action and supporting packet. Then check the approved minutes, order or recorded vote to determine whether the measure actually passed. Public discussion is not the same as adoption, and a trustee's campaign endorsement is not a board directive.",
+          "Worked example: Austin ISD’s [May 21, 2026 regular voting meeting](https://www.austinisd.org/calendar/events/2026/05/21/board-regular-voting-meeting) identifies when trustees met, not what they decided. Look at the district’s [May 22 account and linked vote recording](https://www.austinisd.org/announcements/2026/05/22/board-adopts-changes-2026-2027-academic-calendar-adds-two-instructional): it reports that trustees adopted two extra instructional days for 2026–27, increasing the count from 169 to 171. Open the [revised calendar](https://www.austinisd.org/sites/default/files/dept/ctfc/docs/2026-2027_Calendar_Revised_0.pdf) for the actual dates. The same announcement describes reaching 175 days as a future objective, not this vote’s result or a statewide requirement.",
           "Texas Government Code Chapter 551 provides the general open-meeting framework, and Chapter 552 provides the public-information framework with applicable exceptions. Certain personnel or student information may be confidential. Requests for public records should name the document, decision and date while respecting protected information. A citizen can compare board decisions with a district's strategic plan, budget and public accountability reports without guessing at motives."
         ]
       },
@@ -2600,6 +2601,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {"label":"Austin ISD — May 21, 2026 voting meeting","url":"https://www.austinisd.org/calendar/events/2026/05/21/board-regular-voting-meeting"},
+      {"label":"Austin ISD — adopted changes and recorded vote","url":"https://www.austinisd.org/announcements/2026/05/22/board-adopts-changes-2026-2027-academic-calendar-adds-two-instructional"},
+      {"label":"Austin ISD — revised 2026–27 academic calendar","url":"https://www.austinisd.org/sites/default/files/dept/ctfc/docs/2026-2027_Calendar_Revised_0.pdf"},
       {
         "label": "Texas Education Code Chapter 11 — School Districts",
         "url": "https://tcss.legis.texas.gov/resources/ED/htm/ED.11.htm"
@@ -5811,8 +5815,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-grid-ercot-explained": {
-    "updated": "2026-12-10",
-    "editorNote": "Expanded primary-source grid reference, distinguishing state oversight from federal reliability jurisdiction; Added a dated ERCOT demand-record example and its settlement caveat.",
+    "updated": "2026-12-17",
+    "editorNote": "Expanded primary-source grid reference, distinguishing state oversight from federal reliability jurisdiction; Added a dated ERCOT demand-record example and its settlement caveat. December 17 adds a worked Electricity Facts Label comparison.",
     "intro": [
       "ERCOT is the independent system operator for the electricity system serving roughly 90% of Texas's electric load. It does not operate every Texas utility, own most power plants or set an individual household's electricity rate. Some regions of Texas are served by other grid systems.",
       "Understanding grid reliability requires separating electricity generation, wholesale markets, transmission and distribution, retail billing and regulatory authority. A neighborhood outage can occur while the ERCOT system has adequate generation; a statewide reserve shortage is a different problem."
@@ -5893,8 +5897,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Electricity bills versus wholesale prices",
         "paragraphs": [
           "The customer's bill depends on the applicable retail contract or utility rate, consumption and delivery charges. A short wholesale price spike is not automatically the price a residential fixed-rate customer pays for all electricity that month. Compare the rate plan, fees, contract term and usage rather than using wholesale market price as a direct retail bill estimate.",
-          "Illustration: 1,000 kWh at a hypothetical all-in average of 15 cents per kWh yields $150. A separate fixed customer charge or a different applicable pricing structure changes the result. This example is not a market quote."
-        ]
+          "Worked comparison: Two hypothetical residential plans cover the same delivery territory. Plan A has a $20 monthly charge plus 11¢ per kWh; Plan B has no monthly charge plus 14¢ per kWh. In this example the per-kWh amounts already include delivery charges. Multiply usage by the per-kWh rate and add the fixed charge once. At 500 kWh Plan B is $5 less; at 1,000 kWh Plan A is $10 less. These are illustrations, not current rates, supplier rankings, or a complete bill; taxes, discounts and other adjustments are excluded.",
+          "To make a real comparison, use the provider’s Electricity Facts Label for your delivery territory and your own monthly use, not just the advertised per-kWh number. Check whether delivery is included, which charges can change, and whether minimum-use fees or usage credits apply. The Public Utility Commission’s sample comparison uses 500, 1,000 and 2,000 kWh; your own bill may land between those points."
+        ],
+        "table": {"headers":["Monthly use","Plan A illustration","Plan B illustration"],"rows":[["500 kWh","$75","$70"],["1,000 kWh","$130","$140"],["2,000 kWh","$240","$280"]]}
       },
       {
         "heading": "Where to check the underlying record",
@@ -5926,6 +5932,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {"label":"PUCT — Electricity Facts Label usage and disclosure rule","url":"https://www.puc.texas.gov/agency/rulesnlaws/subrules/electric/25.475/25.475.pdf#page=8"},
+      {"label":"PUCT — archived residential comparison at three usage levels","url":"https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/RESbill/bill24/June24Bill.pdf#page=1"},
       {
         "label": "ERCOT — organization and grid coverage",
         "url": "https://www.ercot.com/about"
