@@ -139,6 +139,10 @@ Correction: revised framework, mail-voting reference section, FAQ, source list a
 
 The [ten atomic finding records](reviews/2026-12-17-election-mail-application-statutory-precision.md) add conditions not separately logged in the December 14 reviews. Two affected paragraphs distinguish the first **calendar day** under §82.001(b) and the specific annual-application cutoff, notice and January/February rules under §86.0015. Other bounded findings preserve current copy. Dated SOS procedure and the August 2026 federal appeal were checked independently of the operative Election Code; SB 2753 applicability remains conditional by election order. Full guide status remains **Partial**, the recorded September 6 review date and pre-content disclaimer stay, and no outside attorney review is claimed.
 
+## December 17, 2026 — election law: precinct-list and voter-ID follow-through
+
+The [ten additional pinpoint findings](reviews/2026-12-17-election-polling-record-and-id-conditions.md) check specific registration submission and timing rules, poll-list omissions, the supporting-ID content test and narrower provisional-affidavit conditions not separately recorded in the prior batches. One public paragraph clarifies that the ordinary supporting documents listed in §63.0101(b)(1)–(2) must show both name and address; the statutory birth-record option remains separate. The recorded September 6 guide-level date, December 17 focused date, non-advice disclaimer and **Partial** status remain.
+
 ## Completion criteria for this ledger
 
 A completed source-check record must include (1) the exact affected guide and claim, (2) primary authority and section, (3) finding including exceptions and applicability, (4) link to a precise correction or unchanged verification, and (5) protected validation and live release evidence. Update each topic row only after checking all its material claims. Real ad delivery, field performance and Google indexing are separate verification tasks and are not inferred from legal-source accuracy.
