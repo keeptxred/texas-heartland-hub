@@ -31,6 +31,17 @@ describe("December 7 indexed-URL recovery", () => {
     expect(snapshot.absentFromSnapshot.filter(r => r.disposition === "retained-indexable")).toHaveLength(6);
   });
 
+  it("fails the released audit when the expanded 82-record cohort has a technical or reachability regression", () => {
+    const audit = read("scripts/authority/audit-indexed-authority-inventory.mjs");
+    const enforcement = audit.split("\n").find(line => line.includes('process.argv.includes("--enforce-released")'));
+    expect(enforcement).toContain("expandedSnapshotRecovery.unreachable.length");
+    expect(enforcement).toContain("expandedSnapshotRecovery.technicalMismatches.length");
+    expect(enforcement).toContain("snapshotRecovery.technicalMismatches.length");
+    expect(enforcement).toContain("evidenceSummary.releasedMissing");
+    expect(enforcement).toContain("process.exitCode=1");
+    expect(audit).toContain('allResults.some(r=>["transport-error","unexpected-http"].includes(r.disposition))');
+  });
+
   it("keeps split page headings separated in the server-rendered text", () => {
     const markup = renderToStaticMarkup(createElement(PageHero, { eyebrow: "Reference", title: "Texas Political", highlight: "Glossary" }));
     const h1 = markup.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "";
