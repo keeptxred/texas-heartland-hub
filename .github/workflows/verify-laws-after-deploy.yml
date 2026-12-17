@@ -14,6 +14,8 @@ on:
     paths:
       - ".github/workflows/deploy-cloudflare-after-verify.yml"
       - ".github/workflows/verify-laws-after-deploy.yml"
+      - "scripts/verify-deployed-laws-runtime.py"
+      - "scripts/test-verify-deployed-laws-runtime.py"
 
 permissions:
   contents: read
@@ -37,7 +39,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Validate law smoke script syntax
-        run: python3 -m py_compile scripts/verify-deployed-laws-runtime.py scripts/verify-deployed-law-guide-rendering.py
+        run: |
+          python3 -m py_compile scripts/verify-deployed-laws-runtime.py scripts/verify-deployed-law-guide-rendering.py
+          python3 scripts/test-verify-deployed-laws-runtime.py
 
       - name: Verify all laws routes and shared guide on workers.dev
         shell: bash
