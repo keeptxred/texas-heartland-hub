@@ -8,6 +8,7 @@ for (const host of ["keeptxred.com","texasdefined.com","senate.texas.gov","www.g
 const { checks } = JSON.parse(await readFile(new URL("./indexed-authority-content-evidence.json", import.meta.url), "utf8"));
 const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-10.json", import.meta.url), "utf8"));
 allowed.add("lmi.twc.texas.gov");
+allowed.add("www.nrc.gov");
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {
@@ -58,4 +59,5 @@ const actionable = items.filter(row => row.overdue || row.sourceFailures.length)
 const summary = ["## Civic and legislative authority source review", "", "Network availability does not establish factual accuracy or update editorial review dates. Internal references check navigation and policy consistency; source and editorial reviews remain necessary.", "", ...actionable.map(row => "- " + origin + row.path + ": " + [row.overdue ? "editorial review due" : "", row.sourceFailures.length ? row.sourceFailures.length + " source checks need investigation" : ""].filter(Boolean).join("; "))].join("\n");
 await writeFile("artifacts/indexed-reference-review.md", summary + "\n");
 console.log(summary);
+for (const result of results.values()) if (!result.valid) console.log("INDEXED_REFERENCE_SOURCE_FAILURE " + JSON.stringify(result));
 if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, "actionable=" + actionable.length + "\n", { flag: "a" });
