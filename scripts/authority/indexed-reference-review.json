@@ -186,14 +186,16 @@
     },
     {
       "path": "/data",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-17",
       "reviewDays": 90,
       "group": "public-data",
       "sources": [
         "https://comptroller.texas.gov/taxes/property-tax/rates/",
         "https://lbb.texas.gov/budget.aspx",
         "https://www.sos.texas.gov/elections/research-election-data",
-        "https://www.ercot.com/gridinfo"
+        "https://www.ercot.com/gridinfo",
+        "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+        "https://www.census.gov/library/publications/2023/decennial/c2020br-01.html"
       ]
     },
     {
@@ -539,13 +541,14 @@
     },
     {
       "path": "/texas-economy",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "economic-data",
       "sources": [
         "https://www.bls.gov/eag/eag.tx.htm",
         "https://www.bea.gov/data/gdp/gdp-state",
-        "https://comptroller.texas.gov/transparency/revenue/watch"
+        "https://comptroller.texas.gov/transparency/revenue/watch",
+        "https://www.bls.gov/news.release/archives/laus_11202026.htm"
       ]
     },
     {

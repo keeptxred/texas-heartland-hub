@@ -21,7 +21,7 @@ export const Route = createFileRoute("/data/")({
   head: () => {
     const seo = buildSeo({ title: TITLE, description: DESCRIPTION, path: "/data" });
     return { meta: seo.meta, links: seo.links, scripts: [
-      { type: "application/ld+json", children: JSON.stringify(webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/data", type: "CollectionPage" })) },
+      { type: "application/ld+json", children: JSON.stringify(webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/data", type: "CollectionPage", dateModified: "2026-12-17" })) },
       ...(INDEXABLE_DATA_SETS.length > 0 ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Reviewed Texas data guides", numberOfItems: INDEXABLE_DATA_SETS.length, itemListElement: INDEXABLE_DATA_SETS.map((dataset, index) => ({ "@type": "ListItem", position: index + 1, name: dataset.title, url: `${SITE_URL}/data/${dataset.slug}` })) }) }] : []),
     ] };
   },
@@ -43,11 +43,22 @@ function DataHub() {
         <li>Keep the original source link and the date accessed. A chart without the underlying data cannot establish causation or a change in law.</li>
       </ol>
       <SchoolRateComparison />
+      <CensusCountComparison />
       <p className="mt-4 text-sm text-muted-foreground">Source directory reviewed November 24, 2026. See <a href="/editorial-standards" className="font-semibold text-primary underline">editorial standards</a> for attribution and corrections.</p>
     </section>
     {INDEXABLE_DATA_SETS.length > 0 ? <section className="mx-auto max-w-[1180px] px-6 py-12"><h2 className="mb-6 font-display text-3xl">Reviewed data guides</h2><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{INDEXABLE_DATA_SETS.map((dataset) => <a key={dataset.slug} href={`/data/${dataset.slug}`} className="group flex h-full flex-col rounded-xl border bg-card p-6 transition hover:border-primary hover:shadow-md"><p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">Official-source data map</p><h3 className="mt-2 font-display text-2xl leading-tight tracking-tight group-hover:text-primary">{dataset.title}</h3><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{dataset.dek}</p><span className="mt-5 text-xs font-bold text-primary">Open data guide →</span></a> )}</div></section> : null}
     <section className="border-t bg-muted/25"><div className="mx-auto max-w-[1180px] px-6 py-12"><h2 className="font-display text-3xl tracking-tight">The KTR evidence chain</h2><div className="mt-6 grid gap-4 md:grid-cols-4"><a href="/citation-guide" className="rounded-xl border bg-background p-5"><strong>Data sources</strong><p className="mt-2 text-sm text-muted-foreground">What the records measure.</p></a><a href="/laws/topics" className="rounded-xl border bg-background p-5"><strong>Law</strong><p className="mt-2 text-sm text-muted-foreground">What the statutes authorize.</p></a><a href="/policy" className="rounded-xl border bg-background p-5"><strong>Policy</strong><p className="mt-2 text-sm text-muted-foreground">What government is doing.</p></a><a href="/texas-case" className="rounded-xl border bg-background p-5"><strong>Editorial</strong><p className="mt-2 text-sm text-muted-foreground">What KTR believes Texas should do.</p></a></div></div></section>
   </div>;
+}
+
+/** Two official totals for the same census, not a time series. */
+function CensusCountComparison() {
+  return <section className="mt-10 rounded-xl border bg-card p-6" aria-labelledby="census-count-comparison">
+    <h2 id="census-count-comparison" className="font-display text-3xl">Worked data comparison: two different 2020 Texas census totals</h2>
+    <p className="mt-3 leading-7">Two totals can legitimately differ even when both are labeled Texas and 2020. <a href="https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf#page=1" className="text-primary underline">Census Bureau Table 2</a> counts 29,145,505 Texas residents. <a href="https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.pdf#page=1" className="text-primary underline">Table 1</a> reports an apportionment population of 29,183,290 for the federal House seat-allocation calculation.</p>
+    <p className="mt-3 leading-7">Subtract the resident count from the apportionment count: 29,183,290 − 29,145,505 = 37,785. The <a href="https://www2.census.gov/library/publications/decennial/2020/census-briefs/c2020br-01.pdf#page=2" className="text-primary underline">Census Bureau apportionment brief, Table 1</a> reports the same number of allocated overseas military and federal civilian personnel and qualifying dependents. That difference is not migration, population growth, an undercount adjustment or a 2025 estimate. Use the resident series for resident-population comparisons and the apportionment table for House seat allocation.</p>
+    <p className="mt-3 text-sm text-muted-foreground">Example checked <time dateTime="2026-12-17">December 17, 2026</time>. The underlying observations are all from the 2020 census.</p>
+  </section>;
 }
 
 /** Reproducible comparison from the official 2026 final dataset, not a bill estimate. */
