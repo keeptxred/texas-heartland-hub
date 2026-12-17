@@ -27,6 +27,18 @@ describe("reviewed agency practical authority", () => {
     expect(profile.sources.some(source => source.url.includes("GV.523.htm"))).toBe(true);
     expect(getAgencyPracticalGuide(profile.slug).some(g => g.url.endsWith("/fair-fraud-hearings"))).toBe(true);
   });
+  it("keeps the Texas move’s license and registration-notice records separate", () => {
+    const dps = getAgencyPracticalGuide("texas-department-public-safety");
+    expect(dps.find(g => g.url.endsWith("/how-change-information-your-driver-license-or-id-card"))?.explanation).toContain("within 30 days after moving");
+    expect(dps.find(g => g.url.endsWith("/VTR-146.pdf"))?.explanation).toContain("not a driver-license change or a transfer of vehicle title");
+  });
+  it("identifies the notice issuer and preserves appeal and continued-benefit cautions", () => {
+    const hhsc = getAgencyPracticalGuide("health-human-services-commission");
+    const guide = hhsc.find(g => g.url.endsWith("/fair-fraud-hearings-frequently-asked-questions"));
+    for (const marker of ["fair-hearing instructions on the state notice", "the plan's appeal instructions", "A general complaint does not file an appeal", "shorter deadline for keeping existing benefits"]) {
+      expect(guide?.explanation).toContain(marker);
+    }
+  });
   it("does not relabel other agencies as newly reviewed", () => {
     expect(upgradeAgencyAuthorityProfile(getAgencyAuthorityProfile("texas-education-agency")!).reviewed).toBe("2026-08-20");
     expect(getAgencyPracticalGuide("texas-education-agency")).toEqual([]);
