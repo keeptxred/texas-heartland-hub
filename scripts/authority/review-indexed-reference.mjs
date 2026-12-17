@@ -9,6 +9,7 @@ const { checks } = JSON.parse(await readFile(new URL("./indexed-authority-conten
 const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot-2026-12-10.json", import.meta.url), "utf8"));
 allowed.add("lmi.twc.texas.gov");
 allowed.add("www.nrc.gov");
+allowed.add("ferc.gov");
 const urls = new Set();
 const paths = new Set();
 for (const row of records) {
