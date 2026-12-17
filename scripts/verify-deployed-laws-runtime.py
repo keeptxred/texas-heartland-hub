@@ -68,6 +68,83 @@ class PageParser(HTMLParser):
             self.h1_parts.append(data)
 
 
+class DisclaimerParser(HTMLParser):
+    """Inspect actual HTML elements, not serialized hydration data."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.position = 0
+        self.headings = []
+        self.notices = []
+        self.quick_answers = []
+        self.contents_nav = []
+        self.notice_parts = []
+        self.in_notice = False
+        self.in_help = False
+        self.help_sections = 0
+        self.help_links = set()
+
+    def handle_starttag(self, tag, attrs):
+        self.position += 1
+        values = dict(attrs)
+        if tag == "h1":
+            self.headings.append(self.position)
+        if tag == "aside" and values.get("aria-label") == "Legal information disclaimer":
+            self.notices.append(self.position)
+            self.in_notice = True
+        if tag == "nav" and values.get("aria-label") == "On this page":
+            self.contents_nav.append(self.position)
+        if values.get("id") == "law-quick-answer":
+            self.quick_answers.append(self.position)
+        if tag == "section" and values.get("aria-labelledby") == "texas-legal-help-heading":
+            self.help_sections += 1
+            self.in_help = True
+        if tag == "a" and self.in_help and values.get("href"):
+            self.help_links.add(values["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "aside":
+            self.in_notice = False
+        if tag == "section":
+            self.in_help = False
+
+    def handle_data(self, data):
+        if self.in_notice:
+            self.notice_parts.append(data)
+
+
+def disclaimer_errors(html: str) -> list[str]:
+    parser = DisclaimerParser()
+    parser.feed(html)
+    errors = []
+    if not (len(parser.headings) == len(parser.notices) == len(parser.contents_nav)
+            == len(parser.quick_answers) == 1
+            and parser.headings[0] < parser.notices[0] < parser.contents_nav[0] < parser.quick_answers[0]):
+        errors.append("legal disclaimer must appear once after the H1 and before contents and quick answer")
+    notice = normalize(" ".join(parser.notice_parts))
+    for phrase in ("Informational only — not legal advice.",
+                   "seek advice from a qualified attorney when necessary",
+                   "does not create an attorney-client relationship"):
+        if phrase not in notice:
+            errors.append(f"missing disclaimer wording: {phrase}")
+    required = {
+        "https://www.sll.texas.gov/faqs/free-legal-help/",
+        "https://texaslawhelp.org/",
+        "https://www.texasbar.com/AM/Template.cfm?Section=Lawyer_Referral_Service_LRIS_",
+    }
+    if parser.help_sections != 1 or not required.issubset(parser.help_links):
+        errors.append("missing legal-help section or official/nonprofit legal-help links")
+    return errors
+
+
+def verify_disclaimer(path: str, body: str, failures: list[str]) -> None:
+    if not path.startswith("/laws/topic/"):
+        return
+    errors = disclaimer_errors(body)
+    failures.extend(f"{path}: {error}" for error in errors)
+    if not errors:
+        print(f"{path}: server-rendered disclaimer order, wording and legal-help links passed on {SITE_URL}")
+
+
 def fetch(path: str) -> str:
     result = subprocess.run(
         [
@@ -109,6 +186,7 @@ def main() -> None:
             failures.append(f"{path}: fetch failed ({exc})")
             continue
 
+        verify_disclaimer(path, body, failures)
         parser = PageParser()
         parser.feed(body)
         h1 = normalize(" ".join(parser.h1_parts))
@@ -175,6 +253,7 @@ def main() -> None:
         except RuntimeError as exc:
             failures.append(f"{path}: indexable directory link fetch failed ({exc})")
             continue
+        verify_disclaimer(path, body, failures)
         parser = PageParser()
         parser.feed(body)
         heading = normalize(" ".join(parser.h1_parts))
