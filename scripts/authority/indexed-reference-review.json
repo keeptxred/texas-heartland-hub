@@ -79,14 +79,19 @@
     },
     {
       "path": "/laws/constitutional-amendments",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "constitutional-reference",
       "sources": [
         "https://www.sos.texas.gov/elections/important-election-dates",
         "https://www.sos.texas.gov/sites/default/files/register/issue-3bc897f4-2025-12-05/html/December52025/The%20Governor/The%20Governor.html",
         "https://www.lrl.texas.gov/legis/billsearch/amendmentdetails.cfm?amendmentID=734&billNumberDetail=3&billSuffixDetail=&billtypeDetail=SJR&legSession=89-0",
-        "https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15"
+        "https://dev-search.txcourts.gov/Case.aspx?cn=15-26-00074-CV&coa=coa15",
+        "https://lrl.texas.gov/legis/constamends/index.cfm",
+        "https://lrl.texas.gov/legis/constamends/results.cfm?electionDate=2025-11-04",
+        "https://lrl.texas.gov/legis/billsearch/amendmentdetails.cfm?amendmentID=733&billNumberDetail=2&billSuffixDetail=&billtypeDetail=SJR&legSession=89-0",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SJ00002F.HTM",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00004F.HTM"
       ]
     },
     {
@@ -136,7 +141,7 @@
     },
     {
       "path": "/news/primary-vs-general-election",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-17",
       "reviewDays": 90,
       "group": "voter-resources",
       "sources": [
@@ -144,7 +149,10 @@
         "https://www.votetexas.gov/faq/",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
         "https://www.sos.texas.gov/elections/candidates-guide-2026",
-        "https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office"
+        "https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office",
+        "https://www.harrisvotes.com/Election-Results/Archives",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-17",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=3"
       ]
     },
     {

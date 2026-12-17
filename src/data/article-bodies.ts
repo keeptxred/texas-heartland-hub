@@ -2073,8 +2073,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "primary-vs-general-election": {
-    "updated": "2026-11-05",
-    "editorNote": "Source-checked against Texas Secretary of State 2026 primary guidance and Election Code Chapters 162 and 172 on November 5, 2026. This guide distinguishes party nominations from holding office and does not infer a statewide competitiveness or turnout rate from an individual race.",
+    "updated": "2026-12-17",
+    "editorNote": "Source-checked against Texas Secretary of State 2026 primary guidance and Election Code Chapters 162 and 172 on November 5, 2026. This guide distinguishes party nominations from holding office and does not infer a statewide competitiveness or turnout rate from an individual race. December 17 adds a worked reading of Harris County’s two published election reports.",
     "intro": [
       "A Texas party primary selects a party's nominee; the later general election determines who holds the office. Those are different decisions. A contested primary can be highly consequential, especially when the eventual nominee has no November opponent, but calling the entire November election a formality is inaccurate and obscures genuinely contested races.",
       "The most useful way to compare the elections is to examine **the particular office and district**, its candidate list and ballot rules, and certified results. The [Secretary of State's primary affiliation guidance](https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office) and [Election Code Chapter 172](https://tcss.legis.texas.gov/resources/EL/htm/EL.172.htm) define the nomination rules; they do not guarantee a party any seat."
@@ -2114,6 +2114,36 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "For the 2026 statewide cycle, the Texas Secretary of State scheduled the general primary on **March 3, 2026**, the primary runoff on **May 26, 2026**, and the general election for state and county officers on **November 3, 2026**. These dates are now historical. They are helpful for understanding the stages, not a substitute for the Secretary of State's calendar in another election year.",
           "Candidate filings, registration deadlines, in-person early voting, mail-ballot applications and canvasses each have their own deadlines. Local uniform-date runoffs and special elections may follow an entirely different timetable. Always open the official calendar for the election named on your ballot."
         ]
+      },
+      {
+        "heading": "Worked example: ballots cast versus votes in the same contest",
+        "paragraphs": [
+          "In the [Harris County official results archive](https://www.harrisvotes.com/Election-Results/Archives), open the Cumulative Report PDF for the March 3, 2026 Republican Primary Election and the May 26, 2026 Republican Primary Runoff Election. In each, find United States Senator on page 1. Use the total in the Cast Votes row for the contest, not the Ballots Cast count for that county election.",
+          "In the March report, 200,312 ballots minus 198,045 valid Senate votes leaves 2,267: 2,241 undervotes and 26 overvotes. In the May report, 146,482 ballots minus 145,913 valid Senate votes leaves 569: 568 undervotes and one overvote. A ballot without a valid selection in this contest can still count in other contests; the difference is not evidence of missing ballots.",
+          "These are Harris County counts on two party ballots, not statewide nomination totals or countywide voter-turnout rates. The [Secretary of State’s calendar](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-17) establishes the election stages. For the statewide federal result, open the [November signed canvass](https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=3) and find the U.S. Senate contest rather than extending a county or party result to a different electorate."
+        ],
+        "table": {
+          "headers": [
+            "Harris County election",
+            "Ballots cast",
+            "Valid U.S. Senate votes",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "March 3 Republican primary",
+              "200,312",
+              "198,045",
+              "2,267"
+            ],
+            [
+              "May 26 Republican primary runoff",
+              "146,482",
+              "145,913",
+              "569"
+            ]
+          ]
+        }
       },
       {
         "heading": "A repeatable way to tell which stage matters in your district",
@@ -2163,6 +2193,18 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       }
     ],
     "sources": [
+      {
+        "label": "Harris County Clerk — official 2026 elections archive and cumulative reports",
+        "url": "https://www.harrisvotes.com/Election-Results/Archives"
+      },
+      {
+        "label": "Texas Secretary of State — March 3 primary and May 26 runoff calendar",
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-17"
+      },
+      {
+        "label": "Texas Secretary of State — signed November 3 statewide canvass",
+        "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=3"
+      },
       {
         "label": "Texas Secretary of State — 2026 party affiliation and primary FAQs",
         "url": "https://www.sos.texas.gov/resource-hub/faq-library?department=Elections&journey=Run_for_office"
