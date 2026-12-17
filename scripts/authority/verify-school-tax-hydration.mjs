@@ -41,19 +41,40 @@ try {
       const ready = await Promise.race([observedBlockedEntry, new Promise(resolve => { timer = setTimeout(() => resolve(null), 10_000); })]);
       clearTimeout(timer);
       assert.ok(ready, name + " must delay an actual first-party client JS request");
-      assert.equal(await taxable.isEnabled(), true, name + " baseline offers inactive inputs");
-      await taxable.check();
-      assert.equal(await taxable.evaluate((input) => input.checked), true, name + " browser accepted intent");
-      assert.equal(await taxableAmount.count(), 0, name + " before hydration no React state update");
+      const appraised = section.getByRole("radio", { name: "Appraised value before exemptions", exact: true });
+      const appraisedAmount = section.getByLabel("Appraised value before exemptions ($)", { exact: true });
+      const finder = page.locator("[aria-labelledby='district-mcr-finder']");
+      const search = finder.getByRole("searchbox");
+      assert.equal(await taxable.isEnabled(), false, name + " cannot silently discard a pre-hydration selection");
+      assert.equal(await appraisedAmount.isEnabled(), false, name + " number field also waits for hydration");
+      assert.equal(await search.isEnabled(), false, name + " district lookup also waits for hydration");
+      assert.equal(await section.getByText(/Changing the calculator inputs requires JavaScript/).isVisible(), true);
+      await taxable.evaluate(input => input.click());
+      assert.equal(await taxable.evaluate(input => input.checked), false, name + " disabled control rejects early intent without misleading state");
       release();
-      await page.waitForLoadState("load");
-      const menu = page.getByRole("button", { name: "Politics & Government", exact: true });
-      if (await menu.count()) {
-        await menu.click();
-        assert.equal(await menu.getAttribute("aria-expanded"), "true", name + " actual app hydration");
-      }
-      assert.equal(await taxableAmount.count(), 0, name + " selection was not replayed after loading client JS");
-      console.log("SCHOOL_TAX_HYDRATION_REPRO " + JSON.stringify({ name, paused, earlyNativeChecked: true, changedReactFields: false }));
+      // The normal locator waits for the actual hydrated enabled state; no retries or sleeps.
+      await taxable.check();
+      await taxableAmount.waitFor({ state: "visible" });
+      assert.equal(await section.getByLabel("Applicable school exemptions ($)", { exact: true }).count(), 0);
+      await result.filter({ hasText: "$1,943.34" }).waitFor({ state: "visible" });
+      await taxableAmount.fill("100000");
+      await result.filter({ hasText: "$925.40" }).waitFor({ state: "visible" });
+      await taxableAmount.fill("");
+      await section.getByRole("alert").waitFor({ state: "visible" });
+      await taxable.press("ArrowUp");
+      await appraisedAmount.waitFor({ state: "visible" });
+      assert.equal(await appraised.evaluate(input => input.checked && input === document.activeElement), true, name + " keyboard restores basis and focus");
+      await result.filter({ hasText: "$1,943.34" }).waitFor({ state: "visible" });
+      await search.fill("043905");
+      await finder.getByText("1 matching districts", { exact: true }).waitFor();
+      const row = finder.locator("tbody tr");
+      assert.equal(await row.count(), 1);
+      assert.match(await row.innerText(), /043905/);
+      assert.match(await row.innerText(), /0\.6110/);
+      await search.fill("ZZZ-NO-DISTRICT-RESULT");
+      await finder.getByText("0 matching districts", { exact: true }).waitFor();
+      assert.equal(await row.count(), 0);
+      console.log("SCHOOL_TAX_HYDRATION_ACCEPT " + JSON.stringify({ name, paused, bothValueBases: true, keyboardFocus: true, districtFilter: true }));
     } finally {
       release();
       await context.close();
