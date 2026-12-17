@@ -138,6 +138,16 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(topic.questions.find(({ q }) => q === "What photo ID can I use to vote in Texas?")?.a).toContain("cannot reasonably obtain");
   });
 
+  it("applies the name-and-address condition to each ordinary supporting ID document", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Voter ID:"))!;
+    const paragraph = section.paragraphs.find(text => text.includes("Reasonable Impediment Declaration"))!;
+    expect(paragraph).toContain("If you lack acceptable photo ID and cannot reasonably obtain it");
+    expect(paragraph).toContain("current utility bill, bank statement, government check or paycheck must show your name and address");
+    expect(paragraph).toContain("A certified domestic birth certificate or other court-admissible birth document that establishes your identity is a separate option");
+    expect(section.sources.some(source => source.url.endsWith("EL.63.htm"))).toBe(true);
+    expect(topic.updated).toBe("2026-09-06");
+  });
+
   it("links the signed canvass and qualifies the dated recount addendum", () => {
     const section = topic.referenceSections!.find(s => s.heading.startsWith("Inspecting records:"))!;
     expect(section.sources.some(s => s.url.endsWith("governor-statement-of-canvass-nov-3-2026-general-elec.pdf"))).toBe(true);
