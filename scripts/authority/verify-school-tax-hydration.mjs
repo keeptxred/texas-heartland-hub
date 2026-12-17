@@ -27,10 +27,11 @@ try {
           firstPaused(url.pathname);
           await gate;
         }
-        return route.continue();
+        return route.continue({ headers: { ...request.headers(), "x-forwarded-host": "keeptxred.com", "x-forwarded-proto": "https" } });
       });
       const response = await page.goto(target.href, { waitUntil: "commit" });
       assert.equal(response.status(), 200, name);
+      assert.equal(page.url(), target.href, name + " must remain on the compiled loopback Worker");
       const section = page.getByRole("region", { name: "Estimate your school property-tax bill" });
       const taxable = section.getByRole("radio", { name: "Certified school-taxable value after exemptions", exact: true });
       const taxableAmount = section.getByLabel("Certified school-taxable value ($)", { exact: true });

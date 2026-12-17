@@ -30,7 +30,7 @@ jobs:
           worker_pid=$!
           trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
-            if curl -fsS --max-time 2 "$SCHOOL_TAX_BROWSER_ORIGIN/news/isd-tax-burdens" -o /dev/null; then
+            if curl -fsS --max-time 2 -H 'x-forwarded-host: keeptxred.com' -H 'x-forwarded-proto: https' "$SCHOOL_TAX_BROWSER_ORIGIN/news/isd-tax-burdens" -o /dev/null; then
               bun scripts/authority/verify-school-tax-hydration.mjs || { cat /tmp/school-tax-worker.log; exit 1; }
               exit 0
             fi
