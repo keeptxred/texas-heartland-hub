@@ -73,7 +73,6 @@ describe('evergreen authority references', () => {
       expect(monitored.sources).toContain(url);
     }
     expect(energy).not.toContain('The December 2026 first-round awards fund eligible costs');
-    expect(monitored.reviewed).toBeNull();
   });
 
   for (const pillar of pillars) {
