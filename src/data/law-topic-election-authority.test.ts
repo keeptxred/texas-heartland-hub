@@ -115,6 +115,19 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     expect(topic.questions.find(({ q }) => q.includes("emailing a Texas mail-ballot"))?.a).toContain("fourth business day");
   });
 
+  it("uses the first calendar day for the absence rule and actual annual-application cutoff events", () => {
+    const section = topic.referenceSections!.find(s => s.heading.startsWith("Voting by mail:"))!;
+    const text = section.paragraphs.join(" ");
+    expect(text).toContain("on or after the first day of early voting by personal appearance");
+    expect(text).toContain("not just after the polls open");
+    expect(text).toContain("the county clerk receiving the registrar’s notice of an out-of-county move");
+    expect(text).toContain("A within-county address change or a name change does not cancel the annual application.");
+    expect(text).toContain("an eligible January or February election");
+    expect(text).toContain("last 60 days of the prior year");
+    expect(text).toContain("no earlier than the 60th day before that election");
+    expect(section.sources.some(s => s.url.endsWith("/EL.86.htm"))).toBe(true);
+  });
+
   it("gives voters the accepted ID choices without treating the RID as universal", () => {
     const section = topic.referenceSections!.find(s => s.heading.startsWith("Voter ID:"))!;
     const text = section.paragraphs.join(" ");
@@ -193,7 +206,7 @@ describe("2025–26 Texas election equipment and pollbook safeguards", () => {
     const text = topic.framework.join(" ");
     expect(text).toContain("on or after publication");
     expect(text).toContain("Texas Register");
-    expect(topic.focusedUpdate?.date).toBe("2026-12-14");
+    expect(topic.focusedUpdate?.date).toBe("2026-12-17");
     expect(topic.updated).toBe("2026-09-06");
     expect(text).toContain("August 1, 2027");
     expect(topic.sources.some(source => source.url.includes("SB02753F.HTM"))).toBe(true);
