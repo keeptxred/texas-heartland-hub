@@ -743,7 +743,7 @@
     },
     {
       "path": "/issues/texas-property-tax-relief",
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-17",
       "reviewDays": 30,
       "group": "tax-policy",
       "sources": [
@@ -759,7 +759,11 @@
         "https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm",
         "https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm",
         "https://tcss.legis.texas.gov/resources/TX/htm/TX.26.htm",
-        "https://comptroller.texas.gov/taxes/property-tax/basics.php"
+        "https://comptroller.texas.gov/taxes/property-tax/basics.php",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00009F.HTM",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/HJ00001F.HTM",
+        "https://lrl.texas.gov/legis/constamends/results.cfm?electionDate=2025-11-04",
+        "https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm#11.145"
       ]
     },
     {
@@ -934,7 +938,7 @@
     },
     {
       "path": "/news/texas-political-terminology",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-17",
       "reviewDays": 90,
       "group": "civic-reference",
       "sources": [
@@ -942,7 +946,9 @@
         "https://keeptxred.com/glossary",
         "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2020-05",
-        "https://www.sunset.texas.gov/how-sunset-works"
+        "https://www.sunset.texas.gov/how-sunset-works",
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB8&LegSess=892",
+        "https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB8&LegSess=892"
       ]
     },
     {
