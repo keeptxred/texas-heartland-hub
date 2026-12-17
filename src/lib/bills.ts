@@ -142,7 +142,22 @@ export const normalizeStatus = (value: string) => value.trim().toLowerCase().rep
 const BILL_LIST_COLUMNS = 'id,legislature_number,session_code,bill_type,bill_number,bill_identifier,chamber,caption,current_status_code,current_status_label,last_action_date,became_law,last_synced_at';
 const INDEX_FIRST_BILL_PAGE_OFFSET = 480;
 
-export async function listBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
+/** Coalesce the heavily linked public landing page, not arbitrary searches.
+ * Preserve exact counts and fail closed on cold-query failures. Never replay a
+ * canceled database statement or substitute fabricated/stale results. */
+export async function listBills(filters: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
+  const { search = '', status = '', legislature, chamber = '', billType = '', kind = 'all',
+    sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
+  if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
+      kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
+    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters), 60_000,
+      value => Number.isSafeInteger(value.count) && value.count > 0 &&
+        value.bills.length === Math.min(value.count, 24));
+  }
+  return loadBills(filters);
+}
+
+async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
   // Official subjects and sponsors are matched in the database, under RLS.
   // An exact windowed count accompanies the paginated result set.
   if (search.trim() || sponsor.trim()) {
@@ -171,7 +186,7 @@ export async function listBills({ search = '', status = '', legislature, chamber
 
   // Use indexed IDs for deep directory, legislature, chamber/status and
   // status-only pages where measured index scans avoid thousands of wide
-  // row fetches. Use planned counts to avoid a full count on every request.
+  // row fetches. Preserve exact counts for correct final-page navigation.
   // Searches, bill-type filters and unprofiled combinations stay unchanged.
   const indexedDirectory = !status && !legislature && !billType && kind === 'all';
   const indexedLegislature = Boolean(legislature) && !status && !chamber && !billType && kind === 'all';

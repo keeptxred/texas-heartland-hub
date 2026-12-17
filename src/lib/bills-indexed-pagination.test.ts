@@ -75,6 +75,45 @@ describe("bill directory pagination under the public API timeout", () => {
     expect(fromMock).toHaveBeenCalledTimes(2);
   });
 
+  it("coalesces only the complete default substantive landing page for sixty seconds", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(2_000_000);
+    try {
+      const rows = Array.from({ length: 24 }, (_, i) => ({ id: String(i) }));
+      const first = mockQuery({ data: rows, count: 10521 });
+      fromMock.mockReturnValueOnce(first.builder);
+      const filters = { kind: "substantive" as const, limit: 24, offset: 0 };
+      const [a, b] = await Promise.all([listBills(filters), listBills(filters)]);
+      expect(a).toEqual({ bills: rows, count: 10521 });
+      expect(b).toEqual(a);
+      expect(await listBills(filters)).toEqual(a);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+      expect(first.calls.find(call => call.method === "select")?.args[1]).toEqual({ count: "exact" });
+      const filtered = mockQuery({ data: [{ id: "filtered" }], count: 1 });
+      fromMock.mockReturnValueOnce(filtered.builder);
+      expect(await listBills({ ...filters, chamber: "senate" })).toEqual({ bills: [{ id: "filtered" }], count: 1 });
+      now.mockReturnValue(2_060_001);
+      const next = mockQuery({ data: rows, count: 10522 });
+      fromMock.mockReturnValueOnce(next.builder);
+      expect((await listBills(filters)).count).toBe(10522);
+      expect(fromMock).toHaveBeenCalledTimes(3);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it("does not cache incomplete results or replay canceled default listing statements", async () => {
+    const filters = { kind: "substantive" as const };
+    const timeout = Object.assign(new Error("statement timeout"), { code: "57014" });
+    fromMock.mockReturnValueOnce(mockQuery({ data: null, error: timeout }).builder);
+    await expect(listBills(filters)).rejects.toThrow("statement timeout");
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    fromMock.mockReturnValueOnce(mockQuery({ data: [], count: 10521 }).builder);
+    await listBills(filters);
+    fromMock.mockReturnValueOnce(mockQuery({ data: [{ id: "fresh" }], count: 1 }).builder);
+    expect(await listBills(filters)).toEqual({ bills: [{ id: "fresh" }], count: 1 });
+    expect(fromMock).toHaveBeenCalledTimes(3);
+  });
+
   it("does not amplify a timed-out bill listing request", async () => {
     const timeout = Object.assign(new Error("statement timeout"), { code: "57014" });
     const query = mockQuery({ data: null, error: timeout });
@@ -130,7 +169,7 @@ describe("bill directory pagination under the public API timeout", () => {
     }));
   });
 
-  it("keeps first-page requests as one query with planned totals", async () => {
+  it("keeps first-page requests as one query with exact totals", async () => {
     const first = mockQuery({ data: [{ id: "a", caption: "First bill" }], count: 12786 });
     fromMock.mockReturnValueOnce(first.builder);
     const result = await listBills({ limit: 24, offset: 0 });
