@@ -110,7 +110,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/representatives": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/laws": "2026-12-10",
   "/laws/topics": LAW_DATA_REFRESH,
-  "/laws/constitutional-amendments": toIsoDate("2026-11-24T00:00:00-06:00"),
+  "/laws/constitutional-amendments": toIsoDate("2026-12-17T00:00:00-06:00"),
   "/laws/effective-dates": CITATION_MAGNET_REFRESH,
   "/data": toIsoDate("2026-11-24T00:00:00-06:00"),
   "/civic-tools": CIVIC_TOOLS_REFRESH,
