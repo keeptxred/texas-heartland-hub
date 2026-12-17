@@ -5,6 +5,7 @@ const origin = process.env.HEAD_TEST_ORIGIN || "http://127.0.0.1:4175";
 const publisherId = "https://keeptxred.com/#organization";
 const officialOrigin = "https://keeptxred.com";
 const officePaths = ["/texas-government/land-commissioner", "/texas-government/comptroller"];
+const legislatureHubPath = "/texas-legislature";
 const sentinelPath = "/editorial-standards";
 const browser = await chromium.launch({ headless: true });
 const newContext = async javascript => {
@@ -48,7 +49,7 @@ const getHead = page => page.evaluate(() => ({
       try { return JSON.parse(node.textContent); }
       catch { return { invalidDataScript: true, isAdBootstrap: node.textContent.includes("window.navigator") }; }
     }),
-  ownedType: [...document.querySelectorAll('body script[id="site-organization-jsonld"], body script[id="government-entity-jsonld"]')]
+  ownedType: [...document.querySelectorAll('body script[id="site-organization-jsonld"], body script[id="government-entity-jsonld"], body script[id="legislature-hub-jsonld"]')]
     .map(node => node.type),
   executableOfficeData: [...document.scripts].filter(node =>
     node.type !== "application/ld+json" && node.textContent.includes('"@type":"GovernmentOrganization"') &&
@@ -62,6 +63,7 @@ const getHead = page => page.evaluate(() => ({
 }));
 const check = (facts, path, phase) => {
   const label = phase + " " + path;
+  const legislatureHub = path === legislatureHubPath;
   assert.deepEqual(facts.ownedType, ["application/ld+json", ...(path === sentinelPath ? [] : ["application/ld+json"])],
     label + " both data owners must keep their inert type and client cleanup");
   console.log(label, JSON.stringify({
@@ -77,14 +79,18 @@ const check = (facts, path, phase) => {
   assert.ok(publisher[0]["@type"].includes("NewsMediaOrganization"), label);
   const graphCount = path === sentinelPath ? 0 : 1;
   const graphs = facts.schemas.filter(value => Array.isArray(value["@graph"]));
-  assert.equal(graphs.length, graphCount, label + " office graph count");
+  assert.equal(graphs.length, graphCount, label + " route graph count");
   assert.equal(facts.schemas.length, 1 + graphCount, label + " unexpected data script count");
   if (graphCount) {
     const nodeId = officialOrigin + path;
     const graph = graphs[0]["@graph"];
-    assert.equal(graph.filter(node => node["@id"] === nodeId + "#entity").length, 1, label);
     assert.equal(graph.filter(node => node["@id"] === nodeId + "#webpage").length, 1, label);
-    assert.equal(graph.filter(node => node["@type"] === "FAQPage").length, 1, label);
+    if (legislatureHub) {
+      assert.deepEqual(graph.map(node => node["@type"]), ["CollectionPage", "BreadcrumbList"], label);
+    } else {
+      assert.equal(graph.filter(node => node["@id"] === nodeId + "#entity").length, 1, label);
+      assert.equal(graph.filter(node => node["@type"] === "FAQPage").length, 1, label);
+    }
   }
   assert.deepEqual(facts.canonical, [officialOrigin + path], label + " canonical");
   assert.equal(facts.robots.length, 1, label + " robots");
@@ -102,7 +108,7 @@ try {
   hydrated.on("console", message => {
     if (message.type() === "error") console.error("Browser console error:", message.text());
   });
-  for (const path of [...officePaths, sentinelPath]) {
+  for (const path of [...officePaths, legislatureHubPath, sentinelPath]) {
     assert.equal((await ssr.goto(origin + path, { waitUntil: "domcontentloaded" })).status(), 200);
     assert.equal(ssr.url(), origin + path, "SSR must stay on the candidate's loopback server");
     assert.equal(await ssr.locator('body script[id="site-organization-jsonld"][type="application/ld+json"]').count(), 1,
@@ -145,13 +151,13 @@ try {
     await hydrated.waitForURL(origin + path);
     await hydrated.getByRole("heading", {
       level: 1,
-      name: path.endsWith("/comptroller") ? "Texas Comptroller of Public Accounts" : "Texas General Land Office",
+      name: path === legislatureHubPath ? "Texas Legislature" : path.endsWith("/comptroller") ? "Texas Comptroller of Public Accounts" : "Texas General Land Office",
       exact: true,
     }).waitFor();
     check(await getHead(hydrated), path, "client history");
     assert.equal(await hydrated.evaluate(() => window.__headTestDocument === document.documentElement), true);
   }
-  console.log("Publisher entity, office graphs, and unrelated head tags passed SSR, hydration and client navigation.");
+  console.log("Publisher entity, office and Legislature graphs, and unrelated head tags passed SSR, hydration and client navigation.");
 } finally {
   await browser.close();
 }
