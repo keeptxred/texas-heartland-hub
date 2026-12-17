@@ -16,7 +16,7 @@ for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.au
 const approvedBoardPacket = "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668";
 function isApprovedSource(url) {
   return url.protocol === "https:" && (allowed.has(url.hostname) ||
-    `${url.origin}${url.pathname}${url.search}` === approvedBoardPacket);
+    (!url.username && !url.password && `${url.origin}${url.pathname}${url.search}` === approvedBoardPacket));
 }
 const urls = new Set();
 const paths = new Set();
