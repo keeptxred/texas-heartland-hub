@@ -1,0 +1,41 @@
+name: School-tax calculator hydration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/school-tax-calculator-hydration.yml
+      - scripts/authority/verify-school-tax-hydration.mjs
+      - src/routes/news.isd-tax-burdens.tsx
+permissions:
+  contents: read
+jobs:
+  controlled-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --only-shell chromium
+      - name: Build exact Worker and exercise pre-hydration interaction
+        env:
+          SCHOOL_TAX_BROWSER_ORIGIN: http://127.0.0.1:4175
+        run: |
+          set -eu
+          bun run build
+          bunx wrangler dev --config dist/server/wrangler.json --local --ip 127.0.0.1 --port 4175 \
+            --compatibility-date 2026-08-11 >/tmp/school-tax-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS --max-time 2 -H 'x-forwarded-host: keeptxred.com' -H 'x-forwarded-proto: https' "$SCHOOL_TAX_BROWSER_ORIGIN/news/isd-tax-burdens" -o /dev/null; then
+              bun scripts/authority/verify-school-tax-hydration.mjs || { cat /tmp/school-tax-worker.log; exit 1; }
+              exit 0
+            fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          cat /tmp/school-tax-worker.log
+          exit 1

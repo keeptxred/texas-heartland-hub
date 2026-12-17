@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
 import { buildSeo, ORGANIZATION_ID, personJsonLd, SITE_URL, webPageJsonLd, WEBSITE_ID } from "@/lib/seo";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { estimateSchoolTax, type SchoolTaxValueBasis } from "@/lib/school-tax-estimate";
 import teaMcr2026 from "@/data/tea-2026-final-mcr.json";
 
@@ -77,6 +77,9 @@ export const Route = createFileRoute("/news/isd-tax-burdens")({
 });
 
 function SchoolTaxRatesArticle() {
+  // Do not accept native input before the client handlers own these controls.
+  const [toolsReady, setToolsReady] = useState(false);
+  useEffect(() => setToolsReady(true), []);
   const [districtQuery, setDistrictQuery] = useState("");
   const matchingDistricts = useMemo(() => {
     const query = districtQuery.trim().toLowerCase();
@@ -169,7 +172,8 @@ function SchoolTaxRatesArticle() {
         <section className="mt-10" aria-labelledby="homeowner-calculator">
           <h2 id="homeowner-calculator" className="font-display text-2xl md:text-3xl tracking-tight mb-4 border-b border-border pb-2">Estimate your school property-tax bill</h2>
           <p>This is an illustrative calculator, not a quote or a district tax lookup. Choose either your appraised value before exemptions or your certified school-taxable value after exemptions. Enter your district's <strong>adopted</strong> M&amp;O and I&amp;S rates per $100 of taxable value. The starting example rates are hypothetical, not attributed to any district. The $140,000 starting exemption is the 2026 general school-district residence-homestead exemption for an eligible owner, <a href={COMPTROLLER_EXEMPTIONS_URL} target="_blank" rel="noreferrer">confirmed by the Texas Comptroller</a>; change it if your exemption eligibility differs. If you already have the certified school-taxable value, use the second option to avoid deducting exemptions twice.</p>
-          <fieldset className="my-5 space-y-2"><legend className="font-semibold">Which property value are you entering?</legend>
+          {!toolsReady && <p id="school-calculator-startup" className="mt-3 text-sm text-muted-foreground">Changing the calculator inputs requires JavaScript. The example below is available without it.</p>}
+          <fieldset className="my-5 space-y-2" disabled={!toolsReady} aria-describedby={toolsReady ? undefined : "school-calculator-startup"}><legend className="font-semibold">Which property value are you entering?</legend>
             <label className="flex items-center gap-2"><input type="radio" name="school-value-basis" checked={valueBasis === "appraised"} onChange={() => setValueBasis("appraised")} /> Appraised value before exemptions</label>
             <label className="flex items-center gap-2"><input type="radio" name="school-value-basis" checked={valueBasis === "taxable"} onChange={() => setValueBasis("taxable")} /> Certified school-taxable value after exemptions</label>
           </fieldset>
@@ -183,7 +187,7 @@ function SchoolTaxRatesArticle() {
               ["Adopted I&S rate per $100", debtRate, setDebtRate],
             ] as const).map(([label, value, setter]) => (
               <label key={label} className="block text-sm font-medium">{label}
-                <input className="mt-1 block w-full rounded border border-border bg-background p-2 text-foreground" type="number" min="0" step="any" value={value} onChange={(e) => setter(e.target.value)} />
+                <input className="mt-1 block w-full rounded border border-border bg-background p-2 text-foreground" type="number" min="0" step="any" disabled={!toolsReady} aria-describedby={toolsReady ? undefined : "school-calculator-startup"} value={value} onChange={(e) => setter(e.target.value)} />
               </label>
             ))}
           </div>
@@ -217,7 +221,8 @@ function SchoolTaxRatesArticle() {
             <h3 id="district-mcr-finder" className="font-display text-xl mb-2">Find your school district's 2026 Tier One MCR</h3>
             <p className="text-sm mb-3">Search all {teaMcr2026.districtCount.toLocaleString("en-US")} districts in TEA's final August 27, 2026 list by district name or six-digit TEA ID. These are <strong>maximum compressed Tier One rates only</strong>, not adopted total school property-tax rates or household bills.</p>
             <label htmlFor="school-mcr-search" className="block text-sm font-semibold mb-1">District name or TEA ID</label>
-            <input id="school-mcr-search" type="search" value={districtQuery} onChange={(event) => setDistrictQuery(event.target.value)} placeholder="Example: Frisco or 043905" className="w-full rounded border border-border bg-background px-3 py-2 text-foreground" />
+            {!toolsReady && <p id="school-district-startup" className="mt-2 text-sm text-muted-foreground">Filtering requires JavaScript. The full district table is available below.</p>}
+            <input id="school-mcr-search" type="search" disabled={!toolsReady} aria-describedby={toolsReady ? undefined : "school-district-startup"} value={districtQuery} onChange={(event) => setDistrictQuery(event.target.value)} placeholder="Example: Frisco or 043905" className="w-full rounded border border-border bg-background px-3 py-2 text-foreground" />
             <p aria-live="polite" className="text-sm text-muted-foreground my-3">{matchingDistricts.length.toLocaleString("en-US")} matching districts. Showing the first {Math.min(30, matchingDistricts.length)}; narrow your search to see more.</p>
             <div className="max-h-96 overflow-auto">
               <table><thead><tr><th scope="col">District</th><th scope="col">TEA ID</th><th scope="col">Tier One MCR per $100</th></tr></thead>
