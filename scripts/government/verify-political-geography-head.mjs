@@ -75,6 +75,8 @@ export async function verifyPoliticalHistoryHeads({ ssr, hydrated, origin }) {
     await hydrated.evaluate(() => { window.__politicalHeadDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
     await hydrated.waitForURL(origin + "/editorial-standards");
+    // URL changes before the suspense boundary commits the destination DOM.
+    await hydrated.getByRole("heading", { level: 1, name: "Editorial Standards", exact: true }).waitFor();
     assert.equal(await hydrated.evaluate(() => window.__politicalHeadDocument === document.documentElement), true);
     assert.equal(await hydrated.locator('script[id*="-owned-jsonld-"]').count(), 0);
     await hydrated.goBack();
