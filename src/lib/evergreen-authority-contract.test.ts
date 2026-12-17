@@ -58,6 +58,24 @@ describe('evergreen authority references', () => {
     ]) expect(research).toContain(officialRecord);
   });
 
+  it('distinguishes local outages, state grants and federal reactor licensing with monitored primary sources', () => {
+    const energy = read('../routes/texas-energy.tsx');
+    const registry = JSON.parse(read('../../scripts/authority/indexed-reference-review.json'));
+    const monitored = registry.records.find((row: { path: string }) => row.path === '/texas-energy');
+    expect(energy).toContain('failed neighborhood transformer');
+    expect(energy).toContain('A state reimbursement award does not establish federal authorization');
+    for (const url of [
+      'https://www.ercot.com/about/contact',
+      'https://www.nrc.gov/regulations-legislation/how-we-regulate/licensing',
+      'https://www.nrc.gov/facilities-safety/new-reactors/how-we-regulate/regulatory-oversight',
+    ]) {
+      expect(energy).toContain(url);
+      expect(monitored.sources).toContain(url);
+    }
+    expect(energy).not.toContain('The December 2026 first-round awards fund eligible costs');
+    expect(monitored.reviewed).toBeNull();
+  });
+
   for (const pillar of pillars) {
     it(`keeps authority depth on ${pillar.path}`, () => {
       const source = read(pillar.path);
