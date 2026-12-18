@@ -12,7 +12,7 @@ type Call = { method: string; args: unknown[] };
 function mockQuery(result: QueryResult) {
   const calls: Call[] = [];
   const builder: Record<string, any> = {};
-  for (const method of ["select", "eq", "order", "range", "in", "or", "limit"]) {
+  for (const method of ["select", "eq", "order", "range", "in", "or", "limit", "retry", "abortSignal"]) {
     builder[method] = (...args: unknown[]) => {
       calls.push({ method, args });
       return builder;
@@ -125,10 +125,11 @@ describe("bill directory pagination under the public API timeout", () => {
   it("coalesces and briefly caches stable bill filter-option RPCs", async () => {
     const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
     try {
-      rpcMock.mockResolvedValue({
+      const firstRequest = mockQuery({
         data: [{ legislature_number: 89, session_code: "R", bill_type: "hb", chamber: "house" }],
         error: null,
       });
+      rpcMock.mockReturnValue(firstRequest.builder);
       const [first, second] = await Promise.all([getBillFilterOptions(), getBillFilterOptions()]);
       expect(first).toEqual({
         legislatures: [{ value: 89, label: "89th Legislature · R" }],
@@ -139,11 +140,16 @@ describe("bill directory pagination under the public API timeout", () => {
       expect(rpcMock).toHaveBeenCalledTimes(1);
 
       now.mockReturnValue(1_300_001);
-      rpcMock.mockResolvedValueOnce({
+      const newRequest = mockQuery({
         data: [{ legislature_number: 90, session_code: "R", bill_type: "sb", chamber: "senate" }],
         error: null,
       });
+      rpcMock.mockReturnValueOnce(newRequest.builder);
       expect((await getBillFilterOptions()).legislatures[0].value).toBe(90);
+      for (const request of [firstRequest, newRequest]) {
+        expect(request.calls).toContainEqual({ method:"retry", args:[false] });
+        expect(request.calls).toContainEqual({ method:"abortSignal", args:[expect.any(AbortSignal)] });
+      }
       expect(rpcMock).toHaveBeenCalledTimes(2);
     } finally {
       now.mockRestore();
