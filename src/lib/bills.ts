@@ -7,6 +7,8 @@ import {
 import { billSearchPath } from '@/lib/bill-public-path';
 import { cachedPublicBill } from '@/lib/public-bill-cache';
 
+import { boundBillDirectoryRequest } from '@/lib/bill-directory-transport';
+
 const db = supabase as any;
 export const SITE_URL = 'https://keeptxred.com';
 
@@ -150,14 +152,14 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
     sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
   if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
       kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
-    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters), 60_000,
+    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters, true), 60_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
   return loadBills(filters);
 }
 
-async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
+async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}, boundedLanding = false): Promise<{ bills: Bill[]; count: number }> {
   // Official subjects and sponsors are matched in the database, under RLS.
   // An exact windowed count accompanies the paginated result set.
   if (search.trim() || sponsor.trim()) {
@@ -222,7 +224,7 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     const safe = search.replace(/[,%()]/g, ' ').trim();
     query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
   }
-  const { data, error, count } = await query;
+  const { data, error, count } = await (boundedLanding ? boundBillDirectoryRequest(query, 10_000) : query);
   if (error) {
     // PostgREST returns PGRST103 (HTTP 416) for a range beyond the final
     // filtered result. Recover the actual count with one cheap first-row
@@ -259,7 +261,7 @@ let filterOptionsExpiresAt = 0;
 export async function getBillFilterOptions() {
   if (filterOptionsPromise && Date.now() < filterOptionsExpiresAt) return filterOptionsPromise;
   const request = (async () => {
-  const { data, error } = await db.rpc('list_active_bill_filter_options');
+  const { data, error } = await boundBillDirectoryRequest(db.rpc('list_active_bill_filter_options'), 2_000);
   if (error) throw error;
   const rows = data ?? [];
   const legislatures = [...new Map(rows.map((row: any) => [row.legislature_number, { value: row.legislature_number, label: `${row.legislature_number}th Legislature${row.session_code ? ` · ${row.session_code}` : ''}` }])).values()];
