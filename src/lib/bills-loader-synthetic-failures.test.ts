@@ -14,7 +14,11 @@ const emptyOptions = { legislatures: [], billTypes: [], chambers: [] };
 const validOptions = { legislatures: [{ value: 89, label: "89th" }], billTypes: ["hb"], chambers: ["house"] };
 const billPage = { bills: [{ id: "fixture-bill" }], count: 27 };
 const deps = { q: "", status: "", legislature: 0, chamber: "", billType: "", session: "", sponsor: "", sort: "latest", kind: "substantive", page: 1 };
-const runLoader = () => Route.options.loader!({ deps } as never);
+const runLoader = () => {
+  const loader = Route.options.loader;
+  if (typeof loader !== "function") throw new Error("Expected the real Bills functional route loader");
+  return loader({ deps } as never);
+};
 
 // Only the test transport observes metadata. Neither live requests nor an actual
 // database are involved, and no error bodies/keys/addresses are retained.
