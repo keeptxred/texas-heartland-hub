@@ -42,6 +42,20 @@ async function handle(req) {
     }
   }
 
+  // Houston's exact regional query; only the curated fixture's empty feed.
+  if (req.headers.get("apikey") === key && req.headers.get("authorization") === "Bearer " + key &&
+      u.pathname === "/rest/v1/daily_articles" && req.method === "GET") {
+    const params = [...u.searchParams.keys()].sort().join();
+    if (params === "affected_regions,limit,order,select" &&
+        u.searchParams.get("affected_regions") === "cs.{houston}" && u.searchParams.get("limit") === "74" &&
+        u.searchParams.get("order") === "published_at.desc" &&
+        u.searchParams.get("select") === "slug,title,dek,category,kind,image_url,image_hash,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,keywords,seo_keywords,source_name,source_url,author,published_at,teams,affected_regions,body_json,quality_flags,content_quality_score") return Response.json([]);
+    // The newsroom author directory loads its first 100-row page without a date filter.
+    if (params === "limit,offset,order,select" && u.searchParams.get("limit") === "100" &&
+        u.searchParams.get("offset") === "0" && u.searchParams.get("order") === "published_at.desc,slug.asc" &&
+        u.searchParams.get("select") === "slug,category,title,dek,author,source_name,source_url,image_url,image_hash,image_category,image_generation_status,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,kind,score,is_breaking,body_json,quality_flags,content_quality_score") return Response.json([]);
+  }
+
   unexpected++;
   // Only method and path: no credentials, query parameters or request bodies.
   console.error("Unmodeled authority fixture request:", req.method, u.pathname);
