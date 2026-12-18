@@ -8,12 +8,16 @@ const slugs = [
   "texas-democratic-party-history",
   "texas-republican-party-history",
   "voting-rights-history",
+  "texas-election-history",
+  "texas-redistricting-history",
+  "texas-white-primary-history",
+  "texas-women-suffrage-political-representation-history",
 ];
 const root = "https://keeptxred.com";
 const publisherId = root + "/#organization";
 const dataType = "application/ld+json";
 const graphTypes = ["Article", "BreadcrumbList", "FAQPage"];
-const sibling = "/texas-politics/texas-election-history";
+const sibling = "/texas-politics/texas-constitutional-history";
 
 async function read(page, slug) {
   return page.evaluate(slug => {
@@ -94,7 +98,7 @@ export async function verifyPoliticalHistoryHeads({ ssr, hydrated, origin }) {
     console.log("Verified compiled inert regional political-history graph: " + path);
   }
   assert.equal((await ssr.goto(origin + sibling, { waitUntil: "domcontentloaded" })).status(), 200);
-  const control = await read(ssr, "texas-election-history");
+  const control = await read(ssr, "texas-constitutional-history");
   assert.deepEqual(control.relevant.filter(x => graphTypes.includes(x.value?.["@type"])).map(x => [x.value["@type"], x.type, x.body]), graphTypes.map(x => [x, dataType, false]), "shared-template sibling retains existing exact SSR ownership");
-  console.log("Shared political-history sibling preserved; only the seven individually reproduced routes use route-owned graphs.");
+  console.log("Shared political-history sibling preserved; only the eleven individually reproduced routes use route-owned graphs.");
 }
