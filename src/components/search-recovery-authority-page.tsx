@@ -89,8 +89,9 @@ export function searchRecoveryAuthorityHead(guide: SearchRecoveryAuthorityGuide)
 }
 
 export function SearchRecoveryAuthorityPage({ guide }: { guide: SearchRecoveryAuthorityGuide }) {
+  const verified = guide.verified ?? guide.updated;
   const verifiedDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
-    .format(new Date(`${guide.updated}T00:00:00Z`));
+    .format(new Date(`${verified}T00:00:00Z`));
   const relatedLinks = guide.related.filter((item) => !["/bills", "/texas-legislature", "/laws"].includes(item.href));
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -102,7 +103,7 @@ export function SearchRecoveryAuthorityPage({ guide }: { guide: SearchRecoveryAu
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{guide.eyebrow}</p>
         <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{guide.dek}</p>
-        <p className="mt-4 text-sm text-muted-foreground">Last verified: <time dateTime={guide.updated}>{verifiedDate}</time></p>
+        <p className="mt-4 text-sm text-muted-foreground">Last verified: <time dateTime={verified}>{verifiedDate}</time></p>
         {INDEXED_REFERENCE_BYLINES.has(guide.slug) ? <p className="mt-2 text-sm text-muted-foreground">By <Link to="/about" className="underline">Keep TX Red</Link> · <Link to="/editorial-standards" className="underline">Editorial standards</Link> · <Link to="/contact" className="underline">Submit a correction</Link></p> : null}
       </header>
 
