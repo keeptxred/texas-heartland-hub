@@ -28,6 +28,20 @@ async function handle(req) {
       u.searchParams.get("select") === "id,bill_id,sponsor_name,sponsor_slug,sponsor_role,chamber,party,district" &&
       profilesQuery.has(u.searchParams.get("sponsor_slug"))) return Response.json([]);
 
+  // The real header ticker calls two bounded public read shapes during hydration.
+  // Its server function uses an unwrapped anon client with the literal dummy token.
+  if (req.headers.get("apikey") === key && req.headers.get("authorization") === "Bearer " + key &&
+      u.pathname === "/rest/v1/daily_articles" && req.method === "GET" &&
+      u.searchParams.get("select") === "slug,category,title,dek,author,source_name,source_url,image_url,image_hash,image_category,image_generation_status,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,kind,score,is_breaking,body_json,quality_flags,content_quality_score" &&
+      u.searchParams.get("order") === "published_at.desc,slug.asc" &&
+      /^gte\.\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(u.searchParams.get("published_at") ?? "")) {
+    const params = [...u.searchParams.keys()].sort().join();
+    if ((params === "limit,offset,order,published_at,select" && u.searchParams.get("limit") === "80" && u.searchParams.get("offset") === "0") ||
+        (params === "is_breaking,limit,order,published_at,select" && u.searchParams.get("limit") === "12" && u.searchParams.get("is_breaking") === "eq.true")) {
+      return Response.json([]);
+    }
+  }
+
   unexpected++;
   // Only method and path: no credentials, query parameters or request bodies.
   console.error("Unmodeled authority fixture request:", req.method, u.pathname);
