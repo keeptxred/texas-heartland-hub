@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
-import { texasGovernmentHead } from "./texas-government.index";
+import { governmentHubStructuredData, texasGovernmentHead } from "./texas-government.index";
 import { texasPoliticsHead } from "./texas-politics.index";
 
 function metaContent(
@@ -31,10 +31,15 @@ describe("Texas Government and Politics shared SEO", () => {
     expect(metaContent(head.meta, "name", "robots")).toBe(INDEX_ROBOTS);
     expect(metaContent(head.meta, "property", "og:image")).toBe(DEFAULT_OG_IMAGE);
     expect(metaContent(head.meta, "name", "twitter:card")).toBe("summary_large_image");
-    expect(head.scripts).toHaveLength(1);
-
-    const structuredData = JSON.parse(head.scripts[0].children);
-    expect(structuredData).toBeTruthy();
+    expect(head).not.toHaveProperty("scripts");
+    const structuredData = JSON.parse(governmentHubStructuredData());
+    expect(structuredData["@graph"].map((node: { "@type": string }) => node["@type"])).toEqual([
+      "CollectionPage", "ItemList", "BreadcrumbList",
+    ]);
+    const source = readFileSync(new URL("./texas-government.index.tsx", import.meta.url), "utf8");
+    expect(source.match(/id="government-hub-jsonld"/g)).toHaveLength(1);
+    expect(source).toContain('id="government-hub-jsonld" type="application/ld+json"');
+    expect(source).toContain("__html: governmentHubStructuredData()");
   });
 
   it("keeps the Texas Politics root indexable and self-canonical", () => {
