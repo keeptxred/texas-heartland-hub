@@ -163,6 +163,7 @@ function RepresentativeProfile() {
   const name = rep?.name ?? identity?.sponsor_name ?? "Texas Representative";
   const office = rep?.office ?? chamberLabel(identity?.chamber);
   const district = rep?.district ?? identity?.district ?? null;
+  const districtLink = district ? districtResearchPath(office, district) : null;
   const party = rep?.party ?? identity?.party ?? null;
   const profileAuthority = authority;
   const politicalBiography = politicalBiographyForCurrentRepresentative(rep);
@@ -321,19 +322,19 @@ function RepresentativeProfile() {
               {rep?.phoneTX ? <ProfileFact label="Texas office phone (verify)" value={rep.phoneTX} /> : null}
               <ProfileFact label="Profile identifier" value={representativeSlug(name)} />
             </dl>
-            {district ? (
+            {districtLink ? (
               <a
-                href={districtResearchPath(office, district)}
+                href={districtLink}
                 className="mt-5 inline-block font-semibold text-primary hover:underline"
               >
                 View official district information →
               </a>
             ) : (
               <a
-                href={federal ? "https://www.senate.gov/states/TX/intro.htm" : "/representatives"}
+                href={office === "U.S. Senator" ? "https://www.senate.gov/states/TX/intro.htm" : "/representatives"}
                 className="mt-5 inline-block font-semibold text-primary hover:underline"
               >
-                {federal ? "Official Texas Senate delegation →" : "View Texas representatives directory →"}
+                {office === "U.S. Senator" ? "Official Texas Senate delegation →" : "View Texas representatives directory →"}
               </a>
             )}
           </section>
@@ -407,14 +408,10 @@ function RepresentativeProfile() {
               <AuthoritySection id="district" title="District information">
                 <p className="leading-7">{profileAuthority.districtOverview}</p>
                 <a
-                  href={
-                    district
-                      ? districtResearchPath(office, district)
-                      : federal ? "https://www.senate.gov/states/TX/intro.htm" : "/representatives"
-                  }
+                  href={districtLink ?? (office === "U.S. Senator" ? "https://www.senate.gov/states/TX/intro.htm" : "/representatives")}
                   className="mt-4 inline-block font-semibold text-primary hover:underline"
                 >
-                  {district ? "Official district information" : "Texas office directory"} →
+                  {districtLink ? "Official district information" : "Texas office directory"} →
                 </a>
               </AuthoritySection>
               {news.length ? (
@@ -557,12 +554,9 @@ function partyLabel(party?: string | null) {
   return party;
 }
 
-function districtResearchPath(office: string, district: string): string {
-  const house = /house\\s*(?:district)?\\s*(\\d+)/i.exec(district);
-  const senate = /senate\\s*(?:district)?\\s*(\\d+)/i.exec(district);
-  if (office === "Texas House" && house) return `/districts/texas-house-${house[1]}`;
-  if (office === "Texas Senate" && senate) return `/districts/texas-senate-${senate[1]}`;
-  // Our /districts index currently covers Texas state legislative districts.
-  // Do not pretend federal congressional districts have KTR authority pages.
-  return "https://www.house.gov/representatives/find-your-representative";
+function districtResearchPath(office: string, district: string): string | null {
+  if ((office === "Texas House" && /^House District \d+$/i.test(district)) ||
+      (office === "Texas Senate" && /^Senate District \d+$/i.test(district))) return "https://wrm.capitol.texas.gov/";
+  if (office === "U.S. House" && /^TX-\d+(?:$|\s+\()/i.test(district)) return "https://www.house.gov/representatives/find-your-representative";
+  return null;
 }
