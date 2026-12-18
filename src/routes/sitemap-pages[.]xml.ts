@@ -37,7 +37,6 @@ const GSC_CANONICAL_REFRESH = toIsoDate("2026-08-11T12:30:00-05:00");
 const CITATION_MAGNET_REFRESH = toIsoDate("2026-08-11T22:00:00-05:00");
 const TEXAS_CASE_REFRESH = toIsoDate("2026-08-18T23:00:00-05:00");
 const POLITICAL_REFERENCE_REFRESH = toIsoDate("2026-08-18T23:53:00-05:00");
-const POLICY_REFRESH = toIsoDate("2026-08-19T06:30:00-05:00");
 const LAW_DATA_REFRESH = toIsoDate("2026-08-19T07:15:00-05:00");
 const DISTRICT_REFRESH = toIsoDate("2026-08-19T07:35:00-05:00");
 const AGENCY_REFRESH = toIsoDate("2026-08-19T07:40:00-05:00");
@@ -108,7 +107,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-government/municipal-elections-representation-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/texas-government/municipal-finance-tax-debt-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/districts": DISTRICT_REFRESH,
-  "/representatives": toIsoDate("2026-12-08T00:00:00-06:00"),
+  "/representatives": "2026-12-17",
   "/laws": "2026-12-10",
   "/laws/topics": LAW_DATA_REFRESH,
   "/laws/constitutional-amendments": toIsoDate("2026-12-17T00:00:00-06:00"),
@@ -157,7 +156,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-politics/texas-new-deal-politics": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/texas-civil-rights-era-politics": POLITICAL_HISTORY_REFRESH,
   "/texas-political-reference": POLITICAL_REFERENCE_REFRESH,
-  "/policy": POLICY_REFRESH,
+  "/policy": "2026-12-17",
   "/texas-border-security": GUIDE_LASTMOD,
   "/texas-agriculture": GUIDE_LASTMOD,
   "/texas-veterans": GUIDE_LASTMOD,

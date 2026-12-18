@@ -199,12 +199,14 @@ try {
     ["/authors", "Editorial Bylines & Desks", [], []],
     ["/contact-legislators", "CONTACT YOUR LEGISLATORS", ["contact-legislators-jsonld"], ["WebPage"]],
     ["/texas-government/reference/texas-precinct-chairs-county-parties", "Texas Precinct Chairs and County Parties Explained: What They Do and How They’re Chosen", ["precinct-chair-article-jsonld", "precinct-chair-faq-jsonld", "precinct-chair-breadcrumb-jsonld"], ["Article", "FAQPage", "BreadcrumbList"]],
+    ["/policy", "Texas Policy Trackers", ["policy-hub-collection-jsonld", "policy-hub-list-jsonld"], ["CollectionPage", "ItemList"]],
+    ["/representatives", /TEXAS\s*REPRESENTATIVES/i, ["representative-directory-jsonld"], ["CollectionPage"]],
     ["/policy/border-security", "Texas Border Security Policy Tracker", ["border-policy-article-jsonld", "border-policy-breadcrumb-jsonld"], ["Article", "BreadcrumbList"]],
     ["/data/border-security", "Texas Border Security Spending & Accountability Tracker", ["border-spending-article-jsonld", "border-spending-source-collection-jsonld", "border-spending-dataset-jsonld", "border-spending-breadcrumb-jsonld"], ["Article", "CollectionPage", "Dataset", "BreadcrumbList"]],
   ]) {
     async function hubFacts(page) {
       const ids = await page.evaluate(() => ({
-        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
         executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
       }));
       assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
@@ -240,13 +242,54 @@ try {
       await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
     }
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
+    if (path === "/policy") {
+      const section = hydrated.getByRole("region", { name: "Worked example: authorization, purchase and holdings are different" });
+      assert.match(await section.innerText(), /\$10 million.*\$5 million.*50%/s);
+      assert.equal(await section.getByRole("link", {name: "enrolled SB 21"}).getAttribute("href"),
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.HTM");
+      const search = hydrated.getByRole("searchbox", {name: /Find a policy tracker/i});
+      await search.fill("bitcoin reserve");
+      await hydrated.getByText(/^Showing 1 of \d+ trackers$/).waitFor();
+      await hydrated.getByRole("button", {name: "Clear", exact: true}).click();
+      await hydrated.getByText(/^Showing \d+ of \d+ trackers$/).waitFor();
+      assert.deepEqual(await hubFacts(hydrated), rawHub, path + " filters cards without changing Collection or ItemList ownership");
+    }
+    if (path === "/representatives") {
+      const profile = "/representatives/david-cook";
+      const assertProfile = async page => {
+        const state = await getHead(page);
+        assert.deepEqual(state.canonical, [officialOrigin + profile], "detail retains its own canonical");
+        assert.equal(state.schemas.filter(x => x["@id"] === publisherId).length, 1);
+        assert.equal(state.schemas.some(x => x["@type"] === "CollectionPage" && x.url === officialOrigin + path), false,
+          "the directory schema must not be inherited by the detail profile");
+        assert.equal(await page.locator("#representative-directory-jsonld").count(), 0);
+      };
+      assert.equal((await ssr.goto(origin + profile, {waitUntil: "domcontentloaded"})).status(), 200);
+      await assertProfile(ssr);
+      assert.equal((await getHead(ssr)).schemas.some(x => x["@graph"]?.some(y => y["@id"] === officialOrigin + profile + "#person")), true,
+        "the raw profile keeps its own Person graph");
+      const search = hydrated.getByRole("searchbox", { name: "Search by name, office or district" });
+      await search.fill("David Cook");
+      await hydrated.getByText(/^1 current officeholders match/).waitFor();
+      const source = hydrated.getByRole("region", {name: "Worked example: verify the chamber, district and date"});
+      assert.match(await source.innerText(), /December 7, 2026.*Senate District 9.*House biography for District 96/s);
+      assert.equal(await source.getByRole("link", {name: "Texas Senate’s recorded oath of office"}).getAttribute("href"),
+        "https://www.senate.texas.gov/videoplayer.php?lang=en&vid=22910");
+      await hydrated.locator("#representative-results").getByRole("link", {name: /View authority profile/}).click();
+      await hydrated.waitForURL(origin + profile);
+      await hydrated.getByRole("heading", {level: 1, name: /David Cook/i}).waitFor();
+      await assertProfile(hydrated);
+      await hydrated.goBack();
+      await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
+      assert.deepEqual(await hubFacts(hydrated), rawHub, "directory graph restores after profile/back");
+    }
     await hydrated.evaluate(() => { window.__hubTestDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
     await hydrated.waitForURL(origin + sentinelPath);
     await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
     check(await getHead(hydrated), sentinelPath, "hub away");
     assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
-    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]').count(), 0);
     await hydrated.goBack();
     await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");

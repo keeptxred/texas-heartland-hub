@@ -24,6 +24,33 @@ const ALL_REPRESENTATIVES = [
   ...TEXAS_HOUSE_MEMBERS,
 ];
 
+const REPRESENTATIVE_DIRECTORY_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Texas Representatives",
+  url: "https://keeptxred.com/representatives",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ALL_REPRESENTATIVES.length,
+    itemListElement: ALL_REPRESENTATIVES.map((rep, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `https://keeptxred.com/representatives/${representativeSlug(rep.name)}`,
+      item: {
+        "@type": "Person",
+        name: rep.name,
+        jobTitle: rep.office,
+        affiliation: {
+          "@type": "Organization",
+          name: rep.party === "R" ? "Republican Party" : "Democratic Party",
+        },
+        sameAs: [rep.website],
+      },
+    })),
+  },
+};
+const DIRECTORY_SOURCING_UPDATED = "2026-12-17";
+
 export const Route = createFileRoute("/representatives")({
   head: () => ({
     meta: [
@@ -43,36 +70,7 @@ export const Route = createFileRoute("/representatives")({
     // /representatives/$representativeSlug. A canonical here was emitted on
     // every representative page, pointing all 250+ detail pages at the
     // directory. The leaf routes set their own self-canonical.
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Texas Representatives",
-          url: "https://keeptxred.com/representatives",
-          mainEntity: {
-            "@type": "ItemList",
-            numberOfItems: ALL_REPRESENTATIVES.length,
-            itemListElement: ALL_REPRESENTATIVES.map((rep, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              url: `https://keeptxred.com/representatives/${representativeSlug(rep.name)}`,
-              item: {
-                "@type": "Person",
-                name: rep.name,
-                jobTitle: rep.office,
-                affiliation: {
-                  "@type": "Organization",
-                  name: rep.party === "R" ? "Republican Party" : "Democratic Party",
-                },
-                sameAs: [rep.website],
-              },
-            })),
-          },
-        }).replace(/</g, "\\u003c"),
-      },
-    ],
+    // The index component owns its directory schema; a layout head would leak it into profiles.
   }),
   component: RepresentativesPage,
 });
@@ -186,6 +184,7 @@ function RepresentativesPage() {
       <Helmet>
         <link rel="canonical" href="https://keeptxred.com/representatives" />
       </Helmet>
+      <script id="representative-directory-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(REPRESENTATIVE_DIRECTORY_SCHEMA).replace(/</g, "\\u003c") }} />
       <PageHero
         eyebrow="Directory"
         title="TEXAS"
@@ -302,6 +301,11 @@ function RepresentativesPage() {
           </section>
         ) : null}
 <section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Current officeholder versus election winner"><h2 className="font-display text-2xl tracking-tight">Current officeholder versus election winner</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">An election victory does not necessarily begin an official's term immediately. Vacancies, resignations and special elections can also change membership between regular elections. Confirm the current roster and office contact through the appropriate chamber, especially during the transition following a general election.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="https://www.senate.gov/senators/" className="font-semibold text-primary underline underline-offset-4">U.S. Senate — senators</a> — Current federal senators.</li><li><a href="https://house.texas.gov/members" className="font-semibold text-primary underline underline-offset-4">Texas House membership</a> — Official state House roster.</li><li><a href="https://senate.texas.gov/members.php" className="font-semibold text-primary underline underline-offset-4">Texas Senate membership</a> — Official state Senate roster.</li><li><a href="/find-representative" className="font-semibold text-primary underline underline-offset-4">District lookup</a> — Locate the relevant district rather than guessing from a ZIP code.</li><li><a href="/contact-legislators" className="font-semibold text-primary underline underline-offset-4">Contact legislators</a> — Use the verified official contact channel.</li></ul></section>
+        <section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-labelledby="chamber-record-example">
+          <h2 id="chamber-record-example" className="font-display text-2xl tracking-tight">Worked example: verify the chamber, district and date</h2>
+          <p className="mt-3 text-sm leading-7">For David Cook, the <a href="https://www.senate.texas.gov/videoplayer.php?lang=en&amp;vid=22910" className="underline text-primary">Texas Senate’s recorded oath of office</a> is dated December 7, 2026. The <a href="https://senate.texas.gov/members.php" className="underline text-primary">Senate’s 89th Legislature roster</a> is the current-office check for Senate District 9. A <a href="https://www.house.texas.gov/members/3960/biography" className="underline text-primary">House biography for District 96</a> describes service in a different chamber; it does not establish who serves now in either district.</p>
+          <p className="mt-2 text-sm leading-7">If a search turns up both pages, match the chamber and district first, then use the roster and the dated official action together. For an unfilled seat, check the chamber’s vacancy entry rather than assuming the old biography is current. <span className="text-muted-foreground">Source example checked <time dateTime={DIRECTORY_SOURCING_UPDATED}>December 17, 2026</time>; not a new roster-wide review.</span></p>
+        </section>
         <p className="mt-8 text-xs text-muted-foreground">
           Full Texas legislative profile sync: {TEXAS_ROSTER_REVIEWED_AT}. Directory membership and vacancies were separately verified December 8, 2026, including David Cook’s December 7 Senate oath and House District 96 vacancy. Neither date represents continuous live verification.
           Status can change between refreshes. Verify time-sensitive membership with the <a href="https://house.texas.gov/members" className="underline text-primary">Texas House</a>, <a href="https://senate.texas.gov/members.php" className="underline text-primary">Texas Senate</a> and <a href="https://www.house.gov/representatives" className="underline text-primary">U.S. House</a>.
