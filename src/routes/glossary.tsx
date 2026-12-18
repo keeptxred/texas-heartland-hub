@@ -155,6 +155,20 @@ const TERMS: Term[] = [
   },
 ];
 
+const GLOSSARY_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Texas Political Glossary",
+  url: `${SITE_URL}/glossary`,
+  dateModified: "2026-12-17",
+  isBasedOn: [TLC_GLOSSARY, LRL_SESSIONS, SPECIAL_SESSION_RECORDS, COMPTROLLER_PROPERTY_TAX, COMPTROLLER_EXEMPTIONS, TEA_SCHOOL_FINANCE, SOS_AFFILIATION, SUNSET_PROCESS, TWDB_GROUNDWATER],
+  hasDefinedTerm: TERMS.map((t) => ({
+    "@type": "DefinedTerm",
+    name: t.term,
+    description: t.definition,
+  })),
+}).replace(/</g, "\\u003c");
+
 export function glossaryHead() {
   const seo = buildSeo({
     title: GLOSSARY_TITLE,
@@ -167,24 +181,6 @@ export function glossaryHead() {
   return {
     meta: seo.meta,
     links: seo.links,
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "DefinedTermSet",
-          name: "Texas Political Glossary",
-          url: `${SITE_URL}/glossary`,
-          dateModified: "2026-12-17",
-          isBasedOn: [TLC_GLOSSARY, LRL_SESSIONS, SPECIAL_SESSION_RECORDS, COMPTROLLER_PROPERTY_TAX, COMPTROLLER_EXEMPTIONS, TEA_SCHOOL_FINANCE, SOS_AFFILIATION, SUNSET_PROCESS, TWDB_GROUNDWATER],
-          hasDefinedTerm: TERMS.map((t) => ({
-            "@type": "DefinedTerm",
-            name: t.term,
-            description: t.definition,
-          })),
-        }),
-      },
-    ],
   };
 }
 
@@ -203,6 +199,7 @@ function GlossaryPage() {
 
   return (
     <>
+      <script id="glossary-termset-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: GLOSSARY_JSON_LD }} />
       <PageHero
         eyebrow="Reference"
         title="Texas Political"

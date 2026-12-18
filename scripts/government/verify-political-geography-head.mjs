@@ -1,11 +1,19 @@
 import assert from "node:assert/strict";
 
-const slugs = ["south-texas-rio-grande-valley-political-history", "texas-political-geography-history"];
+const slugs = [
+  "south-texas-rio-grande-valley-political-history",
+  "texas-political-geography-history",
+  "texas-metro-regional-realignment-history",
+  "texas-urban-suburban-rural-politics-history",
+  "texas-democratic-party-history",
+  "texas-republican-party-history",
+  "voting-rights-history",
+];
 const root = "https://keeptxred.com";
 const publisherId = root + "/#organization";
 const dataType = "application/ld+json";
 const graphTypes = ["Article", "BreadcrumbList", "FAQPage"];
-const sibling = "/texas-politics/texas-metro-regional-realignment-history";
+const sibling = "/texas-politics/texas-election-history";
 
 async function read(page, slug) {
   return page.evaluate(slug => {
@@ -86,7 +94,7 @@ export async function verifyPoliticalHistoryHeads({ ssr, hydrated, origin }) {
     console.log("Verified compiled inert regional political-history graph: " + path);
   }
   assert.equal((await ssr.goto(origin + sibling, { waitUntil: "domcontentloaded" })).status(), 200);
-  const control = await read(ssr, "texas-metro-regional-realignment-history");
+  const control = await read(ssr, "texas-election-history");
   assert.deepEqual(control.relevant.filter(x => graphTypes.includes(x.value?.["@type"])).map(x => [x.value["@type"], x.type, x.body]), graphTypes.map(x => [x, dataType, false]), "shared-template sibling retains existing exact SSR ownership");
-  console.log("Shared political-history sibling preserved; only the two reproduced routes moved.");
+  console.log("Shared political-history sibling preserved; only the seven individually reproduced routes use route-owned graphs.");
 }

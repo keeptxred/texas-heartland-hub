@@ -16,6 +16,11 @@ const canonicalInternalHref = (href: string) => CANONICAL_INTERNAL_HREFS[href] ?
 const BODY_OWNED_POLITICAL_HISTORY = new Set([
   "south-texas-rio-grande-valley-political-history",
   "texas-political-geography-history",
+  "texas-metro-regional-realignment-history",
+  "texas-urban-suburban-rural-politics-history",
+  "texas-democratic-party-history",
+  "texas-republican-party-history",
+  "voting-rights-history",
 ]);
 
 function politicalHistoryAuthorityScripts(page: PoliticalHistoryPageData) {
