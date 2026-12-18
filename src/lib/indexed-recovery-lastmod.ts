@@ -4,7 +4,7 @@
 export const INDEXED_RECOVERY_LASTMOD: Readonly<Record<string, string>> = {
   "/": "2026-12-07",
   "/news": "2026-12-07",
-  "/houston": "2026-12-07",
+  "/houston": "2026-12-17",
   "/texas-economy": "2026-12-17",
   "/texas-energy": "2026-12-17",
   "/texas-business": "2026-12-17",

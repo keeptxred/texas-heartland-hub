@@ -194,12 +194,14 @@ try {
     ["/data", "Texas Data Center", ["data-collection-jsonld", "data-item-list-jsonld"], ["CollectionPage", "ItemList"]],
     ["/texas-government", "Texas Government: Offices, Leaders, Powers and Elections", ["government-hub-jsonld"], ["CollectionPage", "ItemList", "BreadcrumbList"]],
     ["/glossary", "Texas Political Glossary", ["glossary-termset-jsonld"], ["DefinedTermSet"]],
+    ["/houston", "Houston News, Government & Public Records", ["houston-collection-jsonld", "houston-breadcrumb-jsonld"], ["CollectionPage", "BreadcrumbList"]],
+    ["/find-representative", "FIND YOUR DISTRICTS", [], []],
     ["/policy/border-security", "Texas Border Security Policy Tracker", ["border-policy-article-jsonld", "border-policy-breadcrumb-jsonld"], ["Article", "BreadcrumbList"]],
     ["/data/border-security", "Texas Border Security Spending & Accountability Tracker", ["border-spending-article-jsonld", "border-spending-source-collection-jsonld", "border-spending-dataset-jsonld", "border-spending-breadcrumb-jsonld"], ["Article", "CollectionPage", "Dataset", "BreadcrumbList"]],
   ]) {
     async function hubFacts(page) {
       const ids = await page.evaluate(() => ({
-        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
         executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
       }));
       assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
@@ -222,9 +224,18 @@ try {
     assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
     const rawHub = await hubFacts(ssr);
     assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
-    await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
-    await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
-    await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
+    if (path === "/find-representative") {
+      // The form unlocks only after its client handlers mount. Exercise that
+      // exact readiness boundary without sending an address upstream.
+      const field = hydrated.getByRole("textbox", {name: "Texas Street Address", exact: true});
+      await field.fill("5300 Caroline St, Houston, TX 77004");
+      assert.equal(await field.inputValue(), "5300 Caroline St, Houston, TX 77004");
+      assert.equal(await hydrated.getByRole("button", {name: /Find My Representatives/}).isEnabled(), true);
+    } else {
+      await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
+      await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
+      await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
+    }
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
     await hydrated.evaluate(() => { window.__hubTestDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
@@ -232,7 +243,7 @@ try {
     await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
     check(await getHead(hydrated), sentinelPath, "hub away");
     assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
-    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
     await hydrated.goBack();
     await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");

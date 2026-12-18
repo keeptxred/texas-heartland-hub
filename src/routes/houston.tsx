@@ -2,10 +2,44 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { getArticlesByCategory } from "@/lib/category-feed.functions";
 import { buildSeo, SITE_URL } from "@/lib/seo";
 
+const HOUSTON_LIBRARY_BUDGET = { fy26Adopted: 50056632, fy26Current: 50531503, fy27Adopted: 50531503 } as const;
+const LIBRARY_ADOPTED_CHANGE = HOUSTON_LIBRARY_BUDGET.fy27Adopted - HOUSTON_LIBRARY_BUDGET.fy26Adopted;
+const LIBRARY_ADOPTED_CHANGE_PERCENT = (LIBRARY_ADOPTED_CHANGE / HOUSTON_LIBRARY_BUDGET.fy26Adopted * 100).toFixed(2);
+const budgetDollars = (amount: number) => "$" + amount.toLocaleString("en-US");
 const URL = `${SITE_URL}/houston`;
 const TITLE = "Houston News, Government & Public Records";
 const DESCRIPTION =
   "Follow Houston and Harris County government, budgets, elections and port decisions through official public records and local reporting.";
+
+const HOUSTON_STRUCTURED_DATA = [
+  {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Houston News, Government & Public Records | Keep TX Red",
+      description: DESCRIPTION,
+      url: URL,
+      dateModified: "2026-12-17",
+      about: [
+        { "@type": "City", name: "Houston" },
+        { "@type": "AdministrativeArea", name: "Harris County" },
+      ],
+      isPartOf: { "@type": "WebSite", name: "Keep TX Red", url: `${SITE_URL}/` },
+    }),
+  },
+  {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Houston", item: URL },
+      ],
+    }),
+  },
+];
 
 export function houstonHead() {
   const seo = buildSeo({
@@ -19,34 +53,6 @@ export function houstonHead() {
   return {
     meta: seo.meta,
     links: seo.links,
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Houston News, Government & Public Records | Keep TX Red",
-          description: DESCRIPTION,
-          url: URL,
-          about: [
-            { "@type": "City", name: "Houston" },
-            { "@type": "AdministrativeArea", name: "Harris County" },
-          ],
-          isPartOf: { "@type": "WebSite", name: "Keep TX Red", url: `${SITE_URL}/` },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Houston", item: URL },
-          ],
-        }),
-      },
-    ],
   };
 }
 
@@ -64,6 +70,10 @@ function HoustonPage() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-14">
+      {HOUSTON_STRUCTURED_DATA.map((script, index) => {
+        const id = index === 0 ? "houston-collection-jsonld" : "houston-breadcrumb-jsonld";
+        return <script key={id} id={id} type="application/ld+json" dangerouslySetInnerHTML={{ __html: script.children.replace(/</g, "\\u003c") }} />;
+      })}
       <header className="border-b border-border pb-8 mb-10">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Houston &amp; Gulf Coast</p>
         <h1 className="mt-2 font-display text-4xl md:text-6xl tracking-tight">Houston News, Government &amp; Public Records</h1>
@@ -104,6 +114,12 @@ function HoustonPage() {
           </article>
         </div>
         <h3 className="font-bold text-xl">How to verify a Houston government story</h3>
+        <div className="my-4 rounded-xl border bg-card p-5" aria-labelledby="houston-library-budget-example">
+          <h4 id="houston-library-budget-example" className="font-semibold">Worked example: Did Houston increase the library budget?</h4>
+          <p className="mt-2 leading-relaxed">In the city's adopted FY2027 General Fund Summary, printed page II-2, find the Library line under Human &amp; Cultural Services. Compare FY2027's {budgetDollars(HOUSTON_LIBRARY_BUDGET.fy27Adopted)} with FY2026's originally adopted {budgetDollars(HOUSTON_LIBRARY_BUDGET.fy26Adopted)}. The difference is {budgetDollars(LIBRARY_ADOPTED_CHANGE)}, or {LIBRARY_ADOPTED_CHANGE_PERCENT}% of FY2026's adopted amount. Compared instead with the FY2026 current-budget column in that same document ({budgetDollars(HOUSTON_LIBRARY_BUDGET.fy26Current)}), the change is zero.</p>
+          <p className="mt-2 leading-relaxed">Both comparisons refer to one City of Houston General Fund line. Neither measures total library resources, actual expenditures, spending per resident or service changes. Name the baseline in the headline.</p>
+          <p className="mt-2 text-sm"><a href="https://www.houstontx.gov/budget/27budadopt/II_GFS.pdf#page=2" className="text-primary underline">General Fund Summary, Library row (PDF page 2)</a> · <a href="https://www.houstontx.gov/budget/27budadopt" className="text-primary underline">FY2027 adopted budget index</a> · Example checked <time dateTime="2026-12-17">December 17, 2026</time>.</p>
+        </div>
         <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
           <li>Identify the governing body, meeting date and agenda item or document number.</li>
           <li>Read the supporting documents; separate a recommendation, proposed budget or staff estimate from an adopted action.</li>
