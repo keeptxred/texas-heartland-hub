@@ -282,7 +282,7 @@ try {
       };
       await assertMainLandmark(ssr);
       await assertMainLandmark(hydrated);
-      for (const slug of ["david-cook", "molly-cook", "ted-cruz"]) {
+      for (const slug of ["david-cook", "molly-cook", "dustin-burrows", "al-green", "ted-cruz"]) {
         const candidate = "/representatives/" + slug;
         assert.equal((await ssr.goto(origin + candidate, {waitUntil: "domcontentloaded"})).status(), 200);
         await assertProfile(ssr, candidate);
@@ -290,6 +290,21 @@ try {
           candidate + " keeps its own raw Person graph");
         const official = ssr.getByRole("link", {name: "Official office website", exact: true});
         const officialHref = await official.getAttribute("href");
+        const expectedDistrict = slug === "ted-cruz" ? null : slug === "al-green" ? "https://www.house.gov/representatives/find-your-representative" : "https://wrm.capitol.texas.gov/";
+        const assertDistrict = async page => {
+          const links = page.getByRole("link", {name: /^(?:View )?official district information/i});
+          if (!expectedDistrict) return assert.equal(await links.count(), 0);
+          assert.ok(await links.count() > 0);
+          assert.deepEqual(await links.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute("href")))]), [expectedDistrict]);
+        };
+        await assertDistrict(ssr);
+        const stateRefs = {"david-cook":"/districts/texas-senate-22","molly-cook":"/districts/texas-senate-15","dustin-burrows":"/districts/texas-house-83"};
+        const assertDistrictReference = async page => {
+          const link = page.getByRole("link", {name:"Read the district reference →", exact:true});
+          if (!stateRefs[slug]) return assert.equal(await link.count(), 0);
+          assert.equal(await link.getAttribute("href"), stateRefs[slug]);
+        };
+        await assertDistrictReference(ssr);
         assert.match(officialHref, /^https:\/\//, candidate + " preserves its official office link");
         const keyboardPage = await client.newPage();
         try {
@@ -304,6 +319,8 @@ try {
           assert.equal(await keyboardPage.locator("main#main-content").evaluate(node => node.contains(document.activeElement) && node !== document.activeElement), true,
             candidate + " the next focus target is inside main");
           await assertProfile(keyboardPage, candidate);
+          await assertDistrict(keyboardPage);
+          await assertDistrictReference(keyboardPage);
           assert.equal(await keyboardPage.getByRole("link", {name: "Official office website", exact: true}).getAttribute("href"), officialHref);
         } finally { await keyboardPage.close(); }
         console.log("Representative main/skip/keyboard settled: " + candidate);
