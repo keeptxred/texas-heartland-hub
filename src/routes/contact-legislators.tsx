@@ -4,6 +4,8 @@ import { US_SENATORS, STATE_LEADERSHIP } from "@/data/representatives";
 import { PageExpansion } from "@/components/page-expansion";
 import { CitationTrustPanel } from "@/components/authority/CitationTrustPanel";
 
+const HB2_NOTICE = "https://capitol.texas.gov/tlodocs/89R/schedules/html/C4002025030608001.htm";
+const HB2_MINUTES = "https://capitol.texas.gov/tlodocs/89R/minutes/html/C4002025030608001.htm";
 const TLO_CONTACT = "https://capitol.texas.gov/resources/contactText.aspx";
 const TLO_FAQ = "https://capitol.texas.gov/resources/FAQ.aspx";
 const WHO_REPRESENTS_ME = "https://wrm.capitol.texas.gov/";
@@ -24,6 +26,15 @@ const OFFICE_CONTACTS: Record<string, { url: string; phone?: string }> = {
   "Land Commissioner": { url: "https://www.glo.texas.gov/open-government/glo-agency-directory", phone: "(800) 998-4456" },
 };
 
+const CONTACT_STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Contact Your Texas Legislators",
+  url: "https://keeptxred.com/contact-legislators",
+  dateModified: "2026-12-17",
+  isBasedOn: [TLO_CONTACT, TLO_FAQ, WHO_REPRESENTS_ME, TLO_COMMITTEES, HOUSE_WITNESS, HB2_NOTICE, HB2_MINUTES],
+}).replace(/</g, "\\u003c");
+
 export const Route = createFileRoute("/contact-legislators")({
   head: () => ({
     meta: [
@@ -34,17 +45,6 @@ export const Route = createFileRoute("/contact-legislators")({
       { property: "og:description", content: "Official Texas Legislature contact and committee links, member directory access, and a practical constituent message template." },
     ],
     links: [{ rel: "canonical", href: "https://keeptxred.com/contact-legislators" }],
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: "Contact Your Texas Legislators",
-        url: "https://keeptxred.com/contact-legislators",
-        dateModified: "2026-12-03",
-        isBasedOn: [TLO_CONTACT, TLO_FAQ, WHO_REPRESENTS_ME, TLO_COMMITTEES, HOUSE_WITNESS],
-      }),
-    }],
   }),
   component: ContactPage,
 });
@@ -52,6 +52,7 @@ export const Route = createFileRoute("/contact-legislators")({
 function ContactPage() {
   return (
     <>
+      <script id="contact-legislators-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: CONTACT_STRUCTURED_DATA }} />
       <PageHero eyebrow="Texas Legislature" title="CONTACT YOUR" highlight="LEGISLATORS" description="Find the right member or committee, identify the bill or issue, and use an official contact channel. Keep the message specific enough that an office can understand exactly what you are asking for." />
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-14">
         <SectionCard title="Start With the Right Office">
@@ -79,6 +80,12 @@ function ContactPage() {
             <li><strong>House testimony:</strong> the Texas House uses electronic witness registration for committee hearings. Creating an online witness profile in advance does not register you for a specific hearing item. The House instructs witnesses to complete item-specific registration on site using Capitol Extension kiosks or the Capitol public Wi-Fi; availability is controlled by the committee clerk. Check the hearing notice and bring the correct bill number and committee information before traveling.</li>
           </ul>
           <a href={HOUSE_WITNESS} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official House witness-registration guidance →</a>
+        </SectionCard>
+
+        <SectionCard title="Worked example: Read the hearing notice, then check what happened">
+          <p>The House Public Education Committee's March 6, 2025 notice listed 89th Regular Session HB 2 for public testimony. It set that hearing's speaking limit at two minutes per witness and offered Texas residents a separate option to submit electronic comments until adjournment. Creating a witness profile was not the same as registering to speak, and submitting written comments was not in-person testimony.</p>
+          <p className="mt-3">The notice tells you what was scheduled and which options were available at the time. The minutes document testimony and show HB 2 was left pending that day. Neither record alone establishes the bill's final disposition. This is a closed hearing, not a current signup link. For a new hearing, read its own notice instead of carrying these limits or deadlines forward.</p>
+          <p className="mt-3 text-sm"><a href={HB2_NOTICE} className="text-primary underline">March 6 hearing notice</a> · <a href={HB2_MINUTES} className="text-primary underline">March 6 committee minutes</a> · Records checked <time dateTime="2026-12-17">December 17, 2026</time>.</p>
         </SectionCard>
 
         <section className="border-2 border-foreground/10 bg-card p-6 md:p-7" aria-labelledby="direct-lines">
