@@ -49,7 +49,7 @@ describe("December 7 indexed-URL recovery", () => {
   });
 
   it("records the same substantive modification dates in the sitemap renderer", () => {
-    expect(Object.keys(INDEXED_RECOVERY_LASTMOD).sort()).toEqual(["/", "/happening-now", "/houston", "/news", "/texas-business", "/texas-case", "/texas-economy", "/texas-energy"]);
+    expect(Object.keys(INDEXED_RECOVERY_LASTMOD).sort()).toEqual(["/", "/glossary", "/happening-now", "/houston", "/news", "/texas-business", "/texas-case", "/texas-economy", "/texas-energy"]);
     for (const path of Object.keys(INDEXED_RECOVERY_LASTMOD)) {
       const xml = renderUrlset([{ loc: BASE_URL + path, lastmod: INDEXED_RECOVERY_LASTMOD[path] }]);
       expect(xml).toContain(`<lastmod>${INDEXED_RECOVERY_LASTMOD[path]}T00:00:00.000Z</lastmod>`);
