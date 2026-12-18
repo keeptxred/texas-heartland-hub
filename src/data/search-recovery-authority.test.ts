@@ -89,7 +89,7 @@ describe("KTR search-recovery authority guides", () => {
         "texas-campaign-finance-2026": "2026-11-25",
         "texas-precinct-chairs-county-parties": "2026-12-08",
       };
-      expect(guide.updated).toBe(verifiedReviewDates[slug] ?? "2026-09-28");
+      expect(guide.verified ?? guide.updated).toBe(verifiedReviewDates[slug] ?? "2026-09-28");
       expect(guide.keyTakeaways.length).toBeGreaterThanOrEqual(5);
       expect(guide.sections.length).toBeGreaterThanOrEqual(5);
       expect(guide.faq.length).toBeGreaterThanOrEqual(4);
