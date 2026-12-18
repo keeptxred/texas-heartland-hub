@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ALL_POLICY_TRACKERS } from "@/data/policy-trackers-all";
 import { isPolicyTrackerIndexable } from "@/lib/policy-tracker-indexability";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
@@ -33,6 +33,8 @@ export const Route = createFileRoute("/policy/")({
 
 function PolicyHub() {
   const [query, setQuery] = useState("");
+  const [searchReady, setSearchReady] = useState(false);
+  useEffect(() => setSearchReady(true), []);
   const normalizedQuery = query.trim().toLowerCase();
   const visibleTrackers = useMemo(() => {
     if (!normalizedQuery) return INDEXABLE_POLICY_TRACKERS;
@@ -69,12 +71,15 @@ function PolicyHub() {
             <input
               id="policy-tracker-search"
               type="search"
+              disabled={!searchReady}
+              aria-describedby={searchReady ? undefined : "policy-search-startup"}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search taxes, border, privacy, schools, energy…"
               className="mt-2 w-full rounded-lg border bg-background px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
               autoComplete="off"
             />
+            {!searchReady && <p id="policy-search-startup" className="mt-2 text-xs text-muted-foreground">Search is available when JavaScript loads. Browse all policy trackers below.</p>}
           </div>
           <div className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground md:mt-0 md:justify-end">
             <span aria-live="polite">Showing {visibleTrackers.length} of {INDEXABLE_POLICY_TRACKERS.length} trackers</span>
