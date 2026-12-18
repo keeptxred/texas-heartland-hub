@@ -163,7 +163,8 @@ function RepresentativeProfile() {
   const name = rep?.name ?? identity?.sponsor_name ?? "Texas Representative";
   const office = rep?.office ?? chamberLabel(identity?.chamber);
   const district = rep?.district ?? identity?.district ?? null;
-  const districtLink = district ? districtResearchPath(office, district) : null;
+  const districtReference = district ? stateDistrictReference(office, district) : null;
+  const districtLink = district ? districtResearchPath(office, district, districtReference) : null;
   const party = rep?.party ?? identity?.party ?? null;
   const profileAuthority = authority;
   const politicalBiography = politicalBiographyForCurrentRepresentative(rep);
@@ -337,6 +338,9 @@ function RepresentativeProfile() {
                 {office === "U.S. Senator" ? "Official Texas Senate delegation →" : "View Texas representatives directory →"}
               </a>
             )}
+            {districtReference ? (
+              <a href={districtReference} className="mt-3 block font-semibold text-primary hover:underline">Read the district reference →</a>
+            ) : null}
           </section>
 
           {hasSpeakerActivity ? (
@@ -554,9 +558,16 @@ function partyLabel(party?: string | null) {
   return party;
 }
 
-function districtResearchPath(office: string, district: string): string | null {
-  if ((office === "Texas House" && /^House District \d+$/i.test(district)) ||
-      (office === "Texas Senate" && /^Senate District \d+$/i.test(district))) return "https://wrm.capitol.texas.gov/";
+function stateDistrictReference(office: string, district: string): string | null {
+  const house = /^House District (\d+)$/i.exec(district);
+  const senate = /^Senate District (\d+)$/i.exec(district);
+  if (office === "Texas House" && house && Number(house[1]) >= 1 && Number(house[1]) <= 150) return `/districts/texas-house-${house[1]}`;
+  if (office === "Texas Senate" && senate && Number(senate[1]) >= 1 && Number(senate[1]) <= 31) return `/districts/texas-senate-${senate[1]}`;
+  return null;
+}
+
+function districtResearchPath(office: string, district: string, stateReference: string | null): string | null {
+  if (stateReference) return "https://wrm.capitol.texas.gov/";
   if (office === "U.S. House" && /^TX-\d+(?:$|\s+\()/i.test(district)) return "https://www.house.gov/representatives/find-your-representative";
   return null;
 }

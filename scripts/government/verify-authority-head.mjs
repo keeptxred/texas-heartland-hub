@@ -298,6 +298,13 @@ try {
           assert.deepEqual(await links.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute("href")))]), [expectedDistrict]);
         };
         await assertDistrict(ssr);
+        const stateRefs = {"david-cook":"/districts/texas-senate-22","molly-cook":"/districts/texas-senate-15","dustin-burrows":"/districts/texas-house-83"};
+        const assertDistrictReference = async page => {
+          const link = page.getByRole("link", {name:"Read the district reference →", exact:true});
+          if (!stateRefs[slug]) return assert.equal(await link.count(), 0);
+          assert.equal(await link.getAttribute("href"), stateRefs[slug]);
+        };
+        await assertDistrictReference(ssr);
         assert.match(officialHref, /^https:\/\//, candidate + " preserves its official office link");
         const keyboardPage = await client.newPage();
         try {
@@ -313,6 +320,7 @@ try {
             candidate + " the next focus target is inside main");
           await assertProfile(keyboardPage, candidate);
           await assertDistrict(keyboardPage);
+          await assertDistrictReference(keyboardPage);
           assert.equal(await keyboardPage.getByRole("link", {name: "Official office website", exact: true}).getAttribute("href"), officialHref);
         } finally { await keyboardPage.close(); }
         console.log("Representative main/skip/keyboard settled: " + candidate);
