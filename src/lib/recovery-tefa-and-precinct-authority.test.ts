@@ -8,7 +8,7 @@ describe("TEFA and precinct-chair dated authority", () => {
     expect(body.updated).toBe("2026-12-17");
     const copy = JSON.stringify(body);
     expect(copy).not.toMatch(/not yet determined/);
-    for (const term of ["$10,673", "$10,474", "$199", "1.90%", "$1,327", "$1,526", "not an appropriation", "March 4, 2027", "https://educationfreedom.texas.gov/families/"]) expect(copy).toContain(term);
+    for (const term of ["$10,673", "$10,474", "$199", "1.90%", "$1,327", "$1,526", "not an appropriation", "as checked December 17, 2026", "other eligible nonpublic students generally fall under the separate $2,000", "not an automatic $30,000", "March 4, 2027", "https://educationfreedom.texas.gov/families/"]) expect(copy).toContain(term);
     expect(10673 - 10474).toBe(199);
     expect(((10673 - 10474) / 10474 * 100).toFixed(2)).toBe("1.90");
     expect([12000 - 10673, 12000 - 10474]).toEqual([1327, 1526]);
