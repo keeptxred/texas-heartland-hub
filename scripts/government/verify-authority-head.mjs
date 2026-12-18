@@ -228,6 +228,13 @@ try {
     }
     assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
     const rawHub = await hubFacts(ssr);
+    if (path === "/policy") {
+      const rawSearch = ssr.getByRole("searchbox", { name: /Find a policy tracker/i });
+      assert.equal(await rawSearch.isEnabled(), false, "SSR must not accept search input without wired handlers");
+      assert.equal(await rawSearch.getAttribute("aria-describedby"), "policy-search-startup");
+      assert.equal(await ssr.getByText("Search is available when JavaScript loads. Browse all policy trackers below.").isVisible(), true);
+      assert.equal(await ssr.getByText(/^Showing (\d+) of \1 trackers$/).isVisible(), true);
+    }
     assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
     if (path === "/find-representative") {
       // The form unlocks only after its client handlers mount. Exercise that
@@ -249,6 +256,7 @@ try {
         "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.HTM");
       const search = hydrated.getByRole("searchbox", {name: /Find a policy tracker/i});
       await search.fill("bitcoin reserve");
+      assert.equal(await search.getAttribute("aria-describedby"), null, "no stale startup message after hydration");
       await hydrated.getByText(/^Showing 1 of \d+ trackers$/).waitFor();
       await hydrated.getByRole("button", {name: "Clear", exact: true}).click();
       await hydrated.getByText(/^Showing \d+ of \d+ trackers$/).waitFor();
@@ -272,7 +280,12 @@ try {
       await search.fill("David Cook");
       await hydrated.getByText(/^1 current officeholders match/).waitFor();
       const source = hydrated.getByRole("region", {name: "Worked example: verify the chamber, district and date"});
-      assert.match(await source.innerText(), /December 7, 2026.*Senate District 9.*House biography for District 96/s);
+      const sourceText = await source.innerText();
+      assert.match(sourceText, /December 7, 2026.*official Senate member page identifies Senate District 22.*House biography for District 96/s);
+      assert.doesNotMatch(sourceText, /Senate District 9\b/);
+      assert.equal(await source.getByRole("link", {name: "official Senate member page identifies Senate District 22"}).getAttribute("href"),
+        "https://senate.texas.gov/member.php?d=22");
+      assert.match(await hydrated.locator("#representative-results").innerText(), /David Cook.*Senate District 22/is);
       assert.equal(await source.getByRole("link", {name: "Texas Senate’s recorded oath of office"}).getAttribute("href"),
         "https://www.senate.texas.gov/videoplayer.php?lang=en&vid=22910");
       await hydrated.locator("#representative-results").getByRole("link", {name: /View authority profile/}).click();
