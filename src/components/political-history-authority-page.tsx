@@ -21,6 +21,10 @@ const BODY_OWNED_POLITICAL_HISTORY = new Set([
   "texas-democratic-party-history",
   "texas-republican-party-history",
   "voting-rights-history",
+  "texas-election-history",
+  "texas-redistricting-history",
+  "texas-white-primary-history",
+  "texas-women-suffrage-political-representation-history",
 ]);
 
 function politicalHistoryAuthorityScripts(page: PoliticalHistoryPageData) {
