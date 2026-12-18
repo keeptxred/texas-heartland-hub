@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
+import { verifyPoliticalHistoryHeads } from "./verify-political-geography-head.mjs";
 
 const origin = process.env.HEAD_TEST_ORIGIN || "http://127.0.0.1:4175";
 const publisherId = "https://keeptxred.com/#organization";
@@ -227,6 +228,7 @@ try {
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");
     console.log("Settled owned collection schema: " + path);
   }
+  await verifyPoliticalHistoryHeads({ ssr, hydrated, origin });
   console.log("Publisher entity, office and Legislature graphs, and unrelated head tags passed SSR, hydration and client navigation.");
 } finally {
   await browser.close();
