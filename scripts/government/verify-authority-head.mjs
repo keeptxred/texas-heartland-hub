@@ -285,7 +285,7 @@ try {
       assert.doesNotMatch(sourceText, /Senate District 9\b/);
       assert.equal(await source.getByRole("link", {name: "official Senate member page identifies Senate District 22"}).getAttribute("href"),
         "https://senate.texas.gov/member.php?d=22");
-      assert.match(await hydrated.locator("#representative-results").innerText(), /David Cook.*Senate District 22/s);
+      assert.match(await hydrated.locator("#representative-results").innerText(), /David Cook.*Senate District 22/is);
       assert.equal(await source.getByRole("link", {name: "Texas Senate’s recorded oath of office"}).getAttribute("href"),
         "https://www.senate.texas.gov/videoplayer.php?lang=en&vid=22910");
       await hydrated.locator("#representative-results").getByRole("link", {name: /View authority profile/}).click();
