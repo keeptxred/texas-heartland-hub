@@ -25,6 +25,10 @@ const BODY_OWNED_POLITICAL_HISTORY = new Set([
   "texas-redistricting-history",
   "texas-white-primary-history",
   "texas-women-suffrage-political-representation-history",
+  "texas-constitutional-convention-1875",
+  "constitution-of-1869-texas",
+  "texas-reconstruction-government",
+  "texas-mexican-american-political-organization-history",
 ]);
 
 function politicalHistoryAuthorityScripts(page: PoliticalHistoryPageData) {
