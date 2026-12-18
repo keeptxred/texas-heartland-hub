@@ -10,7 +10,14 @@ const SECTIONS = [
   { title: "Texas Economy", description: "How energy connects to jobs, taxes, investment, and the broader state economy.", href: "/texas-economy" },
 ];
 
-const VERIFIED = "Institutional reference reviewed December 14, 2026; outage-routing and federal licensing guidance checked December 16, 2026.";
+const OCTOBER_DEMAND_REPORT = "https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=7";
+const PEAK_RECORD_METHOD = "https://www.ercot.com/static-assets/data/news/content/peak-demand-home.htm";
+export const OCTOBER_LOAD_MW = { october2025: 75904, october2026: 81487 } as const;
+const LOAD_RISE_MW = OCTOBER_LOAD_MW.october2026 - OCTOBER_LOAD_MW.october2025;
+const LOAD_RISE_PERCENT = (LOAD_RISE_MW / OCTOBER_LOAD_MW.october2025 * 100).toFixed(1);
+const mw = (value: number) => value.toLocaleString("en-US");
+
+const VERIFIED = "Institutional reference reviewed December 14, 2026; outage-routing and federal licensing guidance checked December 16, 2026; the peak-demand example was checked December 17, 2026.";
 const TEXAS_ENERGY_TITLE = "Texas Energy: ERCOT, Oil & Permian Basin";
 const TEXAS_ENERGY_DESCRIPTION = "Texas energy coverage spanning oil and gas, the Permian Basin, ERCOT, the electric grid, pipelines, refineries, LNG, regulation, and legislation.";
 
@@ -49,6 +56,21 @@ function TexasEnergyPage() {
           { label: "TexasDefined: Texas jobs and industries", href: "https://texasdefined.com/article/texas-jobs-economy-industries" },
         ]}
       />
+      <section className="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="ercot-peak-comparison">
+        <div className="rounded-2xl border bg-card p-6 md:p-8">
+          <h2 id="ercot-peak-comparison" className="text-2xl font-bold">How to check an ERCOT peak-demand headline</h2>
+          <p className="mt-3 max-w-4xl leading-7">
+            Compare the same grid, same calendar month and same measurement interval. In its October 2026 operations report, ERCOT put the October 13, 2026 maximum net system hourly load at {mw(OCTOBER_LOAD_MW.october2026)} MW, a preliminary figure in that report. The October 2, 2025 maximum in the same comparison was {mw(OCTOBER_LOAD_MW.october2025)} MW.
+          </p>
+          <p className="mt-3 max-w-4xl leading-7">
+            Subtract the earlier peak: {mw(OCTOBER_LOAD_MW.october2026)} − {mw(OCTOBER_LOAD_MW.october2025)} = {mw(LOAD_RISE_MW)} MW. Divide that difference by {mw(OCTOBER_LOAD_MW.october2025)} and multiply by 100: about {LOAD_RISE_PERCENT}%. That is the difference between two October hourly demand peaks, not statewide electricity use, total monthly generation or evidence of an outage. For the current record, check ERCOT's settled data rather than carrying the report's preliminary figure forward.
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li><a href={OCTOBER_DEMAND_REPORT} className="text-primary underline underline-offset-4">ERCOT October 2026 operations overview, page 7</a></li>
+            <li><a href={PEAK_RECORD_METHOD} className="text-primary underline underline-offset-4">ERCOT peak-record definition and settlement method</a></li>
+          </ul>
+        </div>
+      </section>
       <EvergreenAuthorityReference
         eyebrow="Energy authority map"
         title="Who controls what in Texas energy"
