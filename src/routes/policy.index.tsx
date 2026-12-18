@@ -8,6 +8,10 @@ const TITLE = "Texas Policy Trackers | Taxes, Border, Energy, Elections & More";
 const DESCRIPTION = "Keep TX Red's permanent Texas policy trackers connect the daily news to laws, agencies, bills, official data, editorial positions, and the questions that keep shaping Texas.";
 const INDEXABLE_POLICY_TRACKERS = ALL_POLICY_TRACKERS.filter(isPolicyTrackerIndexable);
 
+const POLICY_WORKED_EXAMPLE_DATE = "2026-12-17";
+const POLICY_COLLECTION_SCHEMA = webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/policy", type: "CollectionPage", dateModified: POLICY_WORKED_EXAMPLE_DATE });
+const POLICY_ITEM_LIST_SCHEMA = { "@context": "https://schema.org", "@type": "ItemList", name: "Texas Policy Trackers", numberOfItems: INDEXABLE_POLICY_TRACKERS.length, itemListElement: INDEXABLE_POLICY_TRACKERS.map((tracker, index) => ({ "@type": "ListItem", position: index + 1, name: tracker.title, url: `${SITE_URL}/policy/${tracker.slug}` })) };
+
 const AUTHORITY_LAYERS = [
   { href: "/issues", eyebrow: "Evergreen context", title: "Issue Guides", text: "Broad, source-first explanations of the durable Texas policy framework behind recurring headlines." },
   { href: "/policy", eyebrow: "Current status", title: "Policy Trackers", text: "Narrower laws, implementation, litigation, agencies, official data and what to watch next." },
@@ -18,14 +22,10 @@ const AUTHORITY_LAYERS = [
 
 export const Route = createFileRoute("/policy/")({
   head: () => {
-    const seo = buildSeo({ title: TITLE, description: DESCRIPTION, path: "/policy" });
+    const seo = buildSeo({ title: TITLE, description: DESCRIPTION, path: "/policy", modifiedTime: POLICY_WORKED_EXAMPLE_DATE });
     return {
       meta: seo.meta,
       links: seo.links,
-      scripts: [
-        { type: "application/ld+json", children: JSON.stringify(webPageJsonLd({ name: TITLE, description: DESCRIPTION, path: "/policy", type: "CollectionPage" })) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Texas Policy Trackers", numberOfItems: INDEXABLE_POLICY_TRACKERS.length, itemListElement: INDEXABLE_POLICY_TRACKERS.map((tracker, index) => ({ "@type": "ListItem", position: index + 1, name: tracker.title, url: `${SITE_URL}/policy/${tracker.slug}` })) }) },
-      ],
     };
   },
   component: PolicyHub,
@@ -46,6 +46,8 @@ function PolicyHub() {
 
   return (
     <div className="bg-background">
+      <script id="policy-hub-collection-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(POLICY_COLLECTION_SCHEMA).replace(/</g, "\\u003c") }} />
+      <script id="policy-hub-list-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(POLICY_ITEM_LIST_SCHEMA).replace(/</g, "\\u003c") }} />
       <section className="border-b bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-[1180px] px-6 py-16 md:py-20">
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-primary">Keep TX Red Policy Desk</p>
@@ -103,6 +105,11 @@ function PolicyHub() {
       </section>
 
 <div className="mx-auto max-w-[1180px] px-6"><section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-label="Read a policy tracker as a dated reference"><h2 className="font-display text-2xl tracking-tight">Read a policy tracker as a dated reference</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">A tracker identifies the controlling statute, responsible office and implementation questions as of its stated review date. A proposal, enacted law, regulation, litigation and effective implementation are not interchangeable. The presence of a tracker does not mean that every proposal is in effect or that the publisher supports it.</p><ul className="mt-4 space-y-2 text-sm"><li><a href="https://capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Texas Legislature Online</a> — Official bill versions and status.</li><li><a href="https://statutes.capitol.texas.gov/" className="font-semibold text-primary underline underline-offset-4">Texas statutes</a> — Controlling codified law.</li><li><a href="/texas-government" className="font-semibold text-primary underline underline-offset-4">Government directory</a> — Institutional powers and limits.</li><li><a href="/texas-government/reference/texas-bill-fiscal-notes" className="font-semibold text-primary underline underline-offset-4">Fiscal notes</a> — Distinguish projected fiscal impact from actual spending.</li></ul></section></div>
+      <section className="mx-auto max-w-[1180px] px-6 py-10" aria-labelledby="verify-a-policy-implementation-claim">
+        <h2 id="verify-a-policy-implementation-claim" className="font-display text-2xl tracking-tight">Worked example: authorization, purchase and holdings are different</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7">For the Texas Strategic Bitcoin Reserve, start with <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.HTM" className="font-semibold text-primary underline">enrolled SB 21</a> to establish who runs it and what must be reported. Then check the <a href="https://comptroller.texas.gov/transparency/reports/comprehensive-annual-financial/2025/96-471.pdf#page=17" className="font-semibold text-primary underline">2025 Annual Comprehensive Financial Report, PDF page 17</a>. Its discussion describes $10 million allocated to the reserve and $5 million in purchases in late 2025.</p>
+        <p className="mt-3 max-w-3xl text-sm leading-7">The disclosed purchase is 50% of that allocation ($5 million ÷ $10 million). That comparison is not an investment return, the amount of unspent cash, or the value of the reserve today. For a holdings claim, look for the reporting period, asset amounts and valuation date; Government Code § 403.708 requires biennium-end figures and changes by asset type. Follow the <a href="/policy/bitcoin-reserve" className="font-semibold text-primary underline">Bitcoin Reserve tracker</a> for more context. <span className="text-muted-foreground">Example checked <time dateTime={POLICY_WORKED_EXAMPLE_DATE}>December 17, 2026</time>; it does not refresh any tracker’s individual review date.</span></p>
+      </section>
       <section className="border-t bg-muted/25">
         <div className="mx-auto max-w-[1180px] px-6 py-14">
           <h2 className="font-display text-3xl tracking-tight">Five layers, one issue</h2>
