@@ -31,7 +31,10 @@ describe("server-only Texas government reference authority payload", () => {
     expect(detail).toContain("getSearchRecoveryAuthorityGuide({ data: { slug: params.slug } })");
     expect(detail).toContain("if (!guide) throw notFound()");
     expect(detail).toContain("searchRecoveryAuthorityHead(loaderData)");
-    expect(detail).toContain("<SearchRecoveryAuthorityPage guide={Route.useLoaderData()} />");
+    expect(detail).toContain("const guide = Route.useLoaderData()");
+    expect(detail).toContain("<SearchRecoveryAuthorityPage guide={guide} />");
+    expect(detail).toContain("guide.slug !== PRECINCT_VACANCY_GUIDE");
+    expect(detail).toContain("searchRecoveryAuthorityHead(guide).scripts.map");
     expect(template).toContain('type: "application/ld+json"');
     expect(template).toContain('"@type": "FAQPage"');
     expect(template).toContain("isBasedOn: guide.sources.map((source) => source.url)");

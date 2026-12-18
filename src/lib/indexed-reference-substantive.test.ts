@@ -54,10 +54,12 @@ describe("November 25 civic and policy authority revisions", () => {
     expect(body).toContain("December 8, 2026");
     expect(body).toContain("11:59 p.m. Central on March 4, 2027");
     expect(body).toContain("more than 111,000 children served");
-    expect(body).toContain("funding for 2027–28 will be decided by the Legislature");
+    expect(body).toContain("the next state budget will determine program funding");
+    expect(body).toContain("A published standard amount is not an appropriation");
     expect(body).toContain("March 4, 2027");
     expect(body).toContain("not first-come, first-served");
-    expect(body).toContain("has not yet determined the 2027–28 standard private-school award");
+    expect(body).not.toContain("has not yet determined the 2027–28 standard private-school award");
+    expect(body).toContain("$10,673 as TEA’s standard 2027–28 amount");
     expect(body).toContain("20261203-comptroller-huffines-announces-2027-28-application-window");
     expect(body).not.toContain("not an announced opening date");
     expect(body).toContain("$10,474");

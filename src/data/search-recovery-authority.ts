@@ -10,6 +10,7 @@ export type SearchRecoveryAuthorityGuide = {
   dek: string;
   eyebrow: string;
   updated: string;
+  verified?: string;
   keyTakeaways: string[];
   snapshot?: { label: string; value: string; note?: string }[];
   sections: SearchRecoveryAuthoritySection[];
@@ -905,7 +906,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
     "title": "Texas Precinct Chairs and County Parties Explained: What They Do and How They’re Chosen",
     "dek": "A neutral guide to Texas county and precinct party offices, county executive committees, primary-election duties, conventions, vacancies, eligibility and the difference between a party office and a government office.",
     "eyebrow": "Texas election administration guide",
-    "updated": "2026-12-08",
+    "updated": "2026-12-17",
+    "verified": "2026-12-08",
     "keyTakeaways": [
       "A precinct chair is a political-party office tied to a county election precinct, not a general county-government office.",
       "County executive committees are chaired by the county chair and include the party’s precinct chairs in that county.",
@@ -961,7 +963,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "Voting in a party primary generally affiliates the voter with that party for that voting year. The Secretary of State's affiliation guidance explains how that affects subsequent primary or runoff participation. The general election is a separate election; primary affiliation does not dictate a voter's general-election choices.",
           "Precinct conventions and county executive committee meetings are party functions governed by applicable law and party rules. A vacancy in a party office and a vacancy in a public nomination can involve different procedures. Identify the exact vacancy and consult the applicable rules; do not assume that the county commissioners court fills it.",
-          "For election location, registration or ballot administration, consult the relevant county elections office. For party office records or party meeting information, contact the applicable county party. For filing eligibility, consult official state guidance for the election cycle."
+          "For election location, registration or ballot administration, consult the relevant county elections office. For party office records or party meeting information, contact the applicable county party. For filing eligibility, consult official state guidance for the election cycle.",
+          "Worked comparison checked December 17, 2026: [Election Code §171.024](https://statutes.capitol.texas.gov/GetStatute.aspx?Code=EL&Value=171.024) makes the county executive committee the appointing body for a vacancy on that committee. For county chair, a majority of the committee membership must participate; for precinct chair, the party’s rule sets the quorum percentage. Both require a favorable majority of the members who vote. Do not use the county-chair participation threshold to decide a precinct-chair quorum. The section also bars filling a vacancy before the affected term begins and calls for the county chair to report the replacement name to the Secretary of State. That is a party-office vacancy rule, not a procedure for filling public office or a public nomination."
         ]
       }
     ],
@@ -1003,6 +1006,11 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "Texas Election Code — Chapter 171",
         "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.171.htm",
         "note": "County party executive committee provisions."
+      },
+      {
+        "name": "Texas Election Code — §171.024, county executive committee vacancies",
+        "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=EL&Value=171.024",
+        "note": "Compare appointment, participation, quorum, voting and reporting rules for the two party offices."
       },
       {
         "name": "Secretary of State — Party affiliation questions",

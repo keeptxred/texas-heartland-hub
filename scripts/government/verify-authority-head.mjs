@@ -198,12 +198,13 @@ try {
     ["/find-representative", "FIND YOUR DISTRICTS", [], []],
     ["/authors", "Editorial Bylines & Desks", [], []],
     ["/contact-legislators", "CONTACT YOUR LEGISLATORS", ["contact-legislators-jsonld"], ["WebPage"]],
+    ["/texas-government/reference/texas-precinct-chairs-county-parties", "Texas Precinct Chairs and County Parties Explained: What They Do and How They’re Chosen", ["precinct-chair-article-jsonld", "precinct-chair-faq-jsonld", "precinct-chair-breadcrumb-jsonld"], ["Article", "FAQPage", "BreadcrumbList"]],
     ["/policy/border-security", "Texas Border Security Policy Tracker", ["border-policy-article-jsonld", "border-policy-breadcrumb-jsonld"], ["Article", "BreadcrumbList"]],
     ["/data/border-security", "Texas Border Security Spending & Accountability Tracker", ["border-spending-article-jsonld", "border-spending-source-collection-jsonld", "border-spending-dataset-jsonld", "border-spending-breadcrumb-jsonld"], ["Article", "CollectionPage", "Dataset", "BreadcrumbList"]],
   ]) {
     async function hubFacts(page) {
       const ids = await page.evaluate(() => ({
-        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
         executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
       }));
       assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
@@ -245,7 +246,7 @@ try {
     await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
     check(await getHead(hydrated), sentinelPath, "hub away");
     assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
-    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
     await hydrated.goBack();
     await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");

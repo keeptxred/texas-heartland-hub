@@ -5746,8 +5746,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "school-choice-esa-guide": {
-    "updated": "2026-12-09",
-    "editorNote": "Reviewed the December 3 Comptroller announcement and December 8 official program guidance for the 2027–28 cycle. First-year figures remain historical benchmarks; the new application dates are confirmed, but the standard year-two private-school award is not yet determined.",
+    "updated": "2026-12-17",
+    "editorNote": "Updated the 2027–28 standard private-school award from current official TEFA guidance. First-year amounts remain historical; calculating a standard amount is not a funding appropriation or an individual award.",
     "intro": [
       "The Texas Education Freedom Accounts (TEFA) program is the education savings account initiative established by Senate Bill 2 in 2025, which capped initial program spending at $1 billion for the 2026–27 state fiscal biennium. The Texas Comptroller administers the program. It funds approved educational expenses for selected eligible students rather than paying unrestricted cash to parents.",
       "Applications for the 2026–27 school year are closed. The 2027–28 application window opened December 8, 2026 and closes at 11:59 p.m. Central on March 4, 2027, according to the [official TEFA program](https://educationfreedom.texas.gov/) and the Comptroller’s December 3 notice. Apply through the official program; an interest-list signup is not an application or an award. Current funded participants in good standing use their parent portal to confirm continuing eligibility by the same March 4 deadline."
@@ -5797,7 +5797,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "Compare an award with actual school costs",
         "paragraphs": [
-          "For an illustrative private school charging $12,000 in approved annual tuition, a standard $10,474 award would leave $1,526 in tuition before any separate fees, transportation or aid. Do not assume fees are approved, that an award is guaranteed or that every school participates.",
+          "Worked comparison: $10,673 minus $10,474 equals $199, about 1.90% of the 2026–27 standard. At the same illustrative $12,000 in approved tuition, the remainder would be $1,327 with the 2027–28 standard versus $1,526 with the 2026–27 standard. This holds tuition constant and assumes an actual standard award to an eligible student in an approved school. It excludes separate fees, transportation, aid or any higher IEP-based award.",
           "For an illustrative homeschool student with a $2,000 award, the 10% hardware/software limit would be $200. A $500 computer would not become fully reimbursable merely because it is educational. The remaining costs and eligibility depend on approved products and program rules."
         ]
       },
@@ -5814,7 +5814,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "Existing participants in good standing do not submit a new application; confirm continued participation through the parent portal. Families can also enter information for siblings who did not participate in year one. Previously waitlisted students must apply in the new cycle rather than assuming the previous position transfers.",
           "The second-year process first ranks applicants by relationship to existing participation: siblings of participants, new eligible applicants, then former participants who left to attend public or charter school. Within each group, the income and disability tiers apply. Eligible siblings applying in the same period can be accepted together if one child is selected.",
           "The November webinar described verification using a 2025 or 2026 federal Form 1040. Initial priority uses 2026 FPL thresholds; final awards and priority will use the 2027 guidelines when issued. The highest-income tier retains its public-school priority and 20% funding limit. Upload financial records only through the official application portal.",
-          "As of December 8, the official program says TEA has not yet determined the 2027–28 standard private-school award. The $10,474 figure in this guide is for year one, not a promised year-two amount. The program’s December 8 notice separately confirms that funding for 2027–28 will be decided by the Legislature in the next state budget. The program is not first-come, first-served: applicants who submit by March 4, 2027 are not disadvantaged for applying later in the window. Check the official checklist and portal for documentation and deadlines."
+          "The [official TEFA family guide](https://educationfreedom.texas.gov/families/) lists $10,673 as TEA’s standard 2027–28 amount for an awarded child attending an approved private school, as checked December 17, 2026. The $10,474 figure is the 2026–27 historical standard. Awarded homeschool or other eligible nonpublic students generally fall under the separate $2,000 annual category in the official 2027–28 guidance; the private-school standard does not transfer to that category. An eligible student with an IEP on file who attends an approved private school may qualify for an individually calculated higher award, not an automatic $30,000. The [December 8 program notice](https://educationfreedom.texas.gov/newsupdates/2027-28-funding-will-be-decided-by-the-legislature/) separately says the next state budget will determine program funding. A published standard amount is not an appropriation, confirmation that a particular student is funded, or a payment schedule. The program is not first-come, first-served; check the official portal before the March 4, 2027 deadline."
         ]
       },
       {
@@ -5837,8 +5837,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "a": "No. That cycle is closed; the 2027–28 application period runs December 8, 2026 through March 4, 2027. Apply or check recertification through the official program."
       },
       {
-        "q": "Does every eligible student get $10,474?",
-        "a": "No. Available funding, priority, participation and educational pathway determine awards. The amount stated is the 2026–27 standard private-school award."
+        "q": "Is every eligible student guaranteed the $10,673 Year 2 private-school amount?",
+        "a": "No. TEA’s standard $10,673 in 2027–28 applies to awarded students attending an approved private school. Funding, applicable priority and eligibility still matter; the published amount is not an individual offer."
       },
       {
         "q": "Can TEFA pay a parent to teach a child?",
