@@ -19,6 +19,7 @@ export const Route = createFileRoute("/data/$slug")({
       : "noindex,follow";
     return {
       ...head,
+      ...(loaderData.dataset.slug === "border-security" ? { scripts: [] } : {}),
       meta: head.meta.map((item) => item.name === "robots" ? { ...item, content: robots } : item),
     };
   },
@@ -27,5 +28,11 @@ export const Route = createFileRoute("/data/$slug")({
 
 function TexasDataRoute() {
   const { dataset } = Route.useLoaderData();
-  return <TexasDataPage dataset={dataset} />;
+  if (dataset.slug !== "border-security") return <TexasDataPage dataset={dataset} />;
+  const scripts = texasDataHead(dataset).scripts;
+  const owners = ["border-spending-article-jsonld","border-spending-source-collection-jsonld","border-spending-dataset-jsonld","border-spending-breadcrumb-jsonld"];
+  return <>
+    {scripts.map((script, index) => <script key={owners[index]} id={owners[index]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: script.children.replace(/</g, "\\u003c") }} />)}
+    <TexasDataPage dataset={dataset} />
+  </>;
 }
