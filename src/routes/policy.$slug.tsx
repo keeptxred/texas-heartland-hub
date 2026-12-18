@@ -17,6 +17,7 @@ export const Route = createFileRoute("/policy/$slug")({
       : "noindex,follow";
     return {
       ...head,
+      ...(loaderData.tracker.slug === "border-security" ? { scripts: [] } : {}),
       meta: head.meta.map((item) => item.name === "robots" ? { ...item, content: robots } : item),
     };
   },
@@ -25,5 +26,11 @@ export const Route = createFileRoute("/policy/$slug")({
 
 function PolicyTrackerRoute() {
   const { tracker } = Route.useLoaderData();
-  return <PolicyTrackerPage tracker={tracker} />;
+  if (tracker.slug !== "border-security") return <PolicyTrackerPage tracker={tracker} />;
+  const scripts = policyTrackerHead(tracker).scripts;
+  const owners = ["border-policy-article-jsonld","border-policy-breadcrumb-jsonld"];
+  return <>
+    {scripts.map((script, index) => <script key={owners[index]} id={owners[index]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: script.children.replace(/</g, "\\u003c") }} />)}
+    <PolicyTrackerPage tracker={tracker} />
+  </>;
 }

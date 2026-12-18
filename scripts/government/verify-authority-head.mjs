@@ -194,10 +194,12 @@ try {
     ["/data", "Texas Data Center", ["data-collection-jsonld", "data-item-list-jsonld"], ["CollectionPage", "ItemList"]],
     ["/texas-government", "Texas Government: Offices, Leaders, Powers and Elections", ["government-hub-jsonld"], ["CollectionPage", "ItemList", "BreadcrumbList"]],
     ["/glossary", "Texas Political Glossary", ["glossary-termset-jsonld"], ["DefinedTermSet"]],
+    ["/policy/border-security", "Texas Border Security Policy Tracker", ["border-policy-article-jsonld", "border-policy-breadcrumb-jsonld"], ["Article", "BreadcrumbList"]],
+    ["/data/border-security", "Texas Border Security Spending & Accountability Tracker", ["border-spending-article-jsonld", "border-spending-source-collection-jsonld", "border-spending-dataset-jsonld", "border-spending-breadcrumb-jsonld"], ["Article", "CollectionPage", "Dataset", "BreadcrumbList"]],
   ]) {
     async function hubFacts(page) {
       const ids = await page.evaluate(() => ({
-        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"]')].map(x => [x.id, x.type]),
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
         executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
       }));
       assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
@@ -207,6 +209,12 @@ try {
       assert.equal(head.schemas.filter(x => x["@id"] === publisherId).length, 1);
       const types = head.schemas.filter(x => x["@id"] !== publisherId).flatMap(x => x["@graph"]?.map(y => y["@type"]) ?? [x["@type"]]);
       assert.deepEqual(types, expectedTypes, path);
+      if (path.endsWith("/border-security")) {
+        assert.equal(head.schemas.find(x => x["@type"] === "Article")?.dateModified, "2026-12-14", path);
+        if (path.startsWith("/data/")) {
+          assert.ok(head.schemas.find(x => x["@type"] === "Dataset")?.license, path + " dataset license");
+        }
+      }
       assert.match(head.robots[0], /^index,\s*follow\b/);
       assert.ok(head.trackingFallback);
       return [head, ids];
@@ -224,7 +232,7 @@ try {
     await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
     check(await getHead(hydrated), sentinelPath, "hub away");
     assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
-    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"]').count(), 0);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"]').count(), 0);
     await hydrated.goBack();
     await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");
