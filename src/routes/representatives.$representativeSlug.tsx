@@ -189,7 +189,7 @@ function RepresentativeProfile() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <Link to="/">Home</Link> / <Link to="/representatives">Representatives</Link> / {name}
       </nav>
@@ -501,7 +501,7 @@ function RepresentativeProfile() {
           </section>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }
 

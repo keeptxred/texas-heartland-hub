@@ -264,18 +264,50 @@ try {
     }
     if (path === "/representatives") {
       const profile = "/representatives/david-cook";
-      const assertProfile = async page => {
+      const assertMainLandmark = async page => {
+        assert.equal(await page.getByRole("main").count(), 1, "page has one exposed main landmark");
+        assert.equal(await page.locator("main#main-content").count(), 1, "site shell owns the main landmark");
+        assert.equal(await page.locator("main main, main [role=main]").count(), 0, "no nested main landmarks");
+        assert.equal(await page.locator("main h1").count(), 1, "profile heading remains inside main");
+        assert.equal(await page.getByRole("link", {name: "Skip to main content", exact: true}).getAttribute("href"), "#main-content");
+      };
+      const assertProfile = async (page, candidate = profile) => {
+        await assertMainLandmark(page);
         const state = await getHead(page);
-        assert.deepEqual(state.canonical, [officialOrigin + profile], "detail retains its own canonical");
+        assert.deepEqual(state.canonical, [officialOrigin + candidate], "detail retains its own canonical");
         assert.equal(state.schemas.filter(x => x["@id"] === publisherId).length, 1);
         assert.equal(state.schemas.some(x => x["@type"] === "CollectionPage" && x.url === officialOrigin + path), false,
           "the directory schema must not be inherited by the detail profile");
         assert.equal(await page.locator("#representative-directory-jsonld").count(), 0);
       };
-      assert.equal((await ssr.goto(origin + profile, {waitUntil: "domcontentloaded"})).status(), 200);
-      await assertProfile(ssr);
-      assert.equal((await getHead(ssr)).schemas.some(x => x["@graph"]?.some(y => y["@id"] === officialOrigin + profile + "#person")), true,
-        "the raw profile keeps its own Person graph");
+      await assertMainLandmark(ssr);
+      await assertMainLandmark(hydrated);
+      for (const slug of ["david-cook", "molly-cook", "ted-cruz"]) {
+        const candidate = "/representatives/" + slug;
+        assert.equal((await ssr.goto(origin + candidate, {waitUntil: "domcontentloaded"})).status(), 200);
+        await assertProfile(ssr, candidate);
+        assert.equal((await getHead(ssr)).schemas.some(x => x["@graph"]?.some(y => y["@id"] === officialOrigin + candidate + "#person")), true,
+          candidate + " keeps its own raw Person graph");
+        const official = ssr.getByRole("link", {name: "Official office website", exact: true});
+        const officialHref = await official.getAttribute("href");
+        assert.match(officialHref, /^https:\/\//, candidate + " preserves its official office link");
+        const keyboardPage = await client.newPage();
+        try {
+          assert.equal((await keyboardPage.goto(origin + candidate, {waitUntil: "load"})).status(), 200);
+          const skip = keyboardPage.getByRole("link", {name: "Skip to main content", exact: true});
+          await keyboardPage.keyboard.press("Tab");
+          assert.equal(await skip.evaluate(node => node === document.activeElement), true, candidate + " first tab is the skip link");
+          await keyboardPage.keyboard.press("Enter");
+          assert.equal(await keyboardPage.locator("main#main-content").evaluate(node => node === document.activeElement), true,
+            candidate + " keyboard skip moves actual focus to the one main landmark");
+          await keyboardPage.keyboard.press("Tab");
+          assert.equal(await keyboardPage.locator("main#main-content").evaluate(node => node.contains(document.activeElement) && node !== document.activeElement), true,
+            candidate + " the next focus target is inside main");
+          await assertProfile(keyboardPage, candidate);
+          assert.equal(await keyboardPage.getByRole("link", {name: "Official office website", exact: true}).getAttribute("href"), officialHref);
+        } finally { await keyboardPage.close(); }
+        console.log("Representative main/skip/keyboard settled: " + candidate);
+      }
       const search = hydrated.getByRole("searchbox", { name: "Search by name, office or district" });
       await search.fill("David Cook");
       await hydrated.getByText(/^1 current officeholders match/).waitFor();
@@ -295,6 +327,7 @@ try {
       await hydrated.goBack();
       await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
       assert.deepEqual(await hubFacts(hydrated), rawHub, "directory graph restores after profile/back");
+      await assertMainLandmark(hydrated);
     }
     await hydrated.evaluate(() => { window.__hubTestDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
