@@ -1,7 +1,7 @@
 import { getPublicElectionDirectoryLink } from "@/lib/retired-election-central";
 import { Link } from "@tanstack/react-router";
 import { ARTICLES, isPublished, sortByDateDesc } from "@/data/articles";
-import { TEXAS_BUSINESS_PRIMARY_SOURCES, TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
+import { TEXAS_BUSINESS_FY26_RELEASE, TEXAS_BUSINESS_FY26_REVENUE, TEXAS_BUSINESS_PRIMARY_SOURCES, TEXAS_BUSINESS_SOURCE_REVIEWED_AT } from "@/data/texas-business-authority";
 import { assignUniqueImages } from "@/lib/dedupe-images";
 import { filterArticlesByCategory } from "@/lib/article-filters";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
@@ -9,6 +9,8 @@ import schoolbus from "@/assets/article-schoolbus.jpg";
 import boardroom from "@/assets/article-boardroom.jpg";
 import rotunda from "@/assets/article-rotunda.jpg";
 import openmeeting from "@/assets/article-openmeeting.jpg";
+
+const FY26_SALES_SHARE = (TEXAS_BUSINESS_FY26_REVENUE.salesTaxBillions / TEXAS_BUSINESS_FY26_REVENUE.allFundsTaxBillions * 100).toFixed(1);
 
 const EMPTY_BILLS_SEARCH = {
   q: "",
@@ -129,6 +131,13 @@ export function TexasBusinessView({ topic }: { topic: string }) {
                 </ul>
               </article>
             ))}
+          </div>
+          <div className="mt-5 rounded-lg border border-border bg-card p-5">
+            <h3 className="font-sans text-lg font-semibold">Worked example: What share of fiscal 2026 state tax collections came from sales tax?</h3>
+            <p className="mt-2 text-sm leading-7">
+              The Texas Comptroller's September 11, 2026 release reported ${TEXAS_BUSINESS_FY26_REVENUE.salesTaxBillions.toFixed(2)} billion in sales tax and ${TEXAS_BUSINESS_FY26_REVENUE.allFundsTaxBillions.toFixed(2)} billion in All Funds tax collections. Divide the first by the second, then multiply by 100: about {FY26_SALES_SHARE}%. Use the tax-collections line for that denominator, not the ${TEXAS_BUSINESS_FY26_REVENUE.allFundsRevenueBillions.toFixed(2)} billion All Funds revenue line, which is broader than tax collections. This answers a question about state tax receipts, not the share of state spending, local sales-tax receipts or an individual business's tax rate.
+            </p>
+            <p className="mt-2 text-sm"><a href={TEXAS_BUSINESS_FY26_RELEASE} className="text-primary underline underline-offset-4">Read the Comptroller's fiscal 2026 revenue release</a> · Example checked <time dateTime="2026-12-17">December 17, 2026</time>.</p>
           </div>
           <p className="mt-5 text-sm leading-7">
             <Link to="/texas-government/reference/$slug" params={{ slug: "texas-rulemaking" }} className="font-semibold text-primary underline underline-offset-4">How Texas agency rules become effective</Link>

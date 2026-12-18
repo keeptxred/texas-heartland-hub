@@ -1,5 +1,7 @@
 // Source review is a real editorial event, not a render-time clock.
 export const TEXAS_BUSINESS_SOURCE_REVIEWED_AT = "2026-12-03";
+export const TEXAS_BUSINESS_FY26_RELEASE = "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074";
+export const TEXAS_BUSINESS_FY26_REVENUE = { salesTaxBillions: 52.24, allFundsTaxBillions: 88.23, allFundsRevenueBillions: 188.89 } as const;
 export const TEXAS_BUSINESS_PRIMARY_SOURCES = [
   {
     topic: "Jobs and wages",
@@ -19,7 +21,7 @@ export const TEXAS_BUSINESS_PRIMARY_SOURCES = [
   {
     topic: "State revenue and business taxes",
     description: "Consult the Comptroller for current franchise-tax rules and forms. Its fiscal-year revenue release distinguishes All Funds revenue, tax collections and General Revenue-related receipts; those are not interchangeable with total spending.",
-    sources: [{ label: "Comptroller franchise tax", url: "https://comptroller.texas.gov/taxes/franchise/" }, { label: "Comptroller fiscal 2026 revenue release", url: "https://comptroller.texas.gov/about/media-center/news/20260911-texas-comptroller-huffines-announces-state-revenue-for-fiscal-2026-1788892132074" }],
+    sources: [{ label: "Comptroller franchise tax", url: "https://comptroller.texas.gov/taxes/franchise/" }, { label: "Comptroller fiscal 2026 revenue release", url: TEXAS_BUSINESS_FY26_RELEASE }],
   },
   {
     topic: "Regulation and legislation",
