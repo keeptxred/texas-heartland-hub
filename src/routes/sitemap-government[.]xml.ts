@@ -12,14 +12,15 @@ import { isGovernmentEntityIndexable } from "@/lib/government-entity-indexabilit
 import { BASE_URL, renderUrlset, toIsoDate, xmlResponse } from "@/lib/sitemap-shared";
 
 // Preserve the meaningful hub refresh date formerly listed in sitemap-pages.
-const GOVERNMENT_HUB_REVIEWED = "2026-08-30T09:00:00-05:00";
+// The court-record routing example is a substantive hub change, not a new broad review.
+const GOVERNMENT_HUB_MODIFIED = "2026-12-17";
 const INDEXABLE_GOVERNMENT_ENTITIES = getPublicationGovernmentEntities(GOVERNMENT_ENTITIES).filter(isGovernmentEntityIndexable);
 
 export const Route = createFileRoute("/sitemap-government.xml")({
   server: {
     handlers: {
       GET: async () => xmlResponse(renderUrlset([
-        { loc: `${BASE_URL}/texas-government`, lastmod: toIsoDate(GOVERNMENT_HUB_REVIEWED) },
+        { loc: `${BASE_URL}/texas-government`, lastmod: toIsoDate(GOVERNMENT_HUB_MODIFIED) },
         { loc: `${BASE_URL}/texas-courts`, lastmod: toIsoDate(TEXAS_COURTS_REVIEWED) },
         { loc: `${BASE_URL}/texas-government/texas-trial-courts`, lastmod: toIsoDate(TEXAS_TRIAL_COURTS_REVIEWED) },
         { loc: `${BASE_URL}/texas-government/texas-business-court`, lastmod: toIsoDate(TEXAS_BUSINESS_COURT_REVIEWED) },

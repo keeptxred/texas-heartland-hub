@@ -8,6 +8,7 @@ export const INDEXED_RECOVERY_LASTMOD: Readonly<Record<string, string>> = {
   "/texas-economy": "2026-12-17",
   "/texas-energy": "2026-12-17",
   "/texas-business": "2026-12-17",
+  "/glossary": "2026-12-17",
   "/texas-case": "2026-12-14",
   "/happening-now": "2026-12-14",
 };

@@ -5,6 +5,7 @@ import { buildSeo, SITE_URL } from "@/lib/seo";
 
 type Term = { term: string; definition: string; seeAlso?: { label: string; href: string }[] };
 
+const SPECIAL_SESSION_RECORDS = "https://lrl.texas.gov/sessions/specialSessions/index.cfm";
 const TLC_GLOSSARY = "https://tlc.texas.gov/Glossary";
 const LRL_SESSIONS = "https://lrl.texas.gov/sessions/sessionyears.cfm";
 const COMPTROLLER_PROPERTY_TAX = "https://comptroller.texas.gov/taxes/property-tax/basics.php";
@@ -174,8 +175,8 @@ export function glossaryHead() {
           "@type": "DefinedTermSet",
           name: "Texas Political Glossary",
           url: `${SITE_URL}/glossary`,
-          dateModified: "2026-11-25",
-          isBasedOn: [TLC_GLOSSARY, LRL_SESSIONS, COMPTROLLER_PROPERTY_TAX, COMPTROLLER_EXEMPTIONS, TEA_SCHOOL_FINANCE, SOS_AFFILIATION, SUNSET_PROCESS, TWDB_GROUNDWATER],
+          dateModified: "2026-12-17",
+          isBasedOn: [TLC_GLOSSARY, LRL_SESSIONS, SPECIAL_SESSION_RECORDS, COMPTROLLER_PROPERTY_TAX, COMPTROLLER_EXEMPTIONS, TEA_SCHOOL_FINANCE, SOS_AFFILIATION, SUNSET_PROCESS, TWDB_GROUNDWATER],
           hasDefinedTerm: TERMS.map((t) => ({
             "@type": "DefinedTerm",
             name: t.term,
@@ -212,6 +213,17 @@ function GlossaryPage() {
         <aside className="mb-8 rounded-xl border bg-muted/30 p-5 text-sm leading-6 text-muted-foreground">
           <strong className="text-foreground">Reference note:</strong> These are concise plain-English definitions, not substitutes for the governing statute, rule, constitutional provision, agency guidance, or chamber rules. Terms can have exceptions or context-specific meanings; the official source families linked below control when precision matters.
         </aside>
+
+        <section className="mb-8 rounded-xl border border-border bg-card p-5" aria-labelledby="session-limit-example">
+          <h2 id="session-limit-example" className="text-xl font-bold">Worked example: A special session does not have to last 30 days</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            The Legislative Reference Library records 26 calendar days for the 89th Legislature's first called session (July 21–August 15, 2025) and 21 for its second (August 15–September 4, 2025). Count both opening and closing dates inside each session: July 21–31 (11 days) plus August 1–15 (15 days) equals 26; August 15–31 (17 days) plus September 1–4 (4 days) equals 21.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            August 15 appears in both records because one session ended and the next began that day. Count it in each when describing their separate lengths, but only once when counting unique calendar dates. The constitutional 30 days is a ceiling per called session, not a required length or a combined limit for the legislature's called sessions.
+          </p>
+          <p className="mt-3 text-sm"><a href={SPECIAL_SESSION_RECORDS} className="font-semibold text-primary underline underline-offset-4">Legislative Reference Library: called-session dates and lengths</a> · Example checked <time dateTime="2026-12-17">December 17, 2026</time>.</p>
+        </section>
 
         <nav
           aria-label="Glossary index"
@@ -262,6 +274,7 @@ function GlossaryPage() {
             { name: "Texas Sunset Advisory Commission — process", url: SUNSET_PROCESS, note: "Agency review and scheduled abolition." },
             { name: "Texas Water Development Board — groundwater FAQ", url: TWDB_GROUNDWATER, note: "Ownership, rule of capture and district regulation." },
             { name: "Texas Legislative Council — Legislative Glossary", url: TLC_GLOSSARY, note: "Official terminology for legislative procedure and measures." },
+            { name: "Texas Legislative Reference Library — Special Sessions", url: SPECIAL_SESSION_RECORDS, note: "Reported dates and inclusive calendar-day lengths for each called session." },
             { name: "Texas Legislative Reference Library — Sessions and Years", url: LRL_SESSIONS, note: "Official-reference session dates and lengths." },
             { name: "Texas Comptroller — Property Tax System Basics", url: COMPTROLLER_PROPERTY_TAX, note: "Property appraisal, ARB and local property-tax process." },
             { name: "Texas Comptroller — Property Tax Exemptions", url: COMPTROLLER_EXEMPTIONS, note: "Current residence-homestead exemption amounts and eligibility framework." },

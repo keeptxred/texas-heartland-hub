@@ -7,6 +7,7 @@ import { getGovernmentHistoryDirectory } from "@/lib/government-history-route.fu
 import { GOVERNMENT_ENTITIES, governmentHubJsonLd, governmentPath } from "@/lib/texas-government";
 import { buildSeo } from "@/lib/seo";
 
+const JUDICIAL_RECORDS_SOURCE = "https://www.txcourts.gov/about-texas-courts/frequently-asked-questions/";
 const TITLE = "Texas Government: Offices, Powers & Elections";
 const DESCRIPTION = "Explore Texas government offices, legislative institutions, highest courts, county authority and municipal government, including powers, limits, elections and history.";
 
@@ -96,6 +97,17 @@ function TexasGovernmentHub() {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Courts, selection and accountability</p>
           <h2 id="judicial-accountability-authority" className="mt-2 text-3xl font-bold md:text-4xl">How Texas courts are structured — and how judges are held accountable</h2>
           <p className="mt-3 leading-7 text-muted-foreground">Texas judicial power is split across trial courts, 15 Courts of Appeals and separate civil and criminal courts of last resort. Judges reach the bench through several election and appointment systems, while the State Commission on Judicial Conduct investigates misconduct and administers discipline. These guides keep court structure, judicial selection and judicial discipline separate so each process is described accurately.</p>
+        </div>
+        <div className="mt-5 rounded-xl border bg-card p-5" aria-labelledby="court-record-first">
+          <h3 id="court-record-first" className="text-xl font-bold">Which office has the court record?</h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Start with the court named on the document, not the highest court or the office quoted in a news story. Use the case number if it is available.</p>
+          <dl className="mt-3 grid gap-4 text-sm leading-6 sm:grid-cols-3">
+            <div><dt className="font-bold">County or district trial order</dt><dd>For a county-court order, start with the county clerk; for a district-court order, start with the district clerk in the county where the case was filed.</dd></div>
+            <div><dt className="font-bold">Court of appeals opinion</dt><dd>Find the issuing appellate court on the first page. Start with that court for the opinion or its case records, not the county trial clerk.</dd></div>
+            <div><dt className="font-bold">Municipal court docket</dt><dd>Start with the municipal court named on the notice. A statewide office is not a substitute for that local court's case records.</dd></div>
+          </dl>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">These examples identify likely record custodians. They do not determine whether a record is public, which court can hear an appeal, or a filing deadline. The Office of Court Administration does not maintain individual case records.</p>
+          <p className="mt-3 text-sm"><a href={JUDICIAL_RECORDS_SOURCE} className="font-semibold text-primary underline underline-offset-4">Texas Judicial Branch: where to obtain case records</a> · Example checked <time dateTime="2026-12-17">December 17, 2026</time>.</p>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <a href="/texas-courts" className="rounded-xl border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-sm">
