@@ -33,6 +33,10 @@ try {
       assert.equal(response.status(), 200, name);
       assert.equal(page.url(), target.href, name + " must remain on the compiled loopback Worker");
       const section = page.getByRole("region", { name: "Estimate your school property-tax bill" });
+      const comparison = page.getByRole("region", { name: /^Dallas ISD worked example/ });
+      await comparison.getByText("$1,971.47", { exact: true }).waitFor();
+      assert.match(await comparison.innerText(), /\$1,190\.80.*\$780\.67/s, name + " static rate comparison and gap");
+      assert.match(await comparison.getByRole("link", { name: /TEA’s final list/ }).getAttribute("href"), /ty2026-final-mcrs\.pdf#page=6$/);
       const taxable = section.getByRole("radio", { name: "Certified school-taxable value after exemptions", exact: true });
       const taxableAmount = section.getByLabel("Certified school-taxable value ($)", { exact: true });
       const result = section.locator("[aria-live=polite]");
@@ -59,6 +63,13 @@ try {
       await result.filter({ hasText: "$1,943.34" }).waitFor({ state: "visible" });
       await taxableAmount.fill("100000");
       await result.filter({ hasText: "$925.40" }).waitFor({ state: "visible" });
+      await taxableAmount.fill("200000");
+      await section.getByLabel("Adopted M&O rate per $100", { exact: true }).fill("0.733700");
+      await section.getByLabel("Adopted I&S rate per $100", { exact: true }).fill("0.252035");
+      await result.filter({ hasText: "$1,971.47" }).waitFor({ state: "visible" });
+      assert.match(await result.innerText(), /\$1,467\.40.*\$504\.07/s, name + " original example reproduces in calculator");
+      await section.getByLabel("Adopted M&O rate per $100", { exact: true }).fill("0.7254");
+      await section.getByLabel("Adopted I&S rate per $100", { exact: true }).fill("0.20");
       await taxableAmount.fill("");
       await section.getByRole("alert").waitFor({ state: "visible" });
       await taxable.press("ArrowUp");
@@ -74,7 +85,15 @@ try {
       await search.fill("ZZZ-NO-DISTRICT-RESULT");
       await finder.locator("[aria-live=polite]").filter({ hasText: /^0 matching districts\./ }).waitFor();
       assert.equal(await row.count(), 0);
-      console.log("SCHOOL_TAX_HYDRATION_ACCEPT " + JSON.stringify({ name, paused, bothValueBases: true, keyboardFocus: true, districtFilter: true }));
+      await page.goto(new URL("/editorial-standards", origin).href);
+      const method = page.getByRole("region", { name: "How to verify an effective-date claim" });
+      await method.waitFor();
+      assert.match(await method.innerText(), /June 18, 2023.*July 1, 2024.*January 1, 2025/s);
+      assert.equal(await method.getByRole("link", { name: /history for HB 4/ }).getAttribute("href"),
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4&LegSess=88R");
+      assert.equal(await method.getByRole("link", { name: "enrolled Texas Data Privacy and Security Act" }).getAttribute("href"),
+        "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB00004F.htm");
+      console.log("SCHOOL_TAX_HYDRATION_ACCEPT " + JSON.stringify({ name, paused, bothValueBases: true, keyboardFocus: true, districtFilter: true, dallasAdoptedComparison: true, editorialEffectiveDate: true }));
     } finally {
       release();
       await context.close();

@@ -66,6 +66,17 @@ function EditorialStandardsPage() {
           </ul>
         </section>
 
+        <section aria-labelledby="verify-an-effective-date">
+          <h2 id="verify-an-effective-date" className="font-display text-2xl tracking-tight mb-2 text-foreground">How to verify an effective-date claim</h2>
+          <p>Start with the session and bill number. Use the action history to verify what happened and the enrolled text to verify what took effect. They answer different questions.</p>
+          <ol className="list-decimal pl-6 space-y-2 mt-2">
+            <li><strong>Find the action.</strong> The <a href="https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4&amp;LegSess=88R" className="text-primary underline underline-offset-4">Texas Legislature Online history for HB 4, 88th Regular Session</a> records the governor’s signature on June 18, 2023.</li>
+            <li><strong>Check the clause and its exception.</strong> Section 7 of the <a href="https://capitol.texas.gov/tlodocs/88R/billtext/html/HB00004F.htm" className="text-primary underline underline-offset-4">enrolled Texas Data Privacy and Security Act</a> gives July 1, 2024 as the general effective date. It sets January 1, 2025 separately for Business &amp; Commerce Code § 541.055(e), an authorized-agent provision.</li>
+            <li><strong>Report the precise date.</strong> In this example the signature preceded the general effective date by more than a year, and the exception took effect six months after that. A note claiming that the entire act took effect on the signing date could be checked against both records. This is a historical sourcing example, not a summary of current privacy rights.</li>
+          </ol>
+          <p className="mt-2 text-sm text-muted-foreground">Worked example added <time dateTime="2026-12-17">December 17, 2026</time>.</p>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl tracking-tight mb-2 text-foreground">Source Roles</h2>
           <p>

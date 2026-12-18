@@ -70,7 +70,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   ...INDEXED_RECOVERY_LASTMOD,
   "/keep-texas-red": "2026-12-09",
   "/privacy": "2026-12-09",
-  "/editorial-standards": "2026-12-09",
+  "/editorial-standards": "2026-12-17",
   "/register-to-vote": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/county-elections": toIsoDate("2026-12-08T00:00:00-06:00"),
   "/authors": toIsoDate("2026-12-17"),
@@ -163,7 +163,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-veterans": GUIDE_LASTMOD,
   "/texas-law-enforcement": GUIDE_LASTMOD,
   "/texas-case/facts": TEXAS_CASE_REFRESH,
-  "/news/isd-tax-burdens": toIsoDate("2026-12-16T00:00:00-06:00"), // Dedicated rebuilt route, not the retired static article fixture.
+  "/news/isd-tax-burdens": "2026-12-17", // Dedicated rebuilt route, not the retired static article fixture.
   "/find-representative": toIsoDate("2026-12-17"),
   ...GUIDE_LASTMOD_BY_PATH,
   ...TEXAS_CASE_LASTMOD,
