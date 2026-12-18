@@ -15,11 +15,15 @@ const COMPTROLLER_RATES_URL = "https://comptroller.texas.gov/taxes/property-tax/
 const COMPTROLLER_EXEMPTIONS_URL = "https://comptroller.texas.gov/taxes/property-tax/exemptions/";
 const COMPTROLLER_LIMITATIONS_URL = "https://comptroller.texas.gov/taxes/property-tax/appraisal-tax-limitations.php";
 
+const DALLAS_COUNTY_RATES_URL = "https://dallascounty.org/departments/tax/truth-taxation.php";
+const DALLAS_ISD_RATES_URL = "https://www.dallasisd.org/about/public-information-portal";
+
 const SCHOOL_TAX_PATH = "/news/isd-tax-burdens";
 const SCHOOL_TAX_HEADLINE = "Texas School Property Taxes in 2026: Official District Compression Rates and Homeowner Calculator";
 const SCHOOL_TAX_DESCRIPTION = "Review official 2026 district compression rates, distinguish them from adopted total tax rates, and estimate a school property-tax bill.";
 const SCHOOL_TAX_RESEARCH_DATE = "2026-11-15";
-const SCHOOL_TAX_MODIFIED_DATE = "2026-12-16";
+const SCHOOL_TAX_CALCULATOR_DATE = "2026-12-16";
+const SCHOOL_TAX_MODIFIED_DATE = "2026-12-17";
 const SCHOOL_TAX_BREADCRUMBS = [
   { name: "Home", item: `${SITE_URL}/` },
   { name: "Newsroom", item: `${SITE_URL}/news` },
@@ -52,7 +56,7 @@ export function schoolTaxArticleHead() {
     articleSection: "Tax & Spending",
     inLanguage: "en-US",
     citation: [TEA_2025_MCR_URL, TEA_2026_MCR_URL, TEA_FINAL_2026_URL, TEA_FINAL_DISTRICT_PDF_URL, TEA_STATE_FUNDING_URL,
-      TEA_HISTORIC_RATES_URL, COMPTROLLER_RATES_URL, COMPTROLLER_EXEMPTIONS_URL, COMPTROLLER_LIMITATIONS_URL],
+      TEA_HISTORIC_RATES_URL, COMPTROLLER_RATES_URL, COMPTROLLER_EXEMPTIONS_URL, COMPTROLLER_LIMITATIONS_URL, DALLAS_COUNTY_RATES_URL, DALLAS_ISD_RATES_URL],
   };
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -114,7 +118,7 @@ function SchoolTaxRatesArticle() {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-y border-border py-3">
         <Link to="/authors/$slug" params={{ slug: "data-desk" }} className="font-semibold text-foreground hover:underline">By Keep TX Red Data Desk</Link>
         <span>•</span>
-        <span>Research expanded <time dateTime={SCHOOL_TAX_RESEARCH_DATE}>November 15, 2026</time>; calculator updated <time dateTime={SCHOOL_TAX_MODIFIED_DATE}>December 16, 2026</time></span>
+        <span>Research expanded <time dateTime={SCHOOL_TAX_RESEARCH_DATE}>November 15, 2026</time>; calculator updated <time dateTime={SCHOOL_TAX_CALCULATOR_DATE}>December 16, 2026</time>; Dallas comparison added <time dateTime={SCHOOL_TAX_MODIFIED_DATE}>December 17, 2026</time></span>
         <span>•</span>
         <span>Tax &amp; Spending</span>
       </div>
@@ -233,7 +237,7 @@ function SchoolTaxRatesArticle() {
           </div>
           <p>TEA finalized the district-specific 2026 MCR list on August 27, following the Local Property Value Survey and appeals. The final file under District &amp; Charter Planning Tools on TEA's State Funding page supersedes the August 5 preliminary rates.</p>
           <p>A ranking of actual 2026 school-tax burdens requires comparable adopted total rates, including maintenance-and-operations (M&amp;O) and interest-and-sinking (I&amp;S) debt rates. TEA says total M&amp;O figures in its Summary of Finances will be updated by February 2027 after Comptroller data arrive. Final MCRs alone cannot establish which districts have the highest total rates.</p>
-          <p>The <strong>final 2026 district MCR file is published</strong>, but it is not a district-by-district adopted-tax-rate dataset. The searchable directory above reproduces the full final TEA MCR list after automated source validation; it is not a ranking of adopted total school-tax rates. For district-level Tier One ceilings, consult the <a href={TEA_STATE_FUNDING_URL} target="_blank" rel="noreferrer">final 2026 district MCR file</a> for Tier One ceilings. A future adopted-rate ranking should identify M&amp;O, I&amp;S and total adopted rates separately using a complete 2026 dataset.</p>
+          <p>The <strong>final 2026 district MCR file is published</strong>, but it is not a district-by-district adopted-tax-rate dataset. The searchable directory above reproduces the full final TEA MCR list after automated source validation; it is not a ranking of adopted total school-tax rates. For district-level Tier One ceilings, consult the <a href={TEA_FINAL_DISTRICT_PDF_URL} target="_blank" rel="noreferrer">final 2026 district MCR file (PDF)</a> for Tier One ceilings. A future adopted-rate ranking should identify M&amp;O, I&amp;S and total adopted rates separately using a complete 2026 dataset.</p>
         </section>
 
         <section className="mt-10">
@@ -270,6 +274,13 @@ function SchoolTaxRatesArticle() {
           <h3 className="font-display text-xl mt-7 mb-3">Why a lower MCR does not automatically mean a lower school-tax bill</h3>
           <p>A district's adopted M&amp;O rate may include Tier Two enrichment pennies above its compressed Tier One component. TEA describes up to eight golden and nine copper enrichment pennies; voter approval requirements depend on the number and prior authorization. A separate I&amp;S rate funds debt service. Two districts with different MCRs can therefore adopt different total rates, and two homes with the same adopted rate can owe different amounts because their school-taxable values differ.</p>
           <p>For example, a $350,000 home qualifying for the general $140,000 school homestead exemption has $210,000 of school-taxable value <em>before any other applicable adjustments</em>. At a hypothetical adopted combined school rate of $0.9254 per $100, the simplified annual estimate is $1,943.34. That rate is an illustration, not a verified rate for any named district. Homeowners who qualify for an age-65 or disability tax ceiling should not use this illustration as their payable amount.</p>
+          <section aria-labelledby="dallas-adopted-rate-example" className="mt-6 rounded-lg border border-border p-4">
+            <h3 id="dallas-adopted-rate-example" className="font-display text-xl mb-3">Dallas ISD worked example: why the TEA rate alone gives the wrong bill</h3>
+            <p>For tax year 2026, <a href={TEA_FINAL_DISTRICT_PDF_URL + "#page=6"} target="_blank" rel="noreferrer">TEA’s final list (page 6, district 057905)</a> shows a Tier One MCR of <strong>$0.5954</strong> per $100. The <a href={DALLAS_COUNTY_RATES_URL} target="_blank" rel="noreferrer">Dallas County tax office’s adopted-rate table</a> and the <a href={DALLAS_ISD_RATES_URL} target="_blank" rel="noreferrer">Dallas ISD tax-rate table</a> show adopted M&amp;O of <strong>$0.733700</strong> and debt service of <strong>$0.252035</strong>, totaling <strong>$0.985735</strong> per $100. Compare the Dallas ISD tax-year 2026 row in both records.</p>
+            <p className="mt-2">At an illustrative <strong>$200,000 already school-taxable value</strong>, multiply each rate by 2,000 ($200,000 ÷ $100). Using the full adopted rate gives <strong>$1,971.47</strong> ($1,467.40 M&amp;O plus $504.07 debt). Using only the Tier One rate gives $1,190.80, an understatement of <strong>$780.67</strong> in this example. To reproduce the first result above, select the certified taxable-value option and enter $200,000 with both adopted rates.</p>
+            <p className="mt-2">This shows the difference between two rate measures, not a year-over-year increase or an actual bill. It covers only the school district, does not subtract exemptions again, and does not apply a tax ceiling or include other taxing units.</p>
+          </section>
+
           <h3 className="font-display text-xl mt-7 mb-3">Which government records should you compare?</h3>
           <ul>
             <li><strong>2026 final Tier One MCR:</strong> TEA's August 27 final list; searchable above. This measures compression, not the full adopted rate.</li>
@@ -295,6 +306,8 @@ function SchoolTaxRatesArticle() {
             <li><a href={TEA_FINAL_DISTRICT_PDF_URL} target="_blank" rel="noreferrer">TEA — Final 2026 District MCRs (official PDF)</a></li>
             <li><a href={TEA_STATE_FUNDING_URL} target="_blank" rel="noreferrer">Texas Education Agency — State Funding / District &amp; Charter Planning Tools</a></li>
             <li><a href={TEA_HISTORIC_RATES_URL} target="_blank" rel="noreferrer">TEA — School District Property Values and Adopted Tax Rates (historical through 2025)</a></li>
+            <li><a href={DALLAS_COUNTY_RATES_URL} target="_blank" rel="noreferrer">Dallas County Tax Office — 2026 Dallas ISD adopted rates</a></li>
+            <li><a href={DALLAS_ISD_RATES_URL} target="_blank" rel="noreferrer">Dallas ISD — 2026 tax-rate table</a></li>
             <li><a href={COMPTROLLER_RATES_URL} target="_blank" rel="noreferrer">Texas Comptroller — Tax Rates and Levies</a></li>
             <li><a href={COMPTROLLER_EXEMPTIONS_URL} target="_blank" rel="noreferrer">Texas Comptroller — School Residence Homestead Exemptions</a></li>
             <li><a href={COMPTROLLER_LIMITATIONS_URL} target="_blank" rel="noreferrer">Texas Comptroller — Appraisal and School-Tax Limitations</a></li>
