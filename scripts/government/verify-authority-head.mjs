@@ -224,9 +224,18 @@ try {
     assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
     const rawHub = await hubFacts(ssr);
     assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
-    await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
-    await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
-    await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
+    if (path === "/find-representative") {
+      // The form unlocks only after its client handlers mount. Exercise that
+      // exact readiness boundary without sending an address upstream.
+      const field = hydrated.getByRole("textbox", {name: "Texas Street Address", exact: true});
+      await field.fill("5300 Caroline St, Houston, TX 77004");
+      assert.equal(await field.inputValue(), "5300 Caroline St, Houston, TX 77004");
+      assert.equal(await hydrated.getByRole("button", {name: /Find My Representatives/}).isEnabled(), true);
+    } else {
+      await hydrated.getByRole("button", {name: "Open menu", exact: true}).click();
+      await hydrated.getByRole("button", {name: "Close menu", exact: true}).waitFor();
+      await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
+    }
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
     await hydrated.evaluate(() => { window.__hubTestDocument = document.documentElement; });
     await hydrated.locator('footer a[href="/editorial-standards"]').first().click();
