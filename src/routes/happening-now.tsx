@@ -232,6 +232,14 @@ function HappeningNowPage() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {PUBLIC_RECORD_WATCH.map((item) => <article key={item.url} className="rounded-lg border p-5"><h3 className="font-semibold">{item.name}</h3><p className="mt-2 text-sm leading-6">{item.detail}</p><div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold"><a className="text-primary underline" href={item.url}>Official record</a><a className="text-primary underline" href={item.reference}>KTR interpretation guide</a></div></article>)}
           </div>
+          <aside className="mt-5 rounded-lg border p-5" aria-labelledby="read-bill-update">
+            <h3 id="read-bill-update" className="font-semibold">How to check a signed-bill headline</h3>
+            <p className="mt-2 text-sm leading-6">A signature date tells you when the governor acted, not when every provision applies. In the 89th regular session, Texas Legislature Online records the governor signing school-finance HB 2 on June 20, 2025. The enrolled bill sets September 1, 2025 for Article 7, with exceptions, and September 1, 2028 for Section 5.19. Before quoting one start date, match the bill number and session, then find the section that controls the change you are reading about. This is a past example, not an item in today’s feed.</p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+              <li><a className="text-primary underline" href="https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2&amp;LegSess=89R">Official HB 2 action history</a></li>
+              <li><a className="text-primary underline" href="https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00002F.htm">Enrolled HB 2 and effective-date clauses</a></li>
+            </ul>
+          </aside>
           <p className="mt-5 text-sm leading-6 text-muted-foreground">A quiet feed is not evidence that no government action occurred. We publish reporting only after editorial review; older reports retain their original publication dates in the <a href="/news" className="font-semibold text-primary underline">dated archive</a>.</p>
         </section>
         <nav aria-label="Newsroom references" className="mt-10 flex flex-wrap gap-x-5 gap-y-3 border-t pt-6 text-sm font-semibold"><a className="text-primary underline" href="/news">News archive</a><a className="text-primary underline" href="/editorial-standards">Sourcing and corrections</a><a className="text-primary underline" href="/authors">Editorial desks</a><a className="text-primary underline" href="/texas-government">Texas government reference</a></nav>
