@@ -13,6 +13,9 @@ assert.equal(process.env.VITE_SUPABASE_PUBLISHABLE_KEY, key);
 let scenario = "healthy";
 let seen = [];
 let committeeFail = false;
+let firstAbortCohortStarted;
+let releaseFirstAbortCohort;
+let firstAbortCohortGate;
 const bills = Array.from({length:24}, (_, i) => ({
   id: "fixture-" + i, legislature_number: 89, session_code: "R",
   bill_type: "hb", bill_number: i + 1001, bill_identifier: "HB " + (i + 1001),
@@ -44,10 +47,14 @@ const fixture = Bun.serve({
       const committee = "in.(in-committee,referred-to-committee,scheduled-for-hearing,reported-from-committee)";
       const signed = "in.(signed,became-law,effective)";
       if ([committee,signed].includes(status) && ["eq.house","eq.senate"].includes(chamber) &&
-          [24,120,144].includes(offset)) {
+          [24,96,120,144].includes(offset)) {
         const tag = (status === committee ? "committee" : "signed") + ":" + chamber.slice(3) + ":" + offset;
         seen.push(tag);
         if (tag === "committee:house:144") await Bun.sleep(650);
+        if (tag === "committee:house:96" && seen.filter(phase => phase === tag).length === 1) {
+          firstAbortCohortStarted();
+          await firstAbortCohortGate;
+        }
         if (tag === "committee:house:120" && committeeFail)
           return response({message:"Synthetic upstream failure"}, {status:503});
         const count = tag === "committee:house:144" ? 145 : offset + 2;
@@ -90,9 +97,9 @@ try {
         return route.continue({headers:{...route.request().headers(),...edge}});
       });
       if (scenario === "committee-overlap") {
-        const read = (status,chamber,page) => fetch(worker + "/bills?" +
+        const read = (status,chamber,page,signal = AbortSignal.timeout(15_000)) => fetch(worker + "/bills?" +
           new URLSearchParams({status,chamber,page:String(page)}), {headers:{...edge, "cache-control":"no-cache"},
-          signal:AbortSignal.timeout(15_000)});
+          signal});
         const markupPage = await ctx.newPage();
         const checked = async (res, tag, total) => {
           assert.equal(res.status,200,tag);
@@ -128,6 +135,38 @@ try {
         committeeFail = false;
         await checked(await read("in-committee","house",6),"committee:house:120",122);
         assert.equal(cohortCalls("committee:house:120"),2,"failed flight must allow fresh request");
+        const leaderController = new AbortController();
+        firstAbortCohortGate = new Promise(resolve => { releaseFirstAbortCohort = resolve; });
+        const sawLeader = new Promise(resolve => { firstAbortCohortStarted = resolve; });
+        const leader = read("in-committee","house",5,leaderController.signal).then(
+          res => ({res}), error => ({error}));
+        let follower;
+        try {
+          await Promise.race([sawLeader, Bun.sleep(5_000).then(() => { throw new Error("leader never reached fixture"); })]);
+          follower = read("in-committee","house",5);
+          follower.catch(() => {}); // observed below; no unhandled rejection while held
+          await Bun.sleep(300);
+          assert.equal(cohortCalls("committee:house:96"),1,"one cold transport before cancelling first client");
+          leaderController.abort();
+          const cancelled = await Promise.race([leader, Bun.sleep(3_000).then(() => { throw new Error("leader abort hung"); })]);
+          assert.equal(cancelled.error?.name,"AbortError","first client must cancel before provider releases");
+        } finally {
+          leaderController.abort();
+          releaseFirstAbortCohort();
+        }
+        const following = await follower;
+        if (following.status === 200) {
+          await checked(following,"committee:house:96",98);
+          assert.equal(cohortCalls("committee:house:96"),1,"live follower must not replay");
+        } else {
+          assert.ok(following.status >= 500 && following.status < 600,"follower must fail honestly");
+          const html = await following.text();
+          assert.ok(html.includes("Texas bills are temporarily unavailable"));
+          assert.ok(!html.includes("Exact synthetic committee:house:96"));
+          assert.equal(cohortCalls("committee:house:96"),1,"failed follower must not replay");
+          await checked(await read("in-committee","house",5),"committee:house:96",98);
+          assert.equal(cohortCalls("committee:house:96"),2,"fresh call must recover after cancelled flight");
+        }
         console.log("Local compiled Bills fixture passed: overlapping committee, distinct facets, rejection and recovery");
         continue;
       }
