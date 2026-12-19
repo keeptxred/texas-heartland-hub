@@ -12,6 +12,7 @@ assert.equal(process.env.VITE_SUPABASE_PUBLISHABLE_KEY, key);
 
 let scenario = "healthy";
 let seen = [];
+let committeeFail = false;
 const bills = Array.from({length:24}, (_, i) => ({
   id: "fixture-" + i, legislature_number: 89, session_code: "R",
   bill_type: "hb", bill_number: i + 1001, bill_identifier: "HB " + (i + 1001),
@@ -32,6 +33,28 @@ const fixture = Bun.serve({
         url.searchParams.get("bill_type") === "in.(hb,sb)" &&
         url.searchParams.get("offset") === "0" && url.searchParams.get("limit") === "24" &&
         req.headers.get("prefer")?.includes("count=exact")) phase = "required";
+    if (scenario === "committee-overlap" && req.method === "GET" &&
+        url.pathname === "/rest/v1/bills" && url.searchParams.get("is_active") === "eq.true" &&
+        url.searchParams.get("bill_type") === "in.(hb,sb)" &&
+        url.searchParams.get("order") === "last_action_date.desc.nullslast,id.asc" &&
+        url.searchParams.get("limit") === "24" && req.headers.get("prefer")?.includes("count=exact")) {
+      const status = url.searchParams.get("current_status_code");
+      const chamber = url.searchParams.get("chamber");
+      const offset = Number(url.searchParams.get("offset"));
+      const committee = "in.(in-committee,referred-to-committee,scheduled-for-hearing,reported-from-committee)";
+      const signed = "in.(signed,became-law,effective)";
+      if ([committee,signed].includes(status) && ["eq.house","eq.senate"].includes(chamber) &&
+          [24,120,144].includes(offset)) {
+        const tag = (status === committee ? "committee" : "signed") + ":" + chamber.slice(3) + ":" + offset;
+        seen.push(tag);
+        if (tag === "committee:house:144") await Bun.sleep(650);
+        if (tag === "committee:house:120" && committeeFail)
+          return response({message:"Synthetic upstream failure"}, {status:503});
+        const count = tag === "committee:house:144" ? 145 : offset + 2;
+        const rows = bills.slice(0,count-offset).map(row => ({...row, caption:"Exact synthetic " + tag}));
+        return response(rows,{status:206,headers:{"content-range":offset+"-"+(count-1)+"/"+count}});
+      }
+    }
     if (req.method === "POST" && url.pathname === "/rest/v1/rpc/list_active_bill_filter_options" && !url.search)
       phase = "optional";
     if (!phase) return response({message:"Fixture denied unmodeled request"}, {status:403});
@@ -48,7 +71,7 @@ const fixture = Bun.serve({
 
 const browser = await chromium.launch();
 try {
-  for (scenario of ["required-stall", "optional-stall", "healthy"]) {
+  for (scenario of ["required-stall", "optional-stall", "healthy", "committee-overlap"]) {
     seen = [];
     // Restart Workerd for each case; don't allow healthy caches to mask a fault.
     const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],
@@ -66,6 +89,38 @@ try {
         if (url.origin !== worker) return route.abort();
         return route.continue({headers:{...route.request().headers(),...edge}});
       });
+      if (scenario === "committee-overlap") {
+        const read = (status,chamber,page) => fetch(worker + "/bills?" +
+          new URLSearchParams({status,chamber,page:String(page)}), {headers:{...edge, "cache-control":"no-cache"},
+          signal:AbortSignal.timeout(15_000)});
+        const checked = async (res, tag, total) => {
+          assert.equal(res.status,200,tag);
+          const html = await res.text();
+          assert.ok(html.includes("Exact synthetic " + tag),tag);
+          assert.ok(html.includes(">" + total + " bills<"),tag + " missing exact count");
+        };
+        const cohortCalls = tag => seen.filter(x=>x===tag).length;
+        const overlap = await Promise.all([read("in-committee","house",7),read("in-committee","house",7)]);
+        await Promise.all(overlap.map(r=>checked(r,"committee:house:144",145)));
+        assert.equal(cohortCalls("committee:house:144"),1,"overlapping requests must share one Workerd transport without request-context errors");
+        await checked(await read("in-committee","senate",7),"committee:senate:144",146);
+        await checked(await read("in-committee","house",2),"committee:house:24",26);
+        await checked(await read("signed","house",7),"signed:house:144",146);
+        for (const tag of ["committee:senate:144","committee:house:24","signed:house:144"])
+          assert.equal(cohortCalls(tag),1,tag);
+        committeeFail = true;
+        const failed = await read("in-committee","house",6);
+        assert.ok(failed.status >= 500 && failed.status < 600, "cold provider failure should remain visible");
+        const failureBody = await failed.text();
+        assert.ok(failureBody.includes("Texas bills are temporarily unavailable"));
+        assert.ok(!failureBody.includes("Exact synthetic committee:house:120"));
+        assert.equal(cohortCalls("committee:house:120"),1,"must not auto-retry provider 503");
+        committeeFail = false;
+        await checked(await read("in-committee","house",6),"committee:house:120",122);
+        assert.equal(cohortCalls("committee:house:120"),2,"failed flight must allow fresh request");
+        console.log("Local compiled Bills fixture passed: overlapping committee, distinct facets, rejection and recovery");
+        continue;
+      }
       const page = await ctx.newPage();
       const doc = await page.goto(worker + "/bills",{waitUntil:"domcontentloaded"});
       const status = doc.status();
