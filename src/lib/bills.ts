@@ -156,10 +156,21 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
+  // Scope the short public cache to the observed committee/chamber cohort.
+  // Initially admit only shallow page-aligned 24-row requests.
+  if (!search && !legislature && !billType && !sessionCode && !sponsor &&
+      status === 'in-committee' && (chamber === 'house' || chamber === 'senate') &&
+      kind === 'substantive' && sort === 'latest' && limit === 24 &&
+      Number.isSafeInteger(offset) && offset >= 0 && offset < INDEX_FIRST_BILL_PAGE_OFFSET && offset % limit === 0) {
+    return cachedPublicBill(`directory:substantive:latest:committee:${chamber}:${offset}`,
+      () => loadBills(filters, true), 15_000,
+      value => Number.isSafeInteger(value.count) && value.count > 0 &&
+        value.bills.length === Math.max(0, Math.min(value.count - offset, limit)));
+  }
   return loadBills(filters);
 }
 
-async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}, boundedLanding = false): Promise<{ bills: Bill[]; count: number }> {
+async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}, boundedDirectory = false): Promise<{ bills: Bill[]; count: number }> {
   // Official subjects and sponsors are matched in the database, under RLS.
   // An exact windowed count accompanies the paginated result set.
   if (search.trim() || sponsor.trim()) {
@@ -224,7 +235,7 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     const safe = search.replace(/[,%()]/g, ' ').trim();
     query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
   }
-  const { data, error, count } = await (boundedLanding ? boundBillDirectoryRequest(query, 10_000) : query);
+  const { data, error, count } = await (boundedDirectory ? boundBillDirectoryRequest(query, 10_000) : query);
   if (error) {
     // PostgREST returns PGRST103 (HTTP 416) for a range beyond the final
     // filtered result. Recover the actual count with one cheap first-row
