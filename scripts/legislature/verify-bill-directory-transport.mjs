@@ -93,11 +93,21 @@ try {
         const read = (status,chamber,page) => fetch(worker + "/bills?" +
           new URLSearchParams({status,chamber,page:String(page)}), {headers:{...edge, "cache-control":"no-cache"},
           signal:AbortSignal.timeout(15_000)});
+        const markupPage = await ctx.newPage();
         const checked = async (res, tag, total) => {
           assert.equal(res.status,200,tag);
           const html = await res.text();
           assert.ok(html.includes("Exact synthetic " + tag),tag);
-          assert.ok(html.includes(">" + total + " bills<"),tag + " missing exact count");
+          // React SSR can put comment separators between count and suffix.
+          // Verify exact visible text in the results heading's own count row.
+          const visibleCount = await markupPage.evaluate(markup => {
+            const doc = new DOMParser().parseFromString(markup, "text/html");
+            const headings = [...doc.querySelectorAll("main h2")]
+              .filter(node => node.textContent.trim() === "Matching Texas bills");
+            if (headings.length !== 1) return null;
+            return headings[0].nextElementSibling?.textContent?.trim() ?? null;
+          }, html);
+          assert.equal(visibleCount,total + " bills",tag + " wrong visible exact count");
         };
         const cohortCalls = tag => seen.filter(x=>x===tag).length;
         const overlap = await Promise.all([read("in-committee","house",7),read("in-committee","house",7)]);
