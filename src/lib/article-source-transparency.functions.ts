@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
   buildArticleSourceTransparency,
+  curatedSourceRole,
   type ArticleSourceTransparency,
   type DurableSourceRow,
   type FallbackSource,
@@ -20,11 +21,12 @@ async function fallbackSources(db: any, slug: string): Promise<FallbackSource[]>
   if (!Array.isArray(sources)) return [];
   return sources.flatMap((source): FallbackSource[] => {
     if (!source || typeof source !== "object") return [];
-    const row = source as { label?: unknown; url?: unknown };
+    const row = source as { label?: unknown; url?: unknown; sourceRole?: unknown };
     if (typeof row.url !== "string") return [];
     return [{
       label: typeof row.label === "string" ? row.label : "Source",
       url: row.url,
+      sourceRole: curatedSourceRole(row.sourceRole),
     }];
   });
 }
