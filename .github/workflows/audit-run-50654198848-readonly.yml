@@ -1,0 +1,63 @@
+name: Read-only exact canceled cold archive audit 50654198848
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/audit-run-50654198848-readonly.yml'
+      - 'scripts/ops/audit-run-50654198848.mjs'
+      - 'scripts/ops/audit-run-50654198848.node-test.mjs'
+      - 'scripts/ops/run-readonly-audit-50654198848.mjs'
+  workflow_dispatch:
+    inputs:
+      recipient_public_spki:
+        description: 'Ephemeral RSA3072 recipient public SPKI DER (canonical base64)'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: read-only-audit-50654198848
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --check scripts/ops/run-readonly-audit-50654198848.mjs
+      - run: node --test scripts/ops/audit-run-50654198848.node-test.mjs
+  audit:
+    if: github.repository == 'keeptxred/texas-heartland-hub' && github.ref == 'refs/heads/main' && github.actor == 'keeptxred' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node --test scripts/ops/audit-run-50654198848.node-test.mjs
+      - name: Read only pinned manifests and emit encrypted ID evidence
+        env:
+          RECIPIENT_PUBLIC_SPKI: ${{ inputs.recipient_public_spki }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.KEEP_TX_RED_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/ops/run-readonly-audit-50654198848.mjs
+      - name: Encrypted parent-ID evidence (ciphertext only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktr-run-50654198848-id-evidence-encrypted
+          path: ${{ runner.temp }}/ktr-run-50654198848-id-evidence.enc.json
+          if-no-files-found: error
+          retention-days: 1
+
