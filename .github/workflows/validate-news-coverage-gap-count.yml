@@ -1,0 +1,37 @@
+name: News Coverage Gap Count Safety
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validate-news-coverage-gap-count.yml'
+      - 'scripts/ops/news-coverage-gap-count.node-test.mjs'
+      - 'scripts/ops/fixtures/news-coverage-gap-disposable.sql'
+      - 'scripts/ops/fixtures/news-coverage-gap-deps/**'
+      - 'supabase/migrations/20261007142112_optimize_news_coverage_gap_view_20261007.sql'
+      - 'supabase/migrations/20261007145731_simplify_overdue_coverage_gap_count_20261007.sql'
+      - 'supabase/migrations/20261220193134_optimize_overdue_news_coverage_gap_count.sql'
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-postgres-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Verify exact head, install pinned disposable PostgreSQL, and exercise count guards
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          prefix="$RUNNER_TEMP/ktr-news-gap-disposable"
+          mkdir -p "$prefix"
+          cp scripts/ops/fixtures/news-coverage-gap-deps/package{,-lock}.json "$prefix/"
+          npm ci --prefix "$prefix" --ignore-scripts --no-audit --no-fund
+          NODE_PATH="$prefix/node_modules" node --test scripts/ops/news-coverage-gap-count.node-test.mjs
