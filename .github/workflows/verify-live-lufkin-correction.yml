@@ -1,0 +1,111 @@
+name: Verify live Lufkin correction and municipal guide
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_run_id:
+        description: Exact successful protected production deploy run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: verify-live-lufkin-correction
+  cancel-in-progress: false
+
+jobs:
+  responsive:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Bind to the successful protected production deployment
+        id: identity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ inputs.deploy_run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$DEPLOY_RUN" =~ ^[1-9][0-9]{0,19}$ ]]
+          sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$GITHUB_SHA" ]]
+          run="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN")"
+          jq -e --arg sha "$sha" --arg repo "$REPO" '
+            .workflow_id == 334803970 and .path == ".github/workflows/deploy-cloudflare-after-verify.yml"
+            and .head_repository.full_name == $repo and .head_branch == "main" and .head_sha == $sha
+            and .status == "completed" and .conclusion == "success"
+            and (.event == "workflow_run" or .event == "workflow_dispatch")
+          ' <<< "$run" >/dev/null
+          attempt="$(jq -er '.run_attempt | select(type == "number" and . > 0)' <<< "$run")"
+          status="$(gh api "repos/$REPO/commits/$sha/status")"
+          jq -e --arg url "https://github.com/$REPO/actions/runs/$DEPLOY_RUN" '
+            [.statuses[] | select(.context == "keeptxred-production-current" and .state == "success" and .target_url == $url)] | length == 1
+          ' <<< "$status" >/dev/null
+          job="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN/attempts/$attempt/jobs" --jq '
+            .jobs | map(select(.name == "deploy" and .status == "completed" and .conclusion == "success")
+            | select([.steps[] | select(.name == "Deploy verified revision" and .status == "completed" and .conclusion == "success")] | length == 1))
+            | if length == 1 then .[0].id else error("Expected exactly one actual deployment job") end
+          ')"
+          [[ "$job" =~ ^[1-9][0-9]{0,19}$ ]]
+          # Only this exact authenticated job-log request opts into CLI escape bytes.
+          # Consume logs in a bounded parser; never echo raw log lines or publish them as artifacts.
+          worker="$(gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" | python3 -c '
+          import re, sys
+          sgr = re.compile(rb"\x1b\[[0-9;]*m")
+          receipt = re.compile(rb"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z Current Version ID: ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})")
+          label = b"Current Version ID:"
+          found = []
+          malformed = False
+          for raw in sys.stdin.buffer:
+              line = sgr.sub(b"", raw.removesuffix(b"\n").removesuffix(b"\r"))
+              if label not in line:
+                  continue
+              match = receipt.fullmatch(line)
+              if match is None:
+                  malformed = True
+              else:
+                  found.append(match.group(1))
+          if malformed or len(found) != 1:
+              sys.exit("Expected exactly one well-formed native deployment receipt")
+          print(found[0].decode("ascii"))
+          ')"
+          [[ "$worker" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
+          printf 'sha=%s\nworker=%s\n' "$sha" "$worker" >> "$GITHUB_OUTPUT"
+      - name: Checkout the proven deployed revision
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.identity.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install pinned browser acceptance tools
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Run required browser fixture and negative controls
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-lufkin-correction-responsive.mjs --self-test
+      - name: Verify exact signed live release at 320, 390 and 1440 pixels
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-lufkin-correction-responsive.mjs
+      - name: Upload scoped report and screenshots
+        if: ${{ always() && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-lufkin-responsive/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-lufkin-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-lufkin-responsive/
+          if-no-files-found: error
+          retention-days: 14

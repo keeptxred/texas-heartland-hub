@@ -64,6 +64,10 @@ describe("Texas municipal government authority pages", () => {
     expect(example).toContain("29:46–29:50");
     expect(example).toContain("4–3 denial");
     expect(example).toContain("not a uniform voting rule");
+    expect(p.seoTitle).toBe("Texas Mayors and City Council Powers | Keep TX Red");
+    expect(p.description).toBe("How Texas mayors and city councils share authority over ordinances, budgets and appointments, and how charters and city managers shape their powers.");
+    expect(p.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(p.description.length).toBeLessThanOrEqual(160);
     expect(p.sources.some(s=>s.href==="https://www.youtube.com/watch?v=oCcgfzqyUYo&t=1786s")).toBe(true);
     expect(p.relatedLinks.filter(l=>l.href==="/news/2026-12-17-lufkin-city-council-rejects-zoning-change-for-47-home-affordable-housing-project")).toHaveLength(1);
   });

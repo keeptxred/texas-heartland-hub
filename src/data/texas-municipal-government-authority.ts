@@ -122,8 +122,8 @@ export const TEXAS_HOME_RULE_GENERAL_LAW_HISTORY: GovernmentHistoryAuthorityPage
 export const TEXAS_MAYOR_CITY_COUNCIL_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "mayor-city-council-history",
   title: "Texas Mayors and City Councils: History, Powers and Accountability",
-  seoTitle: "Texas Mayor and City Council Powers: History and Government Structure | KeepTXRed",
-  description: "A source-backed guide to Texas mayors and city councils, including mayor-council and council-manager government, ordinances, budgets, appointments and charter differences.",
+  seoTitle: "Texas Mayors and City Council Powers | Keep TX Red",
+  description: "How Texas mayors and city councils share authority over ordinances, budgets and appointments, and how charters and city managers shape their powers.",
   eyebrow: "Texas mayor and city council authority",
   intro: "There is no single statewide job description for a Texas mayor. The mayor of a general-law municipality operates under statutory rules, while the mayor of a home-rule city exercises powers defined by the city's charter and state law. Some mayors have substantial executive responsibilities; others primarily preside over a council while a city manager administers daily operations. City councils are similarly shaped by municipal type and charter, yet they remain the central elected bodies for ordinances, budgets, taxation, local services and many appointments.",
   shortAnswer: "Texas municipal power is usually exercised collectively by a governing body rather than by a mayor acting alone. General-law statutes prescribe council structures and mayoral duties for different city types. Home-rule charters can design mayor-council or council-manager systems and allocate appointment, veto, administrative and agenda powers differently. Councils typically adopt ordinances and budgets, authorize taxes and debt within law, approve contracts and establish policy. A mayor may vote, veto, appoint or direct departments only to the extent applicable law and the charter provide. Voters therefore need to know their own city's type and charter before comparing the mayor with another Texas mayor.",
