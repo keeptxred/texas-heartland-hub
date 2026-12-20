@@ -1,0 +1,41 @@
+name: Disposable PostgreSQL reference projection concurrency
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validate-reference-projection-native.yml'
+      - 'scripts/ops/reference-projection-native.node-test.mjs'
+      - 'scripts/ops/reference-projection-native-fixture.sql'
+permissions:
+  contents: read
+jobs:
+  reference-projection-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17.5
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: projection_ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -d projection_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Exact PR head and local service-only native test
+        env:
+          PROJECTION_TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --check scripts/ops/reference-projection-native.node-test.mjs
+          node scripts/ops/reference-projection-native.node-test.mjs
+
