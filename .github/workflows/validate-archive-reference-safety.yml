@@ -8,7 +8,7 @@ on:
       - 'scripts/ops/fixtures/archive-reference-exact-predecessors.sql'
       - 'scripts/ops/fixtures/archive-reference-deps/**'
       - 'supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql'
-      - 'supabase/migrations/20261220170754_preserve_direct_archive_integer_references.sql'
+      - 'supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql'
 
 permissions:
   contents: read

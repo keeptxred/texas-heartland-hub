@@ -7,7 +7,7 @@ const { PGlite }=createRequire(import.meta.url)('@electric-sql/pglite');
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const baseline=read('./fixtures/archive-reference-exact-predecessors.sql');
 const historical=read('../../supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql');
-const migration=read('../../supabase/migrations/20261220170754_preserve_direct_archive_integer_references.sql');
+const migration=read('../../supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql');
 const fn=(s,name)=>{const i=s.indexOf('CREATE OR REPLACE FUNCTION '+name+'('),j=s.indexOf('$fn$;',i);
  assert.ok(i>=0 && j>i,'missing exact historical function '+name);return s.slice(i,j+5);};
 const sha=s=>createHash('sha256').update(s).digest('hex');
