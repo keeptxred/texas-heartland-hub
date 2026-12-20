@@ -187,7 +187,10 @@ for (const required of [
   "const SITEMAP_ARTICLE_PAGE_SIZE = 100;",
   "const MAX_CLOUD_SITEMAP_ARTICLES = 45000;",
   ".select(\"slug,title,dek,category,discover_category,source_name,source_url,published_at,updated_at,image_url,featured_image_url,image_generation_status,kind,body_json,quality_flags,content_quality_score\")",
-  ".range(from, from + SITEMAP_ARTICLE_PAGE_SIZE - 1)",
+  ".range(from, to)",
+  "readCompleteCloudSitemapRows<Row>(async (from, to) => {",
+  "}, SITEMAP_ARTICLE_PAGE_SIZE, MAX_CLOUD_SITEMAP_ARTICLES);",
+  "if (!loaded.complete) return { articles: [], complete: false };",
   'import { isPublicArticleReady } from "@/lib/public-article-readiness"',
   'import { isKeepTxRedSearchOwnedStory } from "@/lib/ktr-search-ownership"',
   "if (!isPublicArticleReady(a)) return false;",
@@ -199,6 +202,36 @@ for (const required of [
 }
 if (/updated_at:\s*null/.test(sitemapArticleLoader)) {
   fail("src/lib/evergreen.functions.ts", "cloud sitemap loader must preserve real updated_at values");
+}
+
+const cloudSitemapPages = contents.get("src/lib/cloud-sitemap-pages.ts") ?? "";
+for (const required of [
+  "for (let from = 0; from < maxRows; from += pageSize)",
+  "const capacity = Math.min(pageSize, maxRows - from);",
+  "const finalPage = from + capacity === maxRows;",
+  "readPage(from, from + capacity - (finalPage ? 0 : 1))",
+  "if (error || !data || data.length > capacity) return { complete: false, rows: [] };",
+  "if (data.length < capacity) break;",
+]) {
+  if (!cloudSitemapPages.includes(required)) {
+    fail("src/lib/cloud-sitemap-pages.ts", `cloud sitemap paging missing bounded-completeness contract: ${required}`);
+  }
+}
+for (const path of [
+  "src/routes/sitemap-news[.]xml.ts",
+  "src/routes/sitemap-images[.]xml.ts",
+  "src/routes/sitemap-evergreen[.]xml.ts",
+]) {
+  const route = contents.get(path) ?? "";
+  if (!route.includes("const cloud = await listSitemapArticles().catch(() => null);")
+      || !route.includes("if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();")) {
+    fail(path, "cloud sitemap routes must not cache incomplete inventories as successful XML");
+  }
+}
+const sitemapShared = contents.get("src/lib/sitemap-shared.ts") ?? "";
+const unavailableResponse = sitemapShared.match(/export function cloudSitemapUnavailableResponse\(\): Response \{[\s\S]*?\n\}/)?.[0] ?? "";
+if (!unavailableResponse.includes("status: 503,") || !unavailableResponse.includes('"Cache-Control": "no-store"')) {
+  fail("src/lib/sitemap-shared.ts", "incomplete cloud sitemap response must be an uncached 503");
 }
 
 const authorRoute = contents.get("src/routes/authors.$slug.tsx") ?? "";
