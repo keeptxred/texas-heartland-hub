@@ -1,0 +1,42 @@
+name: Disposable wide-source GIN concurrent build budget
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validate-archive-gin-heavy-build.yml'
+      - 'scripts/ops/archive-gin-heavy-build.node-test.mjs'
+      - 'supabase/migrations/20260816151000_add_news_event_fact_provenance.sql'
+      - 'supabase/migrations/20261027213152_throttle_unchanged_news_event_fact_refresh_and_sources_20261027.sql'
+permissions:
+  contents: read
+jobs:
+  wide-existing-concurrent-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: archive_gin_build_ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -d archive_gin_build_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Exact PR head and disposable wide source build/cancel/WAL test
+        env:
+          PROJECTION_TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --check scripts/ops/archive-gin-heavy-build.node-test.mjs
+          node scripts/ops/archive-gin-heavy-build.node-test.mjs
+
