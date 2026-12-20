@@ -1,3 +1,9 @@
+export type CuratedSourceRole = "primary_record" | "independent_report" | "record_locator";
+
+export function curatedSourceRole(value: unknown): CuratedSourceRole | null {
+  return value === "primary_record" || value === "independent_report" || value === "record_locator" ? value : null;
+}
+
 export type PublicArticleSource = {
   label: string;
   url: string;
@@ -5,6 +11,7 @@ export type PublicArticleSource = {
   sourceFamily?: string | null;
   publishedAt?: string | null;
   relationshipType?: "primary" | "supporting" | "confirmation" | "background" | null;
+  curatedRole?: CuratedSourceRole | null;
   primaryRecord: boolean;
   independent: boolean;
 };
@@ -13,6 +20,7 @@ export type ArticleSourceTransparency = {
   sourceCount: number;
   independentSourceCount: number;
   primaryRecordCount: number;
+  unclassifiedSourceCount: number;
   singleSource: boolean;
   sources: PublicArticleSource[];
   provenanceMode: "durable_cluster" | "body_json_fallback";
@@ -30,7 +38,7 @@ export type DurableSourceRow = {
   is_independent_source?: boolean | null;
 };
 
-export type FallbackSource = { label?: string | null; url?: string | null };
+export type FallbackSource = { label?: string | null; url?: string | null; sourceRole?: CuratedSourceRole | null };
 
 function clean(value?: string | null): string {
   return (value ?? "").trim().replace(/\s+/g, " ");
@@ -102,15 +110,17 @@ export function buildArticleSourceTransparency(input: {
       const url = canonicalSourceUrl(row.url);
       if (!url) return null;
       const label = clean(row.label) || "Source";
+      const role = curatedSourceRole(row.sourceRole);
       return {
         label,
         url,
         headline: null,
         sourceFamily: null,
         publishedAt: null,
-        relationshipType: null,
-        primaryRecord: false,
-        independent: true,
+        relationshipType: role === "primary_record" ? "primary" : role === "record_locator" ? "background" : role === "independent_report" ? "confirmation" : null,
+        curatedRole: role,
+        primaryRecord: role === "primary_record",
+        independent: role === "independent_report",
       };
     })
     .filter((source): source is PublicArticleSource => source !== null);
@@ -120,7 +130,11 @@ export function buildArticleSourceTransparency(input: {
   for (const source of selected) {
     const key = sourceKey(source);
     const current = byUrl.get(key);
-    if (!current || source.primaryRecord || (!current.independent && source.independent)) byUrl.set(key, source);
+    if (!current) byUrl.set(key, source);
+    else if (durable.length === 0 && current.curatedRole !== source.curatedRole) {
+      // Contradictory curated labels for one canonical URL cannot establish a role.
+      byUrl.set(key, { ...current, curatedRole: null, relationshipType: null, primaryRecord: false, independent: false });
+    } else if (durable.length > 0 && (source.primaryRecord || (!current.independent && source.independent))) byUrl.set(key, source);
   }
   const sources = [...byUrl.values()].sort(sortSources);
   const durableMode = durable.length > 0;
@@ -136,7 +150,8 @@ export function buildArticleSourceTransparency(input: {
     sourceCount,
     independentSourceCount,
     primaryRecordCount: sources.filter((source) => source.primaryRecord).length,
-    singleSource: independentSourceCount <= 1,
+    unclassifiedSourceCount: durableMode ? 0 : sources.filter((source) => !source.curatedRole).length,
+    singleSource: durableMode ? independentSourceCount <= 1 : independentSourceCount === 1,
     sources,
     provenanceMode: durableMode ? "durable_cluster" : "body_json_fallback",
   };
