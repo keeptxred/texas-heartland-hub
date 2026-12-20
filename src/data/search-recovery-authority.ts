@@ -57,7 +57,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "Start with the searchable 2026 registration source rather than secondary rankings. TEC provides the client-sorted registration list as both PDF and Excel, plus a separate lobbyist-sorted version. The PDF shows registrant IDs, associated client names, reporting status, compensation codes and reported relationship dates. Search the name in the source document; preserve the filer ID and spelling when citing a record. The same client can appear with several registrants, and names can vary in punctuation or legal-entity form.",
           "The official search interface also allows queries by lobbyist name, client name, filer ID, subject matter, location and compensation. A list describes what was disclosed, including records that can be amended or end during the year; it is not a guaranteed real-time roster of everyone actively lobbying today.",
-          "Direct records: 2026 client-sorted PDF — https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf ; 2026 client-sorted Excel — https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx ; official searchable registrations — https://www.ethics.texas.gov/data-reports/lobby/registrations/ ."
+          "Direct records: [2026 client-sorted PDF](https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf); [2026 client-sorted Excel](https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx); [official searchable registrations](https://www.ethics.texas.gov/data-reports/lobby/registrations/)."
         ]
       },
       {
@@ -94,7 +94,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "paragraphs": [
           "The TEC expenditure-by-category summary separates transportation, food and beverage, entertainment, gifts, awards, events and mass-media spending. TEC says its expenditure summary reports update quarterly. These spending disclosures do not measure all compensation paid to lobbying firms or all political contributions. The by-government-recipient version excludes mass-media spending because it cannot be assigned to a recipient, so do not compare the two reports as identical totals.",
           "The 2025 and 2026 expenditure figures in the table above are taken from the date-stamped official TEC PDF. A scheduled parser checks that the seven category amounts reconcile to each official total. The 2026 row is a partial-year snapshot, NOT a complete annual total. The report's printed timestamp appears with the table. These activity expenditures are not lobbyist compensation or campaign contributions.",
-          "Direct source: expenditure-by-category PDF — https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf . Report printed/source date must be recorded whenever a figure is reused."
+          "Direct source: [expenditure-by-category PDF](https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf). Report printed/source date must be recorded whenever a figure is reused."
         ]
       },
       {
