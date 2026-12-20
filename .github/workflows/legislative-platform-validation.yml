@@ -69,3 +69,16 @@ jobs:
         run: node scripts/legislature/validate-bill-witness-summary.mjs
       - name: Validate legislative admin authentication
         run: node scripts/legislature/validate-admin-passcode-fail-closed.mjs
+      - name: Verify honest Bills HTTP and UI through the compiled local Worker
+        env:
+          CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
+          WRANGLER_SEND_METRICS: "false"
+          SUPABASE_URL: "http://127.0.0.1:4186"
+          VITE_SUPABASE_URL: "http://127.0.0.1:4186"
+          SUPABASE_PUBLISHABLE_KEY: "sb_publishable_bills_local_fixture"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_bills_local_fixture"
+        run: |
+          set -eu
+          bunx playwright install --only-shell chromium
+          bun run build
+          bun scripts/legislature/verify-bill-directory-transport.mjs

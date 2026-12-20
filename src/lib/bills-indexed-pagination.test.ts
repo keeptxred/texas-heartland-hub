@@ -12,7 +12,7 @@ type Call = { method: string; args: unknown[] };
 function mockQuery(result: QueryResult) {
   const calls: Call[] = [];
   const builder: Record<string, any> = {};
-  for (const method of ["select", "eq", "order", "range", "in", "or", "limit"]) {
+  for (const method of ["select", "eq", "order", "range", "in", "or", "limit", "retry", "abortSignal"]) {
     builder[method] = (...args: unknown[]) => {
       calls.push({ method, args });
       return builder;
@@ -125,10 +125,11 @@ describe("bill directory pagination under the public API timeout", () => {
   it("coalesces and briefly caches stable bill filter-option RPCs", async () => {
     const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
     try {
-      rpcMock.mockResolvedValue({
+      const firstRequest = mockQuery({
         data: [{ legislature_number: 89, session_code: "R", bill_type: "hb", chamber: "house" }],
         error: null,
       });
+      rpcMock.mockReturnValue(firstRequest.builder);
       const [first, second] = await Promise.all([getBillFilterOptions(), getBillFilterOptions()]);
       expect(first).toEqual({
         legislatures: [{ value: 89, label: "89th Legislature · R" }],
@@ -139,11 +140,16 @@ describe("bill directory pagination under the public API timeout", () => {
       expect(rpcMock).toHaveBeenCalledTimes(1);
 
       now.mockReturnValue(1_300_001);
-      rpcMock.mockResolvedValueOnce({
+      const newRequest = mockQuery({
         data: [{ legislature_number: 90, session_code: "R", bill_type: "sb", chamber: "senate" }],
         error: null,
       });
+      rpcMock.mockReturnValueOnce(newRequest.builder);
       expect((await getBillFilterOptions()).legislatures[0].value).toBe(90);
+      for (const request of [firstRequest, newRequest]) {
+        expect(request.calls).toContainEqual({ method:"retry", args:[false] });
+        expect(request.calls).toContainEqual({ method:"abortSignal", args:[expect.any(AbortSignal)] });
+      }
       expect(rpcMock).toHaveBeenCalledTimes(2);
     } finally {
       now.mockRestore();
@@ -341,5 +347,40 @@ describe("bill directory pagination under the public API timeout", () => {
     const failingHydration = mockQuery({ data: null, error: new Error("hydration failed") });
     fromMock.mockReturnValueOnce(first.builder).mockReturnValueOnce(failingHydration.builder);
     await expect(listBills({ offset: 999 })).rejects.toThrow("hydration failed");
+  });
+});
+
+describe("public committee/chamber short coalescing", () => {
+  const opts = { status: "in-committee", chamber: "house", kind: "substantive" as const, offset: 144 };
+  beforeEach(() => { clearPublicBillCache(); fromMock.mockReset(); });
+  it("shares one bounded exact-count request and retains filter and order arguments", async () => {
+    const exact = mockQuery({ data: [{ id: "last" }], count: 145 });
+    fromMock.mockReturnValueOnce(exact.builder);
+    const pair = await Promise.all([listBills(opts), listBills(opts)]);
+    expect(pair).toEqual([{ bills: [{ id: "last" }], count: 145 }, { bills: [{ id: "last" }], count: 145 }]);
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(exact.calls).toContainEqual({ method: "range", args: [144, 167] });
+    expect(exact.calls).toContainEqual({ method: "eq", args: ["chamber", "house"] });
+    expect(exact.calls).toContainEqual({ method: "in", args: ["bill_type", ["hb", "sb"]] });
+    expect(exact.calls).toContainEqual({ method: "in", args: ["current_status_code", ["in-committee", "referred-to-committee", "scheduled-for-hearing", "reported-from-committee"]] });
+    expect(exact.calls).toContainEqual({ method: "retry", args: [false] });
+    expect(exact.calls.find(x => x.method === "select")?.args[1]).toEqual({ count: "exact" });
+  });
+  it("separates chamber and offset; after expiry an error does not replay or return old data", async () => {
+    const time = vi.spyOn(Date, "now").mockReturnValue(0);
+    try {
+      const hit = mockQuery({ data: [{ id: "last" }], count: 145 });
+      const other = mockQuery({ data: [], count: 130 });
+      const first = mockQuery({ data: [{ id: "first" }], count: 1 });
+      const err = mockQuery({ data: null, error: new Error("gateway failure") });
+      fromMock.mockReturnValueOnce(hit.builder).mockReturnValueOnce(other.builder).mockReturnValueOnce(first.builder).mockReturnValueOnce(err.builder);
+      expect((await listBills(opts)).count).toBe(145);
+      expect((await listBills({ ...opts, chamber: "senate" })).count).toBe(130);
+      expect((await listBills({ ...opts, offset: 0 })).count).toBe(1);
+      time.mockReturnValue(15_001);
+      await expect(listBills(opts)).rejects.toThrow("gateway failure");
+      expect(fromMock).toHaveBeenCalledTimes(4);
+      expect(err.calls.filter(x => x.method === "retry")).toEqual([{ method: "retry", args: [false] }]);
+    } finally { time.mockRestore(); }
   });
 });
