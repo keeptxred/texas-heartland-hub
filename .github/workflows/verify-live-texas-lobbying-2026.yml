@@ -7,10 +7,16 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      disclosure_deploy_run_id:
+        description: Exact successful production deploy run ID for the optional eight-case browser proof
+        required: false
+        type: string
   schedule:
     - cron: "47 13 * * *"
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -38,3 +44,81 @@ jobs:
         env:
           SITE_URL: https://keeptxred.com
         run: python3 scripts/lobbying/live-acceptance.py
+
+  responsive-disclosure:
+    name: Verify exact deployed disclosure guides in Chromium
+    if: github.event_name == 'workflow_dispatch' && inputs.disclosure_deploy_run_id != ''
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Bind to the successful protected production deployment
+        id: identity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ inputs.disclosure_deploy_run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$DEPLOY_RUN" =~ ^[1-9][0-9]{0,19}$ ]]
+          sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$GITHUB_SHA" ]]
+          run="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN")"
+          jq -e --arg sha "$sha" --arg repo "$REPO" '
+            .workflow_id == 334803970 and .path == ".github/workflows/deploy-cloudflare-after-verify.yml"
+            and .head_repository.full_name == $repo and .head_branch == "main" and .head_sha == $sha
+            and .status == "completed" and .conclusion == "success"
+            and (.event == "workflow_run" or .event == "workflow_dispatch")
+          ' <<< "$run" >/dev/null
+          attempt="$(jq -er '.run_attempt | select(type == "number" and . > 0)' <<< "$run")"
+          status="$(gh api "repos/$REPO/commits/$sha/status")"
+          jq -e --arg url "https://github.com/$REPO/actions/runs/$DEPLOY_RUN" '
+            [.statuses[] | select(.context == "keeptxred-production-current" and .state == "success" and .target_url == $url)] | length == 1
+          ' <<< "$status" >/dev/null
+          job="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN/attempts/$attempt/jobs" --jq '
+            .jobs | map(select(.name == "deploy" and .status == "completed" and .conclusion == "success")
+            | select([.steps[] | select(.name == "Deploy verified revision" and .status == "completed" and .conclusion == "success")] | length == 1))
+            | if length == 1 then .[0].id else error("Expected exactly one actual deployment job") end
+          ')"
+          [[ "$job" =~ ^[1-9][0-9]{0,19}$ ]]
+          # Parse the native CLI deployment receipt; no full logs or credentials go to stdout/artifacts.
+          worker="$(gh api "repos/$REPO/actions/jobs/$job/logs" | tr -d '\r' | sed -nE 's/^([0-9TZ:.-]+ )?Current Version ID: ([0-9a-f-]+)$/\2/p')"
+          [[ "$worker" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
+          printf 'sha=%s\nworker=%s\n' "$sha" "$worker" >> "$GITHUB_OUTPUT"
+      - name: Checkout the proven deployed revision
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.identity.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install pinned browser acceptance tools
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Run exact frozen source and browser fixture checks
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+          KTR_EXACT_DEC20_DISCLOSURE_PROOF: "1"
+        run: |
+          node --test scripts/lobbying/disclosure-example-postflight.node-test.mjs
+          node scripts/lobbying/verify-disclosure-guides-responsive.mjs --self-test
+      - name: Verify both guides on both live origins at 390 and 1440 pixels
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/lobbying/verify-disclosure-guides-responsive.mjs
+      - name: Upload scoped verification report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-disclosure-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-disclosure-responsive/report.json
+          if-no-files-found: error
+          retention-days: 14

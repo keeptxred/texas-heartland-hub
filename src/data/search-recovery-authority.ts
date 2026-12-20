@@ -64,7 +64,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Real 2026 client–lobbyist disclosure examples",
         "paragraphs": [
           "The TEC's 2026 client-sorted PDF lists 1A Smart Start LLC with lobbyist Debra Coffey (filer ID 65598), category PAID and code LOBBCOMP01; the displayed disclosure period begins January 1, 2026. It also lists A LifeSafer of Texas Interlock, Inc. with Richard C. Cantella (filer ID 54009), category PROSPECT and code LOBBCOMP03, with a period beginning February 16, 2026. Another listed example is 1AU Technologies, Inc. with Ruth R. Hughs (filer ID 70972), PROSPECT, code LOBBCOMP04, starting May 5, 2026. Those entries are illustrations, not a ranking or an exhaustive directory.",
-          "These examples are transcribed from the TEC's 2026 client-sorted report originally checked October 29, 2026 and rechecked December 3, 2026; use the linked source for any subsequent additions, terminations or amendments. PROSPECT indicates a prospective compensation category in the published list and must not be described as cash already received. No listed relationship, on its own, implies wrongdoing, policy control or a connection to a specific bill."
+          "These examples are transcribed from the TEC's 2026 client-sorted report originally checked October 29, 2026 and rechecked December 3, 2026. The same three rows and classification codes were confirmed in the TEC client-sorted PDF printed December 20, 2026; use the linked source for any subsequent additions, terminations or amendments. PROSPECT indicates a prospective compensation category in the published list and must not be described as cash already received. No listed relationship, on its own, implies wrongdoing, policy control or a connection to a specific bill."
         ]
       },
       {
@@ -83,10 +83,10 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         ]
       },
       {
-        "heading": "Worked example: read the compensation code for the filing year",
+        "heading": "Worked example: read the compensation code for the activity year",
         "paragraphs": [
           "A hypothetical $23,000 falls in LOBBCOMP02 under the [TEC 2026 code table](https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13), where that band starts at $22,890. Under the [TEC 2027 renewal code table](https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1), the same amount falls in LOBBCOMP01 because the next band starts at $23,500.",
-          "Use the table for the year of the lobbying activity, not the year you look up the record. This is a band comparison, not an actual filer payment, estimate of spending, or a registration threshold. The code table does not change the June 2026 quarterly registration rules described above."
+          "Use the compensation table for the year of the lobbying activity, even if you file, amend or look up the record in another year. This is a band comparison, not an actual filer payment, estimate of spending, or a registration threshold. The code table does not change the June 2026 quarterly registration rules described above."
         ]
       },
       {

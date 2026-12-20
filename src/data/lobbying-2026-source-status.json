@@ -9,7 +9,7 @@
     "quarterly-expenditures"
   ],
   "expenditures": {
-    "reportPrintedAt": "December 15, 2026 3:00:41 AM",
+    "reportPrintedAt": "December 20, 2026 3:00:47 AM",
     "year2025": {
       "lobbyistCount": 1901,
       "categories": [
@@ -45,7 +45,7 @@
       "total": 19032037.39
     },
     "year2026": {
-      "lobbyistCount": 1614,
+      "lobbyistCount": 1619,
       "categories": [
         {
           "category": "Transportation",
@@ -53,7 +53,7 @@
         },
         {
           "category": "Food and beverages",
-          "amount": 1411530.37
+          "amount": 1413219.22
         },
         {
           "category": "Entertainment",
@@ -61,7 +61,7 @@
         },
         {
           "category": "Gifts",
-          "amount": 50919.78
+          "amount": 52041.38
         },
         {
           "category": "Awards",
@@ -76,7 +76,7 @@
           "amount": 344253.45
         }
       ],
-      "total": 2366162.99
+      "total": 2368973.44
     }
   },
   "registrationChangedSinceEditorialReview": true,
@@ -108,8 +108,8 @@
     {
       "id": "quarterly-expenditures",
       "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
-      "sizeBytes": 6512,
-      "sha256": "48444f859af924306ced46bb9daeeb57511ec3d73465b3c45f29c1fb75c823f8"
+      "sizeBytes": 6510,
+      "sha256": "5036de177ccd2d4964fa9a93d90af94c4d706bb0717897e0818c261168c4515d"
     },
     {
       "id": "adopted-rules",
