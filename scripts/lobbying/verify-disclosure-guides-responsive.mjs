@@ -39,6 +39,27 @@ async function currentWorker(label){
  assert.equal(current.versions[0].version_id,worker,label+' wrong active Worker');
  return {id:current.id,worker};
 }
+function verifyFaq(r,slug){
+ assert.equal(r.faq.length,1);
+ assert.equal(r.faq[0].mainEntity.length,slug===slugs[0]?6:4,'exact guide FAQ count');
+ for(const q of r.faq[0].mainEntity){
+  assert.ok(r.visibleHeading.includes(q.name),q.name+' not a visible FAQ heading');
+  assert.ok(r.mainText.includes(q.acceptedAnswer.text),q.name+' answer not visible');
+ }
+}
+function verifySpending(r){
+ for(const value of ['$1,413,219.22','$52,041.38','$2,368,973.44']) assert.ok(r.spendText.includes(value),value+' not in correct partial snapshot');
+ assert.ok(!r.spendText.includes('$19,032,037.39'),'2025 comparison incorrectly placed inside 2026 table');
+ assert.match(r.spendComparisonText,/same dated report lists \$19,032,037\.39 for 2025/);
+ assert.match(r.spendComparisonText,/2025 and 2026 rows represent different reporting periods/);
+}
+const contextHeaders=origin=>origin===directOrigin?{'x-keeptxred-deployment-smoke':'canonical'}:{};
+async function verifyDirectRedirect(slug){
+ const r=await fetch(directOrigin+urlFor(slug),{redirect:'manual',signal:AbortSignal.timeout(15000)});
+ assert.equal(r.status,301,'unmarked direct origin must still redirect');
+ assert.equal(r.headers.get('location'),publicOrigin+urlFor(slug),'unmarked direct origin canonical redirect');
+ await r.body?.cancel();
+}
 function verify(r,{slug,width}){
  initial(r,slug,width);
  const website=publicOrigin+urlFor(slug);
@@ -47,12 +68,7 @@ function verify(r,{slug,width}){
  assert.equal(r.breadcrumb.length,1);
  const breadcrumbTail=r.breadcrumb[0].itemListElement.at(-1);
  assert.equal(breadcrumbTail.item?.['@id']??breadcrumbTail.item,website);
- assert.equal(r.faq.length,1);
- assert.ok(r.faq[0].mainEntity.length>=5);
- for(const q of r.faq[0].mainEntity){
-  assert.ok(r.visibleHeading.includes(q.name),q.name+' not a visible FAQ heading');
-  assert.ok(r.mainText.includes(q.acceptedAnswer.text),q.name+' answer not visible');
- }
+ verifyFaq(r,slug);
  assert.ok(r.paths.includes(hub));
  assert.ok(r.paths.includes(urlFor(slugs.find(s=>s!==slug))),'missing reciprocal disclosure link');
  if(slug===slugs[0]){
@@ -63,7 +79,7 @@ function verify(r,{slug,width}){
   assert.deepEqual(r.exampleLinks,[band2026,band2027]);
   assert.ok(r.sourceLinks.includes(expenditure));
   assert.match(r.mainText,/December 20, 2026 3:00:47 AM/);
-  for(const value of ['$1,413,219.22','$52,041.38','$2,368,973.44','$19,032,037.39']) assert.ok(r.spendText.includes(value),value+' not in correct partial snapshot');
+  verifySpending(r);
   assert.match(r.mainText,/partial snapshot, not complete 2026 annual spending/);
   assert.equal(r.scopedTables,3);
  }else{
@@ -72,9 +88,27 @@ function verify(r,{slug,width}){
   assert.ok(r.sourceLinks.some(x=>/^https:\/\/www\.ethics\.texas\.gov\//.test(x)));
  }
 }
+function testScopedOracles(){
+ for(const slug of slugs){
+  const n=slug===slugs[0]?6:4;
+  const mainEntity=Array.from({length:n},(_,i)=>({name:'Question '+i,acceptedAnswer:{text:'Answer '+i}}));
+  const r={faq:[{mainEntity}],visibleHeading:mainEntity.map(q=>q.name),mainText:mainEntity.map(q=>q.acceptedAnswer.text).join(' ')};
+  verifyFaq(r,slug);
+  assert.throws(()=>verifyFaq({...r,faq:[{mainEntity:mainEntity.slice(1)}]},slug),/exact guide FAQ count/);
+  assert.throws(()=>verifyFaq({...r,faq:[{mainEntity:[...mainEntity,mainEntity[0]]}]},slug),/exact guide FAQ count/);
+  assert.throws(()=>verifyFaq({...r,visibleHeading:[]},slug),/not a visible FAQ heading/);
+ }
+ const r={spendText:'$1,413,219.22 $52,041.38 $2,368,973.44',spendComparisonText:'The same dated report lists $19,032,037.39 for 2025. The 2025 and 2026 rows represent different reporting periods.'};
+ verifySpending(r);
+ assert.throws(()=>verifySpending({...r,spendText:r.spendText+' $19,032,037.39'}),/incorrectly placed/);
+ assert.throws(()=>verifySpending({...r,spendComparisonText:''}),/same dated report/);
+ assert.throws(()=>verifySpending({...r,spendText:'$1,413,219.22 $52,041.38'}),/not in correct partial snapshot/);
+ assert.deepEqual(contextHeaders(publicOrigin),{});
+ assert.deepEqual(contextHeaders(directOrigin),{'x-keeptxred-deployment-smoke':'canonical'});
+}
 function initial(r,slug,width){
  assert.equal(r.w,width);
- assert.ok(r.scrollWidth<=width&&r.bodyScroll<=width,'page horizontally overflows');
+ assert.ok(r.scrollWidth<=width&&r.bodyScroll<=width,'page horizontally overflows: '+JSON.stringify({document:r.scrollWidth,body:r.bodyScroll,elements:r.overflowElements}));
  assert.equal(r.main,1);assert.equal(r.h1.length,1);assert.match(r.h1[0],slug.includes('lobbying')?/Texas Lobbyists in 2026/:/Texas Campaign Finance 2026/);
  assert.ok(r.skip&&r.skipTarget&&r.lang&&r.missingNames===0,'basic accessibility failure');
  assert.equal(r.title.length,1);assert.ok(r.title[0].length>=28&&r.title[0].length<=75);
@@ -93,7 +127,9 @@ async function inspect(page){
   if(examples.length!==1)throw Error('Expected one rendered example');
   const tables=all('table',m);
   const spend=tables.find(t=>/TEC 2026 lobbying expenditure categories/.test(t.querySelector('caption')?.textContent??''));
+  const spendComparison=spend?.parentElement?.nextElementSibling;
   return {w:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyScroll:document.body.scrollWidth,
+   overflowElements:[...document.querySelectorAll('main *')].filter(x=>x.getBoundingClientRect().right>innerWidth+1).map(x=>({tag:x.tagName,text:x.textContent.trim().slice(0,85),right:Math.round(x.getBoundingClientRect().right)})).sort((a,b)=>b.right-a.right).slice(0,8),
    main:all('main').length,h1:vals('main h1'),canonical:vals('link[rel=canonical]','href'),robots:vals('meta[name=robots]','content'),
    description:vals('meta[name=description]','content'),title:vals('title'),lang:document.documentElement.lang,
    schemaInert:s.length>=3&&s.every(x=>!x.src&&x.type==='application/ld+json'),
@@ -101,7 +137,7 @@ async function inspect(page){
    visibleHeading:all('h2,h3',m).filter(x=>x.getClientRects().length).map(x=>x.innerText),
    mainText:m.innerText.replace(/\s+/g,' '),example:examples[0].innerText.replace(/\s+/g,' '),exampleLinks:all('a',examples[0]).map(x=>x.href),
    sourceLinks:all('a[href]',m).filter(a=>a.origin!==location.origin).map(a=>a.href),paths:all('a[href]',m).filter(a=>a.origin===location.origin).map(a=>a.pathname),
-   scopedTables:tables.filter(t=>t.querySelector('caption')&&t.querySelectorAll('th').length>0).length,spendText:spend?.innerText??'',
+   scopedTables:tables.filter(t=>t.querySelector('caption')&&t.querySelectorAll('th').length>0).length,spendText:spend?.innerText??'',spendComparisonText:spendComparison?.matches('p')?spendComparison.innerText.replace(/\s+/g,' '):'',
    skip:!!document.querySelector('a[href="#main-content"]'),skipTarget:!!document.getElementById('main-content'),
    missingNames:all('a[href],button',m).filter(a=>!a.textContent.trim()&&!a.getAttribute('aria-label')&&!a.querySelector('img[alt]')).length};
  });
@@ -117,6 +153,14 @@ try{
   const axe=await page.evaluate(async()=>await window.axe.run());
   assert.ok(Array.isArray(axe.violations),'real Chromium axe execution');
   const r=await inspect(page);
+  testScopedOracles();
+  await page.locator('main').evaluate(m=>{
+   m.insertAdjacentHTML('beforeend','<div><table><caption>TEC 2026 lobbying expenditure categories</caption><tbody><tr><th scope="row">2026</th><td>$1,413,219.22</td><td>$52,041.38</td><td>$2,368,973.44</td></tr></tbody></table></div><p>The same dated report lists <strong>$19,032,037.39</strong> for 2025. The 2025 and 2026 rows represent different reporting periods.</p>');
+  });
+  verifySpending(await inspect(page));
+  await page.locator('main table tbody tr').evaluate(tr=>tr.insertAdjacentHTML('beforeend','<td>$19,032,037.39</td>'));
+  const wrongSpending=await inspect(page);
+  assert.throws(()=>verifySpending(wrongSpending),/incorrectly placed/);
   assert.equal(r.w,390);assert.match(r.example,/hypothetical/);
   r.schemaInert=true;initial(r,slugs[0],390);
   assert.throws(()=>initial({...r,bodyScroll:410},slugs[0],390),/overflows/);
@@ -133,8 +177,9 @@ try{
    const links=await p.locator('main a[href]').evaluateAll(as=>as.map(a=>a.pathname));
    for(const slug of slugs)assert.ok(links.includes(urlFor(slug)),slug+' missing inbound hub link');
   }finally{await opening.close();}
+  for(const slug of slugs)await verifyDirectRedirect(slug);
   for(const origin of [publicOrigin,directOrigin])for(const width of widths)for(const slug of slugs){
-   const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
+   const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block',extraHTTPHeaders:contextHeaders(origin)});
    const row={origin,width,slug};rows.push(row);
    try{
     const p=await context.newPage(),pageErrors=[];
@@ -164,11 +209,15 @@ try{
    }catch(e){row.pass=false;row.error=String(e.message).slice(0,1000);}
    finally{await context.close();}
   }
-  const closing=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
-  try{const page=await closing.newPage();for(const origin of [publicOrigin,directOrigin]){
-   const r=await page.goto(origin+urlFor(slugs[0]),{waitUntil:'domcontentloaded',timeout:20000});
-   assert.equal(r?.status(),200);guarded(r.headers(),'closing '+origin);
-  }}finally{await closing.close();}
+  for(const origin of [publicOrigin,directOrigin]){
+   const closing=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',extraHTTPHeaders:contextHeaders(origin)});
+   try{const page=await closing.newPage();
+    const r=await page.goto(origin+urlFor(slugs[0]),{waitUntil:'domcontentloaded',timeout:20000});
+    assert.equal(r?.status(),200);guarded(r.headers(),'closing '+origin);
+    assert.equal(page.url(),origin+urlFor(slugs[0]),'closing wrong document received');
+   }finally{await closing.close();}
+  }
+  for(const slug of slugs)await verifyDirectRedirect(slug);
   const closingIdentity=await currentWorker('closing');
   assert.deepEqual(closingIdentity,openingIdentity,'Worker changed while acceptance ran');
   await writeFile(resolve(out,'report.json'),JSON.stringify({worker,openingIdentity,closingIdentity,verificationOnly:true,googleIndexingClaimed:false,manualWcagClaimed:false,rows},null,2)+'\n');
