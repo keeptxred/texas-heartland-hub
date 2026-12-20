@@ -1,10 +1,8 @@
 {
-  "checkedAt": "2026-12-20T17:57:16.051Z",
+  "checkedAt": "2026-12-20T23:40:31.320Z",
   "explanation": "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
   "sourceChangesSinceLastCheck": [
     "registration-list",
-    "2026-client-pdf",
-    "2026-client-excel",
     "compensation-2026"
   ],
   "expenditures": {
@@ -84,7 +82,7 @@
       "id": "registration-list",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
       "sizeBytes": 160304,
-      "sha256": "05334b0ca88155b4439d6d2002323225769ba079ed0ab302d8be878d2ff3406c"
+      "sha256": "16843481149edfd78341a01b67ca99209f2b9255473e1881a7ec2e671afb85ea"
     },
     {
       "id": "2026-client-pdf",
@@ -102,7 +100,7 @@
       "id": "compensation-2026",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/",
       "sizeBytes": 144987,
-      "sha256": "33f2900b02c23aa2787693a3fbcd0929aaf63317f60144868f77387a218d97a5"
+      "sha256": "84eb8ea47330eab751f319c7b860341edc861fecf6e5d12cf957b1d3d3648433"
     },
     {
       "id": "quarterly-expenditures",
