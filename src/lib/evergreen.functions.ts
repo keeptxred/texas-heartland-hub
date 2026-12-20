@@ -11,6 +11,7 @@ import {
   isCloudArticleSearchEligibleByKind,
   isLegacyArticleSearchEligible,
 } from "@/lib/cloud-search-indexability";
+import { readCompleteCloudSitemapRows } from "@/lib/cloud-sitemap-pages";
 import { getChatNewsFallbackBySlug } from "@/lib/chat-news-fallback";
 
 export type EvergreenSection = {
@@ -272,9 +273,9 @@ const SITEMAP_ARTICLE_PAGE_SIZE = 100;
 const MAX_CLOUD_SITEMAP_ARTICLES = 45000;
 
 export const listSitemapArticles = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ articles: SitemapArticle[] }> => {
+  async (): Promise<{ articles: SitemapArticle[]; complete: boolean }> => {
     const supabase = client();
-    if (!supabase) return { articles: [] };
+    if (!supabase) return { articles: [], complete: true };
 
     type Row = SitemapArticle & {
       discover_category?: string | null;
@@ -285,22 +286,19 @@ export const listSitemapArticles = createServerFn({ method: "GET" }).handler(
       quality_flags?: string[] | null;
       content_quality_score?: number | null;
     };
-    const rows: Row[] = [];
-    for (let from = 0; from < MAX_CLOUD_SITEMAP_ARTICLES; from += SITEMAP_ARTICLE_PAGE_SIZE) {
+    const loaded = await readCompleteCloudSitemapRows<Row>(async (from, to) => {
       const { data, error } = await supabase
         .from("daily_articles")
         .select("slug,title,dek,category,discover_category,source_name,source_url,published_at,updated_at,image_url,featured_image_url,image_generation_status,kind,body_json,quality_flags,content_quality_score")
         .in("kind", ["evergreen", "ingested", "news", "sports-nfl", "sports-mlb", "sports-nba", "sports-cfb", "sports-nhl", "sports-mls", "sports-nwsl", "sports-wnba", "sports-general", "sports-policy", "sports-motorsports"])
         .order("published_at", { ascending: false })
         .order("slug", { ascending: true })
-        .range(from, from + SITEMAP_ARTICLE_PAGE_SIZE - 1);
-      if (error || !data) return { articles: [] };
-      const page = data as Row[];
-      rows.push(...page);
-      if (page.length < SITEMAP_ARTICLE_PAGE_SIZE) break;
-    }
+        .range(from, to);
+      return { data: data as Row[] | null, error };
+    }, SITEMAP_ARTICLE_PAGE_SIZE, MAX_CLOUD_SITEMAP_ARTICLES);
+    if (!loaded.complete) return { articles: [], complete: false };
 
-    const eligible = rows
+    const eligible = loaded.rows
       .filter((a) => {
         if (!a.body_json) return false;
         if (!isLegacyArticleAllowedInSitemap(a.slug, a.quality_flags)) return false;
@@ -326,7 +324,7 @@ export const listSitemapArticles = createServerFn({ method: "GET" }).handler(
     const articles = canonical.map(
       ({ main_word_count: _wc, content_quality_score: _score, ...a }) => a,
     );
-    return { articles };
+    return { articles, complete: true };
   },
 );
 

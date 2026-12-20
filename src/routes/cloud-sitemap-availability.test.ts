@@ -1,0 +1,116 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const fixtures = vi.hoisted(() => ({
+  from: vi.fn(), select: vi.fn(), in: vi.fn(), order: vi.fn(), range: vi.fn(),
+  getProducts: vi.fn(), getHeadlines: vi.fn(),
+}));
+vi.mock("@tanstack/react-router", () => ({
+  createFileRoute: () => (options: unknown) => ({ options }),
+}));
+vi.mock("@tanstack/react-start", () => ({
+  createServerFn: () => {
+    const pipeline = { validator: () => pipeline, handler: (handler: unknown) => handler };
+    return pipeline;
+  },
+}));
+vi.mock("@supabase/supabase-js", () => ({ createClient: () => fixtures }));
+vi.mock("@/data/articles", () => ({ ARTICLES: [], isPublished: () => true }));
+vi.mock("@/data/article-bodies", () => ({ ARTICLE_BODIES: {} }));
+vi.mock("@/lib/seo", () => ({ SITE_NAME: "KeepTXRed" }));
+vi.mock("@/lib/news-sitemap.functions", () => ({ getNewsSitemapHeadlines: fixtures.getHeadlines }));
+vi.mock("@/lib/products.functions", () => ({ getProducts: fixtures.getProducts }));
+vi.mock("@/lib/static-article-indexability", () => ({ isStaticArticleIndexable: () => true }));
+vi.mock("@/lib/ktr-search-ownership", () => ({ isKeepTxRedSearchOwnedStory: () => true }));
+vi.mock("@/lib/article-slug-integrity", () => ({ isSitemapEligibleSlug: () => true }));
+vi.mock("@/lib/article-canonical", () => ({ selectCanonicalArticles: (value: unknown) => value }));
+vi.mock("@/lib/public-article-readiness", () => ({ isPublicArticleReady: () => true }));
+vi.mock("@/lib/cloud-search-indexability", () => ({
+  articleProvenanceUrls: () => [],
+  isCloudArticleSearchEligibleByKind: () => true,
+  isLegacyArticleSearchEligible: () => true,
+}));
+vi.mock("@/lib/chat-news-fallback", () => ({ getChatNewsFallbackBySlug: () => null }));
+vi.mock("@/lib/article-length", () => ({
+  articleMainWordCount: () => 600,
+  meetsArticleMainWordCount: () => true,
+  sanitizeArticleFaqs: (value: unknown) => value,
+}));
+
+import { Route as news } from "./sitemap-news[.]xml";
+import { Route as images } from "./sitemap-images[.]xml";
+import { Route as evergreen } from "./sitemap-evergreen[.]xml";
+import { listSitemapArticles } from "@/lib/evergreen.functions";
+
+const GET = (route: unknown) =>
+  (route as { options: { server: { handlers: { GET: () => Promise<Response> } } } }).options.server.handlers.GET;
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.stubEnv("SUPABASE_URL", "https://fixture.example.test");
+  vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "fixture");
+  for (const chain of [fixtures.from, fixtures.select, fixtures.in, fixtures.order]) chain.mockReturnValue(fixtures);
+  fixtures.getProducts.mockResolvedValue({ products: [], isFallback: false });
+  fixtures.getHeadlines.mockResolvedValue({ headlines: {} });
+});
+afterEach(() => vi.unstubAllEnvs());
+
+describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as const)(
+  "real %s sitemap route",
+  (_name, route) => {
+    it("fails closed on a later database timeout and recovers a fresh genuine empty result", async () => {
+      fixtures.range
+        .mockResolvedValueOnce({ data: Array.from({ length: 100 }, () => ({})), error: null })
+        .mockResolvedValueOnce({ data: null, error: { code: "57014" } })
+        .mockResolvedValueOnce({ data: [], error: null });
+      const unavailable = await GET(route)();
+      expect(unavailable.status).toBe(503);
+      expect(unavailable.headers.get("cache-control")).toBe("no-store");
+      expect(unavailable.headers.get("retry-after")).toBe("60");
+      expect(await unavailable.text()).not.toContain("<urlset");
+      expect(fixtures.range.mock.calls).toEqual([[0, 99], [100, 199]]);
+      expect(fixtures.getProducts).not.toHaveBeenCalled();
+      expect(fixtures.getHeadlines).not.toHaveBeenCalled();
+      const recovered = await GET(route)();
+      expect(recovered.status).toBe(200);
+      expect(recovered.headers.get("cache-control")).toBe("public, max-age=1800, s-maxage=3600");
+      expect(await recovered.text()).toContain("<urlset");
+      expect(fixtures.range.mock.calls).toEqual([[0, 99], [100, 199], [0, 99]]);
+    });
+
+    it("preserves successful static-only mode when no database client is configured", async () => {
+      vi.stubEnv("SUPABASE_URL", "");
+      const response = await GET(route)();
+      expect(response.status).toBe(200);
+      expect(await response.text()).toContain("<urlset");
+      expect(fixtures.from).not.toHaveBeenCalled();
+    });
+
+    it.each([[45_000, 200], [45_001, 503]])("returns the proper status for a %i-row inventory", async (total, status) => {
+      fixtures.range.mockImplementation(async (from: number, to: number) => ({
+        data: Array.from({ length: Math.max(0, Math.min(to + 1, total) - from) }, () => ({})),
+        error: null,
+      }));
+      const response = await GET(route)();
+      expect(response.status).toBe(status);
+      expect(fixtures.range).toHaveBeenCalledTimes(450);
+      expect(fixtures.range).toHaveBeenLastCalledWith(44_900, 45_000);
+      if (status === 503) expect(response.headers.get("cache-control")).toBe("no-store");
+      else expect(await response.text()).toContain("<urlset");
+    });
+  },
+);
+
+it("preserves the actual PostgREST projection, filters and ordered bounded page transport", async () => {
+  fixtures.range.mockResolvedValueOnce({ data: [], error: null });
+  expect(await listSitemapArticles()).toEqual({ complete: true, articles: [] });
+  expect(fixtures.from).toHaveBeenCalledExactlyOnceWith("daily_articles");
+  expect(fixtures.select).toHaveBeenCalledExactlyOnceWith(
+    "slug,title,dek,category,discover_category,source_name,source_url,published_at,updated_at,image_url,featured_image_url,image_generation_status,kind,body_json,quality_flags,content_quality_score",
+  );
+  expect(fixtures.in).toHaveBeenCalledExactlyOnceWith("kind", [
+    "evergreen", "ingested", "news", "sports-nfl", "sports-mlb", "sports-nba", "sports-cfb", "sports-nhl",
+    "sports-mls", "sports-nwsl", "sports-wnba", "sports-general", "sports-policy", "sports-motorsports",
+  ]);
+  expect(fixtures.order.mock.calls).toEqual([["published_at", { ascending: false }], ["slug", { ascending: true }]]);
+  expect(fixtures.range).toHaveBeenCalledExactlyOnceWith(0, 99);
+});
