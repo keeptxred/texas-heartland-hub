@@ -73,6 +73,26 @@ describe("article source transparency", () => {
     expect(result.sources[0]?.label).toBe("Texas Tribune");
   });
 
+  it("distinguishes verified curated primary, independent reports, and a locator without relying on labels", () => {
+    const fallbackSources = [
+      { label: "City recording", url: "https://www.youtube.com/watch?v=oCcgfzqyUYo&t=1786s", sourceRole: "primary_record" as const },
+      { label: "KTRE", url: "https://www.ktre.com/2026/12/16/lufkin-city-council-votes-against-zoning-change-47-home-affordable-housing-proposal/", sourceRole: "independent_report" as const },
+      { label: "The936", url: "https://the936.com/local-government/lufkin-council-denies-rezoning-for-47-home-development-approves-12-million-street-plan", sourceRole: "independent_report" as const },
+      { label: "City archive", url: "https://www.cityoflufkin.com/government/council_webcasts.php", sourceRole: "record_locator" as const },
+    ];
+    const result = buildArticleSourceTransparency({ fallbackSources });
+    expect([result.sourceCount, result.independentSourceCount, result.primaryRecordCount, result.unclassifiedSourceCount]).toEqual([4,2,1,0]);
+    expect(result.sources[0]?.primaryRecord).toBe(true);
+    expect(result.sources.find(s=>s.curatedRole==="record_locator")?.independent).toBe(false);
+    const legacy = buildArticleSourceTransparency({ fallbackSources: fallbackSources.map(({label,url})=>({label,url})) });
+    expect([legacy.sourceCount,legacy.independentSourceCount,legacy.primaryRecordCount,legacy.unclassifiedSourceCount]).toEqual([4,0,0,4]);
+    expect(legacy.singleSource).toBe(false);
+    const bogus = buildArticleSourceTransparency({fallbackSources:[{label:"Official primary / independent",url:"https://example.gov/a",sourceRole:"invalid" as any}]});
+    expect([bogus.primaryRecordCount,bogus.independentSourceCount,bogus.unclassifiedSourceCount]).toEqual([0,0,1]);
+    const conflict = buildArticleSourceTransparency({fallbackSources:[fallbackSources[0],{...fallbackSources[0],sourceRole:"independent_report"},fallbackSources[0]]});
+    expect([conflict.sourceCount,conflict.primaryRecordCount,conflict.independentSourceCount,conflict.unclassifiedSourceCount]).toEqual([1,0,0,1]);
+  });
+
   it("keeps internal clustering diagnostics out of the public server selection", () => {
     const source = fs.readFileSync("src/lib/article-source-transparency.functions.ts", "utf8");
     const publicSelect = source.match(/news_event_cluster_sources[\s\S]*?\.select\("([^"]+)"\)/)?.[1] ?? "";

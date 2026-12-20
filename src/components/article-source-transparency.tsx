@@ -17,6 +17,7 @@ function sourceDate(value?: string | null): string | null {
 
 function sourceRole(source: PublicArticleSource): string | null {
   if (source.primaryRecord) return "Official / primary record";
+  if (source.curatedRole === "record_locator") return "Official record locator (not independent reporting)";
   if (source.relationshipType === "confirmation") return "Corroborating report";
   if (source.relationshipType === "background") return "Background source";
   if (source.relationshipType === "supporting") return "Supporting report";
@@ -57,7 +58,10 @@ export function ArticleSourceTransparencyPanel() {
           </div>
           <div className="shrink-0 text-xs text-muted-foreground sm:text-right">
             <div className="font-semibold text-foreground">{transparency.sourceCount} source{transparency.sourceCount === 1 ? "" : "s"}</div>
-            <div>{transparency.independentSourceCount} independent</div>
+            {transparency.unclassifiedSourceCount > 0 && transparency.independentSourceCount === 0
+              ? <div>Independent reporting not yet classified</div>
+              : <div>{transparency.independentSourceCount} independent</div>}
+            {transparency.unclassifiedSourceCount > 0 ? <div>{transparency.unclassifiedSourceCount} unclassified source{transparency.unclassifiedSourceCount === 1 ? "" : "s"}</div> : null}
             {transparency.primaryRecordCount > 0 ? <div>{transparency.primaryRecordCount} primary record{transparency.primaryRecordCount === 1 ? "" : "s"}</div> : null}
           </div>
         </div>
@@ -92,7 +96,7 @@ export function ArticleSourceTransparencyPanel() {
           })}
         </ol>
         <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
-          Source counts reflect distinct reports retained for this event. Syndicated copies may be kept for provenance without being counted as independent confirmation.
+          Source counts reflect distinct citations retained for this event. Official records and record locators are not automatically independent reporting; syndicated copies may be retained for provenance without being counted as independent confirmation.
         </p>
       </div>
     </aside>
