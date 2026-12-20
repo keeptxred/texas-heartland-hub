@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import { GOVERNMENT_HISTORY_AUTHORITY_PAGES } from '../../src/data/texas-government-history-authority.ts';
+import { TEXAS_LOCAL_GOVERNMENT_AUTHORITY_PAGES } from '../../src/data/texas-local-government-authority.ts';
+import { TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES } from '../../src/data/texas-municipal-government-authority.ts';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright-core');
 const axePath=require.resolve('axe-core/axe.min.js');
@@ -18,6 +21,15 @@ const titles={ [article]:'Lufkin denies 47-home rezoning request | Keep TX Red',
 const descriptions={ [article]:"Lufkin City Council denied the 47-home project's rezoning request 4–3 on December 15, 2026. The property retains its Residential Medium zoning.", [guide]:'How Texas mayors and city councils share authority over ordinances, budgets and appointments, and how charters and city managers shape their powers.'};
 const h1s={ [article]:'Lufkin denies 47-home rezoning request',[guide]:'Texas Mayors and City Councils: History, Powers and Accountability'};
 const widths=[320,390,1440];
+const stateSlugs=new Set(['texas-government-history','texas-legislature-history','governor-history','lieutenant-governor-history','speaker-of-the-house-history']);
+const governmentPages=[...GOVERNMENT_HISTORY_AUTHORITY_PAGES.filter(p=>stateSlugs.has(p.slug)),...TEXAS_LOCAL_GOVERNMENT_AUTHORITY_PAGES,...TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES];
+const guideByPath=new Map(governmentPages.map(p=>['/texas-government/'+p.slug,p]));
+assert.equal(governmentPages.length,21);assert.equal(guideByPath.size,21);assert.ok(guideByPath.has(guide));
+const otherGuides=[...guideByPath.keys()].filter(p=>p!==guide);
+assert.equal(otherGuides.length,20);
+const cases=[...[publicOrigin,directOrigin].flatMap(origin=>widths.flatMap(width=>[article,guide].map(path=>({origin,width,path})))),...widths.flatMap(width=>otherGuides.map(path=>({origin:publicOrigin,width,path})))];
+assert.equal(cases.length,72);
+const retiredElectionPath=href=>{const u=new URL(href,publicOrigin),p=u.pathname.replace(/\/+$/,'').toLowerCase();return u.origin===publicOrigin&&(p==='/elections'||p.startsWith('/elections/')||['/election','/election-central','/texas-elections','/elections-2026','/candidate-guides','/texas-news/elections'].includes(p));};
 const self=process.argv.length===3&&process.argv[2]==='--self-test';assert.ok(self||process.argv.length===2);
 const out=resolve(process.env.KTR_LUFKIN_REPORT_DIR??'artifacts/ktr-lufkin-responsive');
 const worker=process.env.KTR_EXPECTED_WORKER_VERSION,account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN;
@@ -68,6 +80,24 @@ function verify(data,path,width){
   for(const q of faq[0].mainEntity){assert.ok(data.mainText.includes(norm(q.name)));assert.ok(data.mainText.includes(norm(q.acceptedAnswer.text)));}
  }
 }
+function verifyAdditionalGovernmentGuide(data,path,width){
+ const page=guideByPath.get(path);assert.ok(page,'unknown scoped government route');
+ assert.equal(data.width,width);assert.ok(data.scroll<=width&&data.bodyScroll<=width,'page horizontal overflow: '+JSON.stringify(data.overflow));
+ assert.equal(data.main,1);assert.ok(data.skip&&data.skipTarget&&data.lang&&data.unnamed===0,'basic accessibility failure');
+ assert.deepEqual(data.h1,[page.title]);assert.deepEqual(data.title,[page.seoTitle]);assert.deepEqual(data.description,[page.description]);assert.deepEqual(data.canonical,[publicOrigin+path]);
+ assert.equal(data.robots.length,1);assert.match(data.robots[0],/\bindex\b.*\bfollow\b/);assert.doesNotMatch(data.robots[0],/noindex|nofollow/);
+ for(const paragraph of [page.intro,page.shortAnswer,...page.sections.flatMap(s=>s.paragraphs)])assert.ok(data.mainText.includes(norm(paragraph)),'missing exact published paragraph');
+ for(const q of page.faqs){assert.ok(data.mainText.includes(norm(q.question)));assert.ok(data.mainText.includes(norm(q.answer)));}
+ for(const source of page.sources)assert.ok(data.links.some(l=>l.href===new URL(source.href).href),'missing exact source: '+source.href);
+ for(const link of page.relatedLinks.filter(l=>!retiredElectionPath(l.href))){
+  assert.ok(data.links.some(l=>l.href===new URL(link.href,publicOrigin).href),'missing related link: '+link.href);
+ }
+ const schema=data.schemas.filter(x=>x['@type']==='Article');assert.equal(schema.length,1);assert.equal(schema[0].url,publicOrigin+path);
+ assert.equal(schema[0].dateModified,page.reviewed);assert.deepEqual(schema[0].citation.map(x=>x.url),page.sources.map(x=>x.href));
+ const faq=data.schemas.filter(x=>x['@type']==='FAQPage');assert.equal(faq.length,1);assert.deepEqual(faq[0].mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),page.faqs.map(q=>[q.question,q.answer]));
+ assert.ok(data.title[0].length<=60&&data.description[0].length<=160,'guide metadata exceeds approved lengths');
+ return {titleLength:data.title[0].length,descriptionLength:data.description[0].length};
+}
 async function inspect(page){
  return page.evaluate(()=>{
   const all=(s,c=document)=>[...c.querySelectorAll(s)],values=(s,a)=>all(s).map(x=>a?x.getAttribute(a):x.innerText??x.textContent);
@@ -101,6 +131,13 @@ function testFixtures(){
  assert.deepEqual(contextHeaders(publicOrigin),{});assert.deepEqual(contextHeaders(directOrigin),{'x-keeptxred-deployment-smoke':'canonical'});
 }
 testFixtures();
+function testAdditionalFixture(){
+ const path=otherGuides[0],p=guideByPath.get(path);
+ const data={width:390,scroll:390,bodyScroll:390,overflow:[],main:1,skip:true,skipTarget:true,lang:'en',unnamed:0,h1:[p.title],title:[p.seoTitle],description:[p.description],canonical:[publicOrigin+path],robots:['index, follow'],mainText:[p.intro,p.shortAnswer,...p.sections.flatMap(s=>s.paragraphs),...p.faqs.flatMap(q=>[q.question,q.answer])].map(norm).join(' '),links:[...p.sources,...p.relatedLinks.filter(l=>!retiredElectionPath(l.href))].map(x=>({href:new URL(x.href,publicOrigin).href})),schemas:[{'@type':'Article',url:publicOrigin+path,dateModified:p.reviewed,citation:p.sources.map(x=>({url:x.href}))},{'@type':'FAQPage',mainEntity:p.faqs.map(q=>({name:q.question,acceptedAnswer:{text:q.answer}}))}]};
+ const metadata=verifyAdditionalGovernmentGuide(data,path,390);assert.equal(metadata.titleLength,p.seoTitle.length);
+ for(const wrong of [{...data,main:2},{...data,scroll:391},{...data,title:['truncated']},{...data,links:data.links.slice(1)},{...data,mainText:'missing'},{...data,robots:['noindex,follow']}])assert.throws(()=>verifyAdditionalGovernmentGuide(wrong,path,390));
+}
+testAdditionalFixture();
 if(!self){assert.match(worker??'',/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);assert.match(account??'',/^[a-f0-9]{32}$/);assert.ok(token);await mkdir(out,{recursive:true});}
 const browser=await chromium.launch({headless:true});
 try{
@@ -113,7 +150,7 @@ try{
  }else{
   const opening=await currentWorker();for(const path of [article,guide])await directRedirect(path);
   const rows=[];
-  for(const origin of [publicOrigin,directOrigin])for(const width of widths)for(const path of [article,guide]){
+  for(const {origin,width,path} of cases){
    const row={origin,width,path};rows.push(row);
    const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block',extraHTTPHeaders:contextHeaders(origin)});
    try{
@@ -121,21 +158,29 @@ try{
     const response=await page.goto(origin+path+'?protected-verification='+worker,{waitUntil:'domcontentloaded',timeout:20000});
     assert.equal(response?.status(),200);assert.equal(page.url(),origin+path+'?protected-verification='+worker);
     const raw=(await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
-    assert.match(raw,path===article?/Correction — source attribution/:/Documented example: On December 15, 2026/);
+    if(path===article)assert.match(raw,/Correction — source attribution/);
+    else if(path===guide)assert.match(raw,/Documented example: On December 15, 2026/);
+    else assert.ok(raw.includes(guideByPath.get(path).title.replaceAll('&','&amp;'))||raw.includes(guideByPath.get(path).title),'SSR guide H1 missing');
     if(path===article)await page.locator('[aria-labelledby="article-source-transparency-heading"]').waitFor({state:'visible',timeout:15000});
     const data=await inspect(page);row.data={title:data.title,description:data.description,canonical:data.canonical,robots:data.robots,h1:data.h1,width:data.width,scroll:data.scroll,bodyScroll:data.bodyScroll,overflow:data.overflow,panelText:data.panelText,panelRows:data.panelRows,example:data.example};
-    const header=response.headers()['x-robots-tag']??'';if(path===guide)assert.doesNotMatch(header,/noindex|nofollow/i);
-    verify(data,path,width);
+    const header=response.headers()['x-robots-tag']??'';if(path!==article)assert.doesNotMatch(header,/noindex|nofollow/i);
+    if(path===article||path===guide)verify(data,path,width);
+    else row.metadata=verifyAdditionalGovernmentGuide(data,path,width);
     const skip=page.locator('a[href="#main-content"]').first();await skip.focus();assert.equal(await skip.evaluate(x=>document.activeElement===x),true);await skip.press('Enter');assert.equal(await page.evaluate(()=>location.hash),'#main-content');
     await page.addScriptTag({path:axePath});const axe=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
     row.axe=axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));row.axePasses=axe.passes.length;assert.ok(row.axePasses>0);assert.deepEqual(row.axe,[]);assert.deepEqual(errors,[]);
-    await page.screenshot({path:resolve(out,new URL(origin).hostname+'-'+(path===article?'article':'guide')+'-'+width+'.png'),fullPage:true});row.pass=true;
+    const imageName=new URL(origin).hostname+'-'+(path===article?'article':path.split('/').at(-1))+'-'+width+'.png';
+    // Full screenshots for the original twelve focused article/mayor cases.
+    // Other routes retain exact DOM/axe/readback evidence with one screenshot
+    // each at desktop; no duplicate high-volume images across all widths.
+    if(path===article||path===guide||width===1440)await page.screenshot({path:resolve(out,imageName),fullPage:true});
+    row.pass=true;
    }catch(e){row.pass=false;row.error=String(e.message).slice(0,1600);}
    finally{await context.close();}
   }
   for(const path of [article,guide])await directRedirect(path);const closing=await currentWorker();assert.deepEqual(closing,opening);
   await writeFile(resolve(out,'report.json'),JSON.stringify({worker,opening,closing,rows,verificationOnly:true,googleIndexingClaimed:false,manualWcagClaimed:false},null,2)+'\n');
-  assert.equal(rows.filter(x=>x.pass).length,12,JSON.stringify(rows.filter(x=>!x.pass).map(x=>({path:x.path,origin:x.origin,width:x.width,error:x.error}))));
-  console.log('PASS exact signed Worker, twelve scoped browser cases, reciprocal source roles and axe.');
+  assert.equal(rows.filter(x=>x.pass).length,72,JSON.stringify(rows.filter(x=>!x.pass).map(x=>({path:x.path,origin:x.origin,width:x.width,error:x.error}))));
+  console.log('PASS exact signed Worker, 72 scoped browser cases, 21 guide landmarks, exact concise metadata and Lufkin reciprocal source roles/axe.');
  }
 }finally{await browser.close();}
