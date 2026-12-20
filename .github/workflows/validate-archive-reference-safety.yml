@@ -1,0 +1,36 @@
+name: Archive Reference Safety
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validate-archive-reference-safety.yml'
+      - 'scripts/ops/archive-reference-safety.node-test.mjs'
+      - 'scripts/ops/fixtures/archive-reference-exact-predecessors.sql'
+      - 'scripts/ops/fixtures/archive-reference-deps/**'
+      - 'supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql'
+      - 'supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql'
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-postgres-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Verify exact head, install pinned disposable PostgreSQL, and exercise full archive guards
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          prefix="$RUNNER_TEMP/ktr-archive-reference-disposable"
+          mkdir -p "$prefix"
+          cp scripts/ops/fixtures/archive-reference-deps/package{,-lock}.json "$prefix/"
+          npm ci --prefix "$prefix" --ignore-scripts --no-audit --no-fund
+          NODE_PATH="$prefix/node_modules" node --test scripts/ops/archive-reference-safety.node-test.mjs
