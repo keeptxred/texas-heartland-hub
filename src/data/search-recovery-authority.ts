@@ -85,7 +85,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       {
         "heading": "Worked example: read the compensation code for the filing year",
         "paragraphs": [
-          "A hypothetical $23,000 falls in LOBBCOMP02 under the [TEC 2026 code table](https://webservices.ethics.state.tx.us/data/filinginfo/NTF/2025/2026LobbyRegistration.pdf#page=1), where that band starts at $22,890. Under the [TEC 2027 renewal code table](https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1), the same amount falls in LOBBCOMP01 because the next band starts at $23,500.",
+          "A hypothetical $23,000 falls in LOBBCOMP02 under the [TEC 2026 code table](https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13), where that band starts at $22,890. Under the [TEC 2027 renewal code table](https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1), the same amount falls in LOBBCOMP01 because the next band starts at $23,500.",
           "Use the table for the year of the lobbying activity, not the year you look up the record. This is a band comparison, not an actual filer payment, estimate of spending, or a registration threshold. The code table does not change the June 2026 quarterly registration rules described above."
         ]
       },

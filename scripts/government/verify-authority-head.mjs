@@ -232,6 +232,8 @@ try {
     const rawHub = await hubFacts(ssr);
     if (path.endsWith("/texas-lobbying-2026")) {
       assert.match(await hydrated.locator("main").innerText(), /hypothetical \$23,000 falls in LOBBCOMP02.*same amount falls in LOBBCOMP01/s);
+      assert.equal(await hydrated.getByRole("link", {name:"TEC 2026 code table", exact:true}).getAttribute("href"),
+        "https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13");
       assert.equal(await hydrated.getByRole("link", {name:"TEC 2027 renewal code table", exact:true}).getAttribute("href"),
         "https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1");
     }
