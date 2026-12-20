@@ -1,0 +1,6 @@
+{
+  "name": "ktr-news-coverage-gap-disposable-test",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "@electric-sql/pglite": "0.3.15" }
+}
