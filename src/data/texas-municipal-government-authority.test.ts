@@ -38,7 +38,13 @@ describe("Texas municipal government authority pages", () => {
     for (const page of TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES) {
       for (const source of page.sources) {
         const host = new URL(source.href).hostname;
-        expect(AUTHORITATIVE_SOURCE_HOSTS.has(host), `${page.slug}: ${host}`).toBe(true);
+        // These two exact official Lufkin records support the dated council example.
+        // Do not grant general authority to all videos or third-party hosts.
+        const exactLufkinRecord = page.slug === "mayor-city-council-history" && [
+          "https://www.youtube.com/watch?v=oCcgfzqyUYo&t=1786s",
+          "https://www.cityoflufkin.com/government/council_webcasts.php",
+        ].includes(source.href);
+        expect(AUTHORITATIVE_SOURCE_HOSTS.has(host) || exactLufkinRecord, `${page.slug}: ${host}`).toBe(true);
       }
     }
   });
@@ -51,6 +57,16 @@ describe("Texas municipal government authority pages", () => {
     }
   });
 
+  it("documents the dated Lufkin council vote without implying uniform statewide authority", () => {
+    const p = TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES.find(p=>p.slug==="mayor-city-council-history")!;
+    const example=p.sections[1].paragraphs.find(x=>x.startsWith("Documented example:"))!;
+    expect(example).toContain("December 15, 2026");
+    expect(example).toContain("29:46–29:50");
+    expect(example).toContain("4–3 denial");
+    expect(example).toContain("not a uniform voting rule");
+    expect(p.sources.some(s=>s.href==="https://www.youtube.com/watch?v=oCcgfzqyUYo&t=1786s")).toBe(true);
+    expect(p.relatedLinks.filter(l=>l.href==="/news/2026-12-17-lufkin-city-council-rejects-zoning-change-for-47-home-affordable-housing-project")).toHaveLength(1);
+  });
   it("uses unique slugs, titles and descriptions", () => {
     const slugs = TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES.map((page) => page.slug);
     const titles = TEXAS_MUNICIPAL_GOVERNMENT_AUTHORITY_PAGES.map((page) => page.seoTitle);
