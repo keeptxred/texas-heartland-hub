@@ -9,7 +9,7 @@ on:
       - 'scripts/ops/fixtures/news-coverage-gap-deps/**'
       - 'supabase/migrations/20261007142112_optimize_news_coverage_gap_view_20261007.sql'
       - 'supabase/migrations/20261007145731_simplify_overdue_coverage_gap_count_20261007.sql'
-      - 'supabase/migrations/20261220191000_optimize_overdue_news_coverage_gap_count.sql'
+      - 'supabase/migrations/20261220193134_optimize_overdue_news_coverage_gap_count.sql'
 
 permissions:
   contents: read

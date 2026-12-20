@@ -7,7 +7,7 @@ const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const fixture = read('./fixtures/news-coverage-gap-disposable.sql');
 const viewMigration = read('../../supabase/migrations/20261007142112_optimize_news_coverage_gap_view_20261007.sql');
 const oldMigration = read('../../supabase/migrations/20261007145731_simplify_overdue_coverage_gap_count_20261007.sql');
-const migration = read('../../supabase/migrations/20261220191000_optimize_overdue_news_coverage_gap_count.sql');
+const migration = read('../../supabase/migrations/20261220193134_optimize_overdue_news_coverage_gap_count.sql');
 const oldDigest = 'b46dfd796ea6bbdd9b527ca20919d699';
 const newDigest = '7e3e90e27d4c9eb73486b356cb922ff0';
 const viewDigest = '268cb90bf18e3c6731ba8e676012b590';
