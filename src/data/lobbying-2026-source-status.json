@@ -1,12 +1,11 @@
 {
-  "checkedAt": "2026-12-15T11:33:23.289Z",
+  "checkedAt": "2026-12-20T17:57:16.051Z",
   "explanation": "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
   "sourceChangesSinceLastCheck": [
     "registration-list",
     "2026-client-pdf",
     "2026-client-excel",
-    "compensation-2026",
-    "quarterly-expenditures"
+    "compensation-2026"
   ],
   "expenditures": {
     "reportPrintedAt": "December 20, 2026 3:00:47 AM",
@@ -84,26 +83,26 @@
     {
       "id": "registration-list",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
-      "sizeBytes": 160303,
-      "sha256": "1b9605c67bdc710abc76fd571f1a7aa6c32f52370eb447484be4b256069fef50"
+      "sizeBytes": 160304,
+      "sha256": "05334b0ca88155b4439d6d2002323225769ba079ed0ab302d8be878d2ff3406c"
     },
     {
       "id": "2026-client-pdf",
       "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
-      "sizeBytes": 1639686,
-      "sha256": "143b3cc4bd236bc3a4b53afde9835eac7c47b5bc90822ee2c17393fd9beb71a1"
+      "sizeBytes": 1643956,
+      "sha256": "5442d22f7cdf5db1b11a011a3ccca3bf86a8128b7bb7e9a64a5857071b161b41"
     },
     {
       "id": "2026-client-excel",
       "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
-      "sizeBytes": 590225,
-      "sha256": "e758a0fc061087d6f61fbbb6ac4f47515e39a806f5bb1fa1dda4511efd3b2ec4"
+      "sizeBytes": 591623,
+      "sha256": "afc907c99b1c8ae9b29bb9a7b4e17cd0055f339c7e035db0e3bdf7b0facbd485"
     },
     {
       "id": "compensation-2026",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/",
-      "sizeBytes": 144986,
-      "sha256": "fdc9a7238f59666883c1ff965fd1850b12852708e85e7f6cee6a5b7528614ab0"
+      "sizeBytes": 144987,
+      "sha256": "33f2900b02c23aa2787693a3fbcd0929aaf63317f60144868f77387a218d97a5"
     },
     {
       "id": "quarterly-expenditures",
