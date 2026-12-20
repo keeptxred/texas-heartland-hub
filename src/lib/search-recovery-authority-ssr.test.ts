@@ -33,7 +33,10 @@ describe("server-only Texas government reference authority payload", () => {
     expect(detail).toContain("searchRecoveryAuthorityHead(loaderData)");
     expect(detail).toContain("const guide = Route.useLoaderData()");
     expect(detail).toContain("<SearchRecoveryAuthorityPage guide={guide} />");
-    expect(detail).toContain("guide.slug !== PRECINCT_VACANCY_GUIDE");
+    expect(detail).toContain("!Object.hasOwn(BODY_SCHEMA_PREFIX, guide.slug)");
+    expect(detail).toContain('"texas-precinct-chairs-county-parties": "precinct-chair"');
+    expect(detail).toContain('"texas-lobbying-2026": "lobbying-disclosure"');
+    expect(detail).toContain('"texas-campaign-finance-2026": "campaign-finance-disclosure"');
     expect(detail).toContain("searchRecoveryAuthorityHead(guide).scripts.map");
     expect(template).toContain('type: "application/ld+json"');
     expect(template).toContain('"@type": "FAQPage"');

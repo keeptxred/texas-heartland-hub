@@ -23,7 +23,7 @@ const newContext = async javascript => {
       // No analytics, advertising, or fixture traffic leaves the isolated browser.
       return route.fulfill({
         contentType: "text/javascript",
-        body: "window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script')); const adChild = document.createElement('script'); adChild.src = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/synthetic-head-test.js'; adChild.setAttribute('fetchpriority', 'high'); adChild.dataset.headTestSentinel = 'ads-child'; document.head.insertBefore(adChild, document.head.querySelector('script'));",
+        body: "(() => { window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script')); const adChild = document.createElement('script'); adChild.src = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/synthetic-head-test.js'; adChild.setAttribute('fetchpriority', 'high'); adChild.dataset.headTestSentinel = 'ads-child'; document.head.insertBefore(adChild, document.head.querySelector('script')); })();",
       });
     }
     if (requestUrl.origin === "https://www.googletagmanager.com" && requestUrl.pathname === "/gtag/js") {
@@ -201,12 +201,14 @@ try {
     ["/texas-government/reference/texas-precinct-chairs-county-parties", "Texas Precinct Chairs and County Parties Explained: What They Do and How They’re Chosen", ["precinct-chair-article-jsonld", "precinct-chair-faq-jsonld", "precinct-chair-breadcrumb-jsonld"], ["Article", "FAQPage", "BreadcrumbList"]],
     ["/policy", "Texas Policy Trackers", ["policy-hub-collection-jsonld", "policy-hub-list-jsonld"], ["CollectionPage", "ItemList"]],
     ["/representatives", /TEXAS\s*REPRESENTATIVES/i, ["representative-directory-jsonld"], ["CollectionPage"]],
+    ["/texas-government/reference/texas-lobbying-2026", "Texas Lobbyists in 2026: Clients, Disclosures, Compensation and Spending", ["lobbying-disclosure-article-jsonld","lobbying-disclosure-faq-jsonld","lobbying-disclosure-breadcrumb-jsonld"], ["Article","FAQPage","BreadcrumbList"]],
+    ["/texas-government/reference/texas-campaign-finance-2026", "Texas Campaign Finance 2026: How to Find Who Is Funding Candidates and PACs", ["campaign-finance-disclosure-article-jsonld","campaign-finance-disclosure-faq-jsonld","campaign-finance-disclosure-breadcrumb-jsonld"], ["Article","FAQPage","BreadcrumbList"]],
     ["/policy/border-security", "Texas Border Security Policy Tracker", ["border-policy-article-jsonld", "border-policy-breadcrumb-jsonld"], ["Article", "BreadcrumbList"]],
     ["/data/border-security", "Texas Border Security Spending & Accountability Tracker", ["border-spending-article-jsonld", "border-spending-source-collection-jsonld", "border-spending-dataset-jsonld", "border-spending-breadcrumb-jsonld"], ["Article", "CollectionPage", "Dataset", "BreadcrumbList"]],
   ]) {
     async function hubFacts(page) {
       const ids = await page.evaluate(() => ({
-        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
+        owners: [...document.querySelectorAll('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="lobbying-disclosure-"][id$="-jsonld"], body script[id^="campaign-finance-disclosure-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]')].map(x => [x.id, x.type]),
         executable: [...document.scripts].filter(x => x.type !== "application/ld+json" && x.textContent.trimStart().startsWith("{") && x.textContent.includes('"@context"')).length,
       }));
       assert.deepEqual(ids.owners, expectedOwners.map(id => [id, "application/ld+json"]), path);
@@ -228,12 +230,33 @@ try {
     }
     assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
     const rawHub = await hubFacts(ssr);
+    async function disclosureFacts(page) {
+      if (path.endsWith("/texas-lobbying-2026") || path.endsWith("/texas-campaign-finance-2026")) {
+        assert.equal(page.url(), origin + path, "disclosure content must come from the intended route");
+      }
+      if (path.endsWith("/texas-lobbying-2026")) {
+        assert.match(await page.locator("main").innerText(), /hypothetical \$23,000 falls in LOBBCOMP02.*same amount falls in LOBBCOMP01/s);
+        assert.equal(await page.getByRole("link", {name:"TEC 2026 code table", exact:true}).getAttribute("href"),
+          "https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13");
+        assert.equal(await page.getByRole("link", {name:"TEC 2027 renewal code table", exact:true}).getAttribute("href"),
+          "https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1");
+      }
+      if (path.endsWith("/texas-campaign-finance-2026")) {
+        assert.match(await page.locator("main").innerText(), /November 11, 2021 – Present.*does not establish that it was not filed/s);
+        assert.equal(await page.getByRole("link", {name:"Travis County Clerk’s campaign-finance page", exact:true}).getAttribute("href"),
+          "https://votetravis.gov/candidates-office-holders/campaign-finance/");
+      }
+    }
+    await disclosureFacts(ssr);
     if (path === "/policy") {
       const rawSearch = ssr.getByRole("searchbox", { name: /Find a policy tracker/i });
       assert.equal(await rawSearch.isEnabled(), false, "SSR must not accept search input without wired handlers");
       assert.equal(await rawSearch.getAttribute("aria-describedby"), "policy-search-startup");
       assert.equal(await ssr.getByText("Search is available when JavaScript loads. Browse all policy trackers below.").isVisible(), true);
       assert.equal(await ssr.getByText(/^Showing (\d+) of \1 trackers$/).isVisible(), true);
+    }
+    if (path.endsWith("/texas-lobbying-2026") || path.endsWith("/texas-campaign-finance-2026")) {
+      await assert.rejects(() => disclosureFacts(hydrated), /disclosure content must come from the intended route/);
     }
     assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
     if (path === "/find-representative") {
@@ -249,6 +272,7 @@ try {
       await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
     }
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
+    await disclosureFacts(hydrated);
     if (path === "/policy") {
       const section = hydrated.getByRole("region", { name: "Worked example: authorization, purchase and holdings are different" });
       assert.match(await section.innerText(), /\$10 million.*\$5 million.*50%/s);
@@ -352,7 +376,7 @@ try {
     await hydrated.getByRole("heading", {level: 1, name: "Editorial Standards", exact: true}).waitFor();
     check(await getHead(hydrated), sentinelPath, "hub away");
     assert.equal(await hydrated.evaluate(() => window.__hubTestDocument === document.documentElement), true);
-    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]').count(), 0);
+    assert.equal(await hydrated.locator('body script[id="economy-hub-jsonld"], body script[id^="data-"][id$="-jsonld"], body script[id="government-hub-jsonld"], body script[id="glossary-termset-jsonld"], body script[id="houston-collection-jsonld"], body script[id="houston-breadcrumb-jsonld"], body script[id="contact-legislators-jsonld"], body script[id^="precinct-chair-"][id$="-jsonld"], body script[id^="lobbying-disclosure-"][id$="-jsonld"], body script[id^="campaign-finance-disclosure-"][id$="-jsonld"], body script[id^="border-policy-"][id$="-jsonld"], body script[id^="border-spending-"][id$="-jsonld"], body script[id="representative-directory-jsonld"], body script[id^="policy-hub-"][id$="-jsonld"]').count(), 0);
     await hydrated.goBack();
     await hydrated.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " restores exact graph after SPA back");

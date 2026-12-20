@@ -83,6 +83,13 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         ]
       },
       {
+        "heading": "Worked example: read the compensation code for the filing year",
+        "paragraphs": [
+          "A hypothetical $23,000 falls in LOBBCOMP02 under the [TEC 2026 code table](https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13), where that band starts at $22,890. Under the [TEC 2027 renewal code table](https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1), the same amount falls in LOBBCOMP01 because the next band starts at $23,500.",
+          "Use the table for the year of the lobbying activity, not the year you look up the record. This is a band comparison, not an actual filer payment, estimate of spending, or a registration threshold. The code table does not change the June 2026 quarterly registration rules described above."
+        ]
+      },
+      {
         "heading": "What the official expenditure reports say about spending",
         "paragraphs": [
           "The TEC expenditure-by-category summary separates transportation, food and beverage, entertainment, gifts, awards, events and mass-media spending. TEC says its expenditure summary reports update quarterly. These spending disclosures do not measure all compensation paid to lobbying firms or all political contributions. The by-government-recipient version excludes mass-media spending because it cannot be assigned to a recipient, so do not compare the two reports as identical totals.",
@@ -262,7 +269,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "State database coverage stops where local filing begins",
         "paragraphs": [
           "TEC states that only reports filed with the commission are available on its website. Local candidates or committees can file with a local authority instead. A missing TEC result therefore does not prove that no campaign-finance filing exists.",
-          "For a local office, identify the filing authority and request or search its available reports. Record which repositories were checked. A missing search result in the TEC database does not establish that the candidate filed nothing."
+          "For a local office, identify the filing authority and request or search its available reports. Record which repositories were checked. A missing search result in the TEC database does not establish that the candidate filed nothing.",
+          "Worked example: for a 2026 candidate for a Travis County office, start at the [Travis County Clerk’s campaign-finance page](https://votetravis.gov/candidates-office-holders/campaign-finance/). Under Search for filings, choose November 11, 2021 – Present, not the older archive. Record the office, filer name and reporting period, then note the county document number if a report appears. A state-office search starts instead with the TEC. The county itself warns that a filing missing from its website does not establish that it was not filed. This is a Travis County example, not a directory for all local offices."
         ]
       },
       {
