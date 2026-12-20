@@ -23,7 +23,7 @@ const newContext = async javascript => {
       // No analytics, advertising, or fixture traffic leaves the isolated browser.
       return route.fulfill({
         contentType: "text/javascript",
-        body: "window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script')); const adChild = document.createElement('script'); adChild.src = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/synthetic-head-test.js'; adChild.setAttribute('fetchpriority', 'high'); adChild.dataset.headTestSentinel = 'ads-child'; document.head.insertBefore(adChild, document.head.querySelector('script'));",
+        body: "(() => { window.__headTestGtmFixture = true; const marker = document.createElement('script'); marker.src = 'https://www.googletagmanager.com/gtag/js?id=synthetic-head-test'; marker.async = true; marker.dataset.headTestSentinel = 'gtm-child'; document.head.insertBefore(marker, document.head.querySelector('script')); const adChild = document.createElement('script'); adChild.src = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/synthetic-head-test.js'; adChild.setAttribute('fetchpriority', 'high'); adChild.dataset.headTestSentinel = 'ads-child'; document.head.insertBefore(adChild, document.head.querySelector('script')); })();",
       });
     }
     if (requestUrl.origin === "https://www.googletagmanager.com" && requestUrl.pathname === "/gtag/js") {
@@ -230,24 +230,33 @@ try {
     }
     assert.equal((await ssr.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
     const rawHub = await hubFacts(ssr);
-    if (path.endsWith("/texas-lobbying-2026")) {
-      assert.match(await hydrated.locator("main").innerText(), /hypothetical \$23,000 falls in LOBBCOMP02.*same amount falls in LOBBCOMP01/s);
-      assert.equal(await hydrated.getByRole("link", {name:"TEC 2026 code table", exact:true}).getAttribute("href"),
-        "https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13");
-      assert.equal(await hydrated.getByRole("link", {name:"TEC 2027 renewal code table", exact:true}).getAttribute("href"),
-        "https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1");
+    async function disclosureFacts(page) {
+      if (path.endsWith("/texas-lobbying-2026") || path.endsWith("/texas-campaign-finance-2026")) {
+        assert.equal(page.url(), origin + path, "disclosure content must come from the intended route");
+      }
+      if (path.endsWith("/texas-lobbying-2026")) {
+        assert.match(await page.locator("main").innerText(), /hypothetical \$23,000 falls in LOBBCOMP02.*same amount falls in LOBBCOMP01/s);
+        assert.equal(await page.getByRole("link", {name:"TEC 2026 code table", exact:true}).getAttribute("href"),
+          "https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13");
+        assert.equal(await page.getByRole("link", {name:"TEC 2027 renewal code table", exact:true}).getAttribute("href"),
+          "https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1");
+      }
+      if (path.endsWith("/texas-campaign-finance-2026")) {
+        assert.match(await page.locator("main").innerText(), /November 11, 2021 – Present.*does not establish that it was not filed/s);
+        assert.equal(await page.getByRole("link", {name:"Travis County Clerk’s campaign-finance page", exact:true}).getAttribute("href"),
+          "https://votetravis.gov/candidates-office-holders/campaign-finance/");
+      }
     }
-    if (path.endsWith("/texas-campaign-finance-2026")) {
-      assert.match(await hydrated.locator("main").innerText(), /November 11, 2021 – Present.*does not establish that it was not filed/s);
-      assert.equal(await hydrated.getByRole("link", {name:"Travis County Clerk’s campaign-finance page", exact:true}).getAttribute("href"),
-        "https://votetravis.gov/candidates-office-holders/campaign-finance/");
-    }
+    await disclosureFacts(ssr);
     if (path === "/policy") {
       const rawSearch = ssr.getByRole("searchbox", { name: /Find a policy tracker/i });
       assert.equal(await rawSearch.isEnabled(), false, "SSR must not accept search input without wired handlers");
       assert.equal(await rawSearch.getAttribute("aria-describedby"), "policy-search-startup");
       assert.equal(await ssr.getByText("Search is available when JavaScript loads. Browse all policy trackers below.").isVisible(), true);
       assert.equal(await ssr.getByText(/^Showing (\d+) of \1 trackers$/).isVisible(), true);
+    }
+    if (path.endsWith("/texas-lobbying-2026") || path.endsWith("/texas-campaign-finance-2026")) {
+      await assert.rejects(() => disclosureFacts(hydrated), /disclosure content must come from the intended route/);
     }
     assert.equal((await hydrated.goto(origin + path, {waitUntil: "load"})).status(), 200);
     if (path === "/find-representative") {
@@ -263,6 +272,7 @@ try {
       await hydrated.getByRole("button", {name: "Close menu", exact: true}).click();
     }
     assert.deepEqual(await hubFacts(hydrated), rawHub, path + " preserves exact SSR graph through hydration");
+    await disclosureFacts(hydrated);
     if (path === "/policy") {
       const section = hydrated.getByRole("region", { name: "Worked example: authorization, purchase and holdings are different" });
       assert.match(await section.innerText(), /\$10 million.*\$5 million.*50%/s);
