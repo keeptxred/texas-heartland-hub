@@ -1,7 +1,7 @@
 import { sourceUrlSupportsPrimaryRecord } from "@/data/source-authority";
 import type { ResearchPacket, ResearchPacketSource } from "./newsroom-research-packet";
 
-const GENERIC = new Set("news report reports texas state local official update press release statement announced announces announcement board government company says said after before during today monday tuesday wednesday thursday friday saturday sunday first latest public new".split(" "));
+const GENERIC = new Set("news report reports texas state local official update press release statement announced announces announcement board government company says said after before during today monday tuesday wednesday thursday friday saturday sunday first latest public new city council municipal".split(" "));
 function words(value: string): Set<string> {
   return new Set((value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])
     .filter((word) => !GENERIC.has(word)));
@@ -31,9 +31,31 @@ function leadershipEventCompatible(subject: string, recordTitle: string): boolea
   return expected === null || expected === leadershipAction(recordTitle);
 }
 
+// A city council is a governing body, not an event. In particular, an unrelated
+// municipal appointment must never satisfy a zoning record through "city council"
+// or feed-publisher prestige. A generic meeting agenda is a discovery pointer;
+// only a substantively matching, topic-specific record is auto-promoted.
+const ZONING_EVENT = /\b(?:rezon\w*|zon(?:ing|e)\s+(?:change|request|district|ordinance|amendment)|land.use\s+(?:map|change|amendment))\b/i;
+function zoningEventCompatible(subject: string, title: string, body: string): boolean {
+  if (!ZONING_EVENT.test(subject)) return true;
+  if (!ZONING_EVENT.test(title)) return false;
+  // Canonical subjects beginning with a named city council give a location
+  // anchor. Require it in the headline or substantive early text, never infer it
+  // from another municipality's URL or source label.
+  const municipality = subject.match(/^([a-z]+(?:\s+[a-z]+){0,2})\s+city council\b/i)?.[1];
+  if (municipality) {
+    const escaped = municipality.replace(/\s+/g, "\\s+");
+    const identity = new RegExp("\\b" + escaped + "\\b", "i");
+    const namedTitleCouncil = title.match(/^([a-z]+(?:\s+[a-z]+){0,2})\s+city council\b/i)?.[1];
+    if (namedTitleCouncil && namedTitleCouncil.toLowerCase() !== municipality.toLowerCase()) return false;
+    if (!identity.test(title) && !identity.test(body.slice(0, 1800))) return false;
+  }
+  return true;
+}
+
 /** Event identity, not generic keyword or publisher-name similarity. */
 export function primaryRecordMatchesEvent(subject: string, title: string, body: string): boolean {
-  if (!leadershipEventCompatible(subject, title)) return false;
+  if (!leadershipEventCompatible(subject, title) || !zoningEventCompatible(subject, title, body)) return false;
   const subjectBills = billIds(subject);
   const recordBills = billIds(title + " " + body.slice(0, 1800));
   if (subjectBills.size && [...subjectBills].some((id) => recordBills.has(id))) return true;
