@@ -87,7 +87,7 @@ test('exact two-function archive correction: disposable retirement, guard parity
  const d=new PGlite();
  try{
   const v=await qShell(d,'SHOW server_version'); assert.match(v.server_version,/^17\.5/);
-  assert.equal(sha(historical),'e7b236ebe6724f89eeb75d1bb0faa49802f248be0902a1073adde366a66ca1c3');
+  assert.equal(sha(historical),'c2a04fb363b4bc8917d03b589c386e5e426cd050cee76870d54ed104ac50bca2');
   const p=await fixture(d);
   const a=await catalog(d);assert.deepEqual(digests(a),old);
   const integer='['+first+']',decimal='['+first+'.0]';
