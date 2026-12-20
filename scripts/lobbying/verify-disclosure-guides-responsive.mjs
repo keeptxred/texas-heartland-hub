@@ -1,0 +1,178 @@
+#!/usr/bin/env node
+// Read-only postflight. Run after exact protected Worker evidence is available.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright-core');
+const axePath=require.resolve('axe-core/axe.min.js');
+const publicOrigin='https://keeptxred.com';
+const directOrigin='https://keeptxred-site.freddy-coppola.workers.dev';
+const hub='/texas-government';
+const slugs=['texas-lobbying-2026','texas-campaign-finance-2026'];
+const urlFor=s=>hub+'/reference/'+s;
+const band2026='https://www.ethics.texas.gov/wp-content/uploads/2025/07/HowToImportClientsAndAssistants.pdf#page=13';
+const band2027='https://www.ethics.texas.gov/wp-content/uploads/2026/11/LobbyRegistration-2027.pdf#page=1';
+const clerk='https://votetravis.gov/candidates-office-holders/campaign-finance/';
+const expenditure='https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf';
+const widths=[390,1440];
+const selfTest=process.argv.length===3&&process.argv[2]==='--self-test';
+assert.ok(selfTest||process.argv.length===2,'Unknown argument');
+const out=resolve(process.env.KTR_DISCLOSURE_REPORT_DIR??'artifacts/ktr-disclosure-responsive');
+const worker=process.env.KTR_EXPECTED_WORKER_VERSION;
+// Probe the official read-only Cloudflare deployment API before and after all
+// cases. The app may not expose a Worker header; if configured, require it too.
+const versionHeader=process.env.KTR_WORKER_VERSION_HEADER;
+const account=process.env.CLOUDFLARE_ACCOUNT_ID;
+const apiToken=process.env.CLOUDFLARE_API_TOKEN;
+if(!selfTest){assert.match(worker??'',/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);if(versionHeader)assert.match(versionHeader,/^[a-z0-9-]+$/);assert.match(account??'',/^[a-f0-9]{32}$/i);assert.ok(apiToken,'protected Worker read token required');await mkdir(out,{recursive:true});}
+async function currentWorker(label){
+ const url='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/keeptxred-site/deployments';
+ const r=await fetch(url,{headers:{Authorization:'Bearer '+apiToken,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+ assert.equal(r.status,200,label+' Cloudflare deployment read failed');
+ const j=await r.json();assert.equal(j.success,true);
+ const current=j.result?.deployments?.[0];
+ assert.ok(current?.id,label+' missing active deployment');
+ assert.equal(current.versions?.length,1,label+' unexpected traffic split');
+ assert.equal(current.versions[0].percentage,100,label+' Worker not fully active');
+ assert.equal(current.versions[0].version_id,worker,label+' wrong active Worker');
+ return {id:current.id,worker};
+}
+function verify(r,{slug,width}){
+ initial(r,slug,width);
+ const website=publicOrigin+urlFor(slug);
+ assert.deepEqual(r.canonical,[website],'one public canonical on both origins');
+ assert.equal(r.article.length,1);assert.equal(r.article[0].mainEntityOfPage?.['@id']??r.article[0].mainEntityOfPage,website,'Article source identity');
+ assert.equal(r.breadcrumb.length,1);
+ const breadcrumbTail=r.breadcrumb[0].itemListElement.at(-1);
+ assert.equal(breadcrumbTail.item?.['@id']??breadcrumbTail.item,website);
+ assert.equal(r.faq.length,1);
+ assert.ok(r.faq[0].mainEntity.length>=5);
+ for(const q of r.faq[0].mainEntity){
+  assert.ok(r.visibleHeading.includes(q.name),q.name+' not a visible FAQ heading');
+  assert.ok(r.mainText.includes(q.acceptedAnswer.text),q.name+' answer not visible');
+ }
+ assert.ok(r.paths.includes(hub));
+ assert.ok(r.paths.includes(urlFor(slugs.find(s=>s!==slug))),'missing reciprocal disclosure link');
+ if(slug===slugs[0]){
+  assert.match(r.mainText,/Worked example: read the compensation code for the activity year/);
+  assert.doesNotMatch(r.mainText,/Worked example: read the compensation code for the filing year/);
+  assert.match(r.example,/\$23,000.*LOBBCOMP02.*\$22,890.*LOBBCOMP01.*\$23,500/);
+  assert.match(r.mainText,/even if you file, amend or look up the record in another year/);
+  assert.deepEqual(r.exampleLinks,[band2026,band2027]);
+  assert.ok(r.sourceLinks.includes(expenditure));
+  assert.match(r.mainText,/December 20, 2026 3:00:47 AM/);
+  for(const value of ['$1,413,219.22','$52,041.38','$2,368,973.44','$19,032,037.39']) assert.ok(r.spendText.includes(value),value+' not in correct partial snapshot');
+  assert.match(r.mainText,/partial snapshot, not complete 2026 annual spending/);
+  assert.equal(r.scopedTables,3);
+ }else{
+  assert.match(r.example,/Travis County office.*November 11, 2021 – Present.*county document number.*state-office.*does not establish that it was not filed/);
+  assert.deepEqual(r.exampleLinks,[clerk]);
+  assert.ok(r.sourceLinks.some(x=>/^https:\/\/www\.ethics\.texas\.gov\//.test(x)));
+ }
+}
+function initial(r,slug,width){
+ assert.equal(r.w,width);
+ assert.ok(r.scrollWidth<=width&&r.bodyScroll<=width,'page horizontally overflows');
+ assert.equal(r.main,1);assert.equal(r.h1.length,1);assert.match(r.h1[0],slug.includes('lobbying')?/Texas Lobbyists in 2026/:/Texas Campaign Finance 2026/);
+ assert.ok(r.skip&&r.skipTarget&&r.lang&&r.missingNames===0,'basic accessibility failure');
+ assert.equal(r.title.length,1);assert.ok(r.title[0].length>=28&&r.title[0].length<=75);
+ assert.equal(r.description.length,1);assert.ok(r.description[0].length>=85&&r.description[0].length<=160);
+ assert.equal(r.robots.length,1);assert.match(r.robots[0],/\bindex\b.*\bfollow\b/);assert.doesNotMatch(r.robots[0],/noindex|nofollow/);
+ assert.ok(r.schemaInert);
+}
+async function inspect(page){
+ return page.evaluate(()=>{
+  const all=(s,context=document)=>[...context.querySelectorAll(s)];
+  const vals=(s,attr)=>all(s).map(x=>attr?x.getAttribute(attr):x.textContent.trim());
+  const m=document.querySelector('main');
+  const s=all('script[type="application/ld+json"]');
+  const graph=s.flatMap(x=>{const n=JSON.parse(x.textContent);return n['@graph']??[n]});
+  const examples=all('p',m).filter(x=>/hypothetical \$23,000|Worked example: for a 2026 candidate/.test(x.innerText));
+  if(examples.length!==1)throw Error('Expected one rendered example');
+  const tables=all('table',m);
+  const spend=tables.find(t=>/TEC 2026 lobbying expenditure categories/.test(t.querySelector('caption')?.textContent??''));
+  return {w:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyScroll:document.body.scrollWidth,
+   main:all('main').length,h1:vals('main h1'),canonical:vals('link[rel=canonical]','href'),robots:vals('meta[name=robots]','content'),
+   description:vals('meta[name=description]','content'),title:vals('title'),lang:document.documentElement.lang,
+   schemaInert:s.length>=3&&s.every(x=>!x.src&&x.type==='application/ld+json'),
+   article:graph.filter(x=>x['@type']==='Article'),faq:graph.filter(x=>x['@type']==='FAQPage'),breadcrumb:graph.filter(x=>x['@type']==='BreadcrumbList'),
+   visibleHeading:all('h2,h3',m).filter(x=>x.getClientRects().length).map(x=>x.innerText),
+   mainText:m.innerText.replace(/\s+/g,' '),example:examples[0].innerText.replace(/\s+/g,' '),exampleLinks:all('a',examples[0]).map(x=>x.href),
+   sourceLinks:all('a[href]',m).filter(a=>a.origin!==location.origin).map(a=>a.href),paths:all('a[href]',m).filter(a=>a.origin===location.origin).map(a=>a.pathname),
+   scopedTables:tables.filter(t=>t.querySelector('caption')&&t.querySelectorAll('th').length>0).length,spendText:spend?.innerText??'',
+   skip:!!document.querySelector('a[href="#main-content"]'),skipTarget:!!document.getElementById('main-content'),
+   missingNames:all('a[href],button',m).filter(a=>!a.textContent.trim()&&!a.getAttribute('aria-label')&&!a.querySelector('img[alt]')).length};
+ });
+}
+const browser=await chromium.launch({headless:true,executablePath:process.env.KTR_CHROMIUM_PATH});
+const rows=[];
+try{
+ if(selfTest){
+  const context=await browser.newContext({viewport:{width:390,height:800}});
+  const page=await context.newPage();
+  await page.setContent('<html lang="en"><title>Texas Lobbyists in 2026 source fixture</title><meta name="description" content="'+'.'.repeat(100)+'"><meta name="robots" content="index,follow"><a href="#main-content">Skip to main content</a><main id="main-content"><h1>Texas Lobbyists in 2026</h1><p>A hypothetical $23,000 with source.</p></main></html>');
+  await page.addScriptTag({path:axePath});
+  const axe=await page.evaluate(async()=>await window.axe.run());
+  assert.ok(Array.isArray(axe.violations),'real Chromium axe execution');
+  const r=await inspect(page);
+  assert.equal(r.w,390);assert.match(r.example,/hypothetical/);
+  r.schemaInert=true;initial(r,slugs[0],390);
+  assert.throws(()=>initial({...r,bodyScroll:410},slugs[0],390),/overflows/);
+  assert.throws(()=>initial({...r,robots:['noindex,follow']},slugs[0],390),/index/);
+  assert.throws(()=>verify(r,{slug:slugs[0],width:390}),/canonical/);
+  await context.close();
+  console.log('Chromium/axe fixture self-test PASS; rejects wrong canonical, overflow and noindex');
+ }else{
+  const openingIdentity=await currentWorker('opening');
+  const guarded=(headers,label)=>{if(versionHeader)assert.equal(headers[versionHeader],worker,label+': exact signed Worker header absent or inconsistent');assert.doesNotMatch(headers['x-robots-tag']??'',/noindex|nofollow/i);};
+  const opening=await browser.newContext({viewport:{width:1440,height:900}});
+  try{const p=await opening.newPage();const response=await p.goto(publicOrigin+hub,{waitUntil:'domcontentloaded',timeout:20000});
+   assert.equal(response?.status(),200);guarded(response.headers(),'opening hub');
+   const links=await p.locator('main a[href]').evaluateAll(as=>as.map(a=>a.pathname));
+   for(const slug of slugs)assert.ok(links.includes(urlFor(slug)),slug+' missing inbound hub link');
+  }finally{await opening.close();}
+  for(const origin of [publicOrigin,directOrigin])for(const width of widths)for(const slug of slugs){
+   const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
+   const row={origin,width,slug};rows.push(row);
+   try{
+    const p=await context.newPage(),pageErrors=[];
+    p.on('pageerror',e=>pageErrors.push(e.message));
+    const response=await p.goto(origin+urlFor(slug),{waitUntil:'domcontentloaded',timeout:20000});
+    assert.equal(response?.status(),200);guarded(response.headers(),slug);
+    assert.equal(p.url(),origin+urlFor(slug),'wrong document received');
+    const html=await response.text();
+    const raw=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+    assert.match(raw,slug===slugs[0]?/A hypothetical \$23,000/:/Worked example: for a 2026 candidate for a Travis County office/,'worked example missing from SSR HTML');
+    await p.locator('main h1').waitFor({state:'visible',timeout:10000});
+    const data=await inspect(p);verify(data,{slug,width});
+    const skip=p.locator('a[href="#main-content"]');
+    await skip.focus();
+    assert.equal(await skip.evaluate(x=>document.activeElement===x),true,'skip link not keyboard focusable');
+    await skip.press('Enter');
+    assert.equal(await p.evaluate(()=>location.hash),'#main-content');
+    await p.addScriptTag({path:axePath});
+    const audit=await p.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    row.axe=audit.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));
+    assert.equal(row.axe.length,0,'axe route violations: '+JSON.stringify(row.axe));
+    assert.deepEqual(pageErrors,[]);
+    row.workerHeader=versionHeader?response.headers()[versionHeader]:null;row.accessibilityChecks=audit.passes.length;
+    assert.ok(row.accessibilityChecks>0,'axe did not run');
+    row.pass=true;
+    await p.screenshot({path:resolve(out,new URL(origin).hostname+'-'+slug+'-'+width+'.png'),fullPage:true});
+   }catch(e){row.pass=false;row.error=String(e.message).slice(0,1000);}
+   finally{await context.close();}
+  }
+  const closing=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+  try{const page=await closing.newPage();for(const origin of [publicOrigin,directOrigin]){
+   const r=await page.goto(origin+urlFor(slugs[0]),{waitUntil:'domcontentloaded',timeout:20000});
+   assert.equal(r?.status(),200);guarded(r.headers(),'closing '+origin);
+  }}finally{await closing.close();}
+  const closingIdentity=await currentWorker('closing');
+  assert.deepEqual(closingIdentity,openingIdentity,'Worker changed while acceptance ran');
+  await writeFile(resolve(out,'report.json'),JSON.stringify({worker,openingIdentity,closingIdentity,verificationOnly:true,googleIndexingClaimed:false,manualWcagClaimed:false,rows},null,2)+'\n');
+  assert.equal(rows.filter(x=>x.pass).length,8,JSON.stringify(rows.filter(x=>!x.pass)));
+  console.log('KTR disclosure responsive PASS: exact signed Worker, eight live cases, primary sources/reciprocity/axe verified.');
+ }
+}finally{await browser.close();}
