@@ -9,6 +9,8 @@ on:
       - 'scripts/ops/fixtures/archive-reference-exact-predecessors.sql'
       - 'supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql'
       - 'supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql'
+      - 'supabase/migrations/20261027213152_throttle_unchanged_news_event_fact_refresh_and_sources_20261027.sql'
+      - 'supabase/migrations/20260816151000_add_news_event_fact_provenance.sql'
 permissions:
   contents: read
 jobs:
@@ -42,4 +44,5 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           node --check scripts/ops/archive-projection-native-integration.node-test.mjs
           node scripts/ops/archive-projection-native-integration.node-test.mjs
+
 

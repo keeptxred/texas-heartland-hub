@@ -17,6 +17,9 @@ function client(){
 async function run(sql,fail=null){const p=client();p.send(sql);p.end();const r=await p.done;if(fail){assert.notEqual(r.code,0,r.out);assert.match(r.err,fail);}else assert.equal(r.code,0,r.err);return r.out.trim()}
 
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const throttleSource=read('../../supabase/migrations/20261027213152_throttle_unchanged_news_event_fact_refresh_and_sources_20261027.sql');
+const factSource=read('../../supabase/migrations/20260816151000_add_news_event_fact_provenance.sql');
+const exactFunction=(src,name,ending)=>{const i=src.indexOf('CREATE OR REPLACE FUNCTION '+name+'('),j=src.indexOf(ending,i);assert.ok(i>=0&&j>i,name);return src.slice(i,j+ending.length);};
 const predecessor=read('./fixtures/archive-reference-exact-predecessors.sql');
 const historical=read('../../supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql');
 const migration=read('../../supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql');
@@ -40,7 +43,7 @@ await run(`
  CREATE TABLE public.newsroom_generation_drafts(id bigint primary key,candidate_id uuid REFERENCES public.news_publish_candidates(id),cluster_id uuid REFERENCES public.news_story_clusters(id));
  CREATE TABLE public.news_feed_normalization(feed_item_id bigint PRIMARY KEY REFERENCES public.texas_news_feed(id) ON DELETE CASCADE,duplicate_of_feed_item_id bigint REFERENCES public.texas_news_feed(id) ON DELETE SET NULL,label text);
  CREATE TABLE public.newsroom_source_page_fetch_state(feed_item_id bigint PRIMARY KEY REFERENCES public.texas_news_feed(id) ON DELETE CASCADE,fetched boolean);
- CREATE TABLE public.news_event_facts(id bigint PRIMARY KEY,source_feed_item_ids jsonb NOT NULL);
+ CREATE TABLE public.news_event_facts(id bigint PRIMARY KEY,source_feed_item_ids jsonb NOT NULL,cluster_id uuid,fact_key text,confidence real NOT NULL DEFAULT 0.5,last_seen_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now(),UNIQUE(cluster_id,fact_key));
  CREATE TABLE public.news_event_reconciliation_holds(feed_item_ids bigint[]);
  CREATE TABLE public.daily_articles(source_url text);
  ${guards.map(([t,c])=>'CREATE TABLE public.'+t+'('+c+' bigint REFERENCES public.texas_news_feed(id));').join('\n')}
@@ -73,6 +76,11 @@ const counts=()=>run("SELECT (SELECT count(*) FROM public.texas_news_feed WHERE 
 // fixture id array cast is text[]→bigint[] (pgsql native).
 assert.equal(await counts(),'2:1:1:0');
 const baselineSnap=await snap();assert.equal(JSON.parse(await run(verify())).verified,true);
+// Install the exact two existing production BEFORE UPDATE functions on compatible synthetic fixture.
+await run(exactFunction(throttleSource,'private.throttle_unchanged_news_event_fact_refresh','$func$;')+'\n'+exactFunction(factSource,'public.news_event_fact_set_updated_at','$;')+
+  "\nREVOKE ALL ON FUNCTION private.throttle_unchanged_news_event_fact_refresh() FROM PUBLIC,anon,authenticated;"+
+  "CREATE TRIGGER aaa_skip_noop_news_event_facts BEFORE UPDATE ON public.news_event_facts FOR EACH ROW EXECUTE FUNCTION private.throttle_unchanged_news_event_fact_refresh();"+
+  "CREATE TRIGGER trg_news_event_facts_updated_at BEFORE UPDATE ON public.news_event_facts FOR EACH ROW EXECUTE FUNCTION public.news_event_fact_set_updated_at();");
 await run('BEGIN;'+extended+'COMMIT;');await run(candidate);
 assert.equal(await catalog(),before);
 assert.equal(await snap(),baselineSnap);
@@ -88,6 +96,35 @@ async function rejectWhileHeld(sql){
  finally{await finish(c);}
  assert.equal(JSON.parse(await run(verify())).verified,true);
 }
+// Actual writer composition: lexical BEFORE no-op throttle, actual updated_at trigger, and synchronous projection AFTER transition tables.
+// Test existing 100-row cluster_id/fact_key upsert contract; SQL fixture carries only the relevant columns.
+const cluster="'00000000-0000-0000-0000-000000000099'::uuid";
+const upsert=" ON CONFLICT(cluster_id,fact_key) DO UPDATE SET source_feed_item_ids=excluded.source_feed_item_ids,confidence=excluded.confidence,last_seen_at=excluded.last_seen_at";
+const refState=()=>run("SELECT coalesce(string_agg(id::text||':'||n||':'||xmin::text,',' ORDER BY id),'') FROM lab.refs WHERE id BETWEEN 970000 AND 970100;");
+const baseRows=()=>run("SELECT coalesce(string_agg(id::text||':'||last_seen_at::text||':'||updated_at::text||':'||xmin::text,',' ORDER BY id),'') FROM public.news_event_facts WHERE id BETWEEN 980001 AND 980100;");
+await run("SET ROLE source_writer; INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) SELECT 980000+g,"+cluster+",'key-'||g,jsonb_build_array(970000+g),0.5,now()-interval '1 hour' FROM generate_series(1,100)g;");
+const firstRefs=await refState(),firstFacts=await baseRows();
+assert.equal(await run("SET ROLE source_writer; WITH w AS (INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) SELECT 980000+g,"+cluster+",'key-'||g,jsonb_build_array(970000+g),0.5,now() FROM generate_series(1,100)g"+upsert+" RETURNING id) SELECT count(*) FROM w;"),'0');
+assert.equal(await refState(),firstRefs);assert.equal(await baseRows(),firstFacts);
+// Stale refresh permitted by 6h throttle, but identical provenance must produce no projection row write.
+await run("SET ROLE source_writer;INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) VALUES(981001,"+cluster+",'stale', '[971001]'::jsonb,0.5,now()-interval '7 hours');");
+const staleProjection=await run("SELECT n||':'||xmin::text FROM lab.refs WHERE id=971001;");
+assert.equal(await run("SET ROLE source_writer; WITH w AS(INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) VALUES(981001,"+cluster+",'stale','[971001]'::jsonb,0.5,now())"+upsert+" RETURNING id) SELECT count(*) FROM w;"),'1');
+assert.equal(await run("SELECT n||':'||xmin::text FROM lab.refs WHERE id=971001;"),staleProjection);
+// Material confidence-only update accepted within fresh window; source refs unchanged.
+assert.equal(await run("SET ROLE source_writer; WITH w AS(INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) VALUES(981001,"+cluster+",'stale','[971001]'::jsonb,0.75,now())"+upsert+" RETURNING id) SELECT count(*) FROM w;"),'1');
+assert.equal(await run("SELECT n||':'||xmin::text FROM lab.refs WHERE id=971001;"),staleProjection);
+// 100-row mixed upsert: 50 unchanged recent conflict SKIP, 25 changed provenance and 25 new fact INSERT.
+const mixedCount=await run("SET ROLE source_writer; WITH w AS(INSERT INTO public.news_event_facts(id,cluster_id,fact_key,source_feed_item_ids,confidence,last_seen_at) SELECT 980000+g,"+cluster+",'key-'||g,jsonb_build_array(CASE WHEN g<=100 THEN 970000+g ELSE 972000+g END + CASE WHEN g BETWEEN 76 AND 100 THEN 1000 ELSE 0 END),0.5,now() FROM generate_series(26,125)g"+upsert+" RETURNING id) SELECT count(*) FROM w;");
+assert.equal(mixedCount,'50');
+assert.equal(await run("SELECT count(*) FROM lab.refs WHERE id BETWEEN 970076 AND 970100;"),'0');
+assert.equal(await run("SELECT count(*) FROM lab.refs WHERE id BETWEEN 971076 AND 971100;"),'25');
+assert.equal(await run("SELECT count(*) FROM lab.refs WHERE id BETWEEN 972101 AND 972125;"),'25');
+// Full weighted projection vs exact C-text source counts after mixed transition tables.
+assert.equal(await run(`WITH a AS(SELECT source_feed_item_ids::text COLLATE "C" k,count(*) n FROM public.news_event_facts GROUP BY 1), exact AS(SELECT v.id,sum(a.n)::bigint n FROM a CROSS JOIN LATERAL(SELECT DISTINCT e::bigint id FROM jsonb_array_elements_text(a.k::jsonb) t(e) WHERE e~'^[0-9]+$') v GROUP BY v.id) SELECT NOT EXISTS((SELECT * FROM exact EXCEPT SELECT * FROM lab.refs) UNION ALL (SELECT * FROM lab.refs EXCEPT SELECT * FROM exact));`),'t');
+await run("SET ROLE source_writer;DELETE FROM public.news_event_facts WHERE id BETWEEN 980001 AND 981001;");
+console.log('PASS actual production BEFORE throttle + updated_at and projection AFTER transition compatibility, no-op/stale/confidence/mixed upserts');
+
 // Source writer race: independent sessions and deterministic marker, no sleep.
 const a=await holding("SET LOCAL ROLE source_writer; INSERT INTO public.news_event_facts VALUES(1,'["+first+"]'::jsonb)");
 try{
@@ -161,4 +198,5 @@ assert.equal(JSON.parse(await run(verify())).verified,true);
 await run("DROP EVENT TRIGGER lab_projection_ddl_guard;");await run(verify(true),/projection not trusted/);
 await run("CREATE EVENT TRIGGER lab_projection_ddl_guard ON ddl_command_end EXECUTE FUNCTION lab.invalidate_ddl(); ALTER EVENT TRIGGER lab_projection_ddl_guard ENABLE ALWAYS;");await run(verify(true),/projection not trusted/);assert.equal(await counts(),'2:1:1:0');
 console.log('PASS event trigger disabled/missing/recreated guard blocks actual final verifier (no superuser bypass claim)');
+
 
