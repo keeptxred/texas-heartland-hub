@@ -76,9 +76,42 @@ function normalizeActionText(part) {
   return description;
 }
 
+// Classify only a structured PostgREST cancellation for the exact child write.
+async function actionStatementCancelled(response, url, init) {
+  if (response.status !== 500 || init.method !== 'POST' ||
+      !url.startsWith(`${SUPABASE_URL}/rest/v1/bill_actions?on_conflict=`) ||
+      !/^application\/json\b/i.test(response.headers.get('content-type') || '') ||
+      !response.body) return false;
+  const reader = response.body.getReader();
+  let timer, bytes = 0, text = '';
+  const decoder = new TextDecoder();
+  try {
+    const deadline = new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), 750);
+    });
+    for (;;) {
+      const chunk = await Promise.race([reader.read(), deadline]);
+      if (!chunk) return false;
+      if (chunk.done) break;
+      bytes += chunk.value.byteLength;
+      if (bytes > 4096) return false;
+      text += decoder.decode(chunk.value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode())?.code === '57014';
+  } catch { return false; }
+  finally {
+    clearTimeout(timer);
+    void reader.cancel().catch(() => {});
+  }
+}
+
 async function request(url, init = {}) {
   const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
+  if (!response.ok) {
+    const error = new Error(`${response.status} ${response.statusText}: ${url}`);
+    if (await actionStatementCancelled(response, url, init)) error.billActionStatementCancelled = true;
+    throw error;
+  }
   return response;
 }
 async function transferText(url, listOnly = false) {
@@ -382,7 +415,9 @@ async function recoverAbandonedRuns(session) {
     recovered += 1;
   }
   const terminal = ['completed', 'completed_with_warnings'];
-  const resumable = freshRun ? null : runs.find((run) => !terminal.includes(run.status) && Number(run.cursor_after?.position) > 0);
+  const resumable = freshRun ? null : runs.find((run) => !terminal.includes(run.status) &&
+    (Number(run.cursor_after?.position) > 0 ||
+      (run.cursor_after?.position === 0 && run.cursor_after?.actionTimeoutPosition === 0)));
   return { recovered, cursor: resumable?.cursor_after || null };
 }
 
@@ -403,10 +438,12 @@ for (const session of sessions) {
     skipped: Number(resumeCursor?.skipped || 0), errorCount: Number(resumeCursor?.errorCount || 0),
   };
   let position = Number(resumeCursor?.position || 0);
+  let actionTimeoutPosition = resumeCursor?.actionTimeoutPosition === position ? position : null;
+  let interruptionReason = 'execution_ceiling';
   const errors = [];
   const run = dryRun ? { id: null } : (await rest('legislative_sync_runs', { method: 'POST', body: JSON.stringify({
     ...parts, cursor_before: resumeCursor || {},
-    cursor_after: { session, manifestHash, manifestSize: urls.length, position, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
+    cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
   }) }).then((r) => r.json()))[0];
   console.log(`${session}: manifest ${urls.length} records, resuming at position ${position}${dryRun ? ' (dry run)' : ''}.`);
 
@@ -421,7 +458,7 @@ for (const session of sessions) {
     await rest(`legislative_sync_runs?id=eq.${run.id}`, { method: 'PATCH', body: JSON.stringify({
       records_seen: totals.processed, records_changed: totals.inserted + totals.updated,
       errors: errors.slice(-50),
-      cursor_after: { session, manifestHash, manifestSize: urls.length, position, lastSourceUrl: urls[position - 1] || null, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
+      cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, lastSourceUrl: urls[position - 1] || null, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
       ...extra,
     }) });
   };
@@ -435,7 +472,7 @@ for (const session of sessions) {
       const lastImported = stored?.last_imported_at ? new Date(stored.last_imported_at).getTime() : 0;
       if (stored?.content_hash && lastImported > recheckBefore && !args['reclassify-all']) {
         // Proven already imported and recent: no download needed, but still refreshable on later runs.
-        totals.skipped += 1; position += 1;
+        totals.skipped += 1; actionTimeoutPosition = null; position += 1;
         if (position % 50 === 0) await checkpoint();
         continue;
       }
@@ -445,7 +482,20 @@ for (const session of sessions) {
       } catch (error) {
         totals.errorCount += 1; errors.push({ url, message: error.message });
         console.error(`${session}: ${url} -> ${error.message}`);
+        if (error.billActionStatementCancelled === true) {
+          if (actionTimeoutPosition !== position) {
+            // No immediate replay: keep this source pending for one later ordinary run.
+            actionTimeoutPosition = position;
+            interruptionReason = 'bill_action_statement_timeout';
+            interrupted = true;
+            break;
+          }
+          // Avoid starving the rest of the manifest after one deferred attempt.
+          // The source hash was never committed, so a later full pass can revisit it.
+          errors.push({ reason: 'bill_action_statement_timeout_after_deferral', position, url });
+        }
       }
+      actionTimeoutPosition = null;
       position += 1;
       await checkpoint();
     }
@@ -458,9 +508,9 @@ for (const session of sessions) {
       }
       console.log(`${session}: COMPLETED — position ${position}/${urls.length}, inserted ${totals.inserted}, updated ${totals.updated}, unchanged ${totals.unchanged}, skipped ${totals.skipped}, errors ${totals.errorCount}${dryRun ? ' (dry run)' : ''}.`);
     } else {
-      errors.push({ reason: 'execution_ceiling', position, at: new Date().toISOString() });
+      errors.push({ reason: interruptionReason, position, at: new Date().toISOString() });
       await checkpoint(interruptedPatch());
-      console.log(`${session}: INTERRUPTED at execution ceiling — checkpoint saved at position ${position}/${urls.length}. Re-run the same command to continue.`);
+      console.log(`${session}: INTERRUPTED (${interruptionReason}) — checkpoint saved at position ${position}/${urls.length}; next ordinary sync resumes.`);
     }
   } catch (error) {
     console.error(`${session}: aborted — ${error.message}`);
@@ -470,4 +520,4 @@ for (const session of sessions) {
   }
 }
 
-if (interrupted) console.log('Execution ceiling reached: progress is checkpointed, re-run to continue.');
+if (interrupted) console.log('Interrupted sync progress is checkpointed for the next ordinary run.');
