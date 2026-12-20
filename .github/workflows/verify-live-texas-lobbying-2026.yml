@@ -83,8 +83,28 @@ jobs:
             | if length == 1 then .[0].id else error("Expected exactly one actual deployment job") end
           ')"
           [[ "$job" =~ ^[1-9][0-9]{0,19}$ ]]
-          # Parse the native CLI deployment receipt; no full logs or credentials go to stdout/artifacts.
-          worker="$(gh api "repos/$REPO/actions/jobs/$job/logs" | tr -d '\r' | sed -nE 's/^([0-9TZ:.-]+ )?Current Version ID: ([0-9a-f-]+)$/\2/p')"
+          # Only this exact authenticated job-log request opts into CLI escape bytes.
+          # Consume logs in a bounded parser; never echo raw log lines or publish them as artifacts.
+          worker="$(gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" | python3 -c '
+          import re, sys
+          sgr = re.compile(rb"\x1b\[[0-9;]*m")
+          receipt = re.compile(rb"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z Current Version ID: ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})")
+          label = b"Current Version ID:"
+          found = []
+          malformed = False
+          for raw in sys.stdin.buffer:
+              line = sgr.sub(b"", raw.removesuffix(b"\n").removesuffix(b"\r"))
+              if label not in line:
+                  continue
+              match = receipt.fullmatch(line)
+              if match is None:
+                  malformed = True
+              else:
+                  found.append(match.group(1))
+          if malformed or len(found) != 1:
+              sys.exit("Expected exactly one well-formed native deployment receipt")
+          print(found[0].decode("ascii"))
+          ')"
           [[ "$worker" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
           printf 'sha=%s\nworker=%s\n' "$sha" "$worker" >> "$GITHUB_OUTPUT"
       - name: Checkout the proven deployed revision
