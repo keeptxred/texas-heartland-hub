@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/validate-archive-reference-safety.yml'
-      - 'scripts/ops/archive-reference-safety.test.mjs'
+      - 'scripts/ops/archive-reference-safety.node-test.mjs'
       - 'scripts/ops/fixtures/archive-reference-exact-predecessors.sql'
       - 'scripts/ops/fixtures/archive-reference-deps/**'
       - 'supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql'
@@ -33,4 +33,4 @@ jobs:
           mkdir -p "$prefix"
           cp scripts/ops/fixtures/archive-reference-deps/package{,-lock}.json "$prefix/"
           npm ci --prefix "$prefix" --ignore-scripts --no-audit --no-fund
-          NODE_PATH="$prefix/node_modules" node --test scripts/ops/archive-reference-safety.test.mjs
+          NODE_PATH="$prefix/node_modules" node --test scripts/ops/archive-reference-safety.node-test.mjs
