@@ -255,7 +255,14 @@ await run("SET ROLE archive_fixture_owner; CREATE INDEX CONCURRENTLY lab_worst_i
 const worst="INSERT INTO TABLE_PLACEHOLDER SELECT g,jsonb_build_array(g+1,(g+2)::text,'000'||(g+3)::text) FROM generate_series(1,117160)g";
 await bench('117160 worst unique insert',worst,'gin_worst_base');await bench('117160 worst unique insert',worst,'gin_worst_facts');
 assert.equal(await run("SELECT count(*) FROM public.gin_worst_facts;"),'117160');
-assert.equal(await run("SET ROLE archive_fixture_owner; SELECT count(*) FROM public.gin_worst_facts WHERE lab.exact_ref_ids_v1(source_feed_item_ids) @> ARRAY[117162]::bigint[];"),'1');
+// Overlapping fixture arrays: 117162 is g+3 for g=117159 and g+2 for g=117160.
+// Compare exact indexed source row IDs with independent corrected extraction, not a guessed count.
+for (const [ref,expected] of [[117162,'117159,117160'],[117163,'117160'],[117164,'']]) {
+ const indexed=await run("SET ROLE archive_fixture_owner; SELECT coalesce(string_agg(id::text,',' ORDER BY id),'') FROM public.gin_worst_facts WHERE lab.exact_ref_ids_v1(source_feed_item_ids) @> ARRAY["+ref+"]::bigint[];");
+ const original=await run("SELECT coalesce(string_agg(f.id::text,',' ORDER BY f.id),'') FROM public.gin_worst_facts f WHERE EXISTS(SELECT 1 FROM jsonb_array_elements_text(f.source_feed_item_ids) t(v) WHERE v ~ '^[0-9]+$' AND v::bigint="+ref+");");
+ assert.equal(indexed,expected);
+ assert.equal(indexed,original);
+}
 console.log(JSON.stringify({worstIndexBytes:await run("SELECT pg_relation_size('public.lab_worst_refs_gin')+pg_relation_size('public.lab_worst_invalid_idx');")}));
 console.log('PASS worst unique immediate GIN WAL/storage, exact typed membership');
 // Active metadata drift and least-privilege negative controls. No writes during altered decoder metadata/options.
@@ -287,4 +294,5 @@ await run(verify(true),/reference index metadata not trusted/);
 await run("SET ROLE archive_fixture_owner;CREATE INDEX CONCURRENTLY lab_facts_refs_gin ON public.news_event_facts USING gin(lab.exact_ref_ids_v1(source_feed_item_ids)) WITH(fastupdate=off);");
 await run(verify(true),/reference index metadata not trusted/);assert.equal(await counts(),'2:1:1:0');
 console.log('PASS native active index/decoder/ACL/OID drift rejects actual final verifier; no event trigger or superuser requirement for index path');
+
 
