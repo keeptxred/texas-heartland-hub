@@ -77,12 +77,43 @@ describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as 
       expect(fixtures.range.mock.calls).toEqual([[0, 99], [100, 199], [0, 99]]);
     });
 
-    it("preserves successful static-only mode when no database client is configured", async () => {
+    it.each([
+      ["both absent", "", "", ""],
+      ["URL absent", "", "fixture", ""],
+      ["key absent", "https://fixture.example.test", "", ""],
+      ["URL absent with static opt-in", "", "fixture", "true"],
+      ["key absent with static opt-in", "https://fixture.example.test", "", "true"],
+    ])("fails closed when %s", async (_label, url, key, staticOnly) => {
+      vi.stubEnv("SUPABASE_URL", url);
+      vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", key);
+      vi.stubEnv("KTR_SITEMAP_STATIC_ONLY", staticOnly);
+      const response = await GET(route)();
+      expect(response.status).toBe(503);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(response.headers.get("retry-after")).toBe("60");
+      expect(await response.text()).not.toContain("<urlset");
+      expect(fixtures.from).not.toHaveBeenCalled();
+      expect(fixtures.getProducts).not.toHaveBeenCalled();
+      expect(fixtures.getHeadlines).not.toHaveBeenCalled();
+    });
+
+    it("preserves explicit offline static-only mode without a database client", async () => {
       vi.stubEnv("SUPABASE_URL", "");
+      vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "");
+      vi.stubEnv("KTR_SITEMAP_STATIC_ONLY", "true");
       const response = await GET(route)();
       expect(response.status).toBe(200);
       expect(await response.text()).toContain("<urlset");
       expect(fixtures.from).not.toHaveBeenCalled();
+    });
+
+    it("does not bypass a configured cloud provider in static-only mode", async () => {
+      vi.stubEnv("KTR_SITEMAP_STATIC_ONLY", "true");
+      fixtures.range.mockResolvedValueOnce({ data: null, error: { code: "57014" } });
+      const response = await GET(route)();
+      expect(response.status).toBe(503);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(fixtures.range).toHaveBeenCalledExactlyOnceWith(0, 99);
     });
 
     it.each([[45_000, 200], [45_001, 503]])("returns the proper status for a %i-row inventory", async (total, status) => {
