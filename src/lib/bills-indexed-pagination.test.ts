@@ -350,6 +350,58 @@ describe("bill directory pagination under the public API timeout", () => {
   });
 });
 
+describe("deep substantive committee exact snapshot", () => {
+  const opts = { status: "in-committee", chamber: "house", kind: "substantive" as const, offset: 3528 };
+  beforeEach(() => { fromMock.mockReset(); rpcMock.mockReset(); clearPublicBillCache(); });
+  const rows = Array.from({ length: 24 }, (_, i) => ({ id: "deep-" + i }));
+  const response = (data: unknown, error: Error | null = null) =>
+    mockQuery({ data: data as any, error });
+  it("uses one exact no-replay RPC and returns ordered rows and total", async () => {
+    const q = response({ count: 5970, bills: rows });
+    rpcMock.mockReturnValueOnce(q.builder);
+    expect(await listBills(opts)).toEqual({ count: 5970, bills: rows });
+    expect(rpcMock).toHaveBeenCalledWith("ktr_bill_deep_committee_page", { p_chamber: "house", p_offset: 3528 });
+    expect(rpcMock).toHaveBeenCalledTimes(1);
+    expect(fromMock).not.toHaveBeenCalled();
+    expect(q.calls).toEqual([{ method: "retry", args: [false] }, { method: "abortSignal", args: [expect.any(AbortSignal)] }]);
+  });
+  it("retains exact total on an exhausted page", async () => {
+    rpcMock.mockReturnValueOnce(response({ count: 2233, bills: [] }).builder);
+    expect(await listBills({ ...opts, chamber: "senate" })).toEqual({ count: 2233, bills: [] });
+    expect(fromMock).not.toHaveBeenCalled();
+  });
+  it.each([null, { count: 5970, bills: [] }, { count: NaN, bills: [] }, { count: 5970, bills: rows.map(() => ({id:"same"})) }])("rejects malformed or partial success %#", async data => {
+    rpcMock.mockReturnValueOnce(response(data).builder);
+    await expect(listBills(opts)).rejects.toThrow("Invalid exact deep committee page response");
+    expect(rpcMock).toHaveBeenCalledTimes(1);
+    expect(fromMock).not.toHaveBeenCalled();
+  });
+  it("does not replay statement timeouts or return partial payloads", async () => {
+    rpcMock.mockReturnValueOnce(response({ count: 5970, bills: rows }, Object.assign(new Error("statement timeout"), {code:"57014"})).builder);
+    await expect(listBills(opts)).rejects.toThrow("statement timeout");
+    expect(rpcMock).toHaveBeenCalledTimes(1);
+    expect(fromMock).not.toHaveBeenCalled();
+  });
+  it("rejects late nominal success with the same deadline", async () => {
+    const controller = new AbortController();
+    const clock = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    try {
+      const q = response(null);
+      q.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+        Promise.resolve().then(() => {
+          controller.abort(new Error("directory deadline"));
+          return { data: { count: 5970, bills: rows } as any, error: null };
+        }).then(resolve, reject);
+      rpcMock.mockReturnValueOnce(q.builder);
+      await expect(listBills(opts)).rejects.toThrow("directory deadline");
+      expect(clock).toHaveBeenCalledTimes(1);
+      expect(clock).toHaveBeenCalledWith(10000);
+      expect(rpcMock).toHaveBeenCalledTimes(1);
+      expect(fromMock).not.toHaveBeenCalled();
+    } finally { clock.mockRestore(); }
+  });
+});
+
 describe("public committee/chamber short coalescing", () => {
   const opts = { status: "in-committee", chamber: "house", kind: "substantive" as const, offset: 144 };
   beforeEach(() => { clearPublicBillCache(); fromMock.mockReset(); });
