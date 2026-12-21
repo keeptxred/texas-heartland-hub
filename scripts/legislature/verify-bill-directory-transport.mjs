@@ -11,6 +11,7 @@ assert.equal(process.env.SUPABASE_PUBLISHABLE_KEY, key);
 assert.equal(process.env.VITE_SUPABASE_PUBLISHABLE_KEY, key);
 
 let scenario = "healthy";
+let deepCase = "healthy";
 let seen = [];
 let committeeFail = false;
 let firstAbortCohortStarted;
@@ -36,6 +37,32 @@ const fixture = Bun.serve({
         url.searchParams.get("bill_type") === "in.(hb,sb)" &&
         url.searchParams.get("offset") === "0" && url.searchParams.get("limit") === "24" &&
         req.headers.get("prefer")?.includes("count=exact")) phase = "required";
+    if (scenario === "committee-deep-budget" && req.method === "GET" && url.pathname === "/rest/v1/bills") {
+      const query = url.searchParams;
+      const committee = "in.(in-committee,referred-to-committee,scheduled-for-hearing,reported-from-committee)";
+      const rangeQuery = query.get("select") === "id" && query.get("is_active") === "eq.true" &&
+        query.get("bill_type") === "in.(hb,sb)" && query.get("current_status_code") === committee &&
+        query.get("chamber") === "eq.house" && query.get("order") === "last_action_date.desc.nullslast,id.asc" &&
+        req.headers.get("prefer")?.includes("count=exact");
+      if (rangeQuery && query.get("offset") === "3552" && query.get("limit") === "24") {
+        seen.push("deep-id-3552");
+        if (deepCase.endsWith("-slow")) await Bun.sleep(7_000);
+        if (deepCase.startsWith("count-"))
+          return response({code:"PGRST103",message:"Requested range not satisfiable",details:null,hint:null},{status:416});
+        return response(bills.map(row=>({id:row.id})),{status:206,headers:{"content-range":"3552-3575/3600"}});
+      }
+      if (rangeQuery && query.get("offset") === "0" && query.get("limit") === "1") {
+        seen.push("deep-count-0");
+        if (deepCase === "count-slow") await Bun.sleep(8_000);
+        return response([{id:bills[0].id}],{status:206,headers:{"content-range":"0-0/3550"}});
+      }
+      if (query.get("id") === "in.(" + bills.map(row=>row.id).join(",") + ")" &&
+          query.get("select")?.includes("bill_identifier")) {
+        seen.push("deep-hydrate");
+        if (deepCase === "hydrate-slow") await Bun.sleep(8_000);
+        return response([...bills].reverse().map((row)=>({...row,caption:"Deep exact fixture row " + row.id})));
+      }
+    }
     if (scenario === "committee-overlap" && req.method === "GET" &&
         url.pathname === "/rest/v1/bills" && url.searchParams.get("is_active") === "eq.true" &&
         url.searchParams.get("bill_type") === "in.(hb,sb)" &&
@@ -78,7 +105,7 @@ const fixture = Bun.serve({
 
 const browser = await chromium.launch();
 try {
-  for (scenario of ["required-stall", "optional-stall", "healthy", "committee-overlap"]) {
+  for (scenario of ["required-stall", "optional-stall", "healthy", "committee-overlap", "committee-deep-budget"]) {
     seen = [];
     // Restart Workerd for each case; don't allow healthy caches to mask a fault.
     const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],
@@ -96,6 +123,46 @@ try {
         if (url.origin !== worker) return route.abort();
         return route.continue({headers:{...route.request().headers(),...edge}});
       });
+      if (scenario === "committee-deep-budget") {
+        const deepUrl = worker + "/bills?" + new URLSearchParams({status:"in-committee",chamber:"house",page:"149"});
+        const read = () => fetch(deepUrl,{headers:{...edge,"cache-control":"no-cache"},signal:AbortSignal.timeout(17_000)});
+        const transport = () => seen.filter(x=>x.startsWith("deep-"));
+        const markup = await ctx.newPage();
+        for (const [mode,second] of [["hydrate-slow","deep-hydrate"],["count-slow","deep-count-0"]]) {
+          deepCase = mode;
+          seen = [];
+          const started = performance.now();
+          const res = await read();
+          const body = await res.text();
+          const ms = performance.now()-started;
+          assert.ok(res.status>=500&&res.status<600,mode+" must produce an honest unavailable response");
+          assert.ok(body.includes("Texas bills are temporarily unavailable"),mode);
+          assert.ok(!body.includes("Deep exact fixture row"),mode+" cannot return stale results");
+          assert.ok(ms>=8_500&&ms<13_500,mode+" must spend one 10s budget, not separate full budgets: "+ms);
+          assert.deepEqual(transport(),["deep-id-3552",second],mode+" must not retry or lose the second phase");
+        }
+        deepCase = "count-quick";
+        seen = [];
+        assert.equal((await read()).status,404,"timely exact short count must preserve true out-of-range");
+        assert.deepEqual(transport(),["deep-id-3552","deep-count-0"]);
+        deepCase = "healthy";
+        seen = [];
+        const healthy = await read();
+        assert.equal(healthy.status,200);
+        const observed = await markup.evaluate(html=>{
+          const doc=new DOMParser().parseFromString(html,"text/html");
+          const headers=[...doc.querySelectorAll("main h2")].filter(node=>node.textContent.trim()==="Matching Texas bills");
+          const titles=[...doc.querySelectorAll("main p, main h3, main h4")].map(node=>node.textContent.trim())
+            .filter(value=>/^Deep exact fixture row fixture-[0-9]+$/.test(value));
+          return {count:headers.length===1 ? headers[0].nextElementSibling?.textContent?.trim() : null,titles};
+        },await healthy.text());
+        assert.equal(observed.count,"3,600 bills");
+        assert.deepEqual(observed.titles,bills.map(row=>"Deep exact fixture row "+row.id),
+          "exact 24 records, preserving ID order despite reversed hydration");
+        assert.deepEqual(transport(),["deep-id-3552","deep-hydrate"]);
+        console.log("Local compiled Bills fixture passed: one deep budget, count error, exact page and recovery");
+        continue;
+      }
       if (scenario === "committee-overlap") {
         const read = (status,chamber,page,signal = AbortSignal.timeout(15_000)) => fetch(worker + "/bills?" +
           new URLSearchParams({status,chamber,page:String(page)}), {headers:{...edge, "cache-control":"no-cache"},
