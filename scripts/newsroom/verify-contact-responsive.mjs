@@ -52,12 +52,21 @@ async function linkAccessibilityFixture(page){
  const aside=source.slice(source.indexOf('<aside className='),source.indexOf('</aside>'));
  assert.equal([...panel.matchAll(/className=\{ACCESSIBLE_CONTACT_LINK\}/g)].length,5);
  assert.equal([...aside.matchAll(/className=\{ACCESSIBLE_CONTACT_LINK\}/g)].length,3);
- const shell='<html lang="en"><head><title>Contact link fixture</title><style>body{background:'+cream+';color:'+ink+'} .order{background:color-mix(in oklab,'+navy+' 40%,transparent)} .old-order{color:'+red+';text-decoration:underline} .mail,.old-mail{color:'+muted+'}.old-mail{text-decoration:none}.fixed{color:'+ink+';text-decoration:underline;text-underline-offset:4px}.fixed:hover{text-decoration-thickness:2px}.fixed:focus-visible{outline:2px solid '+ink+';outline-offset:2px}</style></head><body><main><h1>Contact fixture</h1>';
+ const shell='<html lang="en"><head><title>Contact link fixture</title><style>body{background:'+cream+';color:'+ink+'} .order{background:color-mix(in oklab,'+navy+' 40%,transparent)} .old-order{color:'+red+';text-decoration:underline} .contact-aside{font-size:14px;color:'+ink+'}.contact-aside h2{font-size:12px;margin:0 0 8px;text-transform:uppercase;color:'+red+'}.contact-aside>div+div{margin-top:24px}.old-mail{color:'+muted+';text-decoration:none}.old-mail:hover{color:'+red+'}.fixed{color:'+ink+';text-decoration:underline;text-underline-offset:4px}.fixed:hover{text-decoration-thickness:2px}.fixed:focus-visible{outline:2px solid '+ink+';outline-offset:2px}</style></head><body><main><h1>Contact fixture</h1>';
  const end='</main></body></html>';
  async function audit(markup){await page.setContent(shell+markup+end);await page.addScriptTag({path:axePath});return await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'rule',values:['color-contrast','link-in-text-block']}}));}
  const oldOrder=await audit('<section class="order"><p>Help: <a id="sample" class="old-order" href="#sample">Order support</a></p></section>');assert.ok(oldOrder.violations.some(x=>x.id==='color-contrast'&&x.nodes.length),'old order-link contrast must fail');
- const oldMail=await audit('<p class="mail">General questions: <a id="sample" class="old-mail" href="#sample">Email support</a> for help.</p>');assert.ok(oldMail.violations.some(x=>x.id==='link-in-text-block'&&x.nodes.length),'old unmarked inline mail link must fail');
- const fixed=await audit('<section class="order"><p>Help: <a id="sample" class="fixed" href="#sample">Order support</a></p></section><p class="mail">General questions: <a class="fixed" href="#sample">Email support</a> for help.</p>');assert.deepEqual(fixed.violations,[]);assert.deepEqual(fixed.incomplete,[]);assert.ok(fixed.passes.some(x=>x.id==='color-contrast'));
+ // The real aside is a block with an ink-colored parent, a red heading
+ // and an unmarked muted mailto anchor: a same-color synthetic paragraph
+ // does not reproduce axe's surrounding-text contrast comparison.
+ const asidePairs=[...aside.matchAll(/<h2[^>]*>([^<]+)<\/h2>\s*<a href="(mailto:[^"]+)" className=\{ACCESSIBLE_CONTACT_LINK\}>([^<]+)<\/a>/g)];
+ assert.equal(asidePairs.length,3);
+ const fixtureAside=className=>'<aside class="contact-aside">'+asidePairs.map(([,heading,href,email],i)=>
+   '<div><h2>'+heading+'</h2><a id="fixture-aside-mail-'+i+'" class="'+className+'" href="'+href+'">'+email+'</a></div>').join("")+'</aside>';
+ await page.mouse.move(0,0);
+ const oldMail=await audit(fixtureAside('old-mail'));
+ assert.ok(oldMail.violations.some(x=>x.id==='link-in-text-block'&&x.nodes.some(n=>n.target.includes('#fixture-aside-mail-0'))),'old unmarked actual aside mail link must fail');
+ const fixed=await audit('<section class="order"><p>Help: <a id="sample" class="fixed" href="#sample">Order support</a></p></section>'+fixtureAside('fixed'));assert.deepEqual(fixed.violations,[]);assert.deepEqual(fixed.incomplete,[]);assert.ok(fixed.passes.some(x=>x.id==='color-contrast'));
  await page.keyboard.press('Tab');const focus=await page.locator('#sample').evaluate(el=>{const s=getComputedStyle(el);return {focused:document.activeElement===el,underline:s.textDecorationLine,outline:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset};});
  assert.equal(focus.focused,true);assert.match(focus.underline,/underline/);assert.equal(focus.outline,'solid');assert.equal(focus.width,'2px');assert.equal(focus.offset,'2px');
  console.log('Source-derived theme old order-link and unmarked mail-link negatives rejected; fixed links contrast and keyboard focus PASS');
