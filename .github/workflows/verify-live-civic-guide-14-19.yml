@@ -18,7 +18,7 @@ on:
       - 'scripts/newsroom/verify-reference-18-27-responsive.mjs'
       - 'src/routes/about.tsx'
       - 'src/routes/county-elections.tsx'
-      - 'src/routes/sitemap-pages[.]xml.ts'
+      - 'src/routes/sitemap-pages*.xml.ts'
       - 'src/lib/indexed-recovery-lastmod.ts'
       - 'src/routes/contact.tsx'
       - 'src/lib/static-article-indexability.ts'
