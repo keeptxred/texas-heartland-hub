@@ -71,6 +71,9 @@ jobs:
       - name: Texas lobbying disclosure Node regression
         run: node --test scripts/lobbying/disclosure-example-postflight.node-test.mjs
 
+      - name: Candidate photo publication Node regression
+        run: node --test scripts/ci/check-candidate-photo-semantic-changes.node-test.mjs
+
       - name: Full Vitest suite
         id: tests
         run: bun run test
