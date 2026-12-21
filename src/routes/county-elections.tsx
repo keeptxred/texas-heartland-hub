@@ -10,7 +10,8 @@ const COUNTY_DIRECTORY = "https://www.sos.texas.gov/elections/election-officials
 const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const VOTER_PORTAL = "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do";
 const EARLY_VOTING = "https://www.votetexas.gov/faq/early-voting";
-const REVIEWED = "2026-12-08";
+const MODIFIED = "2026-12-21";
+const MAY_2027_CALENDAR = "https://www.sos.texas.gov/election-advisories/may-1-2027-election";
 const ELECTION_ROLES = "https://www.sos.texas.gov/elections/conduct-an-election/elections-roles-and-responsibilities";
 
 /** The SOS directory exposes the county name (without its County suffix) as a GET filter. */
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/county-elections")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: collectionPageScripts({ url: URL, title: "Texas county election offices", description: "Official county election offices, registration, ballot and polling-place resources.", modifiedAt: REVIEWED, sources: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING, ELECTION_ROLES] }),
+    scripts: collectionPageScripts({ url: URL, title: "Texas county election offices", description: "Official county election offices, registration, ballot and polling-place resources.", modifiedAt: MODIFIED, sources: [COUNTY_DIRECTORY, ELECTION_CALENDAR, VOTER_PORTAL, EARLY_VOTING, ELECTION_ROLES, MAY_2027_CALENDAR] }),
   }),
   component: CountyElectionsPage,
 });
@@ -69,6 +70,13 @@ function CountyElectionsPage() {
             <div><dt className="font-semibold">Early voting</dt><dd className="mt-1 text-sm leading-6">Check the <a className="text-primary underline" href={EARLY_VOTING}>state early-voting guidance</a> and local locations and hours.</dd></div>
             <div><dt className="font-semibold">Next election</dt><dd className="mt-1 text-sm leading-6">Check the <a className="text-primary underline" href={ELECTION_CALENDAR}>official election calendar</a>. A statewide calendar date does not mean every county or voter has a contest on that date.</dd></div>
           </dl>
+        </section>
+        <section className="mb-10 rounded-2xl border bg-card p-6" aria-labelledby="verify-local-election">
+          <h2 id="verify-local-election" className="text-2xl font-bold">How to confirm a local election before planning to vote</h2>
+          <p className="mt-3 leading-7">A county directory identifies the responsible officials; it does not establish that a particular election is being held at your address. Use the administering county, city, school district or other subdivision’s official election order and notice. Compare the election date, offices or measures, and designated main early-voting location; then verify current polling hours and your own sample ballot with that election office.</p>
+          <p className="mt-3 leading-7">For example, the <a className="text-primary underline" href={MAY_2027_CALENDAR}>Secretary of State’s May 1, 2027 election law calendar (Advisory 2026-34)</a> explains that the odd-numbered-year May date permits county-ordered elections under the general rules, unlike the generally restricted even-year May date. April 1, 2027 is the registration or effective address-change deadline for elections held on May 1; if a local political subdivision’s election on that uniform date requires a runoff, the designated runoff date is June 12, 2027. This calendar does not establish that every county holds an election or that any particular voter has a ballot.</p>
+          <p className="mt-3 leading-7">For the actual ballot and district distinctions, use our <a className="text-primary underline" href="/news/beginners-guide-texas-elections">beginner’s guide to Texas elections</a>. If a directory filter does not show the intended records, open the official directory and select the county and relevant role manually.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Focused review of the May 2027 calendar: December 21, 2026. General county directory source review remains December 8, 2026.</p>
         </section>
         <section className="mb-10 grid gap-5 md:grid-cols-3" aria-label="County election resources">
           <ElectionResource
@@ -134,6 +142,7 @@ function CountyElectionsPage() {
           { name: "Texas Secretary of State — Important election dates", url: ELECTION_CALENDAR, note: "Statewide election calendar." },
           { name: "Texas Secretary of State — My Voter Portal", url: VOTER_PORTAL, note: "Registration and election information." },
           { name: "Texas Secretary of State — Early voting FAQ", url: EARLY_VOTING, note: "State guidance for early voting." },
+          { name: "Texas Secretary of State — May 1, 2027 election law calendar", url: MAY_2027_CALENDAR, note: "Election-specific county authority, dates and notice/order fields; focused review December 21, 2026." },
         ]} methodology="County names are drawn from the site’s county inventory. County names match the official SOS directory options; each link uses its official county filter. Contact details remain with the official state directory rather than being duplicated and allowed to become outdated. Election-specific information must be confirmed with the administering office." />
       </div>
     </>

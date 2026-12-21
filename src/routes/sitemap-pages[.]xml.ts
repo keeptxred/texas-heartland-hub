@@ -71,7 +71,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/privacy": "2026-12-09",
   "/editorial-standards": "2026-12-17",
   "/register-to-vote": toIsoDate("2026-12-08T00:00:00-06:00"),
-  "/county-elections": toIsoDate("2026-12-08T00:00:00-06:00"),
+  "/county-elections": toIsoDate("2026-12-21T00:00:00-06:00"),
   "/authors": toIsoDate("2026-12-17"),
   "/contact-legislators": toIsoDate("2026-12-17"),
   "/citation-guide": CITATION_MAGNET_REFRESH,
