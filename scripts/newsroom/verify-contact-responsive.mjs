@@ -11,12 +11,13 @@ const publicOrigin='https://keeptxred.com',directOrigin='https://keeptxred-site.
 const path='/contact', widths=[320,390,1440];
 const description='Contact Keep TX Red for shop order support, news tips, corrections, story ideas, privacy requests, or general feedback.';
 const title='Contact: Newsroom & Order Support | Keep TX Red';
-const claims=['report the problem within 30 days after delivery','cannot guarantee changes after production begins','Refund or replacement is subject to the policy and the available shipping evidence','Do not email a full payment card number, security code, or account password','access, correction, deletion, an applicable opt-out, or review of a denied request','Do not send a password, full card details or identity documents in ordinary email','Ordinary email is not presented as a secure or anonymous submission system','Keep TX Red is a publication, not a government constituent-services office','Response times vary'];
+const claims=['report the problem within 30 days after delivery','cannot guarantee changes after production begins','Refund or replacement is subject to the policy and the available shipping evidence','Do not email a full payment card number, security code, or account password','access, correction, deletion, an applicable opt-out, or review of a denied request','Do not send a password, full card details or identity documents in ordinary email','Ordinary email is not presented as a secure or anonymous submission system','Keep TX Red is a publication, not a government constituent-services office','Response times for ordinary inquiries vary','Any applicable statutory privacy-request response deadlines take precedence over ordinary response estimates','Privacy requests are subject to any applicable legal deadlines','explains statutory response deadlines and appeal procedures where the law applies'];
 const faqs=['Can I request confidentiality?','Do you pay for tips?','How long until I hear back?','Can I send large files or recordings?','Do you cover federal stories?'];
 const relations=['/return-refund-policy','/shipping-policy','/about','/editorial-standards','/privacy','/terms-of-service','/contact-legislators','/register-to-vote'];
 const reciprocal=['/return-refund-policy','/privacy','/editorial-standards'];
 const mail=['mailto:admin@keeptxred.com','mailto:tips@keeptxred.com','mailto:corrections@keeptxred.com','mailto:admin@keeptxred.com?subject=Keep%20TX%20Red%20Order%20Support','mailto:admin@keeptxred.com?subject=Keep%20TX%20Red%20Privacy%20Request'];
 const official='https://comptroller.texas.gov/taxes/property-tax/county-directory/';
+const privacyOfficial='https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act';
 const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
 function verify(data,width,raw){
  assert.equal(data.main,1);assert.deepEqual(data.h1,['Contact Keep TX Red']);
@@ -25,7 +26,7 @@ function verify(data,width,raw){
  assert.equal(data.lang,'en');assert.ok(data.skip&&data.skipTarget);assert.equal(data.forms,0);
  for(const claim of claims)assert.ok(data.text.includes(claim),'missing exact contact claim '+claim);
  assert.deepEqual(data.faqs,faqs);
- for(const url of [...relations.map(p=>publicOrigin+p),...mail,official])assert.ok(data.links.includes(url),'missing exact main link '+url);
+ for(const url of [...relations.map(p=>publicOrigin+p),...mail,official,privacyOfficial])assert.ok(data.links.includes(url),'missing exact main link '+url);
  assert.ok(data.schemas.every(x=>!['NewsArticle','Article','FAQPage'].includes(x['@type'])),'contact utility must not falsely present as a news article or FAQ rich result');
  if(!raw){assert.equal(data.width,width);assert.ok(data.scroll<=width&&data.body<=width,'horizontal overflow');assert.equal(data.unnamed,0);}
 }
@@ -46,16 +47,16 @@ async function currentWorker(){
 }
 const out=resolve('artifacts/ktr-contact-responsive');
 if(!self){assert.match(worker??'',/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);assert.match(account??'',/^[a-f0-9]{32}$/);assert.ok(token);await mkdir(out,{recursive:true});}
-const expected={main:1,h1:['Contact Keep TX Red'],title:[title],description:[description],canonical:[publicOrigin+path],robots:['index,follow'],lang:'en',skip:true,skipTarget:true,forms:0,text:claims.join(' '),faqs,links:[...relations.map(p=>publicOrigin+p),...mail,official],schemas:[],width:390,scroll:390,body:390,unnamed:0};
+const expected={main:1,h1:['Contact Keep TX Red'],title:[title],description:[description],canonical:[publicOrigin+path],robots:['index,follow'],lang:'en',skip:true,skipTarget:true,forms:0,text:claims.join(' '),faqs,links:[...relations.map(p=>publicOrigin+p),...mail,official,privacyOfficial],schemas:[],width:390,scroll:390,body:390,unnamed:0};
 verify(expected,390,false);
-for(const bad of [{main:2},{h1:['Wrong']},{canonical:[directOrigin+path]},{robots:['noindex,follow']},{forms:1},{text:expected.text.replace(claims[0],'wrong')},{faqs:faqs.slice(1)},{links:expected.links.filter(x=>!x.includes('Privacy%20Request'))},{links:expected.links.filter(x=>x!==publicOrigin+'/privacy')},{schemas:[{'@type':'NewsArticle'}]},{scroll:391},{unnamed:1}])assert.throws(()=>verify({...expected,...bad},390,false));
+for(const bad of [{main:2},{h1:['Wrong']},{canonical:[directOrigin+path]},{robots:['noindex,follow']},{forms:1},{text:expected.text.replace(claims[0],'wrong')},{text:expected.text.replace(claims[9],'wrong')},{text:expected.text.replace(claims[10],'wrong')},{text:expected.text.replace(claims[11],'wrong')},{links:expected.links.filter(x=>x!==privacyOfficial)},{faqs:faqs.slice(1)},{links:expected.links.filter(x=>!x.includes('Privacy%20Request'))},{links:expected.links.filter(x=>x!==publicOrigin+'/privacy')},{schemas:[{'@type':'NewsArticle'}]},{scroll:391},{unnamed:1}])assert.throws(()=>verify({...expected,...bad},390,false));
 const browser=await chromium.launch({headless:true});
 try{
  if(self){
   const page=await browser.newPage({viewport:{width:390,height:900}});
   await page.setContent('<html lang="en"><head><title>'+title+'</title><meta name="description" content="'+description+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+publicOrigin+path+'"></head><body><a href="#main-content">Skip to main content</a><main id="main-content"><h1>Contact Keep TX Red</h1><p>'+claims.join(' ')+'</p><dl>'+faqs.map(q=>'<dt>'+q+'</dt><dd>Fixture response.</dd>').join('')+'</dl>'+expected.links.map((u,i)=>'<a href="'+u+'">Test link '+i+'</a>').join(' ')+'</main></body></html>');
   verify(await inspect(page),390,false);await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations,[]);
-  await page.close();console.log('Exact contact fixture and 12 negative controls PASS');
+  await page.close();console.log('Exact contact fixture and 16 negative controls PASS');
  }else{
   const opening=await currentWorker(),rows=[],inbound=[];
   for(const origin of [publicOrigin,directOrigin])for(const width of widths){
