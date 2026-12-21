@@ -1,4 +1,4 @@
-name: Verify live civic guide rows 14 and 19
+name: Verify live civic and historical authority guides
 
 on:
   pull_request:
@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/verify-live-civic-guide-14-19.yml'
       - 'scripts/newsroom/verify-civic-guide-14-19-responsive.mjs'
+      - 'scripts/newsroom/verify-civic-guide-22-responsive.mjs'
+      - 'src/lib/historical-news-reference-context.ts'
       - 'scripts/lobbying/responsive-deps/package.json'
       - 'scripts/lobbying/responsive-deps/package-lock.json'
       - 'src/data/article-bodies.ts'
@@ -16,6 +18,14 @@ on:
         description: Exact successful protected production deploy run ID
         required: true
         type: string
+      scope:
+        description: Exact manually selected verification scope (no broad scan)
+        required: true
+        type: choice
+        default: rows14-19
+        options:
+          - rows14-19
+          - row22
 
 permissions:
   actions: read
@@ -48,7 +58,9 @@ jobs:
       - name: Run offline Chromium and axe positive and negative controls
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
-        run: node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test
+        run: |
+          node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test
+          node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test
 
   responsive:
     if: github.event_name == 'workflow_dispatch'
@@ -123,22 +135,47 @@ jobs:
         run: |
           npm ci --ignore-scripts
           node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Run required browser fixture and negative controls
+      - name: Run required browser fixture and negative controls for selected scope
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
-        run: node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test
+          VERIFY_SCOPE: ${{ inputs.scope }}
+        shell: bash
+        run: |
+          case "$VERIFY_SCOPE" in
+            rows14-19) node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test ;;
+            row22) node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test ;;
+            *) exit 2 ;;
+          esac
       - name: Verify two civic guide routes at 320, 390 and 1440 pixels
+        if: inputs.scope == 'rows14-19'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
           KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs
+      - name: Verify historical appointment row 22 at 320, 390 and 1440 pixels
+        if: inputs.scope == 'row22'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-civic-guide-22-responsive.mjs
       - name: Upload scoped report and screenshots
-        if: ${{ always() && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-14-19-responsive/report.json') != '' }}
+        if: ${{ always() && inputs.scope == 'rows14-19' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-14-19-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-civic-14-19-responsive-${{ steps.identity.outputs.sha }}
           path: artifacts/ktr-civic-14-19-responsive/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload historical row 22 report and screenshots
+        if: ${{ always() && inputs.scope == 'row22' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-22-responsive/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-civic-22-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-civic-22-responsive/
           if-no-files-found: error
           retention-days: 14
