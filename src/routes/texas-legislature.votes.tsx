@@ -32,15 +32,19 @@ type BillSummary = {
 
 export const Route = createFileRoute('/texas-legislature/votes')({
   loader: async () => {
+    // One read budget for vote entries and their related bill labels. No replay.
+    const signal = AbortSignal.timeout(5_000);
     const { data: voteRows, error: voteError } = await db
       .from('bill_committee_history')
       .select('id,bill_id,committee_name,action_description,action_type,vote_date,source_url,legislative_committees(committee_name,committee_slug)')
       .not('vote_date', 'is', null)
       .order('vote_date', { ascending: false })
-      .limit(250);
+      .limit(250)
+      .retry(false)
+      .abortSignal(signal);
 
-    if (voteError) {
-      console.error('[legislature-votes] committee-history query failed', voteError);
+    if (voteError || signal.aborted) {
+      console.error('[legislature-votes] committee-history query failed', voteError ?? signal.reason);
       return { votes: [] as VoteActivity[], bills: [] as BillSummary[], dataUnavailable: true };
     }
 
@@ -52,10 +56,12 @@ export const Route = createFileRoute('/texas-legislature/votes')({
       const { data: billRows, error: billError } = await db
         .from('bills')
         .select('id,bill_identifier,legislature_number,session_code,bill_type,bill_number,caption,current_status_label')
-        .in('id', billIds);
+        .in('id', billIds)
+        .retry(false)
+        .abortSignal(signal);
 
-      if (billError) {
-        console.error('[legislature-votes] bill lookup failed', billError);
+      if (billError || signal.aborted) {
+        console.error('[legislature-votes] bill lookup failed', billError ?? signal.reason);
         return { votes, bills: [] as BillSummary[], dataUnavailable: true };
       }
 
