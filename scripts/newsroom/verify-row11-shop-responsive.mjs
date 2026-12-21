@@ -59,12 +59,21 @@ if(self){
  try {
   const page=await browser.newPage();
   async function audit(open,fixed){
-   await page.setContent('<html lang="en"><title>Drawer fixture</title><main><button id="opener">Open bag</button><div id="drawer" aria-hidden="'+!open+'" '+(!open&&fixed?"inert":"")+'><aside id="fixture-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-label="Shopping bag"><button id="close">Close bag</button><button hidden>Hidden</button><button disabled>Disabled</button><button id="last">Continue shopping</button></aside></div></main></html>');
+   // Match the mounted closed overlay: a visually on-screen dialog makes
+   // axe 4.10.3 treat the page as modal-open and skip this hidden-focus check.
+   const styles='<style>#drawer{position:fixed;inset:0;z-index:110}#drawer[data-open="false"]{opacity:0;pointer-events:none}#fixture-dialog{position:absolute;right:0;top:0;height:100%;width:100%;max-width:448px}#drawer[data-open="false"] #fixture-dialog{transform:translateX(100%)}</style>';
+   await page.setContent('<html lang="en"><title>Drawer fixture</title>'+styles+'<main><button id="opener">Open bag</button><div id="drawer" data-open="'+open+'" aria-hidden="'+!open+'" '+(!open&&fixed?"inert":"")+'><aside id="fixture-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-label="Shopping bag"><button id="close">Close bag</button><button hidden>Hidden</button><button disabled>Disabled</button><button id="last">Continue shopping</button></aside></div></main></html>');
+   await page.evaluate(()=>window.scrollTo(0,0));
+   assert.equal(await page.locator("#fixture-dialog").evaluate(el=>el.getBoundingClientRect().left >= innerWidth),!open);
    await page.addScriptTag({path:axePath});
    return page.evaluate(()=>window.axe.run(document,{runOnly:{type:"rule",values:["aria-hidden-focus"]}}));
   }
   const old=await audit(false,false);
-  assert.ok(old.violations.some(x=>x.id==="aria-hidden-focus"&&x.nodes.some(n=>n.target.includes("#drawer"))));
+  const targeted=old.violations.find(x=>x.id==="aria-hidden-focus")?.nodes.find(n=>n.target.flat(Infinity).includes("#drawer"));
+  assert.ok(targeted,"closed legacy drawer must fail axe at #drawer");
+  assert.ok(targeted.all.flatMap(x=>x.relatedNodes??[]).some(n=>n.target.flat(Infinity).includes("#close")),"axe must identify the original Close bag descendant");
+  await page.locator("#opener").focus();await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"close","legacy closed drawer was keyboard reachable");
   assert.deepEqual((await audit(false,true)).violations,[]);
   await page.locator("#opener").focus();await page.keyboard.press("Tab");
   assert.notEqual(await page.evaluate(()=>document.activeElement.id),"close");
