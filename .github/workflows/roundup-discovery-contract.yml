@@ -10,6 +10,9 @@ on:
       - "supabase/functions/ktr-rss-relay/index.ts"
       - "supabase/functions/ktr-rss-relay-priority/index.ts"
       - "src/routes/api/public/hooks/ingest-feeds.ts"
+      - "scripts/news/ingestion-transport-health.mjs"
+      - "scripts/news/ingestion-transport-health.node-test.mjs"
+      - "scripts/news/smoke-live-newsroom.mjs"
       - "src/lib/newsroom-local-direct-html.ts"
       - "src/lib/newsroom-local-direct-html.test.ts"
       - "src/lib/viral-score.ts"
@@ -25,6 +28,9 @@ on:
       - "supabase/functions/ktr-rss-relay/index.ts"
       - "supabase/functions/ktr-rss-relay-priority/index.ts"
       - "src/routes/api/public/hooks/ingest-feeds.ts"
+      - "scripts/news/ingestion-transport-health.mjs"
+      - "scripts/news/ingestion-transport-health.node-test.mjs"
+      - "scripts/news/smoke-live-newsroom.mjs"
       - "src/lib/newsroom-local-direct-html.ts"
       - "src/lib/newsroom-local-direct-html.test.ts"
       - "src/lib/viral-score.ts"
@@ -49,3 +55,8 @@ jobs:
           node scripts/news/validate-roundup-discovery-contract.mjs
           node scripts/news/validate-nov8-flyover-benchmark.mjs
           node scripts/news/validate-nov9-flyover-benchmark.mjs
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Validate selected-source transport and terminal denials using offline fixtures
+        run: node --test scripts/news/ingestion-transport-health.node-test.mjs

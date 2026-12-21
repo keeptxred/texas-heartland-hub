@@ -1,3 +1,4 @@
+import { assessIngestionTransport } from "./ingestion-transport-health.mjs";
 const baseUrl = (process.env.KTR_BASE_URL || "https://keeptxred.com").replace(/\/$/, "");
 const texasDefinedUrl = (process.env.TEXASDEFINED_BASE_URL || "https://texasdefined.com").replace(/\/$/, "");
 const expectedFingerprint = (process.env.KTR_EXPECTED_FINGERPRINT || "").trim();
@@ -471,21 +472,12 @@ async function checkIngestion() {
   if (typeof payload.fetched !== "number" || typeof payload.inserted !== "number") throw new Error(`ingest-feeds response lacks numeric ingestion counts: ${text.slice(0, 500)}`);
   if (typeof payload.sourceCount === "number" && payload.sourceCount < 1) throw new Error(`ingest-feeds reports zero configured sources: ${text.slice(0, 500)}`);
   if (typeof payload.healthySources === "number" && payload.healthySources < 1) throw new Error(`ingest-feeds reports zero healthy sources: ${text.slice(0, 500)}`);
-  if (typeof payload.failedSources === "number" && typeof payload.sourceCount === "number" && payload.sourceCount > 0) {
-    const failureRatio = payload.failedSources / payload.sourceCount;
-    if (failureRatio > 0.10) {
-      const sourceFailures = Array.isArray(payload.diag)
-        ? payload.diag
-          .filter((item) => Number(item?.status ?? 0) === 0 || Number(item?.status ?? 0) >= 400)
-          .slice(0, 18)
-          .map((item) => `${String(item?.source ?? "unknown").slice(0, 75)} [HTTP ${Number(item?.status ?? 0)}]`)
-          .join("; ")
-        : "";
-      throw new Error(`ingest-feeds transport failure ratio is ${(failureRatio * 100).toFixed(1)}% (${payload.failedSources}/${payload.sourceCount}); failed sources: ${sourceFailures || "not reported"}; summary: ${text.slice(0, 240)}`);
-    }
-    if (payload.failedSources > 0) {
-      console.warn(`WARN ingest-feeds transient transport failures=${payload.failedSources}/${payload.sourceCount}; below 10% outage threshold`);
-    }
+  const transport = assessIngestionTransport(payload);
+  if (transport.failureRatio > 0.10) {
+    throw new Error(`ingest-feeds transport failure ratio is ${(transport.failureRatio * 100).toFixed(1)}% (${transport.failedSources}/${transport.sourcesChecked} attempted); ${transport.countsText}; failed sources: ${transport.detail || "not reported"}`);
+  }
+  if (transport.failedSources > 0) {
+    console.warn(`WARN ingest-feeds transient transport failures; below 10% outage threshold: ${transport.countsText}; ${transport.detail}`);
   }
   if (payload.fetched < 1) throw new Error(`ingest-feeds completed but fetched zero Texas-relevant candidates: ${text.slice(0, 500)}`);
   const elapsed = Math.round((Date.now() - startedAt) / 1000);

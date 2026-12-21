@@ -122,7 +122,8 @@ const VERIFIED_YOUTUBE = new Map<string, string>([
   ["WFAA Dallas (YouTube)", "https://www.youtube.com/feeds/videos.xml?channel_id=UCBu0KdNokE4MqdkacvH37_A"],
 ]);
 
-const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+// Explicit access and rate-limit responses are terminal, not retryable transport errors.
+const TRANSIENT_STATUS = new Set([408, 425, 500, 502, 503, 504]);
 // Transport classification also recognizes -priority, -north and -sports relays.
 const GOOGLE_FEEDS_PER_RUN = 10;
 // Bound each scheduled invocation and rotate additional local feeds across
@@ -338,7 +339,11 @@ async function fetchText(url: string, accept: string, maxAttempts = 3, timeoutMs
       lastError = `HTTP ${response.status}`;
       if (!TRANSIENT_STATUS.has(response.status)) return { status: response.status, text: null, attempts: attempt, error: lastError };
     } catch (error) {
-      lastError = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      // A later transport throw must not be reported as an earlier HTTP response.
+      lastStatus = 0;
+      const causeCode = error instanceof Error && error.cause && typeof error.cause === "object"
+        && "code" in error.cause ? String(error.cause.code) : "";
+      lastError = error instanceof Error ? `${error.name}: ${error.message}${causeCode ? " [" + causeCode + "]" : ""}` : String(error);
     }
     if (attempt < maxAttempts) {
       const retryDelayMs = 500 * attempt + Math.floor(Math.random() * 250);
@@ -485,6 +490,7 @@ async function fetchSource(source: Source): Promise<FetchResult> {
     source.name === "Texas DPS — Direct Press Releases"
     && source.mode === "html-links"
     && !resolved.text
+    && canFailoverTrustedRssStatus(resolved.status)
     && /too many redirects/i.test(fetched.error ?? "")
       ? await fetchText(dpsRelayUrl, accept, 1, 12000)
       : null;
@@ -510,14 +516,18 @@ async function fetchSource(source: Source): Promise<FetchResult> {
   if (!finalResult.text && canFailoverTrustedRssStatus(finalResult.status) && localPublisherRelayKey && isHtmlLinks) {
     const relayUrl = `https://ftkznprjljkhymknvhye.supabase.co/functions/v1/ktr-rss-relay?feed=${localPublisherRelayKey}`;
     const localFallback = await fetchText(relayUrl, "text/html,application/xhtml+xml,*/*", 1, 16000);
-    if (localFallback.text) {
-      finalResult = { ...localFallback, attempts: finalResult.attempts + localFallback.attempts };
-      localPublisherRelayUsed = true;
-    }
+    // Preserve the actual last response and both attempt counts, including a
+    // denied or rate-limited relay. Do not hide it behind the initial error.
+    finalResult = {
+      ...localFallback,
+      attempts: finalResult.attempts + localFallback.attempts,
+      ...(localFallback.text ? {} : { error: `direct=${finalResult.error ?? finalResult.status}; relay=${localFallback.error ?? localFallback.status}` }),
+    };
+    localPublisherRelayUsed = Boolean(localFallback.text);
   }
   const relayUsed = Boolean(relayed?.text || dpsRelay?.text);
   const sourceRelayUsed = relayUsed || localPublisherRelayUsed;
-  if (!finalResult.text && source.name === "Texas Standard" && source.mode === "rss") {
+  if (!finalResult.text && canFailoverTrustedRssStatus(finalResult.status) && source.name === "Texas Standard" && source.mode === "rss") {
     const fallback = await fetchText("https://texasstandard.org/", "text/html,application/xhtml+xml,*/*", 1, 12000);
     return { source: source.name, url: "https://texasstandard.org/", status: fallback.status, attempts: fetched.attempts + fallback.attempts, mode: "texas-standard-html", items: fallback.text ? parseTexasStandardHtml(fallback.text) : [], error: fallback.text ? undefined : fallback.error };
   }
@@ -866,7 +876,15 @@ async function handler() {
       }
     }
   }
-  const diag = results.map(({ items, ...rest }) => ({ ...rest, count: items.length }));
+  const attemptedSources = [...direct, ...google];
+  if (attemptedSources.length !== results.length) throw new Error("ingestion selected/result matrix mismatch");
+  // A fallback may change the reported URL or mode; identity is the unique
+  // originally selected source, not each network attempt or fallback.
+  const diag = results.map(({ items, ...rest }, index) => ({
+    ...rest, count: items.length,
+    sourceKey: `${attemptedSources[index].mode}:${attemptedSources[index].url.toLowerCase()}`,
+    transportClass: index < direct.length ? "direct" : "google",
+  }));
   const successfulResults = results.filter((result) => result.status >= 200 && result.status < 300);
   return Response.json({
     ok: true,
@@ -876,6 +894,7 @@ async function handler() {
     nativeMinted: 0,
     aiCalls: 0,
     sourceCount: sources.length,
+    sourcesChecked: results.length,
     directSources: direct.length,
     directSourcesConfigured: configuredDirect.length,
     directSourcesChecked: direct.length,

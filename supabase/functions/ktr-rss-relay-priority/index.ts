@@ -23,7 +23,8 @@ const FEEDS = new Set([
 ]);
 
 const RELAY_BASE = "https://ftkznprjljkhymknvhye.supabase.co/functions/v1/ktr-rss-relay";
-const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504]);
+// Return an upstream access denial or rate-limit response unchanged; never retry it.
+const TRANSIENT = new Set([408, 425, 500, 502, 503, 504]);
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
