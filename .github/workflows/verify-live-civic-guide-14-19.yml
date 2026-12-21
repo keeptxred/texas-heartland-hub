@@ -15,6 +15,11 @@ on:
       - 'scripts/newsroom/verify-editor-note-labels-responsive.mjs'
       - 'scripts/newsroom/verify-contact-responsive.mjs'
       - 'scripts/newsroom/verify-row11-shop-responsive.mjs'
+      - 'scripts/newsroom/verify-reference-18-27-responsive.mjs'
+      - 'src/routes/about.tsx'
+      - 'src/routes/county-elections.tsx'
+      - 'src/routes/sitemap-pages[.]xml.ts'
+      - 'src/lib/indexed-recovery-lastmod.ts'
       - 'src/routes/contact.tsx'
       - 'src/lib/static-article-indexability.ts'
       - 'src/lib/retired-static-news.ts'
@@ -37,6 +42,7 @@ on:
           - editor-note-labels
           - row53
           - row11-shop
+          - rows18-27
 
 permissions:
   actions: read
@@ -76,6 +82,7 @@ jobs:
           node scripts/newsroom/verify-editor-note-labels-responsive.mjs --self-test
           node scripts/newsroom/verify-contact-responsive.mjs --self-test
           node scripts/newsroom/verify-row11-shop-responsive.mjs --self-test
+          node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
 
   responsive:
     if: github.event_name == 'workflow_dispatch'
@@ -254,6 +261,7 @@ jobs:
             editor-note-labels) node scripts/newsroom/verify-editor-note-labels-responsive.mjs --self-test ;;
             row53) node scripts/newsroom/verify-contact-responsive.mjs --self-test ;;
             row11-shop) node scripts/newsroom/verify-row11-shop-responsive.mjs --self-test ;;
+            rows18-27) node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test ;;
             *) exit 2 ;;
           esac
       - name: Verify two civic guide routes at 320, 390 and 1440 pixels
@@ -319,6 +327,22 @@ jobs:
         with:
           name: exact-contact-responsive-${{ steps.identity.outputs.sha }}
           path: artifacts/ktr-contact-responsive/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify exact About and county elections reference routes at 320, 390 and 1440 pixels
+        if: inputs.scope == 'rows18-27'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-reference-18-27-responsive.mjs
+      - name: Upload exact About and county elections report and screenshots
+        if: ${{ always() && inputs.scope == 'rows18-27' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-reference-18-27-responsive/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-reference-18-27-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-reference-18-27-responsive/
           if-no-files-found: error
           retention-days: 14
       - name: Upload additional static editorial note label report
