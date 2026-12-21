@@ -121,7 +121,31 @@ jobs:
         run: |
           npm ci --ignore-scripts
           node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Run exact frozen source and browser fixture checks
+      - name: Bind signed TEC source status and its authenticated predecessor
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ steps.identity.outputs.sha }}
+        run: |
+          set -euo pipefail
+          path=src/data/lobbying-2026-source-status.json
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_SHA" ]]
+          blob="$(git rev-parse "$SOURCE_SHA:$path")"
+          [[ "$blob" =~ ^[0-9a-f]{40}$ && "$(git hash-object "$path")" == "$blob" ]]
+          last="$(gh api -X GET "repos/$REPO/commits" -f "sha=$SOURCE_SHA" -f "path=$path" -f per_page=1)"
+          source_commit="$(jq -er '.[0].sha' <<< "$last")"
+          parent="$(jq -er '.[0].parents[0].sha' <<< "$last")"
+          [[ "$source_commit" =~ ^[0-9a-f]{40}$ && "$parent" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(gh api -X GET "repos/$REPO/contents/$path" -f "ref=$source_commit" --jq '.sha')" == "$blob" ]]
+          prior="$(gh api -X GET "repos/$REPO/contents/$path" -f "ref=$parent")"
+          prior_blob="$(jq -er '.sha' <<< "$prior")"
+          [[ "$prior_blob" =~ ^[0-9a-f]{40}$ ]]
+          prior_path="$RUNNER_TEMP/ktr-prior-tec-source.json"
+          jq -er 'select(.encoding == "base64") | .content' <<< "$prior" | base64 -d > "$prior_path"
+          [[ "$(git hash-object "$prior_path")" == "$prior_blob" ]]
+          printf 'KTR_SIGNED_TEC_STATUS_BLOB=%s\nKTR_PRIOR_TEC_STATUS_BLOB=%s\nKTR_PRIOR_TEC_STATUS_PATH=%s\n' "$blob" "$prior_blob" "$prior_path" >> "$GITHUB_ENV"
+      - name: Run exact signed source and browser fixture checks
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
           KTR_EXACT_DEC20_DISCLOSURE_PROOF: "1"
