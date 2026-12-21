@@ -85,9 +85,21 @@ await run("ALTER TABLE public.news_event_facts OWNER TO archive_fixture_owner; G
 await run("ALTER TABLE public.news_event_facts ENABLE ROW LEVEL SECURITY; CREATE POLICY fixture_service_write ON public.news_event_facts TO service_role USING(true) WITH CHECK(true);");
 const statsSql="SELECT COALESCE((\n   SELECT (pg_catalog.current_setting('enable_memoize') = 'on'\n     AND c.reltuples >= 10000\n     AND s.n_distinct <> 0\n     AND CASE WHEN s.n_distinct > 0 THEN s.n_distinct <= c.reltuples * 0.15\n              ELSE s.n_distinct >= -0.15 END\n     AND st.n_mod_since_analyze <= greatest(100, pg_catalog.ceil(c.reltuples * 0.05))\n     AND (st.last_analyze IS NOT NULL OR st.last_autoanalyze IS NOT NULL))\n    FROM pg_catalog.pg_stats s\n    JOIN pg_catalog.pg_class c ON c.oid='public.news_event_facts'::regclass\n    JOIN pg_catalog.pg_stat_all_tables st ON st.relid=c.oid\n    WHERE s.schemaname='public' AND s.tablename='news_event_facts'\n      AND s.attname='source_feed_item_ids' AND NOT s.inherited\n  ),false);";
 const memoHint=()=>run("SET ROLE archive_fixture_owner;"+statsSql);
+// Cumulative pg_stat counters are backend-local until delivered. Keep seed
+// writes, explicit stats flush and ANALYZE in separate completed sessions;
+// never make a performance claim from unobserved or stale fixture stats.
+async function factStats(label){
+ const raw=await run("SET ROLE archive_fixture_owner; SELECT pg_catalog.json_build_object('owner',current_user,'memoize',pg_catalog.current_setting('enable_memoize'),'reltuples',c.reltuples,'n_distinct',s.n_distinct,'stats_visible',s.attname IS NOT NULL,'n_mod_since_analyze',st.n_mod_since_analyze,'n_tup_ins',st.n_tup_ins,'n_tup_upd',st.n_tup_upd,'last_analyze',st.last_analyze IS NOT NULL,'last_autoanalyze',st.last_autoanalyze IS NOT NULL,'mod_limit',greatest(100,ceil(c.reltuples*0.05)))::text FROM pg_catalog.pg_class c LEFT JOIN pg_catalog.pg_stats s ON s.schemaname='public' AND s.tablename='news_event_facts' AND s.attname='source_feed_item_ids' AND NOT s.inherited LEFT JOIN pg_catalog.pg_stat_all_tables st ON st.relid=c.oid WHERE c.oid='public.news_event_facts'::regclass;");
+ const d=JSON.parse(raw);console.log(JSON.stringify({label,...d}));assert.equal(d.owner,'archive_fixture_owner');return d;
+}
+async function analyzeFacts(label){
+ await run("ANALYZE public.news_event_facts; SELECT pg_stat_force_next_flush();");
+ const d=await factStats(label);assert.equal(d.stats_visible,true);assert.ok(d.last_analyze||d.last_autoanalyze);
+ assert.ok(d.n_mod_since_analyze<=d.mod_limit,"fresh fixture stats are not visible after committed separate ANALYZE");return d;
+}
 assert.equal(await run("SET ROLE archive_fixture_owner;SELECT count(*) FROM pg_catalog.pg_stats WHERE schemaname='public' AND tablename='news_event_facts' AND attname='source_feed_item_ids' AND NOT inherited"),'0','unknown source stats under actual nonsuperuser owner');assert.equal(await memoHint(),'f','unknown statistics must use original exact path');
-await run("ALTER TABLE public.news_event_facts ADD COLUMN fixture_detail text; INSERT INTO public.news_event_facts(id,source_feed_item_ids,fixture_detail) SELECT g+100000,jsonb_build_array(g%6381+1,(g%6381+2)::text,'000'||(g%6381+3)::text),repeat(md5(g::text),20) FROM generate_series(1,117160)g; ANALYZE public.news_event_facts;");
-assert.equal(await memoHint(),'t','current repeated stats under actual nonsuperuser owner enable narrow memo');assert.equal(await run("SET ROLE archive_fixture_owner;SELECT count(*) FROM pg_catalog.pg_stats WHERE schemaname='public' AND tablename='news_event_facts' AND attname='source_feed_item_ids' AND NOT inherited"),'1');assert.equal(await run("SET ROLE archive_fixture_owner;SELECT count(*) FROM pg_catalog.pg_stat_all_tables WHERE relid='public.news_event_facts'::regclass AND last_analyze IS NOT NULL"),'1');console.log('PASS RLS-enabled actual nonsuperuser table owner can read exact source column and table stats; missing stats fallback');
+await run("ALTER TABLE public.news_event_facts ADD COLUMN fixture_detail text; INSERT INTO public.news_event_facts(id,source_feed_item_ids,fixture_detail) SELECT g+100000,jsonb_build_array(g%6381+1,(g%6381+2)::text,'000'||(g%6381+3)::text),repeat(md5(g::text),20) FROM generate_series(1,117160)g; SELECT pg_stat_force_next_flush();");
+const seededStats=await factStats('committed seed source counters before separate ANALYZE');assert.ok(seededStats.n_tup_ins>=117160,'seed counters must have flushed before analyze');const freshStats=await analyzeFacts('fresh repeated stats after separate ANALYZE');assert.equal(await memoHint(),'t','current repeated stats under actual nonsuperuser owner enable narrow memo');assert.equal(await run("SET ROLE archive_fixture_owner;SELECT count(*) FROM pg_catalog.pg_stats WHERE schemaname='public' AND tablename='news_event_facts' AND attname='source_feed_item_ids' AND NOT inherited"),'1');assert.equal(await run("SET ROLE archive_fixture_owner;SELECT count(*) FROM pg_catalog.pg_stat_all_tables WHERE relid='public.news_event_facts'::regclass AND last_analyze IS NOT NULL"),'1');console.log('PASS RLS-enabled actual nonsuperuser table owner can read exact source column and table stats; missing stats fallback');
 await run(candidate);
 assert.equal(await catalog(),before);
 assert.equal(await snap(),baselineSnap);
@@ -205,13 +217,14 @@ assert.ok(!JSON.stringify(capPlan).includes('news_event_facts'));console.log(JSO
 assert.ok((await compare('729 broad repeated source exact fallback')).snapshot<=1.25);
 // Stale source stats must not misroute the performance choice. Material confidence changes are not throttled away.
 await run("UPDATE public.news_event_facts SET confidence=0.8 WHERE id BETWEEN 100001 AND 107000; SELECT pg_stat_force_next_flush()");
-assert.equal(await memoHint(),'f','over 5% modified since analyze must fallback');
-await run("ANALYZE public.news_event_facts");assert.equal(await memoHint(),'t');
-await run("UPDATE public.texas_news_feed SET created_at=now() WHERE id%32=13 AND id NOT IN(SELECT s FROM generate_series(6400,7000)s WHERE s%32=13 LIMIT 17); UPDATE public.news_event_facts SET source_feed_item_ids=jsonb_build_array(id+5000000) WHERE id BETWEEN 100001 AND 217160; ANALYZE;");
-assert.equal(await countShard(),'17');assert.equal(await memoHint(),'f','high unique statistics must fallback even for narrow candidates');
+const staleStats=await factStats('explicitly stale source stats after committed 7000-row update and forced flush');assert.ok(staleStats.n_mod_since_analyze>staleStats.mod_limit,'fixture must prove stale stats rather than assume');assert.equal(await memoHint(),'f','over 5% modified since analyze must fallback');
+await analyzeFacts('fresh repeated stats after stale control analyze');assert.equal(await memoHint(),'t');
+await run("UPDATE public.texas_news_feed SET created_at=now() WHERE id%32=13 AND id NOT IN(SELECT s FROM generate_series(6400,7000)s WHERE s%32=13 LIMIT 17); UPDATE public.news_event_facts SET source_feed_item_ids=jsonb_build_array(id+5000000) WHERE id BETWEEN 100001 AND 217160; SELECT pg_stat_force_next_flush();");
+const uniqueFlushed=await factStats('committed distinct-source update counters before separate ANALYZE');assert.ok(uniqueFlushed.n_mod_since_analyze>uniqueFlushed.mod_limit);await analyzeFacts('fresh unique source stats after separate ANALYZE');await run("ANALYZE public.texas_news_feed;");assert.equal(await countShard(),'17');assert.equal(await memoHint(),'f','high unique statistics must fallback even for narrow candidates');
 const uniqueNarrow=await compare('17 candidates unique source exact fallback');assert.ok(uniqueNarrow.snapshot<=1.25&&uniqueNarrow.dry<=1.25,'unique narrow exact fallback may not regress');
 await run("UPDATE public.texas_news_feed SET created_at=now()-interval '50 days' WHERE id%32=13; ANALYZE public.texas_news_feed");
 assert.equal(await memoHint(),'f');const uniqueBroad=await compare('729 broad candidates unique source exact fallback');assert.ok(uniqueBroad.snapshot<=1.25&&uniqueBroad.dry<=1.25,'unique broad exact fallback may not regress');
 assert.equal(await indexSignature(),sourceIndexes);assert.equal(await catalog(),before);
 console.log('PASS exact unchanged source indexes and archive metadata, byte-identical true control-flow fallback, repeated narrow and 64/65 threshold, stale/high-unique stats guard and no broad/narrow unique regression');
+
 
