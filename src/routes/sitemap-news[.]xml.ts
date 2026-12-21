@@ -4,6 +4,7 @@ import {
   BASE_URL,
   xmlEscape,
   xmlResponse,
+  cloudSitemapUnavailableResponse,
   toIsoDate,
   latestIsoDate,
   canonicalize,
@@ -60,8 +61,10 @@ export const Route = createFileRoute("/sitemap-news.xml")({
           });
         }
 
+        const cloud = await listSitemapArticles().catch(() => null);
+        if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();
         try {
-          const { articles } = await listSitemapArticles();
+          const { articles } = cloud;
           const recentCloud = articles.filter((a) => {
             if (!isGoogleNewsArticleKind(a.kind)) return false;
             // listSitemapArticles already applies the same page-level recovery

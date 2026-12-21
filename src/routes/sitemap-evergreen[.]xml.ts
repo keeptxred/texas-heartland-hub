@@ -4,6 +4,7 @@ import {
   BASE_URL,
   renderUrlset,
   xmlResponse,
+  cloudSitemapUnavailableResponse,
   latestIsoDate,
   isArticleSlugDateConsistent,
   type UrlEntry,
@@ -51,8 +52,10 @@ export const Route = createFileRoute("/sitemap-evergreen.xml")({
           });
         }
 
+        const cloud = await listSitemapArticles().catch(() => null);
+        if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();
         try {
-          const { articles } = await listSitemapArticles();
+          const { articles } = cloud;
           for (const a of articles) {
             if (!isKeepTxRedSearchOwnedStory({
               title: a.title,

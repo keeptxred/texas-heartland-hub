@@ -196,3 +196,16 @@ export function sitemapImageUrl(value: string | null | undefined): string {
     return "";
   }
 }
+
+/** Temporary source outage: do not cache a partial sitemap as valid XML. */
+export function cloudSitemapUnavailableResponse(): Response {
+  return new Response("Sitemap temporarily unavailable.\n", {
+    status: 503,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Retry-After": "60",
+      "X-Robots-Tag": "noindex, follow",
+    },
+  });
+}

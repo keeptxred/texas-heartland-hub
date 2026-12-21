@@ -4,6 +4,7 @@ import {
   BASE_URL,
   renderUrlset,
   xmlResponse,
+  cloudSitemapUnavailableResponse,
   toIsoDate,
   latestIsoDate,
   sitemapImageUrl,
@@ -59,8 +60,10 @@ export const Route = createFileRoute("/sitemap-images.xml")({
           );
         }
 
+        const cloud = await listSitemapArticles().catch(() => null);
+        if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();
         try {
-          const { articles } = await listSitemapArticles();
+          const { articles } = cloud;
           for (const a of articles) {
             // The primary article sitemap gives an eligible static article precedence.
             if (staticArticleOwners.has(a.slug) || TOMBSTONED_ARTICLE_SLUGS.has(a.slug) || !isArticleSlugDateConsistent(a.slug, a.published_at)) continue;

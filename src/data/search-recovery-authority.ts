@@ -71,7 +71,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "2026 registration thresholds and important exceptions",
         "paragraphs": [
           "TEC adopted amended lobbying rules effective June 7, 2026. Rule 34.41 describes a registration trigger for covered expenditures of more than $650 in a calendar quarter to communicate directly with covered executive- or legislative-branch officials to influence legislation or administrative action. Rule 34.43 specifies more than $1,200 in quarterly covered compensation or reimbursement for qualifying lobbying communications. These are triggers with conditions, not a rule that every person advocating for an issue must register.",
-          "The 40-hour compensation/reimbursement exception, exclusions for the registrant's own travel, food, lodging and membership dues, government-official exceptions, allocation rules and the nature of the communications matter. TEC's earlier 2026 registration instructions can reflect different thresholds because the rules changed during the year; this page dates the quoted thresholds to the June 7 effective rules rather than quietly mixing historical values. Other statutory requirements, including certain foreign-adversary lobbying provisions, can apply independently. For a compliance determination, consult the current statute, adopted rules and TEC directly."
+          "The incidental-lobbying exception applies when the compensation or reimbursement threshold is crossed but the expenditure threshold is not: the exception covers compensated lobbying of 40 hours or fewer per calendar quarter, counting preparation. For this calculation, a day with more than eight lobbying hours counts as eight. Exclusions for the registrant's own travel, food, lodging and membership dues, government-official exceptions, allocation rules and the nature of the communications also matter. Earlier 2026 instructions can reflect different thresholds because the rules changed during the year. Separate foreign-adversary lobbying requirements can apply independently. For a compliance determination, consult the current statute, adopted rules and TEC directly."
         ]
       },
       {
@@ -101,7 +101,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "heading": "Activity reports, reporting deadlines and public-record limits",
         "paragraphs": [
           "Registration forms identify reported relationships; activity reports capture subsequent reportable activity and expenditures. TEC publishes 2026 lobby activity reports by registrant with links to underlying PDFs and a downloadable activity database. TEC says current-year registration and activity lists update daily, while expenditure summary tables update quarterly. A daily file availability claim should not be confused with a promise that every underlying filing is complete or instantly reviewed.",
-          "For monthly lobby filers, the 2026 TEC filing schedule generally places a report on the tenth day of the following month, subject to weekend/holiday adjustments. For example, the November 10, 2026 monthly activity deadline covers October 2026. Some qualifying lobbyists use a modified annual filing schedule. Verify which schedule and period apply to the registrant rather than assuming every listed lobbyist files every month. TEC’s lobby filer page states that 2027 registration opened December 1, 2026; the opening of that filing year does not make the 2026 registration and expenditure series a completed annual dataset. Use the official filing calendar and lobby filer guidance in the source panel to distinguish the reporting year from the due date.",
+          "For monthly lobby filers, the 2026 TEC filing schedule generally places a report on the tenth day of the following month, subject to weekend and holiday adjustments. The November 10, 2026 deadline covers October 1–31 for an ongoing monthly filer, or January 1–October 31 if this is the filer's first activity report. Some qualifying lobbyists use a modified annual filing schedule. Verify the schedule and period applicable to the registrant. TEC’s lobby filer page states that 2027 registration opened December 1, 2026; this does not make the 2026 registration and expenditure series a completed annual dataset. Use the official filing calendar and lobby filer guidance in the source panel to distinguish the reporting year from the due date.",
           "TEC cautions that its registration search does not furnish the physical registration PDF; those copies may need an open-records request. When inspecting activity reports, keep the reported period and corrections alongside the filer ID and exact official report link."
         ]
       },
@@ -128,7 +128,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "q": "Who must register as a Texas lobbyist in 2026?",
-        "a": "Under amended TEC rules effective June 7, 2026, more than $650 in qualifying quarterly expenditures or more than $1,200 in qualifying quarterly compensation/reimbursement can trigger registration, subject to the statute, exceptions, and other independently applicable requirements."
+        "a": "Under amended TEC rules effective June 7, 2026, more than $650 in qualifying quarterly expenditures or more than $1,200 in qualifying quarterly compensation or reimbursement can trigger registration. The 40-hour incidental-lobbying exception applies only when the expenditure threshold has not been crossed; preparation counts toward the compensated-time limit. Other statutory exceptions or independent requirements may apply."
       },
       {
         "q": "Does registration mean the client influenced a specific bill?",
@@ -199,6 +199,16 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "Texas Government Code Chapter 305",
         "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.305.htm",
         "note": "Texas statutory framework for registration, reporting and exemptions."
+      },
+      {
+        "name": "TEC — 2026 lobbying guide (revised July 23)",
+        "url": "https://www.ethics.texas.gov/wp-content/uploads/2026/11/lobby_guide.pdf#page=8",
+        "note": "Incidental-lobbying time calculation, preparation and expenditure-threshold limitation."
+      },
+      {
+        "name": "TEC — 2026 monthly and annual lobby schedule (PDF)",
+        "url": "https://www.ethics.texas.gov/wp-content/uploads/2026/08/s26lobby.pdf#page=2",
+        "note": "November 10 example, including the initial reporting period."
       }
     ],
     "related": [
@@ -247,22 +257,22 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       {
         "heading": "Start with the filer, not a headline",
         "paragraphs": [
-          "The Texas Ethics Commission provides searches by filer name, filer ID, treasurer name, report number and committee acronym. Once the correct filer is identified, the filer ID is the stable key for detailed transaction research and helps avoid mixing people or committees with similar names.",
-          "Record the filer ID and confirm the office or committee before extracting a number. A similarly named person or committee may have a different filer ID. Keep the report date and reporting period with the result."
+          "Start with the TEC's name search using an individual's surname or an organization's name. A first name or filer type can narrow results. The separate report lookup accepts report number, filer ID or PAC acronym. Once the correct filer is identified, use the unique TEC filer ID for advanced transaction research. That helps distinguish similar names and avoid combining separate candidates and committees. The advanced search distinguishes transactions reported by a selected filer from appearances of a named party in other filers' records.",
+          "Record the filer ID and confirm the office or committee before extracting a number. A similarly named person or committee may have a different filer ID. Keep the report date and reporting period with the result. TEC's transaction database has no individual contribution or expenditure details from paper-filed reports; it provides only their reported totals. For missing paper copies, contact the commission."
         ]
       },
       {
         "heading": "Contributions, expenditures and cash on hand are different metrics",
         "paragraphs": [
           "A contribution total describes reported receipts in a reporting context. An expenditure total describes reported spending. Cash on hand is a balance at a point in time. A campaign can raise substantial money and spend substantial money at the same time, so fundraising does not tell a reader what remains available.",
-          "Use the corresponding TEC search for the reported metric. Contributions maintained at the end of a period are not the total receipts during that period. Compare like periods and fields."
+          "Use the [TEC contribution and expenditure totals](https://www.ethics.texas.gov/data-reports/campaign-finance/contribution-expenditure-totals/) and [Total Contributions Maintained](https://www.ethics.texas.gov/data-reports/campaign-finance/contributions-maintained/) for the corresponding reported metric. Contributions maintained at the end of a period are not total receipts during that period. Compare like periods and fields."
         ]
       },
       {
         "heading": "Why the same transaction can appear more than once",
         "paragraphs": [
-          "TEC warns that some contributions or expenditures disclosed in special pre-election or special-session reports must also appear in later reports. That can produce duplicate-looking transactions. Advanced search controls therefore matter when data is being summed.",
-          "Open the underlying reports and check amendments and special reports before combining results. Document your filters and compare against the official reported totals instead of assuming that every returned transaction is a separate contribution."
+          "Some transactions disclosed in daily pre-election or special-session filings must also be disclosed later. In TEC's advanced search, leaving the Include Duplicate Reports checkbox unchecked omits these special-report entries. The search returns data from the latest corrected version when a report has been corrected. Keep the default for ordinary totals unless your research requires separate inspection of special reports.",
+          "Open the underlying reports and verify the reporting period, amendments and special filings before combining results. Record whether the duplicate-report option was on and compare against official totals rather than assuming every returned row is a separate contribution."
         ]
       },
       {
@@ -302,7 +312,7 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "q": "Why can a contribution appear more than once?",
-        "a": "Certain transactions can be disclosed in special reports and again in later reports. Search settings and report type should be checked before totals are calculated."
+        "a": "Special pre-election or special-session filings can repeat transactions reported later. TEC's advanced search excludes the special-report entries by default; leave its duplicate-report checkbox unchecked for ordinary totals, confirm underlying reports, and record the query settings."
       },
       {
         "q": "Is cash on hand the same as total contributions?",
@@ -321,8 +331,8 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
       },
       {
         "name": "Texas Ethics Commission — Campaign Finance Search Help",
-        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
-        "note": "Official guidance on availability, searches and downloads."
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/help/",
+        "note": "Official explanation of paper-report limits, corrected reports and duplicate data."
       },
       {
         "name": "Texas Ethics Commission — 2026 Contribution and Expenditure Totals",
@@ -338,6 +348,21 @@ export const SEARCH_RECOVERY_AUTHORITY_GUIDES: Record<string, SearchRecoveryAuth
         "name": "TEC — advanced search",
         "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
         "note": "Detailed campaign-finance transaction research."
+      },
+      {
+        "name": "TEC — Total Contributions Maintained",
+        "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/contributions-maintained/",
+        "note": "Official cash-on-hand balance reports, separate from contribution and expenditure totals."
+      },
+      {
+        "name": "TEC — Local campaign-finance filers",
+        "url": "https://www.ethics.texas.gov/filers/local/campaign/",
+        "note": "Local filing-authority coverage for county, city and other local offices."
+      },
+      {
+        "name": "Travis County Clerk — Campaign Finance",
+        "url": "https://votetravis.gov/candidates-office-holders/campaign-finance/",
+        "note": "Official county archive and filing-availability caveat for the worked example."
       }
     ],
     "related": [
