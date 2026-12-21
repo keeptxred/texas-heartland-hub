@@ -14,6 +14,31 @@ describe("Merchant trust and transparency contract", () => {
     expect(contact).toContain("Email is our primary customer-service");
   });
 
+  it("makes contact instructions consistent with the published order and privacy policies", () => {
+    const returns = readFileSync("src/routes/return-refund-policy.tsx", "utf8");
+    const privacy = readFileSync("src/routes/privacy.tsx", "utf8");
+    expect(returns).toContain("within 30 days after delivery");
+    expect(returns).toContain("When tracking shows delivered");
+    expect(returns).toContain("Changes and cancellations are not guaranteed");
+    expect(privacy).toContain("If a request is denied, you may use the same contact route to request review");
+    expect(privacy).toContain('to="/contact"');
+    const order = contact.slice(contact.indexOf("Arrived damaged, defective"), contact.indexOf("Email Order Support"));
+    expect(order).toContain("within 30 days after delivery");
+    expect(order).toContain('to="/return-refund-policy"');
+    expect(order).toContain("Late or missing shipment");
+    expect(order).toContain("Refund or replacement is subject to the policy");
+    expect(order).toContain("cannot guarantee changes after production begins");
+    expect(order).not.toContain("30 days after ordering");
+    expect(order).not.toContain("guaranteed refund");
+    const request = contact.slice(contact.indexOf(">Privacy Requests</h3>"), contact.indexOf("<PageExpansion"));
+    expect(request).toContain("mailto:admin@keeptxred.com?subject=Keep%20TX%20Red%20Privacy%20Request");
+    expect(request).toContain("review of a denied request");
+    expect(request).toContain("Do not send a password, full card details or identity documents in ordinary email");
+    expect(request).toContain('to="/privacy"');
+    expect(request).not.toContain("attach your");
+    expect(returns).toContain('to="/contact"');
+  });
+
   it("explains the storefront business and fulfillment model", () => {
     expect(about).toContain('id="store-business-information"');
     expect(about).toContain("ordinary retail merchandise purchases");

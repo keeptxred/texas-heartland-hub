@@ -375,23 +375,64 @@ jobs:
           print(f'Live sitemap index is valid with {len(locations)} child sitemaps.')
           PY
 
-      - name: Publish production-current success
-        if: ${{ success() && (steps.deployment.outputs.success == 'true' || steps.gate.outputs.production_current == 'true') }}
+      - name: Preserve existing deployment receipt after successful revalidation
+        if: ${{ success() && steps.gate.outputs.production_current == 'true' && steps.deployment.outputs.success != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           MAIN_SHA: ${{ steps.gate.outputs.main_sha }}
-          ENSURE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         shell: bash
         run: |
           set -euo pipefail
+          current_main="$(gh api "repos/$REPOSITORY/commits/main" --jq '.sha')"
+          if [[ "$current_main" != "$MAIN_SHA" ]]; then
+            echo "Main changed during revalidation; preserve its existing status."
+            exit 0
+          fi
+          # No deployment happened in this ensure run. Never replace an actual
+          # protected deployment receipt with a health-only ensure-run URL.
+          # Leave the existing context untouched, including concurrent updates.
+          echo "Authority and discovery revalidation passed for $MAIN_SHA; existing production-current status and its deployment target are unchanged."
+
+      - name: Publish production-current success
+        if: ${{ success() && steps.deployment.outputs.success == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          MAIN_SHA: ${{ steps.gate.outputs.main_sha }}
+          DEPLOY_RUN_ID: ${{ steps.dispatch.outputs.run_id }}
+          DEPLOY_RUN_URL: ${{ steps.dispatch.outputs.run_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          test "$DEPLOY_RUN_URL" = "https://github.com/$REPOSITORY/actions/runs/$DEPLOY_RUN_ID"
+          current_main="$(gh api "repos/$REPOSITORY/commits/main" --jq '.sha')"
+          if [[ "$current_main" != "$MAIN_SHA" ]]; then
+            echo "Main advanced; refuse to certify stale fallback deployment."
+            exit 0
+          fi
+          run_json="$(gh api "repos/$REPOSITORY/actions/runs/$DEPLOY_RUN_ID")"
+          jq -e --arg sha "$MAIN_SHA" --arg repo "$REPOSITORY" --arg id "$DEPLOY_RUN_ID" '
+            (.id|tostring)==$id and .head_sha==$sha and .head_branch=="main" and .head_repository.full_name==$repo
+            and .path==".github/workflows/deploy-cloudflare-production.yml" and .event=="workflow_dispatch"
+            and .status=="completed" and .conclusion=="success"
+          ' <<< "$run_json" >/dev/null
+          status_json="$(gh api "repos/$REPOSITORY/commits/$MAIN_SHA/status")"
+          if ! jq -e --arg url "$DEPLOY_RUN_URL" '
+            [.statuses[] | select(.context=="keeptxred-production-current")] as $rows |
+            ($rows|length)==1 and ($rows[0].target_url==$url) and ($rows[0].state=="pending" or $rows[0].state=="success")
+          ' <<< "$status_json" >/dev/null; then
+            echo "Production-current status no longer belongs to this fallback dispatch; preserve the latest receipt."
+            exit 0
+          fi
           gh api --method POST \
             "repos/$REPOSITORY/statuses/$MAIN_SHA" \
             -f state='success' \
             -f context='keeptxred-production-current' \
-            -f description='Verified Cloudflare production and authority smoke are current' \
-            -f target_url="$ENSURE_RUN_URL" >/dev/null
-          echo "Published keeptxred-production-current=success for $MAIN_SHA after authority and discovery validation"
+            -f description='Verified fallback deployment and authority smoke are current' \
+            -f target_url="$DEPLOY_RUN_URL" >/dev/null
+          echo "Published keeptxred-production-current=success for $MAIN_SHA with the actual fallback deployment target."
 
       - name: Publish production-current failure
         if: ${{ failure() && steps.gate.outputs.main_sha != '' && (steps.dispatch.outputs.run_id != '' || steps.gate.outputs.production_current == 'true') }}

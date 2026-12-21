@@ -50,6 +50,11 @@ function ContactPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           For damaged, defective, misprinted, incorrect, delayed, or missing orders, email <a href="mailto:admin@keeptxred.com" className="text-primary underline underline-offset-4">admin@keeptxred.com</a>. Include your order number, a description of the issue, and clear photographs when applicable. Do not email a full payment card number, security code, or account password.
         </p>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li><strong>Arrived damaged, defective, misprinted or materially incorrect:</strong> report the problem within 30 days after delivery, as explained in our <Link to="/return-refund-policy" className="text-primary underline underline-offset-4">return and refund policy</Link>. Include the affected item, delivery date and photographs of the item, packaging and shipping label when relevant.</li>
+          <li><strong>Late or missing shipment:</strong> include the tracking number and latest tracking status. If marked delivered, check the delivery area, household members and the carrier first. Refund or replacement is subject to the policy and the available shipping evidence.</li>
+          <li><strong>Need to change or cancel an order?</strong> contact us immediately; we cannot guarantee changes after production begins.</li>
+        </ul>
         <a
           href="mailto:admin@keeptxred.com?subject=Keep%20TX%20Red%20Order%20Support"
           className="mt-5 inline-flex items-center justify-center rounded-md bg-primary px-5 py-3 font-display text-sm uppercase tracking-[0.15em] text-primary-foreground hover:bg-primary/90"
@@ -116,6 +121,12 @@ function ContactPage() {
                 <Link to="/terms-of-service" className="text-primary underline underline-offset-4">Terms of Service</Link>
               </div>
             </div>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-5">
+            <h3 className="font-display text-lg">Privacy Requests</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Use <a href="mailto:admin@keeptxred.com?subject=Keep%20TX%20Red%20Privacy%20Request" className="text-primary underline underline-offset-4">Email a Privacy Request</a> and identify whether you are asking for access, correction, deletion, an applicable opt-out, or review of a denied request. Provide only enough information to identify the request. Do not send a password, full card details or identity documents in ordinary email. The <Link to="/privacy" className="text-primary underline underline-offset-4">privacy policy</Link> explains applicable rights, verification and exceptions.
+            </p>
           </div>
         </section>
       </div>

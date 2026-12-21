@@ -29,6 +29,24 @@ describe("verified Cloudflare deployment reconciliation", () => {
     expect(ensure).toContain("deploy=false");
   });
 
+  it("does not overwrite a protected deploy receipt during health-only revalidation", () => {
+    const revalidate = ensure.slice(ensure.indexOf("- name: Preserve existing deployment receipt"), ensure.indexOf("- name: Publish production-current success"));
+    expect(revalidate).toContain("steps.gate.outputs.production_current == 'true' && steps.deployment.outputs.success != 'true'");
+    expect(revalidate).toContain("existing production-current status and its deployment target are unchanged");
+    expect(revalidate).not.toContain("gh api --method POST");
+    expect(revalidate).not.toContain("target_url=");
+  });
+
+  it("only publishes success for an actual exact fallback deploy target and preserves concurrent status", () => {
+    const publish = ensure.slice(ensure.indexOf("- name: Publish production-current success"), ensure.indexOf("- name: Publish production-current failure"));
+    expect(publish).toContain("if: ${{ success() && steps.deployment.outputs.success == 'true' }}");
+    expect(publish).toContain("DEPLOY_RUN_URL: ${{ steps.dispatch.outputs.run_url }}");
+    expect(publish).toContain('.path==".github/workflows/deploy-cloudflare-production.yml"');
+    expect(publish).toContain('($rows|length)==1 and ($rows[0].target_url==$url)');
+    expect(publish).toContain('-f target_url="$DEPLOY_RUN_URL"');
+    expect(publish).not.toContain("ENSURE_RUN_URL");
+  });
+
   it("runs recovery on a bounded schedule rather than racing every main push", () => {
     const triggers = ensure.slice(0, ensure.indexOf("permissions:"));
     expect(triggers).toContain("cron: '13,43 * * * *'");
