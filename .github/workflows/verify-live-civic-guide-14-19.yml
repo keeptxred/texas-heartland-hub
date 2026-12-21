@@ -80,9 +80,100 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_REF" == refs/heads/main ]]
           [[ "$DEPLOY_RUN" =~ ^[1-9][0-9]{0,19}$ ]]
-          sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')"
+          bound_api() {
+            python3 - "$@" <<'KTR_BOUND_API'
+          import datetime, os, re, shutil, subprocess, sys, tempfile
+          from email.utils import parsedate_to_datetime
+          
+          STAGES = ("current-main", "deployment-run", "current-status", "attempt-jobs", "deployment-receipt")
+          SAFE_NUMERIC = ("x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset", "retry-after")
+          def diagnostic(out, err, code, stage, emit, sink):
+              first = out.readline(1024)
+              match = re.fullmatch(rb"HTTP/\d+(?:\.\d+)? ([1-5]\d\d)(?: [^\r\n]*)?\r?\n", first)
+              status = int(match.group(1)) if match else None
+              fields, total, complete = {}, len(first), False
+              if match:
+                  while total < 65536:
+                      line = out.readline(65536 - total + 1)
+                      total += len(line)
+                      if not line or total > 65536: break
+                      if line in (b"\r\n", b"\n"):
+                          complete = True
+                          break
+                      field = re.fullmatch(rb"([A-Za-z0-9-]+):[ \t]*([^\r\n]*)\r?\n", line)
+                      if not field: break
+                      key = field.group(1).decode("ascii").lower()
+                      if key in (*SAFE_NUMERIC, "x-github-request-id"):
+                          value = field.group(2).strip()
+                          fields[key] = value if key not in fields else b""
+              remaining = fields.get("x-ratelimit-remaining")
+              exhausted = remaining == b"0"
+              failure = code != 0 or not complete or status != 200
+              # If an otherwise successful response exhausted the allocation, do not
+              # attempt the remaining required API calls. The final successful receipt
+              # can still be verified because there are no subsequent identity REST reads.
+              stop = exhausted and stage != "deployment-receipt"
+              if failure or stop:
+                  stderr = err.read(16384)
+                  body = out.read(16384)
+                  evidence = stderr + b"\n" + body
+                  if status is None:
+                      http = re.search(rb"\(HTTP ([1-5]\d\d)\)", stderr)
+                      status = int(http.group(1)) if http else None
+                  limited = exhausted or status == 429 or b"rate limit exceeded" in evidence.lower() or b"secondary rate limit" in evidence.lower()
+                  notes = [f"binding failed at {stage}", f"HTTP={status if status is not None else 'unknown'}", f"cli_exit={code}", f"rate_limited={'yes' if limited else 'not established'}"]
+                  for key in SAFE_NUMERIC:
+                      value = fields.get(key, b"")
+                      if re.fullmatch(rb"[0-9]{1,12}", value):
+                          notes.append(key + "=" + value.decode("ascii"))
+                          if key == "x-ratelimit-reset":
+                              try:
+                                  epoch = int(value)
+                                  notes.append("reset_utc=" + datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat())
+                              except (ValueError, OverflowError, OSError): pass
+                      elif key == "retry-after" and value:
+                          try:
+                              until = parsedate_to_datetime(value.decode("ascii"))
+                              if until.tzinfo:
+                                  notes.append("retry_after_utc=" + until.astimezone(datetime.timezone.utc).isoformat())
+                          except (ValueError, TypeError, UnicodeError, OverflowError): pass
+                  rid = fields.get("x-github-request-id", b"")
+                  if not rid:
+                      source = re.search(rb"request ID ([A-Fa-f0-9:]{8,80})", stderr)
+                      if source: rid = source.group(1)
+                  if re.fullmatch(rb"[A-Fa-f0-9:]{8,80}", rid):
+                      notes.append("request_id=" + rid.decode("ascii"))
+                  emit("; ".join(notes))
+                  emit("Stop without retry; use only recorded reset/retry-after evidence. If absent, reset time is unknown.")
+                  return 2
+              # On success return the exact API body, not the headers, to the existing
+              # JSON/receipt reader. It is never written to a job log or artifact.
+              shutil.copyfileobj(out, sink)
+              return 0
+          
+          def main():
+              stage, endpoint, *flags = sys.argv[1:]
+              if stage not in STAGES or flags != (["--allow-escape-sequences"] if stage == "deployment-receipt" else []):
+                  sys.exit("Invalid bounded identity API stage")
+              print("Binding protected deployment: " + stage, file=sys.stderr, flush=True)
+              env = dict(os.environ, NO_COLOR="1", CLICOLOR="0", GH_PAGER="cat")
+              with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+                  try:
+                      result = subprocess.run(["gh", "api", "--include", *flags, endpoint], env=env, stdout=out, stderr=err, timeout=90, check=False)
+                  except subprocess.TimeoutExpired:
+                      sys.exit("Binding timed out at " + stage + ". Stop without retry; reset time is unknown.")
+                  except OSError:
+                      sys.exit("Could not launch exact GitHub API request at " + stage + ". Stop without retry.")
+                  out.seek(0)
+                  err.seek(0)
+                  code = diagnostic(out, err, result.returncode, stage, lambda x: print(x, file=sys.stderr), sys.stdout.buffer)
+                  sys.exit(code)
+          main()
+          KTR_BOUND_API
+          }
+          sha="$(bound_api current-main "repos/$REPO/git/ref/heads/main" | jq -er '.object.sha')"
           [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$GITHUB_SHA" ]]
-          run="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN")"
+          run="$(bound_api deployment-run "repos/$REPO/actions/runs/$DEPLOY_RUN")"
           jq -e --arg sha "$sha" --arg repo "$REPO" '
             .workflow_id == 334803970 and .path == ".github/workflows/deploy-cloudflare-after-verify.yml"
             and .head_repository.full_name == $repo and .head_branch == "main" and .head_sha == $sha
@@ -90,11 +181,11 @@ jobs:
             and (.event == "workflow_run" or .event == "workflow_dispatch")
           ' <<< "$run" >/dev/null
           attempt="$(jq -er '.run_attempt | select(type == "number" and . > 0)' <<< "$run")"
-          status="$(gh api "repos/$REPO/commits/$sha/status")"
+          status="$(bound_api current-status "repos/$REPO/commits/$sha/status")"
           jq -e --arg url "https://github.com/$REPO/actions/runs/$DEPLOY_RUN" '
             [.statuses[] | select(.context == "keeptxred-production-current" and .state == "success" and .target_url == $url)] | length == 1
           ' <<< "$status" >/dev/null
-          job="$(gh api "repos/$REPO/actions/runs/$DEPLOY_RUN/attempts/$attempt/jobs" --jq '
+          job="$(bound_api attempt-jobs "repos/$REPO/actions/runs/$DEPLOY_RUN/attempts/$attempt/jobs" | jq -er '
             .jobs | map(select(.name == "deploy" and .status == "completed" and .conclusion == "success")
             | select([.steps[] | select(.name == "Deploy verified revision" and .status == "completed" and .conclusion == "success")] | length == 1))
             | if length == 1 then .[0].id else error("Expected exactly one actual deployment job") end
@@ -102,7 +193,7 @@ jobs:
           [[ "$job" =~ ^[1-9][0-9]{0,19}$ ]]
           # Only this exact authenticated job-log request opts into CLI escape bytes.
           # Consume logs in a bounded parser; never echo raw log lines or publish them as artifacts.
-          worker="$(gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" | python3 -c '
+          worker="$(bound_api deployment-receipt "repos/$REPO/actions/jobs/$job/logs" --allow-escape-sequences | python3 -c '
           import re, sys
           sgr = re.compile(rb"\x1b\[[0-9;]*m")
           receipt = re.compile(rb"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z Current Version ID: ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})")
