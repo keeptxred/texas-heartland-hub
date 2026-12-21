@@ -57,6 +57,60 @@ describe("KTR search-recovery authority guides", () => {
     expect(guide.sources.every((s) => !s.url.includes("webservices.ethics.state.tx.us"))).toBe(true);
   });
 
+  it("qualifies the 2026 lobby thresholds, time calculation and initial activity reporting period", () => {
+    const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-lobbying-2026"];
+    const rules = guide.sections.find((section) => section.heading === "2026 registration thresholds and important exceptions")!;
+    const text = rules.paragraphs.join(" ");
+    expect(text).toContain("more than $650");
+    expect(text).toContain("more than $1,200");
+    expect(text).toContain("compensation or reimbursement threshold is crossed but the expenditure threshold is not");
+    expect(text).toContain("40 hours or fewer per calendar quarter, counting preparation");
+    expect(text).toContain("a day with more than eight lobbying hours counts as eight");
+    expect(text).not.toMatch(/40 hours.{0,80}(?:regardless of|even when exceeding) the expenditure threshold/i);
+    const faq = guide.faq.find((item) => item.q.startsWith("Who must register"))!;
+    expect(faq.a).toContain("only when the expenditure threshold has not been crossed");
+    expect(faq.a).toContain("preparation counts");
+    const reporting = guide.sections.find((section) => section.heading === "Activity reports, reporting deadlines and public-record limits")!.paragraphs.join(" ");
+    expect(reporting).toContain("November 10, 2026 deadline covers October 1–31 for an ongoing monthly filer, or January 1–October 31");
+    expect(reporting).toContain("first activity report");
+    expect(reporting).not.toContain("November 10, 2026 monthly activity deadline covers October 2026.");
+    expect(guide.sources.map((source) => source.url)).toEqual(expect.arrayContaining([
+      "https://www.ethics.texas.gov/wp-content/uploads/2026/11/lobby_guide.pdf#page=8",
+      "https://www.ethics.texas.gov/wp-content/uploads/2026/08/s26lobby.pdf#page=2",
+      "https://www.ethics.texas.gov/legal/rules/proposed-adopted/",
+    ]));
+    expect(guide.updated).toBe("2026-12-03");
+  });
+
+  it("matches modern TEC campaign search and distinguishes duplicates, corrections and paper records", () => {
+    const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-campaign-finance-2026"];
+    const article = guide.sections.flatMap((section) => section.paragraphs).join(" ");
+    const search = guide.sections.find((section) => section.heading === "Start with the filer, not a headline")!.paragraphs.join(" ");
+    expect(search).toContain("surname or an organization's name");
+    expect(search).toContain("report number, filer ID or PAC acronym");
+    expect(search).toContain("unique TEC filer ID");
+    expect(search).toContain("appearances of a named party in other filers' records");
+    expect(article).not.toContain("treasurer name");
+    expect(search).toContain("no individual contribution or expenditure details from paper-filed reports");
+    expect(search).toContain("only their reported totals");
+    const duplicates = guide.sections.find((section) => section.heading === "Why the same transaction can appear more than once")!.paragraphs.join(" ");
+    expect(duplicates).toContain("leaving the Include Duplicate Reports checkbox unchecked omits these special-report entries");
+    expect(duplicates).toContain("latest corrected version");
+    expect(duplicates).not.toMatch(/(?:checking|enabling) the Include Duplicate Reports checkbox omits/i);
+    const help = guide.sources.find((source) => source.name.includes("Campaign Finance Search Help"))!;
+    expect(help.url).toBe("https://www.ethics.texas.gov/data-reports/campaign-finance/search/help/");
+    expect(guide.sources.map((source) => source.url)).toEqual(expect.arrayContaining([
+      "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
+      "https://www.ethics.texas.gov/data-reports/campaign-finance/contributions-maintained/",
+      "https://www.ethics.texas.gov/filers/local/campaign/",
+      "https://votetravis.gov/candidates-office-holders/campaign-finance/",
+    ]));
+    expect(new Set(guide.sources.map((source) => source.url)).size).toBe(guide.sources.length);
+    expect(article).toContain("November 11, 2021 – Present");
+    expect(article).toContain("These are illustrative figures");
+    expect(guide.updated).toBe("2026-11-25");
+  });
+
   it("rulemaking guide distinguishes statutory timing and links current official sources", () => {
     const guide = SEARCH_RECOVERY_AUTHORITY_GUIDES["texas-rulemaking"];
     const text = guide.sections.flatMap((section) => section.paragraphs).join(" ");
@@ -97,7 +151,11 @@ describe("KTR search-recovery authority guides", () => {
       expect(wordCount(guide)).toBeGreaterThanOrEqual(500);
       for (const source of guide.sources) {
         expect(source.url.startsWith("https://")).toBe(true);
-        expect(allowedPrimaryDomains).toContain(new URL(source.url).hostname);
+        const isExactLocalFilingSource = slug === "texas-campaign-finance-2026" &&
+          source.url === "https://votetravis.gov/candidates-office-holders/campaign-finance/";
+        if (!isExactLocalFilingSource) {
+          expect(allowedPrimaryDomains).toContain(new URL(source.url).hostname);
+        }
       }
     });
   }
