@@ -68,6 +68,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
+        with:
+          # Exact runtime from successful same-lock shared-client profile 50713133574.
+          bun-version: "1.5.0"
+
+      - name: Verify exact previously profiled Bun release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(bun --version)" = "1.5.0"
+          test "$(bun --revision)" = "1.5.0+9749a871a"
 
       - name: Install locked dependencies
         run: bun install --frozen-lockfile

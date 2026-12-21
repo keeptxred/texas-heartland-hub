@@ -131,6 +131,40 @@ describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as 
   },
 );
 
+it("projects the reviewed historical update consistently into eligible evergreen and image discovery, never recent news", async () => {
+  const slug = "live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f";
+  const unchanged = "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc";
+  const previous = "2026-10-14T22:27:55.323Z";
+  const buildRow = (articleSlug: string, date: string, image: string) => ({
+    slug: articleSlug, kind: "news", title: "Historical fixture", dek: "Verified fixture",
+    category: "Politics", source_name: "Fixture", source_url: "https://example.test/source",
+    published_at: date, updated_at: previous, image_url: image,
+    body_json: { updated: previous, intro: ["Fixture body"], sections: [], faq: [], sources: [] },
+  });
+  const rows = [
+    buildRow(slug, "2026-07-02T17:00:00.000Z", "/images/editorial/fixture-row22.jpg"),
+    buildRow(unchanged, "2026-07-07T17:00:00.000Z", "/images/editorial/fixture-row23.jpg"),
+  ];
+  fixtures.range.mockResolvedValue({ data: rows, error: null });
+  const projected = await listSitemapArticles();
+  expect(projected.complete).toBe(true);
+  expect(projected.articles.map(a => [a.slug,a.published_at,a.updated_at])).toEqual([
+    [slug, "2026-07-02T17:00:00.000Z", "2026-12-20"],
+    [unchanged, "2026-07-07T17:00:00.000Z", previous],
+  ]);
+  expect(rows[0].updated_at).toBe(previous);
+  for (const route of [evergreen, images]) {
+    const response = await GET(route)();
+    expect(response.status).toBe(200);
+    const xml = await response.text();
+    expect(xml).toContain(`<loc>https://keeptxred.com/news/${slug}</loc>\n    <lastmod>2026-12-20T00:00:00.000Z</lastmod>`);
+    expect(xml).toContain(`<loc>https://keeptxred.com/news/${unchanged}</loc>\n    <lastmod>${previous}</lastmod>`);
+  }
+  const response = await GET(news)();
+  expect(response.status).toBe(200);
+  expect(await response.text()).not.toContain(slug);
+});
+
 it("preserves the actual PostgREST projection, filters and ordered bounded page transport", async () => {
   fixtures.range.mockResolvedValueOnce({ data: [], error: null });
   expect(await listSitemapArticles()).toEqual({ complete: true, articles: [] });
