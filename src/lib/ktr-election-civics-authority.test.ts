@@ -11,7 +11,7 @@ describe("Phase 2A Texas election civic reference repairs", () => {
     const meta = ARTICLES.find(article => article.slug === slug);
     expect(meta?.publishedAt).toBe(slug === "primary-vs-general-election" ? "2026-06-12T13:00:00" : "2026-05-27T15:00:00");
     expect(meta?.date).toBe(slug === "primary-vs-general-election" ? "June 12, 2026" : "May 27, 2026");
-    expect(ARTICLE_BODIES[slug].updated).toBe(slug === "primary-vs-general-election" ? "2026-12-17" : "2026-11-05");
+    expect(ARTICLE_BODIES[slug].updated).toBe(slug === "primary-vs-general-election" ? "2026-12-17" : "2026-12-21");
   });
 
   it.each(guideSlugs)("%s is substantive and grounded in multiple official sources", slug => {
@@ -44,5 +44,14 @@ describe("Phase 2A Texas election civic reference repairs", () => {
     expect(s).toContain("sample ballot");
     expect(s).not.toContain("most pick may to depress turnout");
     expect(JSON.stringify(ARTICLE_BODIES).toLowerCase()).not.toContain("november general is often a formality");
+  });
+  it("separates official canvass, certificate and a historical recount notation", () => {
+    const body = ARTICLE_BODIES["beginners-guide-texas-elections"];
+    const text = body.sections.find(s => s.heading.includes("After election day"))!.paragraphs!.join(" ");
+    for (const detail of ["November 21–December 7 state canvass window", "November 6–17 local canvass window", "December 4, 2026 Governor Statement of Canvass, page 1", "same-date addendum, page 2", "recount petition for Texas House District 61", "certificate of election for that office would be withheld until the recount was completed", "does not establish whether the recount has since concluded"]) expect(text).toContain(detail);
+    expect(text).not.toMatch(/recount is (still )?pending|recount has concluded|certificate was issued/i);
+    expect(body.sources.some(s => s.url.endsWith("governor-statement-of-canvass-nov-3-2026-general-elec.pdf"))).toBe(true);
+    expect(body.sections[2].paragraphs?.join(" ")).toContain("§41.001(d)");
+    expect(body.editorNote).toContain("earlier full review remains dated November 5");
   });
 });

@@ -2246,8 +2246,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "beginners-guide-texas-elections": {
-    "updated": "2026-11-05",
-    "editorNote": "Evergreen guide verified against Texas Secretary of State election calendars, Texas Election Code Chapter 41 and Texas Legislative Council map resources on November 5, 2026. Local election timing and ballot contents differ by jurisdiction and should be verified for each election.",
+    "updated": "2026-12-21",
+    "editorNote": "Evergreen guide verified against Texas Secretary of State election calendars, Texas Election Code Chapter 41 and Texas Legislative Council map resources on November 5, 2026. Local election timing and ballot contents differ by jurisdiction and should be verified for each election. Targeted December 21, 2026 check of the county-election date restriction and official canvass and recount records; the earlier full review remains dated November 5.",
     "intro": [
       "There is no single Texas election ballot that appears unchanged for every voter. Your address determines overlapping districts, and the election date determines which of their offices or propositions are actually being decided. A voter may face statewide offices in November, a school trustee in May, and a special-district proposition at another permitted election.",
       "This is a practical map of **who orders which elections, where ballot items come from, and how to verify your own ballot**. The [Texas Secretary of State's elections division](https://www.sos.texas.gov/elections) and county or local election notices should control over any generalized calendar summary."
@@ -2276,7 +2276,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "Why March, May and November can all matter",
         "paragraphs": [
-          "Texas generally schedules party primaries in even-numbered years, with a later primary runoff if needed. The Election Code also specifies uniform May and November dates for many ordinary general and special elections, subject to exceptions. Many cities, school districts and water districts use a uniform local election date; it is not accurate to claim that all local elections occur in May or that an authority chose May to suppress turnout.",
+          "Texas generally schedules party primaries in even-numbered years, with a later primary runoff if needed. The Election Code also specifies uniform May and November dates for many ordinary general and special elections, subject to exceptions. Many cities, school districts and water districts use a uniform local election date; it is not accurate to claim that all local elections occur in May or that an authority chose May to suppress turnout. The May uniform date in an even-numbered year is generally restricted for elections ordered by a county authority under §41.001(d); the [Secretary of State's 2026 May calendar](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-02) explains this restriction and exceptions. It does not impose the same blanket restriction on cities, school districts or other local subdivisions.",
           "As an example—not a future calendar—the Secretary of State listed March 3, 2026 for the general primary, May 2 for a limited uniform local election, May 26 for the primary runoff, and November 3 for the general election. The 2026 local May runoff was set for June 13, while the November uniform-date local runoff was set for December 12. Those two separate local runoff dates are not the party-primary runoff date."
         ]
       },
@@ -2321,6 +2321,13 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "paragraphs": [
           "A good reference page makes its evidence reproducible. The official canvass, election calendar and archived notices are more reliable for historical claims than treating a preliminary election-night graphic as a certified final result."
         ]
+      },
+      {
+        "heading": "After election day: reported totals, the canvass and the certificate",
+        "paragraphs": [
+          "Election-night figures and a completed legal canvass are not equivalent records. Under [Election Code Chapter 67](https://tcss.legis.texas.gov/resources/EL/htm/EL.67.htm), local returns are generally canvassed by the commissioners court for elections ordered by the governor or a county authority, and by the governing body for elections ordered by another political subdivision. The local canvass determines the official result when there is no state-level canvass, subject to the law governing elections with multiple local canvassing authorities. The [November 3, 2026 federal, state and county canvass advisory](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28) specified a November 21–December 7 state canvass window; the [separate local subdivision advisory](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-29) set a November 6–17 local canvass window, subject to statutory counting conditions. Those dates describe one past election, not a permanent schedule.",
+          "A documented distinction appears in the [December 4, 2026 Governor Statement of Canvass, page 1](https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=1), which certifies the attached November 3 state and district tabulations. Its [same-date addendum, page 2](https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=2) records a recount petition for Texas House District 61 and states that the certificate of election for that office would be withheld until the recount was completed. The addendum demonstrates why a signed canvass and a certificate of election should not be treated as identical; it does not establish whether the recount has since concluded. For this particular office, a later official record would be required to establish subsequent status."
+        ]
       }
     ],
     "faq": [
@@ -2343,6 +2350,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "q": "Where can I find my actual Texas sample ballot?",
         "a": "Begin with the election-specific page of your [county election office](/county-elections), using your registration record and precinct. For smaller local subdivisions, also check the subdivision's posted notice of election."
+      },
+      {
+        "q": "Does a signed election canvass always establish that the certificate of election has been issued?",
+        "a": "No. The December 4, 2026 statement of canvass included a separate recount addendum noting that a certificate for Texas House District 61 would be withheld until recount completion. The dated statement alone does not establish later recount status."
       }
     ],
     "sources": [
@@ -2377,6 +2388,22 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Secretary of State — local vacancy election procedures",
         "url": "https://www.sos.texas.gov/elections/candidates-guide-for-local-political-subdivisions"
+      },
+      {
+        "label": "Texas Election Code Chapter 67 — canvass authorities and official results",
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.67.htm"
+      },
+      {
+        "label": "Texas Secretary of State — November 3, 2026 federal/state/county canvass advisory",
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28"
+      },
+      {
+        "label": "Texas Secretary of State — November 3, 2026 local subdivision canvass advisory",
+        "url": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-29"
+      },
+      {
+        "label": "Governor Statement of Canvass and recount addendum, December 4, 2026 (pages 1–2)",
+        "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
       }
     ],
     "related": [

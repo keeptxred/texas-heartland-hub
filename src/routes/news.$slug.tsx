@@ -454,7 +454,7 @@ function ArticlePage() {
       ) : null}
 
       <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground border-l-2 border-primary/40 pl-3 leading-5">
-        Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our <Link to="/editorial-standards" className="text-primary hover:underline">editorial standards</Link>.
+        Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our <Link to="/editorial-standards" className="text-foreground underline decoration-2 underline-offset-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">editorial standards</Link>.
       </p>
 
       {article.image !== "/og/default.jpg" ? <figure className="my-8 md:my-10">
