@@ -48,7 +48,7 @@ jobs:
       - name: Test protected importer proxy with a mocked GitHub and database
         run: bunx vitest run src/routes/api/admin/legislation-sync-proxy.contract.test.ts
       - name: Test Texas instrument statuses, session IDs and subject-file attribution
-        run: node --test scripts/legislature/status-normalization.check.mjs scripts/legislature/session-identity.check.mjs scripts/legislature/plan-sessions.check.mjs scripts/legislature/bill-action-timeout-checkpoint.check.mjs
+        run: node --test scripts/legislature/status-normalization.check.mjs scripts/legislature/session-identity.check.mjs scripts/legislature/plan-sessions.check.mjs scripts/legislature/bill-action-timeout-checkpoint.check.mjs scripts/legislature/verify-quarterly-push-production-current.check.mjs
       - name: Validate legislative architecture
         run: bun run legislature:validate
       - name: Validate bill crawl URLs
