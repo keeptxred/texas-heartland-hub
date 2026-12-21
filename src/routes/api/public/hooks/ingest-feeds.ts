@@ -441,6 +441,13 @@ function rotateGoogleSources(sources: Source[]): Source[] {
   return selected;
 }
 
+function sourceOuterFetchAttempts(url: string, fixedRelayUrl: string | null, isGoogle: boolean, isHtmlLinks: boolean): number {
+  // This priority relay already makes the bounded transient retry. Do not
+  // repeat the entire relay operation from the Worker on another 503/timeout.
+  const priorityRelay = isGoogle && /^https:\/\/ftkznprjljkhymknvhye\.supabase\.co\/functions\/v1\/ktr-rss-relay-priority\?feed=/.test(url);
+  return fixedRelayUrl || priorityRelay ? 1 : isGoogle ? 2 : isHtmlLinks ? 1 : 2;
+}
+
 async function fetchSource(source: Source): Promise<FetchResult> {
   const isGoogle = isGoogleNewsDiscoveryTransport(source.url);
   const isHtmlLinks = source.mode === "html-links" || source.mode === "official-dated-html" || source.mode === "fox4-html" || source.mode === "krgv-html";
@@ -452,7 +459,7 @@ async function fetchSource(source: Source): Promise<FetchResult> {
   // retries/polling, and never fetch a caller-supplied arbitrary destination.
   const direct = await fetchText(
     source.url, accept,
-    fixedRelayUrl ? 1 : isGoogle ? 2 : isHtmlLinks ? 1 : 2,
+    sourceOuterFetchAttempts(source.url, fixedRelayUrl, isGoogle, isHtmlLinks),
     fixedRelayUrl ? 7000 : isGoogle ? 10000 : isHtmlLinks ? 12000 : 14000,
   );
   const relayed = fixedRelayUrl && !direct.text && canFailoverTrustedRssStatus(direct.status)

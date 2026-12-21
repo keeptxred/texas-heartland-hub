@@ -110,7 +110,7 @@ const egressSource = readFileSync("src/lib/official-rss-egress.ts", "utf8").repl
 const dpsFunctions = [
   worker.slice(worker.indexOf("const TEXAS_LOCATION_RE"), worker.indexOf("function pick(")),
   worker.slice(worker.indexOf("function absoluteUrl("), worker.indexOf("function parseTpwdHtml(")),
-  worker.slice(worker.indexOf("async function fetchSource("), worker.indexOf("async function upsertFeedRowsAdaptive(")),
+  worker.slice(worker.indexOf("function sourceOuterFetchAttempts("), worker.indexOf("async function upsertFeedRowsAdaptive(")),
   dpsDateSource, lowTitleSource, egressSource,
 ].join("\n");
 const cleanDps = {status:200,text:recentHtml,attempts:1};

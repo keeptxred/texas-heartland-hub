@@ -152,7 +152,7 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
     sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
   if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
       kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
-    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters, true), 60_000,
+    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters), 60_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
@@ -163,14 +163,14 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
       kind === 'substantive' && sort === 'latest' && limit === 24 &&
       Number.isSafeInteger(offset) && offset >= 0 && offset < INDEX_FIRST_BILL_PAGE_OFFSET && offset % limit === 0) {
     return cachedPublicBill(`directory:substantive:latest:committee:${chamber}:${offset}`,
-      () => loadBills(filters, true), 15_000,
+      () => loadBills(filters), 15_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.max(0, Math.min(value.count - offset, limit)));
   }
   return loadBills(filters);
 }
 
-async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}, boundedDirectory = false): Promise<{ bills: Bill[]; count: number }> {
+async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
   // Official subjects and sponsors are matched in the database, under RLS.
   // An exact windowed count accompanies the paginated result set.
   if (search.trim() || sponsor.trim()) {
@@ -212,13 +212,11 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
   const indexedSubstantive = kind === 'substantive' && !billType;
   const indexFirst = sort === 'latest' && !sessionCode && offset >= INDEX_FIRST_BILL_PAGE_OFFSET && !search &&
     (indexedDirectory || indexedLegislature || indexedChamberStatus || indexedStatusOnly || indexedSubstantive);
-  const boundedDeepCommittee = indexFirst && kind === 'substantive' &&
-    status === 'in-committee' && (chamber === 'house' || chamber === 'senate') &&
-    !legislature && !billType && limit === 24 &&
-    Number.isSafeInteger(offset) && offset % limit === 0;
-  // One budget covers ID selection, range recovery, and hydration. Do not
-  // admit deep pages to the finite shallow cache or replay timed-out reads.
-  const deepSignal = boundedDeepCommittee ? AbortSignal.timeout(10_000) : undefined;
+  // One deadline covers selection, the known 416 count recovery, and
+  // hydration for every public directory listing. Search RPCs stay unchanged.
+  // There is no retry for a timeout or gateway/unknown error. Transport abort
+  // does not guarantee cancellation of already-started database work.
+  const directorySignal = AbortSignal.timeout(10_000);
   let query = db
     .from('bills')
     .select(indexFirst ? 'id' : BILL_LIST_COLUMNS, { count: 'exact' })
@@ -242,17 +240,22 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     const safe = search.replace(/[,%()]/g, ' ').trim();
     query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
   }
-  const { data, error, count } = await (deepSignal ? query.retry(false).abortSignal(deepSignal) :
-    boundedDirectory ? boundBillDirectoryRequest(query, 10_000) : query);
+  const { data, error, count } = await query.retry(false).abortSignal(directorySignal);
+  // A response that arrives after the budget cannot become a healthy page.
+  directorySignal.throwIfAborted();
+  const validCount = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
   if (error) {
-    // PostgREST returns PGRST103 (HTTP 416) for a range beyond the final
-    // filtered result. Recover the actual count with one cheap first-row
-    // probe so the route can return a real 404 instead of a server error.
-    // Only retry this known range error; genuine database failures still fail.
+    // PGRST103 alone denotes a potentially out-of-range page. Use the same
+    // deadline and exact count; an in-range or incomplete probe is not a 404.
     if (offset > 0 && error.code === 'PGRST103') {
-      const probe = await query.range(0, 0);
+      const probe = await query.range(0, 0).retry(false).abortSignal(directorySignal);
+      directorySignal.throwIfAborted();
       if (probe.error) throw probe.error;
-      return { bills: [], count: probe.count ?? 0 };
+      if (!validCount(probe.count) || offset < probe.count) {
+        throw error;
+      }
+      return { bills: [], count: probe.count };
     }
     throw error;
   }
@@ -265,8 +268,8 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     .from('bills')
     .select(BILL_LIST_COLUMNS)
     .in('id', ids);
-  const { data: fullRows, error: hydrationError } = await
-    (deepSignal ? hydration.retry(false).abortSignal(deepSignal) : hydration);
+  const { data: fullRows, error: hydrationError } = await hydration.retry(false).abortSignal(directorySignal);
+  directorySignal.throwIfAborted();
   if (hydrationError) throw hydrationError;
 
   // PostgREST .in() does not promise ID order. Keep the original stable
