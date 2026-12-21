@@ -54,7 +54,7 @@ jobs:
           node-version: 22
 
       - name: Verify candidate photo semantic guard
-        run: node --test scripts/ci/check-candidate-photo-semantic-changes.test.mjs
+        run: node --test scripts/ci/check-candidate-photo-semantic-changes.node-test.mjs
 
       - name: Reconcile authoritative candidate filing status
         run: node scripts/elections/apply-authoritative-candidate-filing-status.mjs
