@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PageHero } from "@/components/page-hero";
 import { INDEXED_RECOVERY_LASTMOD } from "./indexed-recovery-lastmod";
+import { historicalNewsReferenceContext } from "./historical-news-reference-context";
 import { renderUrlset, BASE_URL } from "./sitemap-shared";
 
 const read = (file: string) => readFileSync(new URL("../../" + file, import.meta.url), "utf8");
@@ -46,6 +47,53 @@ describe("December 7 indexed-URL recovery", () => {
     const markup = renderToStaticMarkup(createElement(PageHero, { eyebrow: "Reference", title: "Texas Political", highlight: "Glossary" }));
     const h1 = markup.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "";
     expect(h1.replace(/<[^>]*>/g, "")).toBe("Texas Political Glossary");
+  });
+
+  it("keeps the July 2026 comptroller appointment, acting service, and elected term distinct", () => {
+    const slug = "live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f";
+    const context = historicalNewsReferenceContext(slug)!;
+    expect(context.heading).toBe("Follow the office's official fiscal records");
+    expect(context.paragraphs).toHaveLength(4);
+    const body = context.paragraphs.join(" ");
+    const required = [
+      "Article IV, Sections 2, 12 and 23",
+      "four-year term",
+      "subject to the applicable appointment rules",
+      "Government Code Section 601.003",
+      "January 1, 2027",
+      "qualification and assumption of duties",
+      "July 8, 2026 local sales tax allocation release",
+      "six calendar days after the appointment announcement",
+      "still identified Kelly Hancock as acting comptroller",
+      "without inferring an exact end date for Hancock's service",
+      "does not establish a new elected term",
+      "https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm",
+      "https://tcss.legis.texas.gov/resources/GV/htm/GV.601.htm",
+      "https://comptroller.texas.gov/about/media-center/news/20260708-acting-comptroller-kelly-hancock-distributes-12-billion-in-monthly-sales-tax-revenue-to-local-governments-1783529054575",
+      "](/texas-government/comptroller)",
+      "](/texas-government/reference/texas-bill-fiscal-notes)",
+      "without representing a historical appointment as breaking news",
+    ];
+    const accepts = (candidate: string) => required.every(marker => candidate.includes(marker))
+      && !/\b(?:won the election|Senate confirmed Huffines|sworn in on July 2)\b/i.test(candidate);
+    expect(accepts(body)).toBe(true);
+    for (const [original, mutation] of [
+      ["January 1, 2027", "January 20, 2027"],
+      ["six calendar days", "five calendar days"],
+      ["without inferring an exact end date", "confirmed an exact end date"],
+      ["does not establish a new elected term", "establishes a new elected term"],
+      ["CN.4.htm", "CN.5.htm"],
+      ["subject to the applicable appointment rules", "without Senate procedures"],
+      ["still identified Kelly Hancock as acting comptroller", "already identified Huffines as comptroller"],
+    ]) {
+      expect(body).toContain(original);
+      expect(accepts(body.replace(original, mutation))).toBe(false);
+    }
+    expect(accepts(body + " Huffines won the election.")).toBe(false);
+    expect(historicalNewsReferenceContext("unrecognized-historical-article")).toBeUndefined();
+    expect(historicalNewsReferenceContext("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc")?.heading).toBe("Trace the regulatory process");
+    expect(historicalNewsReferenceContext("live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg")?.heading).toBe("Distinguish corporate filings from economic outcomes");
+    expect(read("src/data/statewide-office-records.ts")).toContain(`href: "/news/${slug}"`);
   });
 
   it("records the same substantive modification dates in the sitemap renderer", () => {
