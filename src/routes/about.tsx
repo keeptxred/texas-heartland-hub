@@ -8,6 +8,7 @@ const PAGE_URL = `${SITE_URL}/about`;
 const ABOUT_TITLE = "About: Texas News & Editorial Standards | Keep TX Red";
 const ABOUT_DESCRIPTION = "Learn who publishes Keep TX Red, its conservative editorial perspective, source and AI disclosures, corrections process, shop and contact options.";
 const ABOUT_MODIFIED = "2026-12-21";
+const ACCESSIBLE_STORE_LINK = "text-foreground underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 export function aboutHead() {
   const seo = buildSeo({
@@ -104,18 +105,18 @@ function AboutPage() {
         </section>
 
         <section id="store-business-information" className="rounded-xl border border-border bg-secondary/30 p-6">
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">Store &amp; Business Information</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-foreground">Store &amp; Business Information</span>
           <h2 className="mt-2 font-display text-3xl tracking-tight">How the Keep TX Red Shop Works</h2>
-          <p className="mt-3 text-muted-foreground">Keep TX Red operates the branded merchandise storefront at <a href="/shop" className="font-semibold text-primary underline">keeptxred.com/shop</a> alongside this publication. Products offered there are ordinary retail merchandise purchases; they are not political donations or campaign contributions.</p>
+          <p className="mt-3 text-muted-foreground">Keep TX Red operates the branded merchandise storefront at <a href="/shop" className={`font-semibold ${ACCESSIBLE_STORE_LINK}`}>keeptxred.com/shop</a> alongside this publication. Products offered there are ordinary retail merchandise purchases; they are not political donations or campaign contributions.</p>
           <p className="mt-3 text-muted-foreground">Most merchandise is made to order after checkout and is manufactured and fulfilled by third-party print-on-demand production partners. Keep TX Red provides the storefront and customer-support relationship for orders placed on keeptxred.com. Card payments at checkout are processed through Stripe; do not email payment-card details.</p>
-          <p className="mt-3 text-muted-foreground">For order questions, damaged or incorrect products, delivery issues, or refund requests, contact <a href="mailto:admin@keeptxred.com" className="text-primary underline">admin@keeptxred.com</a>. Our public customer-service location is Texas, United States. We currently ship merchandise only to U.S. addresses.</p>
+          <p className="mt-3 text-muted-foreground">For order questions, damaged or incorrect products, delivery issues, or refund requests, contact <a href="mailto:admin@keeptxred.com" className={ACCESSIBLE_STORE_LINK}>admin@keeptxred.com</a>. Our public customer-service location is Texas, United States. We currently ship merchandise only to U.S. addresses.</p>
           <p className="mt-3 text-muted-foreground">Keep TX Red is not a government entity, political party, campaign, candidate organization, or political action committee, and the shop does not imply endorsement by the State of Texas or any public office.</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            <a href="/shipping-policy" className="text-primary underline underline-offset-4">Shipping Policy</a>
-            <a href="/return-refund-policy" className="text-primary underline underline-offset-4">Return &amp; Refund Policy</a>
-            <a href="/terms-of-service" className="text-primary underline underline-offset-4">Terms of Service</a>
-            <a href="/privacy" className="text-primary underline underline-offset-4">Privacy Policy</a>
-            <a href="/contact" className="text-primary underline underline-offset-4">Customer Support</a>
+            <a href="/shipping-policy" className={ACCESSIBLE_STORE_LINK}>Shipping Policy</a>
+            <a href="/return-refund-policy" className={ACCESSIBLE_STORE_LINK}>Return &amp; Refund Policy</a>
+            <a href="/terms-of-service" className={ACCESSIBLE_STORE_LINK}>Terms of Service</a>
+            <a href="/privacy" className={ACCESSIBLE_STORE_LINK}>Privacy Policy</a>
+            <a href="/contact" className={ACCESSIBLE_STORE_LINK}>Customer Support</a>
           </div>
         </section>
 

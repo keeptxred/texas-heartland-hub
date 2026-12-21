@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -26,7 +28,7 @@ function initialState(d){
 function checkParity(raw,hydrated){assert.deepEqual(initialState(hydrated),initialState(raw));}
 function checkResponsive(d,width,audit){
  assert.equal(d.width,width);assert.ok(d.scroll<=width&&d.body<=width,"horizontal overflow");
- assert.ok(audit.passes.length>0);assert.deepEqual(audit.violations.map(x=>x.id),[]);
+ assert.ok(audit.passes.length>0);assert.deepEqual(audit.violations.map(x=>({id:x.id,targets:x.nodes?.map(n=>n.target)})),[]);
 }
 function checkInbound(data){assert.deepEqual(data.canonical,[pub+inbound]);assert.ok(data.links.includes(path));}
 function snapshot(raw){
@@ -46,6 +48,57 @@ function snapshot(raw){
  }))]};
 }
 if(self){
+ const read=(path)=>readFileSync(new URL("../../"+path,import.meta.url),"utf8");
+ const drawer=read("src/components/cart-drawer.tsx"), product=read("src/routes/shop.$productId.tsx");
+ const implemented=s=>s.includes("inert={!isOpen}")&&s.includes('event.key === "Escape"')&&s.includes("(closeButton.current ?? dialog).focus()")&&s.includes("releaseBoundary()")&&s.includes("previous.focus()");
+ assert.ok(implemented(drawer));assert.ok(!implemented(drawer.replace("inert={!isOpen}","")));
+ assert.match(product,/!buyingGuide && product.id === "6a52e202fd678250810a14fd"/);
+ assert.match(product,/productId: "6a500b2ff2038250b80cad63"/);
+ const require=createRequire(import.meta.url),{chromium}=require("playwright-core"),axePath=require.resolve("axe-core/axe.min.js");
+ const browser=await chromium.launch({headless:true});
+ try {
+  const page=await browser.newPage();
+  async function audit(open,fixed){
+   // Match the mounted closed overlay: a visually on-screen dialog makes
+   // axe 4.10.3 treat the page as modal-open and skip this hidden-focus check.
+   const styles='<style>#drawer{position:fixed;inset:0;z-index:110}#drawer[data-open="false"]{opacity:0;pointer-events:none}#fixture-dialog{position:absolute;right:0;top:0;height:100%;width:100%;max-width:448px}#drawer[data-open="false"] #fixture-dialog{transform:translateX(100%)}</style>';
+   await page.setContent('<html lang="en"><title>Drawer fixture</title>'+styles+'<main><button id="opener">Open bag</button><div id="drawer" data-open="'+open+'" aria-hidden="'+!open+'" '+(!open&&fixed?"inert":"")+'><aside id="fixture-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-label="Shopping bag"><button id="close">Close bag</button><button hidden>Hidden</button><button disabled>Disabled</button><button id="last">Continue shopping</button></aside></div></main></html>');
+   await page.evaluate(()=>window.scrollTo(0,0));
+   assert.equal(await page.locator("#fixture-dialog").evaluate(el=>el.getBoundingClientRect().left >= innerWidth),!open);
+   await page.addScriptTag({path:axePath});
+   return page.evaluate(()=>window.axe.run(document,{runOnly:{type:"rule",values:["aria-hidden-focus"]}}));
+  }
+  const old=await audit(false,false);
+  const targeted=old.violations.find(x=>x.id==="aria-hidden-focus")?.nodes.find(n=>n.target.flat(Infinity).includes("#drawer"));
+  assert.ok(targeted,"closed legacy drawer must fail axe at #drawer");
+  assert.ok(targeted.all.flatMap(x=>x.relatedNodes??[]).some(n=>n.target.flat(Infinity).includes("#close")),"axe must identify the original Close bag descendant");
+  await page.locator("#opener").focus();await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"close","legacy closed drawer was keyboard reachable");
+  assert.deepEqual((await audit(false,true)).violations,[]);
+  await page.locator("#opener").focus();await page.keyboard.press("Tab");
+  assert.notEqual(await page.evaluate(()=>document.activeElement.id),"close");
+  assert.deepEqual((await audit(true,true)).violations,[]);
+  const boundaryStart=drawer.indexOf("function attachCartDialogBoundary(");
+  const boundaryEnd=drawer.indexOf("export function CartButton");
+  assert.ok(boundaryStart>=0&&boundaryEnd>boundaryStart);
+  const boundary=stripTypeScriptTypes(drawer.slice(boundaryStart,boundaryEnd));
+  await page.evaluate(src=>{
+   const dialog=document.getElementById("fixture-dialog");
+   window.releaseBoundary=new Function("dialog",[src,"return attachCartDialogBoundary(dialog);"].join("\n"))(dialog);
+  },boundary);
+  const active=()=>page.evaluate(()=>document.activeElement.id);
+  await page.locator("#opener").focus();assert.equal(await active(),"close");
+  await page.keyboard.press("Tab");assert.equal(await active(),"last");
+  await page.keyboard.press("Tab");assert.equal(await active(),"close");
+  await page.keyboard.press("Shift+Tab");assert.equal(await active(),"last");
+  await page.locator("#last").evaluate(el=>{el.disabled=true;});
+  await page.keyboard.press("Tab");assert.equal(await active(),"close");
+  await page.keyboard.press("Shift+Tab");assert.equal(await active(),"close");
+  await page.locator("#close").evaluate(el=>{el.disabled=true;});
+  await page.keyboard.press("Tab");assert.equal(await active(),"fixture-dialog");
+  await page.evaluate(()=>window.releaseBoundary());await page.locator("#opener").focus();assert.equal(await active(),"opener");
+ } finally {await browser.close();}
+
  const d={main:1,lang:"en",title:["Keep Texas Red Longhorn Skull Tee | Keep Texas Red Shop"],width:390,scroll:390,body:390,canonical:[pub+path],h1:["Keep Texas Red Longhorn Skull Tee"],description:["A sample listing."],robots:[],price:"$19.10",option:"Selected option: test variation",madeToOrder:true,links,products:[{url:pub+path,description:"4.3 oz sample",offers:{"@type":"Offer",url:pub+path,priceCurrency:"USD",price:"19.10"}}]};
  check(d); checkParity(d,d);const goodAxe={passes:[{}],violations:[]};checkResponsive(d,390,goodAxe);
  for(const modified of [{main:0},{main:2},{lang:""},{lang:"es"},{title:[]},{title:["one","two"]},{products:[{...d.products[0],offers:{...d.products[0].offers,price:19.10}}]}])assert.throws(()=>check({...d,...modified}));
@@ -85,12 +138,35 @@ if(self){
    const raw=await page.evaluate(snapshot,await res.text());verify(raw);
    if(route===path)await page.getByText(/^Selected option:/).waitFor({timeout:5000});
    const hydrated=await page.evaluate(snapshot,null);verify(hydrated);
-   if(route===path){
-    checkParity(raw,hydrated);
+   if(route===path)checkParity(raw,hydrated);
+   if(route===inbound){
+    const reciprocal=page.locator(`main a[href="${path}"], main a[href="${pub+path}"]`);
+    assert.equal(await reciprocal.count(),1);
+    assert.ok(await reciprocal.isVisible());
+    assert.match(await reciprocal.innerText(),/longhorn skull tee/i);
+    row.visibleReciprocal=true;
+   }
     await page.addScriptTag({path:axePath});
     const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
     checkResponsive(hydrated,width,audit);
     row.axe={passes:audit.passes.length,violations:audit.violations.map(x=>x.id),incomplete:audit.incomplete.map(x=>x.id)};
+   if(route===path){
+    const opener=page.getByRole("button",{name:/^open bag,/i});
+    const dialog=page.locator('[role="dialog"][aria-label="Shopping bag"]');
+    assert.ok(await dialog.evaluate(el=>Boolean(el.closest('[aria-hidden="true"][inert]'))));
+    // Only local display state is toggled: no product, cart or checkout action.
+    await opener.focus();await page.keyboard.press("Enter");
+    const close=page.getByRole("button",{name:"Close bag"});
+    await close.waitFor({timeout:5000});await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Close bag");
+    assert.ok(await dialog.evaluate(el=>!el.closest("[inert]")));
+    await page.keyboard.press("Shift+Tab");
+    assert.ok(await dialog.getByRole("button").last().evaluate(el=>document.activeElement===el));
+    await page.keyboard.press("Tab");
+    assert.ok(await close.evaluate(el=>document.activeElement===el));
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")?.startsWith("Open bag,"));
+    assert.ok(await dialog.evaluate(el=>Boolean(el.closest('[aria-hidden="true"][inert]'))));
+    row.drawerKeyboard=true;
    }
    assert.equal(errors.length,0);
    const file=(origin===pub?"public":"direct")+"-"+(route===inbound?"inbound":width)+".png";
