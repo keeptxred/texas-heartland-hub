@@ -23,9 +23,18 @@ describe("year-round civic resource accuracy", () => {
     expect(county).toContain('href="/register-to-vote"');
     expect(register).toContain('href="/county-elections"');
   });
+  it("distinguishes the official May calendar from a local election order and actual ballot", () => {
+    for (const phrase of ["does not establish that a particular election is being held at your address", "subdivision’s official election order", "odd-numbered-year May date permits county-ordered elections", "April 1, 2027 is the registration or effective address-change deadline", "designated runoff date is June 12, 2027", "does not establish that every county holds an election", "select the county and relevant role manually", "Focused review of the May 2027 calendar: December 21, 2026. General county directory source review remains December 8, 2026."]) expect(county).toContain(phrase);
+    expect(county).toContain('https://www.sos.texas.gov/election-advisories/may-1-2027-election');
+    expect(county).toContain('href="/news/beginners-guide-texas-elections"');
+    expect(county).toContain('modifiedAt: MODIFIED');
+    expect(county).not.toContain("every county will hold an election");
+    expect(county).not.toContain("every voter has a ballot on May 1");
+  });
   it("assigns meaningful sitemap dates and recurring review intervals to the revised resources", () => {
     for (const path of ["/register-to-vote", "/county-elections"]) {
-      expect(sitemap).toContain(`"${path}": toIsoDate("2026-12-08`);
+      const modified = path === "/county-elections" ? "2026-12-21" : "2026-12-08";
+      expect(sitemap).toContain(`"${path}": toIsoDate("${modified}`);
       expect(review.records.find((record: {path:string}) => record.path === path)).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
     }
   });

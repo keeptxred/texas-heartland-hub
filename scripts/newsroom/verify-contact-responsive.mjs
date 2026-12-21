@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright-core');
@@ -39,6 +40,57 @@ async function inspect(page,raw=null){
   return {main:all('main').length,h1:vals('h1'),title:vals('title'),description:vals('meta[name=description]','content'),canonical:vals('link[rel=canonical]','href'),robots:vals('meta[name=robots]','content'),lang:doc.documentElement.lang,skip:!!doc.querySelector('a[href="#main-content"]'),skipTarget:!!doc.getElementById('main-content'),forms:all('form',main).length,text:norm(raw?main.textContent:main.innerText),faqs:all('dl dt',main).map(x=>norm(x.textContent)),links:all('a[href]',main).map(x=>new URL(x.getAttribute('href'),base).href),schemas:all('script[type="application/ld+json"]').flatMap(x=>{const j=JSON.parse(x.textContent);return j['@graph']??[j]}),width:innerWidth,scroll:doc.documentElement.scrollWidth,body:doc.body.scrollWidth,unnamed:raw?0:all('a[href],button',main).filter(x=>!norm(x.textContent)&&!x.getAttribute('aria-label')&&!x.getAttribute('aria-labelledby')&&!x.querySelector('img[alt]')&&!x.getAttribute('title')).length};
  },raw);
 }
+async function linkAccessibilityFixture(page){
+ const styles=readFileSync(new URL('../../src/styles.css',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../../src/routes/contact.tsx',import.meta.url),'utf8');
+ const token=(name)=>{const matches=[...styles.matchAll(new RegExp('--'+name+':\\s*([^;]+);','g'))];assert.equal(matches.length,1,'expected exact theme token '+name);return matches[0][1];};
+ const ink=token('tx-ink'),cream=token('tx-cream'),red=token('tx-red'),navy=token('tx-navy'),muted=token('muted-foreground');
+ const repaired=source.match(/const ACCESSIBLE_CONTACT_LINK = "([^"]+)";/);assert.ok(repaired);
+ for(const part of ['text-foreground','underline','underline-offset-4','hover:decoration-2','focus-visible:outline','focus-visible:outline-2','focus-visible:outline-offset-2','focus-visible:outline-foreground'])assert.ok(repaired[1].split(' ').includes(part),'missing accessible link class '+part);
+ assert.equal([...source.matchAll(/className=\{ACCESSIBLE_CONTACT_LINK\}/g)].length,8);
+ const panel=source.slice(source.indexOf('<section className="mb-10 rounded-xl border border-border bg-secondary/40 p-6">'),source.indexOf('</section>',source.indexOf('bg-secondary/40')));
+ const aside=source.slice(source.indexOf('<aside className='),source.indexOf('</aside>'));
+ assert.equal([...panel.matchAll(/className=\{ACCESSIBLE_CONTACT_LINK\}/g)].length,5);
+ assert.equal([...aside.matchAll(/className=\{ACCESSIBLE_CONTACT_LINK\}/g)].length,3);
+ const shell='<html lang="en"><head><title>Contact link fixture</title><style>body{background:'+cream+';color:'+ink+'} .order{background:color-mix(in oklab,'+navy+' 40%,transparent)} .old-order{color:'+red+';text-decoration:underline} .contact-aside{font-size:14px;color:'+ink+'}.contact-aside h2{font-size:12px;margin:0 0 8px;text-transform:uppercase;color:'+red+'}.contact-aside>div+div{margin-top:24px}.old-mail{color:'+muted+';text-decoration:none}.old-mail:hover{color:'+red+'}.fixed{color:'+ink+';text-decoration:underline;text-underline-offset:4px}.fixed:hover{text-decoration-thickness:2px}.fixed:focus-visible{outline:2px solid '+ink+';outline-offset:2px}</style></head><body><main><h1>Contact fixture</h1>';
+ const end='</main></body></html>';
+ async function audit(markup){await page.setContent(shell+markup+end);await page.addScriptTag({path:axePath});return await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'rule',values:['color-contrast','link-in-text-block']}}));}
+ const oldOrder=await audit('<section class="order"><p>Help: <a id="sample" class="old-order" href="#sample">Order support</a></p></section>');assert.ok(oldOrder.violations.some(x=>x.id==='color-contrast'&&x.nodes.length),'old order-link contrast must fail');
+ // The real aside is a block with an ink-colored parent, a red heading
+ // and an unmarked muted mailto anchor: a same-color synthetic paragraph
+ // does not reproduce axe's surrounding-text contrast comparison.
+ const asidePairs=[...aside.matchAll(/<h2[^>]*>([^<]+)<\/h2>\s*<a href="(mailto:[^"]+)" className=\{ACCESSIBLE_CONTACT_LINK\}>([^<]+)<\/a>/g)];
+ assert.equal(asidePairs.length,3);
+ const fixtureAside=className=>'<aside class="contact-aside">'+asidePairs.map(([,heading,href,email],i)=>
+   '<div><h2>'+heading+'</h2><a id="fixture-aside-mail-'+i+'" class="'+className+'" href="'+href+'">'+email+'</a></div>').join("")+'</aside>';
+ await page.mouse.move(0,0);
+ const oldMail=await audit(fixtureAside('old-mail'));
+ assert.ok(oldMail.violations.some(x=>x.id==='link-in-text-block'&&x.nodes.some(n=>n.target.includes('#fixture-aside-mail-0'))),'old unmarked actual aside mail link must fail');
+ const fixed=await audit('<section class="order"><p>Help: <a id="sample" class="fixed" href="#sample">Order support</a></p></section>'+fixtureAside('fixed'));assert.deepEqual(fixed.violations,[]);assert.deepEqual(fixed.incomplete,[]);assert.ok(fixed.passes.some(x=>x.id==='color-contrast'));
+ await page.keyboard.press('Tab');const focus=await page.locator('#sample').evaluate(el=>{const s=getComputedStyle(el);return {focused:document.activeElement===el,underline:s.textDecorationLine,outline:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset};});
+ assert.equal(focus.focused,true);assert.match(focus.underline,/underline/);assert.equal(focus.outline,'solid');assert.equal(focus.width,'2px');assert.equal(focus.offset,'2px');
+ console.log('Source-derived theme old order-link and unmarked mail-link negatives rejected; fixed links contrast and keyboard focus PASS');
+}
+async function verifiedRepairLinks(page){
+ const selector='a[class*="focus-visible:outline-foreground"][class*="hover:decoration-2"]';
+ const panel=page.locator('main section').filter({has:page.getByRole('heading',{name:'Shop Order Support',exact:true})}).locator(selector),aside=page.locator('main aside').locator(selector);
+ assert.equal(await panel.count(),5);assert.equal(await aside.count(),3);
+ const sample=[];
+ for(const group of [panel,aside]){
+  for(const link of await group.all()){
+   const d=await link.evaluate(el=>{const s=getComputedStyle(el);return {href:el.getAttribute('href'),color:s.color,underline:s.textDecorationLine,offset:s.textUnderlineOffset};});
+   assert.match(d.underline,/underline/);assert.equal(d.offset,'4px');sample.push(d);
+  }
+  const link=group.first(),base=await link.evaluate(el=>getComputedStyle(el).color);
+  await link.hover();const hover=await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,underline:s.textDecorationLine,thickness:s.textDecorationThickness};});
+  assert.equal(hover.color,base);assert.match(hover.underline,/underline/);assert.equal(hover.thickness,'2px');
+  await page.keyboard.press('Tab');await link.focus();
+  const focus=await link.evaluate(el=>{const s=getComputedStyle(el);return {focused:document.activeElement===el,visible:el.matches(':focus-visible'),outline:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset,color:s.outlineColor};});
+  assert.equal(focus.focused,true);assert.equal(focus.visible,true);assert.equal(focus.outline,'solid');assert.equal(focus.width,'2px');assert.equal(focus.offset,'2px');assert.equal(focus.color,base);
+ }
+ assert.equal(sample.length,8);assert.equal(new Set(sample.map(x=>x.color)).size,1);
+ return {count:sample.length,links:sample,hoverFocus:true};
+}
 const self=process.argv.length===3&&process.argv[2]==='--self-test';assert.ok(self||process.argv.length===2);
 const worker=process.env.KTR_EXPECTED_WORKER_VERSION,account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN;
 async function currentWorker(){
@@ -56,6 +108,7 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:900}});
   await page.setContent('<html lang="en"><head><title>'+title+'</title><meta name="description" content="'+description+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+publicOrigin+path+'"></head><body><a href="#main-content">Skip to main content</a><main id="main-content"><h1>Contact Keep TX Red</h1><p>'+claims.join(' ')+'</p><dl>'+faqs.map(q=>'<dt>'+q+'</dt><dd>Fixture response.</dd>').join('')+'</dl>'+expected.links.map((u,i)=>'<a href="'+u+'">Test link '+i+'</a>').join(' ')+'</main></body></html>');
   verify(await inspect(page),390,false);await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations,[]);
+  await linkAccessibilityFixture(page);
   await page.close();console.log('Exact contact fixture and 16 negative controls PASS');
  }else{
   const opening=await currentWorker(),rows=[],inbound=[];
@@ -67,7 +120,7 @@ try{
     const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});assert.equal(response?.status(),200);assert.equal(page.url(),url);assert.doesNotMatch(response.headers()['x-robots-tag']??'',/noindex|nofollow/i);
     verify(await inspect(page,await response.text()),width,true);
     await page.locator('main h1').waitFor({state:'visible',timeout:15000});await page.keyboard.press('Tab');await page.keyboard.press('Escape');
-    const data=await inspect(page);verify(data,width,false);await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[]);assert.deepEqual(errors,[]);
+    const data=await inspect(page);verify(data,width,false);row.linkAccessibility=await verifiedRepairLinks(page);await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[]);assert.deepEqual(errors,[]);
     row.data=data;row.axePasses=audit.passes.length;row.axeIncomplete=audit.incomplete.map(x=>x.id);assert.ok(row.axePasses>0);row.png=new URL(origin).hostname+'-contact-'+width+'.png';await page.screenshot({path:resolve(out,row.png),fullPage:true});row.pass=true;
    }catch(e){row.pass=false;row.error=String(e.message).slice(0,1600);}finally{await c.close();}
   }
