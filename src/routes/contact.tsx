@@ -3,6 +3,8 @@ import { PageExpansion } from "@/components/page-expansion";
 import { SocialLinks } from "@/components/social-links";
 import { buildSeo } from "@/lib/seo";
 
+const ACCESSIBLE_CONTACT_LINK = "text-foreground underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+
 const CONTACT_TITLE = "Contact: Newsroom & Order Support";
 const CONTACT_DESCRIPTION = "Contact Keep TX Red for shop order support, news tips, corrections, story ideas, privacy requests, or general feedback.";
 
@@ -48,10 +50,10 @@ function ContactPage() {
       <section className="mb-10 rounded-xl border border-border bg-secondary/40 p-6">
         <h2 className="font-display text-2xl">Shop Order Support</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          For damaged, defective, misprinted, incorrect, delayed, or missing orders, email <a href="mailto:admin@keeptxred.com" className="text-primary underline underline-offset-4">admin@keeptxred.com</a>. Include your order number, a description of the issue, and clear photographs when applicable. Do not email a full payment card number, security code, or account password.
+          For damaged, defective, misprinted, incorrect, delayed, or missing orders, email <a href="mailto:admin@keeptxred.com" className={ACCESSIBLE_CONTACT_LINK}>admin@keeptxred.com</a>. Include your order number, a description of the issue, and clear photographs when applicable. Do not email a full payment card number, security code, or account password.
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-          <li><strong>Arrived damaged, defective, misprinted or materially incorrect:</strong> report the problem within 30 days after delivery, as explained in our <Link to="/return-refund-policy" className="text-primary underline underline-offset-4">return and refund policy</Link>. Include the affected item, delivery date and photographs of the item, packaging and shipping label when relevant.</li>
+          <li><strong>Arrived damaged, defective, misprinted or materially incorrect:</strong> report the problem within 30 days after delivery, as explained in our <Link to="/return-refund-policy" className={ACCESSIBLE_CONTACT_LINK}>return and refund policy</Link>. Include the affected item, delivery date and photographs of the item, packaging and shipping label when relevant.</li>
           <li><strong>Late or missing shipment:</strong> include the tracking number and latest tracking status. If marked delivered, check the delivery area, household members and the carrier first. Refund or replacement is subject to the policy and the available shipping evidence.</li>
           <li><strong>Need to change or cancel an order?</strong> contact us immediately; we cannot guarantee changes after production begins.</li>
         </ul>
@@ -62,9 +64,9 @@ function ContactPage() {
           Email Order Support
         </a>
         <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
-          <Link to="/return-refund-policy" className="text-primary underline underline-offset-4">Return &amp; Refund Policy</Link>
-          <Link to="/shipping-policy" className="text-primary underline underline-offset-4">Shipping Policy</Link>
-          <Link to="/about" className="text-primary underline underline-offset-4">Store &amp; Business Information</Link>
+          <Link to="/return-refund-policy" className={ACCESSIBLE_CONTACT_LINK}>Return &amp; Refund Policy</Link>
+          <Link to="/shipping-policy" className={ACCESSIBLE_CONTACT_LINK}>Shipping Policy</Link>
+          <Link to="/about" className={ACCESSIBLE_CONTACT_LINK}>Store &amp; Business Information</Link>
         </div>
       </section>
 
@@ -72,15 +74,15 @@ function ContactPage() {
         <aside className="space-y-6 text-sm md:col-span-1">
           <div>
             <h2 className="mb-2 font-display text-xs uppercase tracking-[0.25em] text-primary">Order Support &amp; General</h2>
-            <a href="mailto:admin@keeptxred.com" className="text-muted-foreground hover:text-primary">admin@keeptxred.com</a>
+            <a href="mailto:admin@keeptxred.com" className={ACCESSIBLE_CONTACT_LINK}>admin@keeptxred.com</a>
           </div>
           <div>
             <h2 className="mb-2 font-display text-xs uppercase tracking-[0.25em] text-primary">News Tips</h2>
-            <a href="mailto:tips@keeptxred.com" className="text-muted-foreground hover:text-primary">tips@keeptxred.com</a>
+            <a href="mailto:tips@keeptxred.com" className={ACCESSIBLE_CONTACT_LINK}>tips@keeptxred.com</a>
           </div>
           <div>
             <h2 className="mb-2 font-display text-xs uppercase tracking-[0.25em] text-primary">Corrections</h2>
-            <a href="mailto:corrections@keeptxred.com" className="text-muted-foreground hover:text-primary">corrections@keeptxred.com</a>
+            <a href="mailto:corrections@keeptxred.com" className={ACCESSIBLE_CONTACT_LINK}>corrections@keeptxred.com</a>
           </div>
           <div>
             <h2 className="mb-2 font-display text-xs uppercase tracking-[0.25em] text-primary">Customer-Service Region</h2>
