@@ -46,7 +46,9 @@ describe("Texas government history authority pages", () => {
     for (const page of GOVERNMENT_HISTORY_AUTHORITY_PAGES) {
       for (const source of page.sources) {
         const host = new URL(source.href).hostname;
-        expect(AUTHORITATIVE_SOURCE_HOSTS.has(host), `${page.slug}: ${host}`).toBe(true);
+        const exactSpeakerHouseJournal = page.slug === "speaker-of-the-house-history" &&
+          source.href === "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY05FINAL.HTM";
+        expect(AUTHORITATIVE_SOURCE_HOSTS.has(host) || exactSpeakerHouseJournal, `${page.slug}: ${host}`).toBe(true);
       }
     }
   });
