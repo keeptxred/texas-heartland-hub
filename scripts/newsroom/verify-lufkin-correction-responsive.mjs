@@ -98,6 +98,37 @@ function verifyAdditionalGovernmentGuide(data,path,width){
  assert.ok(data.title[0].length<=60&&data.description[0].length<=160,'guide metadata exceeds approved lengths');
  return {titleLength:data.title[0].length,descriptionLength:data.description[0].length};
 }
+function verifyEditorialLinkEvidence(evidence){
+ assert.ok(evidence.underlined,'editorial standards link needs a non-color cue before hover or focus');
+ assert.ok(evidence.focused&&evidence.focusVisible,'editorial standards is not visibly keyboard-focusable');
+ assert.ok(evidence.outlineWidth>=2&&evidence.outlineStyle==='solid'&&evidence.outlineColor===evidence.color,'editorial standards link needs a visible outline');
+}
+async function inspectEditorialLink(page){
+ const link=page.locator('main a[href="/editorial-standards"]').filter({hasText:/^editorial standards$/i});
+ await link.waitFor({state:'visible'});
+ assert.equal(await link.count(),1);
+ await page.mouse.move(0,0);
+ const underlined=await link.evaluate(node=>getComputedStyle(node).textDecorationLine.split(' ').includes('underline'));
+ await page.keyboard.press('Tab'); // switch the browser to keyboard input modality
+ await link.focus();
+ const evidence=await link.evaluate(node=>{
+  const css=getComputedStyle(node);
+  return {focused:document.activeElement===node,focusVisible:node.matches(':focus-visible'),outlineWidth:parseFloat(css.outlineWidth),outlineStyle:css.outlineStyle,outlineColor:css.outlineColor,color:css.color};
+ });
+ return {...evidence,underlined};
+}
+async function verifyTimelineKeyboard(page){
+ const timeline=page.getByRole('region',{name:'Key timeline table',exact:true});
+ assert.equal(await timeline.count(),1,'exact named region for timeline table');
+ assert.equal(await timeline.getAttribute('tabindex'),'0','timeline must have a sequential keyboard stop');
+ assert.equal(await timeline.getByRole('table').count(),1,'timeline must keep native table semantics');
+ await page.keyboard.press('Tab');
+ await timeline.focus();
+ const focused=await timeline.evaluate(el=>({active:document.activeElement===el,visible:el.matches(':focus-visible'),style:getComputedStyle(el).outlineStyle,width:parseFloat(getComputedStyle(el).outlineWidth)}));
+ assert.ok(focused.active&&focused.visible,'timeline must receive visible keyboard focus');
+ assert.ok(focused.style==='solid'&&focused.width>=2,'timeline needs a visible solid focus outline');
+ return timeline;
+}
 async function inspect(page){
  return page.evaluate(()=>{
   const all=(s,c=document)=>[...c.querySelectorAll(s)],values=(s,a)=>all(s).map(x=>a?x.getAttribute(a):x.innerText??x.textContent);
@@ -131,6 +162,11 @@ function testFixtures(){
  assert.deepEqual(contextHeaders(publicOrigin),{});assert.deepEqual(contextHeaders(directOrigin),{'x-keeptxred-deployment-smoke':'canonical'});
 }
 testFixtures();
+const editorialEvidence={underlined:true,focused:true,focusVisible:true,outlineWidth:2,outlineStyle:'solid',outlineColor:'rgb(20, 20, 20)',color:'rgb(20, 20, 20)'};
+verifyEditorialLinkEvidence(editorialEvidence);
+for(const wrong of [{underlined:false},{focused:false},{focusVisible:false},{outlineWidth:0},{outlineStyle:'none'},{outlineColor:'transparent'}]){
+ assert.throws(()=>verifyEditorialLinkEvidence({...editorialEvidence,...wrong}));
+}
 function testAdditionalFixture(){
  const path=otherGuides[0],p=guideByPath.get(path);
  const data={width:390,scroll:390,bodyScroll:390,overflow:[],main:1,skip:true,skipTarget:true,lang:'en',unnamed:0,h1:[p.title],title:[p.seoTitle],description:[p.description],canonical:[publicOrigin+path],robots:['index, follow'],mainText:[p.intro,p.shortAnswer,...p.sections.flatMap(s=>s.paragraphs),...p.faqs.flatMap(q=>[q.question,q.answer])].map(norm).join(' '),links:[...p.sources,...p.relatedLinks.filter(l=>!retiredElectionPath(l.href))].map(x=>({href:new URL(x.href,publicOrigin).href})),schemas:[{'@type':'Article',url:publicOrigin+path,dateModified:p.reviewed,citation:p.sources.map(x=>({url:x.href}))},{'@type':'FAQPage',mainEntity:p.faqs.map(q=>({name:q.question,acceptedAnswer:{text:q.answer}}))}]};
@@ -143,6 +179,40 @@ const browser=await chromium.launch({headless:true});
 try{
  if(self){
   const c=await browser.newContext({viewport:{width:390,height:900}});const page=await c.newPage();
+  await page.setContent('<html lang="en"><title>Fixture</title><a href="#main-content">Skip to main</a><main id="main-content"><h1>Fixture</h1><p>Documented example: native browser fixture</p></main></html>');
+  const editorialFixture=styles=>'<html lang="en"><title>Editorial link fixture</title><style>a{color:#17191e;text-decoration:none}'+styles+'</style><main><h1>Fixture</h1><p>Read our <a href="/editorial-standards">editorial standards</a> for more information.</p></main></html>';
+  await page.setContent(editorialFixture('a:hover{text-decoration:underline}'));
+  await page.addScriptTag({path:axePath});
+  const editorialAxe=()=>page.evaluate(async()=>await window.axe.run({runOnly:{type:'rule',values:['link-in-text-block']}}));
+  const failingEditorialAxe=await editorialAxe();
+  assert.ok(failingEditorialAxe.violations.some(v=>v.id==='link-in-text-block'),'axe must reject link differentiated only by color');
+  const oldEditorial=await inspectEditorialLink(page);
+  assert.throws(()=>verifyEditorialLinkEvidence(oldEditorial),/non-color cue/);
+  await page.setContent(editorialFixture('a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}a:focus-visible{outline:2px solid currentColor;outline-offset:2px}'));
+  await page.addScriptTag({path:axePath});
+  const passingEditorialAxe=await editorialAxe();
+  assert.deepEqual(passingEditorialAxe.violations,[]);
+  verifyEditorialLinkEvidence(await inspectEditorialLink(page));
+  for(const width of [320,390]){
+    await page.setViewportSize({width,height:800});
+  await page.setContent('<html lang="en"><title>Timeline fixture</title><style>[role=region]:focus-visible{outline:2px solid #234;outline-offset:2px}</style><main><h1>Timeline fixture</h1><div role="region" aria-label="Key timeline table" tabindex="0" style="overflow-x:auto;width:220px"><table style="width:760px"><thead><tr><th>Year</th></tr></thead><tbody><tr><td>1876</td></tr></tbody></table></div></main></html>');
+    await page.addScriptTag({path:axePath});
+    const axeScroll=()=>page.evaluate(async()=>await window.axe.run({runOnly:{type:'rule',values:['scrollable-region-focusable']}}));
+    const timeline=await verifyTimelineKeyboard(page);
+    assert.equal(await timeline.evaluate(el=>el.scrollWidth>el.clientWidth),true,'fixture must actually scroll');
+    const passing=await axeScroll();
+    assert.ok(passing.passes.some(v=>v.id==='scrollable-region-focusable'));
+    assert.deepEqual(passing.violations,[]);
+    await timeline.evaluate(el=>el.setAttribute('tabindex','-1'));
+    await assert.rejects(verifyTimelineKeyboard(page),/sequential keyboard stop/);
+    const failing=await axeScroll();
+    assert.ok(failing.violations.some(v=>v.id==='scrollable-region-focusable'),'axe must reject a deliberately non-tabbable scrolling table');
+    await timeline.evaluate(el=>{el.setAttribute('tabindex','0');el.removeAttribute('aria-label');});
+    await assert.rejects(verifyTimelineKeyboard(page),/exact named region/);
+    await page.locator('main [role="region"]').evaluate(el=>el.setAttribute('aria-label','Key timeline table'));
+    await verifyTimelineKeyboard(page);
+  }
+  await page.setViewportSize({width:390,height:900});
   await page.setContent('<html lang="en"><title>Fixture</title><a href="#main-content">Skip to main</a><main id="main-content"><h1>Fixture</h1><p>Documented example: native browser fixture</p></main></html>');
   await page.addScriptTag({path:axePath});const audit=await page.evaluate(async()=>await window.axe.run());
   assert.ok(audit.passes.length>0);assert.equal((await inspect(page)).width,390);await c.close();
@@ -164,9 +234,14 @@ try{
     if(path===article)await page.locator('[aria-labelledby="article-source-transparency-heading"]').waitFor({state:'visible',timeout:15000});
     const data=await inspect(page);row.data={title:data.title,description:data.description,canonical:data.canonical,robots:data.robots,h1:data.h1,width:data.width,scroll:data.scroll,bodyScroll:data.bodyScroll,overflow:data.overflow,panelText:data.panelText,panelRows:data.panelRows,example:data.example};
     const header=response.headers()['x-robots-tag']??'';if(path!==article)assert.doesNotMatch(header,/noindex|nofollow/i);
+    if(path===article){
+     row.editorialLink=await inspectEditorialLink(page);
+     verifyEditorialLinkEvidence(row.editorialLink);
+    }
     if(path===article||path===guide)verify(data,path,width);
     else row.metadata=verifyAdditionalGovernmentGuide(data,path,width);
     const skip=page.locator('a[href="#main-content"]').first();await skip.focus();assert.equal(await skip.evaluate(x=>document.activeElement===x),true);await skip.press('Enter');assert.equal(await page.evaluate(()=>location.hash),'#main-content');
+    if(path!==article)await verifyTimelineKeyboard(page);
     await page.addScriptTag({path:axePath});const axe=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
     row.axe=axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));row.axePasses=axe.passes.length;assert.ok(row.axePasses>0);assert.deepEqual(row.axe,[]);assert.deepEqual(errors,[]);
     const imageName=new URL(origin).hostname+'-'+(path===article?'article':path.split('/').at(-1))+'-'+width+'.png';
