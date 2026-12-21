@@ -13,6 +13,7 @@ import {
 } from "@/lib/cloud-search-indexability";
 import { readCompleteCloudSitemapRows } from "@/lib/cloud-sitemap-pages";
 import { getChatNewsFallbackBySlug } from "@/lib/chat-news-fallback";
+import { historicalNewsReferenceUpdatedAt } from "@/lib/historical-news-reference-context";
 
 export type EvergreenSection = {
   heading: string;
@@ -329,7 +330,12 @@ export const listSitemapArticles = createServerFn({ method: "GET" }).handler(
 
     const canonical = selectCanonicalArticles(eligible);
     const articles = canonical.map(
-      ({ main_word_count: _wc, content_quality_score: _score, ...a }) => a,
+      ({ main_word_count: _wc, content_quality_score: _score, ...a }) => ({
+        ...a,
+        // Project the reader-visible curated update after canonical selection.
+        // The provider row, eligibility inputs and ordering are unchanged.
+        updated_at: historicalNewsReferenceUpdatedAt(a.slug, a.kind, a.updated_at),
+      }),
     );
     return { articles, complete: true };
   },

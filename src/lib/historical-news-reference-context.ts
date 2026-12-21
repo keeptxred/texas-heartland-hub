@@ -1,4 +1,6 @@
-type ReferenceContext = { heading: string; paragraphs: string[] };
+import { validArticleDate } from "./article-visible-dates";
+
+type ReferenceContext = { heading: string; paragraphs: string[]; updated?: string };
 const CONTEXT: Record<string, ReferenceContext> = {
   "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc": {
     heading: "Trace the regulatory process",
@@ -9,6 +11,8 @@ const CONTEXT: Record<string, ReferenceContext> = {
   },
   "live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f": {
     heading: "Follow the office's official fiscal records",
+    // Recorded substantive source and factual review, not a regenerated publication date.
+    updated: "2026-12-20",
     paragraphs: [
       "The July appointment and August swearing-in are distinct from an election and a new term. Article IV, Sections 2, 12 and 23 of the [Texas Constitution](https://tcss.legis.texas.gov/resources/CN/htm/CN.4.htm) establish statewide election of the comptroller for a four-year term and authorize the governor to fill vacancies, subject to the applicable appointment rules. Under [Government Code Section 601.003](https://tcss.legis.texas.gov/resources/GV/htm/GV.601.htm), the regular elected term following the November 2026 election begins January 1, 2027, with qualification and assumption of duties on or as soon as practicable after that date. The July appointment announcement alone therefore does not establish a new elected term.",
       "The agency's [July 8, 2026 local sales tax allocation release](https://comptroller.texas.gov/about/media-center/news/20260708-acting-comptroller-kelly-hancock-distributes-12-billion-in-monthly-sales-tax-revenue-to-local-governments-1783529054575) still identified Kelly Hancock as acting comptroller, six calendar days after the appointment announcement. That contemporaneous operational record helps distinguish the announcement from the August 1 swearing-in, without inferring an exact end date for Hancock's service.",
@@ -26,4 +30,16 @@ const CONTEXT: Record<string, ReferenceContext> = {
 };
 export function historicalNewsReferenceContext(slug: string): ReferenceContext | undefined {
   return CONTEXT[slug];
+}
+
+/** The same narrowly recorded content update is used by both the article and its XML discovery projection.
+ * Never replace a newer provider date, modify another kind, or fabricate an update for an unreviewed historical row.
+ */
+export function historicalNewsReferenceUpdatedAt<T extends string | null | undefined>(
+  slug: string, kind: string, existing: T,
+): T | string {
+  const curated = kind === "news" ? validArticleDate(historicalNewsReferenceContext(slug)?.updated) : null;
+  if (!curated) return existing;
+  const previous = validArticleDate(existing);
+  return !previous || Date.parse(curated) > Date.parse(previous) ? curated : existing;
 }

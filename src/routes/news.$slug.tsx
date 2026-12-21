@@ -25,7 +25,7 @@ import {
   SITE_URL,
   WEBSITE_ID,
 } from "@/lib/seo";
-import { historicalNewsReferenceContext } from "@/lib/historical-news-reference-context";
+import { historicalNewsReferenceContext, historicalNewsReferenceUpdatedAt } from "@/lib/historical-news-reference-context";
 import { dedupeArticleBody } from "@/lib/article-dedupe";
 import { articleInlinePlainText, articleInlineTokens } from "@/lib/article-inline";
 import { resolveArticleImage } from "@/lib/seo-headline";
@@ -174,7 +174,7 @@ export const Route = createFileRoute("/news/$slug")({
     const historicalContext = ever.kind === "news" ? historicalNewsReferenceContext(ever.slug) : undefined;
     const historicalSections = ever.kind === "news" ? ever.body.sections?.filter((section) => !/^Permanent KTR Context$/i.test(section.heading?.trim() ?? "")) : ever.body.sections;
     const rawBody: StructuredArticleBody = {
-      updated: ever.body.updated,
+      updated: historicalNewsReferenceUpdatedAt(ever.slug, ever.kind, ever.body.updated),
       intro: ever.body.intro,
       // Old auto-generated context sections were populated by substring matches.
       // Never render them from historical rows; curated topical context is
