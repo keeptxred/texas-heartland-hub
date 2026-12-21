@@ -76,8 +76,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/legislature/verify-quarterly-push-production-current.mjs --check-only
-      - name: Reconcile official bill history, subjects and relationships
+      - name: Reconcile official bill history and subjects
         run: bun run legislature:sync -- --sessions=${{ matrix.session }} --recheck-days=7 --skip-relationships
       - name: Summary
         if: always()
-        run: echo "Session ${{ matrix.session }} — checkpointed bill/subject ingestion only. Global relationships deliberately deferred due to statement-timeout risk. Verify manifest cursor and legislative_sync_runs before claiming full reconciliation." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Session ${{ matrix.session }} — checkpointed bill/subject ingestion only. Authority graph writes deliberately deferred; bill-agency edges remain marked for a full importer traversal. Verify manifest cursor and legislative_sync_runs before claiming full reconciliation." >> "$GITHUB_STEP_SUMMARY"

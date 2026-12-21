@@ -26,6 +26,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
 }));
 const sessions = String(args.sessions || process.env.TLO_SESSIONS || '89R').split(',').map((v) => v.trim()).filter(Boolean);
 const dryRun = Boolean(args['dry-run']);
+const skipRelationships = args['skip-relationships'] === true;
 const maxRecords = Number(args.limit || 0);
 const freshRun = Boolean(args.fresh);
 // A legacy builder/CI command has a hard execution ceiling; stop cleanly before it and checkpoint.
@@ -351,6 +352,12 @@ async function ensureCommittee(session, sessionRow, chamber, committeeName, comm
   return row?.id || null;
 }
 
+const needsAgencyReconciliation = (record) => record?.metadata?.agency_relationships_pending === true;
+
+async function linkBillAgencies(billId, agencies) {
+  for (const agency of agencies) await linkAuthorities('bill', billId, 'government', agency.slug, 'affected-agency', 24, { source: 'official-bill-record', agencyName: agency.name });
+}
+
 /**
  * Import one bill file. Children are written before the source record so an interrupted bill is
  * retried on the next run, and the persistent cursor only advances after this resolves.
@@ -363,8 +370,20 @@ async function importBill(session, sourceUrl, context) {
   const existing = sourceRecords.get(sourceRecordKey) || null;
   const nowIso = new Date().toISOString();
   if (existing?.content_hash === contentHash && !args['reclassify-all']) {
-    if (!dryRun) await upsert('legislative_source_records', [{ source_key: SOURCE_KEY, source_record_key: sourceRecordKey, source_url: sourceUrl, content_hash: contentHash, last_seen_at: nowIso, metadata: { ...(existing?.metadata || {}), session } }], 'source_key,source_record_key');
-    sourceRecords.set(sourceRecordKey, { ...existing, last_imported_at: existing.last_imported_at || nowIso });
+    const metadata = { ...(existing?.metadata || {}), session };
+    if (!dryRun && !skipRelationships && needsAgencyReconciliation(existing)) {
+      const parsed = parseBill(xml, sourceUrl, session);
+      if (!parsed) throw new Error(`Could not identify deferred bill graph source in ${sourceUrl}`);
+      if (parsed.agencies.length) {
+        const { legislature_number, session_code, bill_type, bill_number } = parsed.bill;
+        const bill = await selectOne('bills', `select=id&legislature_number=eq.${legislature_number}&session_code=eq.${session_code}&bill_type=eq.${bill_type}&bill_number=eq.${bill_number}`);
+        if (!bill?.id) throw new Error(`Missing canonical bill for deferred graph source ${sourceUrl}`);
+        await linkBillAgencies(bill.id, parsed.agencies);
+      }
+      delete metadata.agency_relationships_pending;
+    }
+    if (!dryRun) await upsert('legislative_source_records', [{ source_key: SOURCE_KEY, source_record_key: sourceRecordKey, source_url: sourceUrl, content_hash: contentHash, last_seen_at: nowIso, metadata }], 'source_key,source_record_key');
+    sourceRecords.set(sourceRecordKey, { ...existing, metadata, last_imported_at: existing.last_imported_at || nowIso });
     return { result: 'unchanged' };
   }
   const parsed = parseBill(xml, sourceUrl, session); if (!parsed) throw new Error(`Could not identify bill in ${sourceUrl}`);
@@ -382,9 +401,11 @@ async function importBill(session, sourceUrl, context) {
     // Committee history lacks a natural unique constraint, so replace only automated rows from this source bill.
     await rest(`bill_committee_history?bill_id=eq.${bill.id}&source_url=eq.${encodeURIComponent(sourceUrl)}`, { method: 'DELETE' });
     if (parsed.committees.length) await rest('bill_committee_history', { method: 'POST', body: JSON.stringify(parsed.committees) });
-    for (const agency of parsed.agencies) await linkAuthorities('bill', bill.id, 'government', agency.slug, 'affected-agency', 24, { source: 'official-bill-record', agencyName: agency.name });
-    await upsert('legislative_source_records', [{ source_key: SOURCE_KEY, source_record_key: sourceRecordKey, source_url: sourceUrl, content_hash: contentHash, last_seen_at: nowIso, last_imported_at: nowIso, metadata: { session } }], 'source_key,source_record_key');
-    sourceRecords.set(sourceRecordKey, { source_record_key: sourceRecordKey, content_hash: contentHash, last_imported_at: nowIso });
+    if (!skipRelationships) await linkBillAgencies(bill.id, parsed.agencies);
+    // Keep a durable marker so a later full run repairs edges even if the source is unchanged.
+    const metadata = { session, ...(skipRelationships && parsed.agencies.length ? { agency_relationships_pending: true } : {}) };
+    await upsert('legislative_source_records', [{ source_key: SOURCE_KEY, source_record_key: sourceRecordKey, source_url: sourceUrl, content_hash: contentHash, last_seen_at: nowIso, last_imported_at: nowIso, metadata }], 'source_key,source_record_key');
+    sourceRecords.set(sourceRecordKey, { source_record_key: sourceRecordKey, content_hash: contentHash, last_imported_at: nowIso, metadata });
   }
   return { result: existing ? 'updated' : 'inserted' };
 }
@@ -426,7 +447,7 @@ async function recoverAbandonedRuns(session) {
   return { recovered, cursor: resumable?.cursor_after || null };
 }
 
-await syncElectionRelationships();
+if (!skipRelationships) await syncElectionRelationships();
 let interrupted = false;
 
 for (const session of sessions) {
@@ -479,7 +500,8 @@ for (const session of sessions) {
       const url = urls[position];
       const stored = context.sourceRecords.get(sourceRecordKeyFor(session, url));
       const lastImported = stored?.last_imported_at ? new Date(stored.last_imported_at).getTime() : 0;
-      if (stored?.content_hash && lastImported > recheckBefore && !args['reclassify-all']) {
+      if (stored?.content_hash && lastImported > recheckBefore && !args['reclassify-all'] &&
+          (skipRelationships || !needsAgencyReconciliation(stored))) {
         // Proven already imported and recent: no download needed, but still refreshable on later runs.
         totals.skipped += 1; actionTimeoutPosition = null; position += 1;
         if (position % 50 === 0) await checkpoint();
@@ -519,7 +541,7 @@ for (const session of sessions) {
       await checkpoint({ status: errors.length || unresolvedActionTimeoutsTotal ? 'completed_with_warnings' : 'completed', completed_at: new Date().toISOString() });
       if (!dryRun) {
         await reconcileCommitteesFromHistory(session, context.sessionRow);
-        await rest('rpc/refresh_legislative_authority_graph', { method: 'POST', body: '{}' });
+        if (!skipRelationships) await rest('rpc/refresh_legislative_authority_graph', { method: 'POST', body: '{}' });
       }
       console.log(`${session}: COMPLETED — position ${position}/${urls.length}, inserted ${totals.inserted}, updated ${totals.updated}, unchanged ${totals.unchanged}, skipped ${totals.skipped}, errors ${totals.errorCount}${dryRun ? ' (dry run)' : ''}.`);
     } else {
