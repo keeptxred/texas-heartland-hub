@@ -37,8 +37,8 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: candidate-photo-verified-materialization
-  cancel-in-progress: true
+  group: candidate-photo-protected-publication
+  cancel-in-progress: false
 
 jobs:
   materialize-verified-photos:
@@ -56,6 +56,9 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+
+      - name: Verify candidate photo semantic guard
+        run: node --test scripts/ci/check-candidate-photo-semantic-changes.test.mjs
 
       - name: Reconcile authoritative candidate filing status
         run: node scripts/elections/apply-authoritative-candidate-filing-status.mjs
@@ -110,7 +113,23 @@ jobs:
       - name: Materialize approved photos and regenerate live coverage report
         run: node scripts/elections/candidate-photo-enrichment.mjs --apply
 
+      - name: Check verified photo publication for substantive changes
+        id: semantic
+        shell: bash
+        run: |
+          set -euo pipefail
+          result="$(node scripts/ci/check-candidate-photo-semantic-changes.mjs)"
+          if [[ "$result" == "changed=true" ]]; then
+            git fetch origin main
+            if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+              echo "main advanced during generation; refusing stale candidate-photo publication or close." >&2
+              exit 1
+            fi
+          fi
+          printf '%s\n' "$result" >> "$GITHUB_OUTPUT"
+
       - name: Publish verified materialization as protected PR
+        if: steps.semantic.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_TITLE: Materialize verified candidate photos
