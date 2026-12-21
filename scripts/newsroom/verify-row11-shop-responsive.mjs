@@ -84,7 +84,7 @@ if(self){
   const boundary=stripTypeScriptTypes(drawer.slice(boundaryStart,boundaryEnd));
   await page.evaluate(src=>{
    const dialog=document.getElementById("fixture-dialog");
-   window.releaseBoundary=new Function("dialog",src+"\\nreturn attachCartDialogBoundary(dialog);")(dialog);
+   window.releaseBoundary=new Function("dialog",[src,"return attachCartDialogBoundary(dialog);"].join("\n"))(dialog);
   },boundary);
   const active=()=>page.evaluate(()=>document.activeElement.id);
   await page.locator("#opener").focus();assert.equal(await active(),"close");
