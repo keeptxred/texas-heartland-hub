@@ -7,7 +7,11 @@ const review = JSON.parse(readFileSync("scripts/authority/indexed-reference-revi
 describe("year-round civic resource accuracy", () => {
   it("uses the official election calendar instead of advertising an expired 2026 deadline", () => {
     expect(register).toContain("Register at least 30 days before the election");
-    expect(register).toContain("The October 5, 2026 deadline for the November 3 general election is past");
+    expect(register).toContain("For local elections held on Saturday, May 1, 2027");
+    expect(register).toContain("Thursday, April 1, 2027 as the registration and effective address-change deadline");
+    expect(register).toContain("A local or special election can have a different date.");
+    expect(register).toContain("href={MAY_2027_ELECTION}");
+    expect(register).not.toContain("The October 5, 2026 deadline for the November 3 general election is past");
     expect(register).not.toContain("Current deadline · verified August 20, 2026");
     expect(register).toContain("href={ELECTION_CALENDAR}");
     expect(register).toContain("href={UPDATE_REGISTRATION}");
@@ -33,8 +37,10 @@ describe("year-round civic resource accuracy", () => {
   });
   it("assigns meaningful sitemap dates and recurring review intervals to the revised resources", () => {
     for (const path of ["/register-to-vote", "/county-elections"]) {
-      const modified = path === "/county-elections" ? "2026-12-21" : "2026-12-08";
-      expect(sitemap).toContain(`"${path}": toIsoDate("${modified}`);
+      const exactModified = path === "/county-elections"
+        ? '"/county-elections": toIsoDate("2026-12-21T00:00:00-06:00")'
+        : '"/register-to-vote": "2026-12-21"';
+      expect(sitemap).toContain(exactModified);
       expect(review.records.find((record: {path:string}) => record.path === path)).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
     }
   });
