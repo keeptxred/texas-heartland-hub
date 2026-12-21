@@ -7,8 +7,8 @@ const LOCAL_HANDBOOK = "/issues/texas-local-government-handbook";
 export const TEXAS_COUNTY_GOVERNMENT_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "texas-county-government-history",
   title: "History of Texas County Government",
-  seoTitle: "Texas County Government History: Counties, Offices and Local Power | KeepTXRed",
-  description: "A source-backed history of Texas county government from Spanish and Mexican municipalities through the Republic, statehood, the Constitution of 1876 and today's 254 counties.",
+  seoTitle: "Texas County Government History | Keep TX Red",
+  description: "Trace Texas county government from Spanish and Mexican municipalities through the Republic, statehood and the 1876 Constitution to today's 254 counties.",
   eyebrow: "Texas county government history",
   intro: "Texas county government sits between state law and local daily life. Its roots reach back to the large municipalities used under Spanish and Mexican rule, but the Republic of Texas converted those local units into counties modeled more closely on southern U.S. county government. Statehood preserved elected local offices, and the Constitution of 1876 entrenched a decentralized structure in which county judges, commissioners, sheriffs, clerks, tax officials, justices of the peace and constables exercise powers assigned by the constitution and Legislature rather than by a single county executive.",
   shortAnswer: "Texas counties are political subdivisions of the state with powers granted by the Texas Constitution and statutes. In 1836 the Republic converted the 23 existing municipalities into counties. Statehood in 1845 preserved the county as the basic local arm of state government and made county offices broadly elective. The Constitution of 1876 established the durable framework still visible today: a commissioners court made up of a county judge and four precinct commissioners, plus separately elected officers whose legal duties do not flow from a mayor-style chain of command. Modern counties manage roads, courts, jails, elections, records, emergency functions, taxes and many other services within authority created by state law.",
@@ -46,6 +46,7 @@ export const TEXAS_COUNTY_GOVERNMENT_HISTORY: GovernmentHistoryAuthorityPage = {
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.9.htm", label: "Texas Constitution: Article IX, repealed county home-rule provision" },
     { href: "https://www.tshaonline.org/handbook/entries/county-organization", label: "Handbook of Texas: County Organization" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V" },
     { href: "https://statutes.capitol.texas.gov/Docs/SDocs/LOCALGOVERNMENTCODE.pdf", label: "Texas Local Government Code" },
@@ -60,7 +61,7 @@ export const TEXAS_COUNTY_GOVERNMENT_HISTORY: GovernmentHistoryAuthorityPage = {
     { href: "/texas-politics", label: "Texas Politics", description: "Political history and local and statewide government context." },
   ],
   faqs: [
-    { question: "Are Texas counties home-rule governments?", answer: "No. Texas counties generally exercise powers granted by the state constitution and statutes. They do not possess the broad home-rule authority available to qualifying cities." },
+    { question: "Are Texas counties home-rule governments?", answer: "No. Texas counties generally exercise powers granted by the state constitution and statutes. They do not possess the broad home-rule authority available to qualifying cities. Texas voters adopted a county home-rule provision in 1933 and repealed it in 1969; the former provision is not current authority." },
     { question: "Who runs a Texas county?", answer: "No single official runs every county function. The county judge and four commissioners form the commissioners court, while numerous independently elected officers control duties assigned to their offices by law." },
     { question: "How many counties does Texas have?", answer: "Texas has 254 counties, each operating within the statewide constitutional and statutory framework for county government." },
   ],
@@ -69,8 +70,8 @@ export const TEXAS_COUNTY_GOVERNMENT_HISTORY: GovernmentHistoryAuthorityPage = {
 export const TEXAS_COMMISSIONERS_COURT_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "commissioners-court-history",
   title: "Texas Commissioners Court: History, Powers and Structure",
-  seoTitle: "Texas Commissioners Court History, Powers and Structure | KeepTXRed",
-  description: "A source-backed guide to the history and authority of Texas commissioners courts, including the county judge, four precinct commissioners, budgets, taxes, contracts and vacancies.",
+  seoTitle: "Texas Commissioners Court: Powers and History | Keep TX Red",
+  description: "Learn how Texas commissioners courts govern county budgets, taxes and contracts through the county judge and four precinct commissioners.",
   eyebrow: "Texas commissioners court",
   intro: "The commissioners court is the governing body of a Texas county, but its name causes persistent confusion. It is not primarily an appellate court and it does not function like a city council with a mayor who controls every department. The body is composed of the county judge and four county commissioners elected from precincts. Its authority comes from the Texas Constitution and statutes, and its central responsibilities include county budgets, tax rates, contracts, facilities, roads, salaries and other county business assigned by law.",
   shortAnswer: "Article V, Section 18 of the Texas Constitution divides each county into four commissioners precincts and provides for one commissioner elected from each. Those four commissioners, together with the county judge as presiding officer, form the commissioners court. The court conducts the county's general business within authority granted by the constitution and Legislature. It adopts the budget and county tax rate, authorizes contracts and purchases, maintains county property, sets many salaries and benefits, and fills vacancies in specified county offices. It does not generally supervise independently elected officers in the same way a corporate board supervises employees.",
@@ -99,7 +100,7 @@ export const TEXAS_COMMISSIONERS_COURT_HISTORY: GovernmentHistoryAuthorityPage =
       "Yet an independently elected sheriff, clerk or tax assessor-collector is not simply a department director who reports to the county judge. The officeholder's statutory duties belong to that office. Commissioners court can exercise budget authority and other powers granted by law, but it cannot casually transfer an elected officer's legal responsibilities to another official or direct every discretionary act. Disputes over funding and operational independence are therefore recurring features of county government."
     ] },
     { heading: "4. Vacancy appointments make the court a key continuity institution", paragraphs: [
-      "State law gives commissioners courts authority to fill vacancies in a range of county offices, including county judge, county clerk, sheriff, county attorney, tax assessor-collector, justice of the peace and constable. Local Government Code Chapter 87 specifies many of these processes. A vacancy in a county commissioner position follows a different appointment rule, underscoring that local succession is governed by statute rather than improvised when an office becomes empty.",
+      "State law gives commissioners courts authority to fill vacancies in a range of county offices, including county judge, county clerk, sheriff, county attorney, tax assessor-collector, justice of the peace and constable. Local Government Code Chapter 87 specifies many of these processes. For a county commissioner vacancy, Section 87.042 generally assigns the appointment to the county judge. In a county with more than 300,000 people, the judge has through day 60; if no appointment has been made by then, the commissioners court appoints by majority vote. The appointee must be a suitable resident of the precinct and serves until the next general election.",
       "These appointments are temporary democratic bridge mechanisms, not permanent transfers of the election power. The appointed official serves under the period prescribed by law until voters fill the office through the applicable election process. That makes commissioners-court composition politically important beyond budgets: a court may determine who temporarily controls another county office after resignation, death, removal or another vacancy."
     ] },
     { heading: "5. Agendas and records are the public map of commissioners-court power", paragraphs: [
@@ -110,7 +111,7 @@ export const TEXAS_COMMISSIONERS_COURT_HISTORY: GovernmentHistoryAuthorityPage =
   sources: [
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V, Section 18" },
     { href: "https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.81.pdf", label: "Texas Local Government Code, Chapter 81" },
-    { href: "https://statutes.capitol.texas.gov/Docs/SDocs/LOCALGOVERNMENTCODE.pdf", label: "Texas Local Government Code, Chapter 87 vacancy provisions" },
+    { href: "https://tcss.legis.texas.gov/resources/LG/htm/LG.87.htm", label: "Local Government Code §§87.041–.042: county vacancies" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: Commissioners Court and County Commissioner duties" },
     { href: "https://www.tshaonline.org/handbook/entries/county-organization", label: "Handbook of Texas: County Organization" },
   ],
@@ -131,8 +132,8 @@ export const TEXAS_COMMISSIONERS_COURT_HISTORY: GovernmentHistoryAuthorityPage =
 export const TEXAS_COUNTY_JUDGE_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "county-judge-history",
   title: "Texas County Judge: History, Powers and Dual Role",
-  seoTitle: "Texas County Judge History, Powers and Commissioners Court Role | KeepTXRed",
-  description: "A source-backed history of the Texas county judge, including the constitutional county court, commissioners-court leadership, emergency management and differences between rural and urban counties.",
+  seoTitle: "Texas County Judge: History and Duties | Keep TX Red",
+  description: "Explore the county judge’s dual judicial and commissioners-court roles, emergency management duties and differences across Texas counties.",
   eyebrow: "Texas county judge",
   intro: "The title 'county judge' is one of the most misunderstood offices in Texas government. The office is rooted in the constitutional county court, yet the county judge also presides over the commissioners court and performs major administrative and emergency-management duties. In smaller counties the judge may still exercise substantial probate, misdemeanor and civil jurisdiction. In large counties statutory courts often absorb much of that judicial work, leaving the county judge's public role centered on countywide policy and administration.",
   shortAnswer: "Every Texas county has a constitutional county judge elected countywide for a four-year term. Article V creates a county court in each county and makes the county judge its judge, while Article V, Section 18 makes the county judge presiding officer of the commissioners court. State statutes add administrative, budgeting and emergency-management duties. The office therefore combines functions that are separated in many other governments. The exact balance varies by county because the Legislature has created county courts at law, probate courts and other statutory courts that can assume jurisdiction otherwise associated with the constitutional county court.",
@@ -170,6 +171,7 @@ export const TEXAS_COUNTY_JUDGE_HISTORY: GovernmentHistoryAuthorityPage = {
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/GV/htm/GV.418.htm", label: "Government Code §§418.1015 and 418.108: county emergency management and declarations" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V, Sections 15–18" },
     { href: "https://statutes.capitol.texas.gov/docs/sdocs/governmentcode.pdf", label: "Texas Government Code: County and statutory county court definitions" },
     { href: "https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.81.pdf", label: "Texas Local Government Code, Chapter 81" },
@@ -186,15 +188,15 @@ export const TEXAS_COUNTY_JUDGE_HISTORY: GovernmentHistoryAuthorityPage = {
   faqs: [
     { question: "Is a Texas county judge always a courtroom judge?", answer: "No. The office is constitutionally tied to the county court, but statutory courts can absorb much of that jurisdiction. In large counties the role is often primarily administrative and political." },
     { question: "Can a county judge pass county policy alone?", answer: "Generally no. Decisions assigned to the commissioners court require action by that body. The county judge presides but ordinarily needs votes from commissioners." },
-    { question: "Why does the county judge lead emergency management?", answer: "Texas statutes assign important county emergency-management responsibilities to the county judge, making the office a central coordinator during local disasters." },
+    { question: "Why does the county judge lead emergency management?", answer: "The county judge presides over the county governing body and ordinarily serves as the county’s emergency-management director. A local disaster declaration generally cannot be extended beyond seven days without the governing body’s consent. Government Code §§418.1015 and 418.108 also address joint arrangements." },
   ],
 };
 
 export const TEXAS_COUNTY_COMMISSIONER_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "county-commissioner-history",
   title: "Texas County Commissioner: History, Precincts and Powers",
-  seoTitle: "Texas County Commissioner History, Precincts and Powers | KeepTXRed",
-  description: "A source-backed guide to Texas county commissioners, the four constitutional precincts, commissioners-court voting, roads, budgets and countywide responsibility.",
+  seoTitle: "Texas County Commissioner: Duties and History | Keep TX Red",
+  description: "Learn how Texas county commissioners represent their precincts, vote on budgets, oversee roads and carry countywide responsibilities.",
   eyebrow: "Texas county commissioner",
   intro: "Every Texas county is divided into four commissioners precincts, each of which elects one county commissioner. The four commissioners and the county judge form the commissioners court. Commissioners are therefore both precinct representatives and members of a countywide governing body. Their local visibility often centers on roads, drainage and constituent services, but their most important legal power comes from voting on the county budget, tax rate, contracts, facilities, salaries and other business assigned to commissioners court.",
   shortAnswer: "Article V, Section 18 of the Texas Constitution requires four commissioners precincts in each county and one commissioner elected from each precinct for a four-year term. The commissioners sit with the county judge on commissioners court and collectively exercise authority over county business granted by the constitution and statutes. A commissioner represents a precinct but votes on countywide matters. Road responsibilities can vary by county and administrative system, so the old image of each commissioner personally running a precinct road department is not a universal description of modern practice.",
@@ -232,6 +234,8 @@ export const TEXAS_COUNTY_COMMISSIONER_HISTORY: GovernmentHistoryAuthorityPage =
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/TN/htm/TN.252.htm", label: "Transportation Code Chapter 252: optional county road systems" },
+    { href: "https://tcss.legis.texas.gov/resources/TN/htm/TN.251.htm", label: "Transportation Code §251.004: default public-road supervision" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V, Section 18" },
     { href: "https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.81.pdf", label: "Texas Local Government Code, Chapter 81" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: County Commissioner duties" },
@@ -248,18 +252,18 @@ export const TEXAS_COUNTY_COMMISSIONER_HISTORY: GovernmentHistoryAuthorityPage =
   faqs: [
     { question: "How many county commissioners does a Texas county have?", answer: "Four. Each county is divided into four commissioners precincts, and voters in each precinct elect one commissioner." },
     { question: "Does a county commissioner only vote on precinct issues?", answer: "No. Commissioners represent precincts but vote as members of commissioners court on countywide budgets, taxes, contracts, facilities and other county business." },
-    { question: "Does every commissioner personally run county roads in the precinct?", answer: "Not necessarily. Road administration differs by county and may be centralized or professionally managed under systems authorized by law." },
+    { question: "Does every commissioner personally run county roads in the precinct?", answer: "Not necessarily. Transportation Code §251.004 assigns commissioners road supervision unless the county adopts an optional system under Chapter 252. A superintendent or county road department can handle operations, so check the county’s road-and-bridge office rather than assuming your commissioner personally schedules each repair." },
   ],
 };
 
 export const TEXAS_COUNTY_SHERIFF_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "county-sheriff-history",
   title: "Texas County Sheriff: History, Constitutional Office and Duties",
-  seoTitle: "Texas Sheriff History: Constitutional Office, Jails and Law Enforcement | KeepTXRed",
-  description: "A source-backed history of the Texas county sheriff from the Republic through Article V of the Constitution, county jails, court process and modern law-enforcement duties.",
+  seoTitle: "Texas County Sheriff: History and Duties | Keep TX Red",
+  description: "Trace the Texas sheriff’s constitutional office from the Republic to modern county jails, court process and law-enforcement duties.",
   eyebrow: "Texas county sheriff",
   intro: "The sheriff is one of Texas's oldest continuously recognizable local offices. Republic-era counties had sheriffs, and the Constitution of 1876 made the office a countywide elected constitutional position. Modern sheriffs are licensed peace officers who enforce state law, operate county jails, provide court security, serve warrants and civil process, and perform other duties assigned by statute. They are independently elected and are not ordinary department heads appointed by the commissioners court.",
-  shortAnswer: "Article V, Section 23 requires each Texas county to elect a sheriff for a four-year term and leaves detailed duties, qualifications and compensation to the Legislature. Modern statutes make the sheriff a peace officer, jail administrator and officer of county and district courts. Commissioners court controls major county funding decisions and fills a sheriff vacancy until the next general election, but the sheriff's law-enforcement responsibilities belong to the constitutional office. In counties below the constitutional population threshold, the sheriff may also serve as ex officio tax assessor-collector unless voters establish a separate office.",
+  shortAnswer: "Article V, Section 23 requires each Texas county to elect a sheriff for a four-year term and leaves detailed duties, qualifications and compensation to the Legislature. Modern statutes make the sheriff a peace officer, jail administrator and officer of county and district courts. Commissioners court controls major county funding decisions and fills a sheriff vacancy until the next general election, but the sheriff's law-enforcement responsibilities belong to the constitutional office. In counties with fewer than 10,000 inhabitants at the most recent federal decennial census, Article VIII, §14(b) assigns assessor-collector duties to the sheriff unless voters approve a separate office.",
   reviewed: REVIEWED,
   timeline: [
     { year: "Spanish and Mexican era", event: "Local alguacil traditions precede the Republic", meaning: "Earlier municipal government included law-enforcement officials even before the American-style sheriff office." },
@@ -294,9 +298,10 @@ export const TEXAS_COUNTY_SHERIFF_HISTORY: GovernmentHistoryAuthorityPage = {
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm", label: "Texas Constitution Art. VIII, §14(b): sheriff as assessor-collector in qualifying counties" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V, Section 23" },
     { href: "https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.85.pdf", label: "Texas Local Government Code, Chapter 85" },
-    { href: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CR&Value=2.134", label: "Texas Code of Criminal Procedure: Peace officers" },
+    { href: "https://tcss.legis.texas.gov/resources/CR/htm/CR.2A.htm", label: "Code of Criminal Procedure Art. 2A.001: peace officers" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: Sheriff duties" },
     { href: "https://www.tshaonline.org/handbook/entries/county-organization", label: "Handbook of Texas: County Organization" },
   ],
@@ -317,8 +322,8 @@ export const TEXAS_COUNTY_SHERIFF_HISTORY: GovernmentHistoryAuthorityPage = {
 export const TEXAS_COUNTY_CLERKS_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "county-district-clerk-history",
   title: "Texas County and District Clerks: History, Records and Court Duties",
-  seoTitle: "Texas County Clerk and District Clerk History, Records and Elections | KeepTXRed",
-  description: "A source-backed guide to Texas county and district clerks, constitutional court records, deeds, marriage licenses, jury administration, elections and combined clerk offices in small counties.",
+  seoTitle: "Texas County and District Clerks: Duties | Keep TX Red",
+  description: "Understand Texas county and district clerk roles in court records, deeds, marriage licenses, juries, elections and combined offices.",
   eyebrow: "Texas county and district clerks",
   intro: "County clerks and district clerks are two distinct constitutional offices that preserve the documentary machinery of Texas local government and courts. County clerks serve county courts and commissioners courts, record deeds and other instruments, issue marriage licenses and often administer countywide elections. District clerks maintain records for district courts, manage filings and court registry funds, and support jury administration. In smaller counties, state law and the constitution can combine the two roles in a single clerk's office.",
   shortAnswer: "The Texas Constitution provides for district clerks and county clerks as elected local offices. County clerks act as clerks for county courts and commissioners courts and preserve major public records such as deeds and vital records assigned by law. District clerks serve district courts, maintaining pleadings, judgments and other court records while administering filings, registry funds and jury processes. In counties below the constitutional population threshold, one elected clerk generally performs both county- and district-clerk duties unless voters preserve separate offices under the authorized process. Both offices illustrate Texas's preference for independently elected custodians rather than a single county records department controlled by commissioners court.",
@@ -329,7 +334,7 @@ export const TEXAS_COUNTY_CLERKS_HISTORY: GovernmentHistoryAuthorityPage = {
     { year: "1876", event: "Current constitution establishes county and district clerk framework", meaning: "Article V provides for elected clerks and allows combined offices in small counties." },
     { year: "1954", event: "Terms become four years", meaning: "Constitutional amendments lengthen district and county elective office terms." },
     { year: "Late 20th century", event: "Electronic court and land records expand", meaning: "Clerks adapt traditional record-custodian duties to digital filing and indexing systems." },
-    { year: "Modern elections", event: "County clerks often serve as election administrators", meaning: "In many counties the clerk is the chief elections officer, though local arrangements vary." },
+    { year: "Modern elections", event: "County clerks administer elections where the duties have not transferred", meaning: "An appointed county elections administrator is a separate office; Election Code Chapter 31 governs the transfer of duties." },
     { year: "Modern courts", event: "District clerks manage increasingly complex dockets and registry funds", meaning: "Population and litigation growth expand the administrative scope of the office." },
     { year: "Today", event: "Small counties may combine both clerk roles", meaning: "Texas still uses population-sensitive rules to scale county institutions." },
   ],
@@ -357,10 +362,10 @@ export const TEXAS_COUNTY_CLERKS_HISTORY: GovernmentHistoryAuthorityPage = {
   ],
   sources: [
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V" },
-    { href: "https://statutes.capitol.texas.gov/?artSec=51.902&chapter=GV.51&code=GV&tab=1", label: "Texas Government Code, Chapter 51 clerk provisions" },
+    { href: "https://tcss.legis.texas.gov/resources/GV/htm/GV.51.htm", label: "Government Code §§51.303 and 51.501: district and joint clerks" },
     { href: "https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.81.pdf", label: "Texas Local Government Code, Section 81.003" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: County and District Clerk duties" },
-    { href: "https://statutes.capitol.texas.gov/", label: "Texas Constitution and Statutes" },
+    { href: "https://tcss.legis.texas.gov/resources/EL/htm/EL.31.htm", label: "Texas Election Code Chapter 31: county election administration" },
   ],
   relatedLinks: [
     { href: "/texas-government/texas-county-government-history", label: "Texas county government history", description: "Why clerk offices are separate constitutional institutions." },
@@ -371,7 +376,7 @@ export const TEXAS_COUNTY_CLERKS_HISTORY: GovernmentHistoryAuthorityPage = {
   ],
   faqs: [
     { question: "What is the difference between a Texas county clerk and district clerk?", answer: "The county clerk serves county courts and commissioners court and maintains many public records, while the district clerk serves district courts and maintains their filings, judgments, registry funds and related records." },
-    { question: "Can one person be both county clerk and district clerk?", answer: "Yes. In qualifying smaller counties, Texas law provides for a combined clerk office unless voters preserve separate offices under the authorized process." },
+    { question: "Can one person be both county clerk and district clerk?", answer: "Yes. Government Code §51.501 generally provides for a single elected clerk in counties with fewer than 8,000 residents, unless the statutory election process preserves separate offices. A combined office still serves both courts; check the case’s court and docket before requesting a file." },
     { question: "Does the county clerk run elections?", answer: "Often, but not always. County clerks commonly serve as chief election officers, while some counties use an elections administrator or another arrangement authorized by law." },
   ],
 };
@@ -379,11 +384,11 @@ export const TEXAS_COUNTY_CLERKS_HISTORY: GovernmentHistoryAuthorityPage = {
 export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "tax-assessor-collector-history",
   title: "Texas County Tax Assessor-Collector: History and Duties",
-  seoTitle: "Texas County Tax Assessor-Collector History, Taxes and Voter Registration | KeepTXRed",
-  description: "A source-backed history of the Texas county tax assessor-collector, including property-tax collection, motor vehicle services, voter registration and the small-county sheriff exception.",
+  seoTitle: "Texas County Tax Assessor-Collector: Duties | Keep TX Red",
+  description: "Explore the county tax assessor-collector’s role in property-tax collection, vehicle services, voter registration and the small-county sheriff exception.",
   eyebrow: "Texas county tax assessor-collector",
   intro: "The county tax assessor-collector is one of the clearest examples of how Texas local government combines county and state administrative work. The office collects county property taxes and may collect for other taxing units, handles motor-vehicle title and registration transactions for the state, and commonly serves as voter registrar. Article VIII of the Texas Constitution establishes the elected office while preserving a small-county exception in which the sheriff performs tax assessor-collector duties unless voters create a separate office.",
-  shortAnswer: "Article VIII, Section 14 provides for an elected county assessor-collector of taxes and sets a population-based exception for smaller counties. Modern tax assessor-collectors calculate the county's tax rate from the legally adopted levy and taxable values, collect property taxes for the county and often other local governments, process state motor-vehicle transactions, and frequently serve as voter registrar. The office does not appraise property; county appraisal districts determine taxable values. It also does not independently choose the county tax rate; commissioners court adopts the county rate through the truth-in-taxation process.",
+  shortAnswer: "Article VIII, Section 14 provides for an elected county assessor-collector of taxes and sets a population-based exception for smaller counties. Under Tax Code §26.04, a taxing unit’s designated officer or employee calculates the no-new-revenue and voter-approval rates from certified appraisal values. The commissioners court adopts the county’s tax rate under §26.05. Tax assessor-collectors administer the resulting levy, collect taxes for the county and often other local governments, process state motor-vehicle transactions, and frequently serve as voter registrar. The office does not appraise property; county appraisal districts determine taxable values. It also does not independently choose the county tax rate; commissioners court adopts the county rate through the truth-in-taxation process.",
   reviewed: REVIEWED,
   timeline: [
     { year: "Republic and early statehood", event: "Local tax collection develops with county government", meaning: "County fiscal administration requires officials to assess and collect revenue." },
@@ -401,7 +406,7 @@ export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPag
       "The current title can create confusion because property 'assessment' no longer means the office appraises market value. Modern county appraisal districts determine taxable property values under the Tax Code. The assessor-collector uses certified tax rolls and legally adopted tax rates to calculate and collect the amounts due. That separation of valuation from collection is an important accountability reform in the modern property-tax system."
     ] },
     { heading: "2. Commissioners court sets the county rate; the tax office administers the levy", paragraphs: [
-      "The commissioners court adopts the county property-tax rate through procedures established by state law. The assessor-collector performs calculations and administrative steps required for the tax process, then collects the county's levy. Many tax offices also collect for cities, school districts or special districts through agreements, which can make one tax statement appear to represent one government even though several taxing units separately adopted their own rates.",
+      "The commissioners court adopts the county property-tax rate through procedures established by state law. Distinguish the designated officer’s pre-adoption benchmark calculations from the adopter’s vote and the assessor-collector’s administration of the adopted rate. Look up the calculation worksheet for the benchmarks and the court’s adopted-rate record for the actual county rate. Many tax offices also collect for cities, school districts or special districts through agreements, which can make one tax statement appear to represent one government even though several taxing units separately adopted their own rates.",
       "This distinction matters during property-tax debates. A taxpayer challenging an appraised value goes to the appraisal district and appraisal review process. A resident opposing the county tax rate addresses commissioners court. A taxpayer making payment or resolving collection questions deals with the assessor-collector. One bill can therefore reflect decisions made by several legally separate institutions."
     ] },
     { heading: "3. Motor-vehicle administration made the county office a state-service counter", paragraphs: [
@@ -409,7 +414,7 @@ export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPag
       "The motor-vehicle role also means the office handles enormous transaction volumes and state funds. Staff training, technology, fraud prevention and coordination with the Texas Department of Motor Vehicles are operational responsibilities beyond traditional county taxation. The elected officer must manage both county fiscal duties and state administrative programs that can change through legislation and agency rules."
     ] },
     { heading: "4. Voter registration adds a direct elections responsibility", paragraphs: [
-      "In many counties the tax assessor-collector serves as voter registrar. Registration duties include processing applications, maintaining records and implementing Election Code requirements in coordination with the Secretary of State and county election officials. This function is separate from actually conducting an election, which may belong to the county clerk, elections administrator or another authorized local official.",
+      "Under Election Code §12.001, the county tax assessor-collector is ordinarily the voter registrar unless the county creates the elections-administrator office or designates the county clerk as registrar. Registration duties include processing applications, maintaining records and implementing Election Code requirements in coordination with the Secretary of State and county election officials. This function is separate from actually conducting an election, which may belong to the county clerk, elections administrator or another authorized local official.",
       "The combination of tax, vehicle and voter-registration responsibilities makes the office unusually visible to residents. It also requires careful separation of legal functions and data systems. A change in voter-registration law does not alter property-tax authority, and a dispute over a vehicle title does not involve commissioners court policy. The same elected office can administer several distinct statutory programs without merging their legal bases."
     ] },
     { heading: "5. The small-county sheriff exception shows how Texas scales constitutional government", paragraphs: [
@@ -418,10 +423,12 @@ export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPag
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/TX/htm/TX.26.htm", label: "Texas Tax Code §§26.04 and 26.05: rate calculation versus adoption" },
     { href: "https://statutes.capitol.texas.gov/SOTWDocs/CN/pdf/CN.8.pdf", label: "Texas Constitution, Article VIII, Section 14" },
     { href: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.6.htm", label: "Texas Tax Code, local property-tax administration" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: Tax Assessor-Collector duties" },
-    { href: "https://www.sos.texas.gov/elections", label: "Texas Secretary of State: Elections and voter registration" },
+    { href: "https://www.sos.texas.gov/elections/election-officials-and-officeholders", label: "Texas Secretary of State: look up the county voter registrar" },
+    { href: "https://tcss.legis.texas.gov/resources/EL/htm/EL.12.htm", label: "Texas Election Code §12.001: which county office is voter registrar" },
     { href: "https://www.txdmv.gov/", label: "Texas Department of Motor Vehicles" },
   ],
   relatedLinks: [
@@ -441,8 +448,8 @@ export const TEXAS_TAX_ASSESSOR_COLLECTOR_HISTORY: GovernmentHistoryAuthorityPag
 export const TEXAS_JP_CONSTABLE_HISTORY: GovernmentHistoryAuthorityPage = {
   slug: "justice-of-the-peace-constable-history",
   title: "Texas Justices of the Peace and Constables: History and Precinct Power",
-  seoTitle: "Texas Justice of the Peace and Constable History, Courts and Duties | KeepTXRed",
-  description: "A source-backed history of Texas justice-of-the-peace courts and constables, including precinct structure, Class C misdemeanors, civil cases, inquests and civil process.",
+  seoTitle: "Texas Justices of the Peace and Constables | Keep TX Red",
+  description: "Learn the separate duties of Texas justices of the peace and constables, including precinct courts, misdemeanors, civil cases, inquests and process.",
   eyebrow: "Texas precinct government",
   intro: "Justices of the peace and constables are among the most durable precinct-level offices in Texas. They appeared in the Republic's county system and remain embedded in Article V of the current constitution. A justice of the peace presides over a local justice court with limited civil and criminal jurisdiction and performs magistrate and inquest duties. A constable is a licensed peace officer associated with the precinct who serves warrants and civil process, performs law-enforcement duties and often acts as bailiff for justice court.",
   shortAnswer: "Article V, Section 18 provides the constitutional framework for justice-of-the-peace and constable precincts. Each qualifying precinct elects a justice of the peace and constable for four-year terms, subject to population-based rules that allow different numbers of precincts or courts. Justices hear fine-only misdemeanors, smaller civil disputes, eviction cases and other matters assigned by law while performing magistrate and inquest duties. Constables are licensed peace officers who serve civil process, warrants and court papers and may perform broader law-enforcement functions. The two offices are related by precinct and court service but are independently elected and legally distinct.",
@@ -467,7 +474,7 @@ export const TEXAS_JP_CONSTABLE_HISTORY: GovernmentHistoryAuthorityPage = {
       "Because justice courts handle high-volume, everyday disputes, they can be a resident's most direct contact with the Texas judiciary. Traffic citations, landlord-tenant disputes, small debts and magistrate proceedings may all pass through the court. Appeals and procedural rules connect justice courts to higher courts, so the precinct tribunal is not isolated from the larger judicial system even though its jurisdiction is intentionally limited."
     ] },
     { heading: "3. Constables are peace officers with a distinctive civil-process role", paragraphs: [
-      "Constables and deputy constables are peace officers under Texas law and must satisfy applicable licensing standards. Their traditional role includes serving civil process, warrants, subpoenas, temporary restraining orders and other court papers. Many offices also perform traffic enforcement, warrant operations, school or neighborhood patrols and other law-enforcement functions authorized by law and local resources.",
+      "Constables and deputy constables are peace officers under Texas law and must satisfy applicable licensing standards. Their traditional role includes serving civil process, warrants, subpoenas, temporary restraining orders and other court papers. A constable’s election precinct is not the outer limit for serving process: Local Government Code §86.021 allows service throughout the county and elsewhere where other law authorizes it. Many offices also perform traffic enforcement, warrant operations, school or neighborhood patrols and other law-enforcement functions authorized by law and local resources.",
       "The close relationship with justice court does not make the constable a judicial employee controlled by the justice of the peace. The constable is independently elected. Commissioners court funds the office and sets compensation within law, while the constable carries out statutory peace-officer and process duties. As with the sheriff, financial dependence on the county budget coexists with independent electoral authority."
     ] },
     { heading: "4. Population rules allow Texas to scale precinct government", paragraphs: [
@@ -480,8 +487,9 @@ export const TEXAS_JP_CONSTABLE_HISTORY: GovernmentHistoryAuthorityPage = {
     ] },
   ],
   sources: [
+    { href: "https://tcss.legis.texas.gov/resources/LG/htm/LG.86.htm", label: "Local Government Code §86.021: constable process and bailiff duties" },
     { href: "https://statutes.capitol.texas.gov/Docs/CN/pdf/CN.5.pdf", label: "Texas Constitution, Article V, Section 18" },
-    { href: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CR&Value=2.134", label: "Texas Code of Criminal Procedure: Peace officers and magistrates" },
+    { href: "https://tcss.legis.texas.gov/resources/CR/htm/CR.2A.htm", label: "Code of Criminal Procedure Arts. 2A.001 and 2A.151: peace officers and magistrates" },
     { href: "https://statutes.capitol.texas.gov/", label: "Texas Constitution and Statutes: Justice Court jurisdiction" },
     { href: "https://www.county.org/resources/resource-library/education-and-training/duties-texas-county-officials", label: "Texas Association of Counties: Justice of the Peace and Constable duties" },
     { href: "https://www.tshaonline.org/handbook/entries/county-organization", label: "Handbook of Texas: County Organization" },

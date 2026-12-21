@@ -17,7 +17,7 @@ test('unchanged Travis example distinguishes local filing and gap from no report
 });
 import {readFileSync} from 'node:fs';
 import {parseTexasLobbyExpenditures as parse} from './parse-texas-expenditures.mjs';
-// Frozen editorial release proof allows only the two independently audited
+// Frozen editorial release proof retains independently audited
 // source fingerprint snapshots. The Dec20 fingerprint refresh is not a
 // guide-wide editorial verification or a new expenditure report.
 const exactDec20SourceStates = {
@@ -113,16 +113,122 @@ const exactDec20SourceStates = {
     "sha256": "acaeb3bf6a6f0bd9a8b1a2b0b2a4659ef3298fc287097605f3839afb5cd184c2"
    }
   ]
- }
+ },
+ "2026-12-20T23:40:31.320Z": {
+  "sourceChangesSinceLastCheck": [
+    "registration-list",
+    "compensation-2026"
+  ],
+  "sources": [
+    {
+      "id": "registration-list",
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
+      "sizeBytes": 160304,
+      "sha256": "16843481149edfd78341a01b67ca99209f2b9255473e1881a7ec2e671afb85ea"
+    },
+    {
+      "id": "2026-client-pdf",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
+      "sizeBytes": 1643956,
+      "sha256": "5442d22f7cdf5db1b11a011a3ccca3bf86a8128b7bb7e9a64a5857071b161b41"
+    },
+    {
+      "id": "2026-client-excel",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
+      "sizeBytes": 591623,
+      "sha256": "afc907c99b1c8ae9b29bb9a7b4e17cd0055f339c7e035db0e3bdf7b0facbd485"
+    },
+    {
+      "id": "compensation-2026",
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/",
+      "sizeBytes": 144987,
+      "sha256": "84eb8ea47330eab751f319c7b860341edc861fecf6e5d12cf957b1d3d3648433"
+    },
+    {
+      "id": "quarterly-expenditures",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
+      "sizeBytes": 6510,
+      "sha256": "5036de177ccd2d4964fa9a93d90af94c4d706bb0717897e0818c261168c4515d"
+    },
+    {
+      "id": "adopted-rules",
+      "url": "https://www.ethics.texas.gov/wp-content/uploads/2025/07/Rules.pdf",
+      "sizeBytes": 1010057,
+      "sha256": "acaeb3bf6a6f0bd9a8b1a2b0b2a4659ef3298fc287097605f3839afb5cd184c2"
+    }
+  ]
+}
 };
+import {createHash} from 'node:crypto';
+const htmlIds=new Set(['registration-list','compensation-2026']);
+const sourcePath='src/data/lobbying-2026-source-status.json';
+const reviewedState=exactDec20SourceStates["2026-12-20T23:40:31.320Z"];
+function gitBlob(bytes){return createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');}
+function assertSignedBlob(bytes,expected){
+ assert.match(expected??'',/^[0-9a-f]{40}$/,'authenticated signed source blob missing');
+ assert.equal(gitBlob(bytes),expected,'source status bytes differ from signed deployment checkout');
+}
+function assertHtmlOnlySuccessor(status,previous){
+ assert.ok(previous&&Array.isArray(previous.sources),'authenticated previous source state required');
+ assert.equal(new Date(status.checkedAt).toISOString(),status.checkedAt);
+ assert.ok(Date.parse(status.checkedAt)>Date.parse(previous.checkedAt),'source check timestamp did not advance');
+ assert.equal(status.registrationChangedSinceEditorialReview,true);
+ assert.equal(status.explanation,'Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.');
+ assert.equal(status.sources.length,6);assert.equal(previous.sources.length,6);
+ for(let i=0;i<6;i++){
+  const row=status.sources[i],before=previous.sources[i],pin=reviewedState.sources[i];
+  assert.deepEqual(Object.keys(row).sort(),['id','sha256','sizeBytes','url']);
+  assert.equal(row.id,pin.id);assert.equal(row.url,pin.url);
+  assert.equal(before.id,pin.id);assert.equal(before.url,pin.url);
+  assert.match(row.sha256,/^[a-f0-9]{64}$/);assert.ok(Number.isSafeInteger(row.sizeBytes)&&row.sizeBytes>0);
+  if(!htmlIds.has(row.id)){
+   assert.deepEqual(row,pin,'PDF, spreadsheet or adopted-rule change requires independent editorial review');
+   assert.deepEqual(before,pin,'prior content-critical source was not the audited version');
+  }else assert.ok(row.sizeBytes>=1000&&row.sizeBytes<=2_000_000);
+ }
+ const changed=status.sources.filter((x,i)=>x.sha256!==previous.sources[i].sha256||x.url!==previous.sources[i].url).map(x=>x.id);
+ assert.ok(changed.length>0&&changed.every(x=>htmlIds.has(x)),'only HTML fingerprint refresh is permitted');
+ assert.deepEqual(status.sourceChangesSinceLastCheck,changed,'changed sources must equal the authenticated predecessor diff');
+ assert.deepEqual(status.expenditures,previous.expenditures,'spending snapshot changed; editorial review required');
+}
+function verifyOfficialHtml(row,bytes){
+ assert.equal(bytes.length,row.sizeBytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);
+ const html=bytes.toString('utf8');assert.match(html,/<html[\s>]/i);
+ if(row.id==='registration-list'){assert.ok(html.includes('2026LobbyGroupByClient.pdf'));assert.ok(html.includes('2026LobbyGroupByClient.xlsx'));}
+ else {
+  assert.equal(row.id,'compensation-2026');
+  const plain=html.replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ');
+  assert.match(plain,/2026 Code Compensation Range[\s\S]{0,300}LOBBCOMP01\s+Less than \$22,890\s+LOBBCOMP02\s+\$22,890\s*(?:–|&ndash;|&#8211;|-)\s*\$57,219\.99/,'official 2026 activity-year compensation bands changed');
+ }
+}
+async function assertCurrentSignedState(status,bytes){
+ assertSignedBlob(bytes,process.env.KTR_SIGNED_TEC_STATUS_BLOB);
+ // Historical source states are preserved as exact editorial checkpoints: an
+ // invented or mixed version at an audited timestamp is never accepted.
+ if(Object.hasOwn(exactDec20SourceStates,status.checkedAt)){assertExactDec20SourceState(status);return;}
+ const previousBytes=readFileSync(process.env.KTR_PRIOR_TEC_STATUS_PATH??'');
+ assertSignedBlob(previousBytes,process.env.KTR_PRIOR_TEC_STATUS_BLOB);
+ const previous=JSON.parse(previousBytes);
+ assertHtmlOnlySuccessor(status,previous);
+ // A later automatic HTML-only check may proceed only if the actual official
+ // bytes still match the signed snapshot and retained reader-facing facts.
+ // Changed PDFs, spreadsheet, rules, or spending require a fresh editorial audit.
+ for(const row of status.sources.filter(r=>htmlIds.has(r.id))){
+  const response=await fetch(row.url,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'KeepTXRed-SourceVerification/1.0','Accept':'text/html'}});
+  assert.equal(response.status,200);
+  const declared=Number(response.headers.get('content-length')??0);assert.ok(declared<=2_000_000);
+  const chunks=[];let n=0;for await(const chunk of response.body){n+=chunk.length;assert.ok(n<=2_000_000);chunks.push(chunk);}
+  verifyOfficialHtml(row,Buffer.concat(chunks));
+ }
+}
 function assertExactDec20SourceState(status){
  const pinned=Object.hasOwn(exactDec20SourceStates,status.checkedAt)?exactDec20SourceStates[status.checkedAt]:undefined;
- assert.ok(pinned,'Exact Dec20 release must use one of the two audited source checks');
+ assert.ok(pinned,'Exact Dec20 release must use an independently audited source check');
  assert.deepEqual(status.sources,pinned.sources,'Source IDs, URLs, byte sizes and fingerprints must match the same audited timestamp');
  assert.deepEqual(status.sourceChangesSinceLastCheck,pinned.sourceChangesSinceLastCheck,'Changed-source flags must match the same audited timestamp');
  assert.equal(status.registrationChangedSinceEditorialReview,true,'Fingerprint changes are not a new editorial review');
 }
-test('both exact source states accepted; mixed or invented states rejected',()=>{
+test('all exact audited source states accepted; mixed or invented states rejected',()=>{
  const states=Object.entries(exactDec20SourceStates).map(([checkedAt,pinned])=>({checkedAt,...structuredClone(pinned),registrationChangedSinceEditorialReview:true}));
  for(const status of states)assert.doesNotThrow(()=>assertExactDec20SourceState(status));
  const [old,current]=states;
@@ -151,8 +257,36 @@ test('both exact source states accepted; mixed or invented states rejected',()=>
  }
 });
 
-test('exact published snapshot reconciles independently without global source restamp',()=>{
- const status=JSON.parse(readFileSync('src/data/lobbying-2026-source-status.json','utf8'));
+test('signed snapshot and independently matched HTML-only successors fail closed',()=>{
+ const previous={checkedAt:"2026-12-20T23:40:31.320Z",...structuredClone(reviewedState),registrationChangedSinceEditorialReview:true,explanation:'Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.',expenditures:{frozen:true}};
+ const next=structuredClone(previous);next.checkedAt='2026-12-21T01:02:03.004Z';
+ const html=Buffer.from('<html>2026LobbyGroupByClient.pdf 2026LobbyGroupByClient.xlsx '+'.'.repeat(1200)+'</html>');
+ next.sources[0].sizeBytes=html.length;next.sources[0].sha256=createHash('sha256').update(html).digest('hex');next.sourceChangesSinceLastCheck=['registration-list'];
+ const bytes=Buffer.from(JSON.stringify(next));
+ const pin=gitBlob(bytes);
+ assert.doesNotThrow(()=>assertSignedBlob(bytes,pin));assert.throws(()=>assertSignedBlob(Buffer.concat([bytes,Buffer.from(' ')]),pin),/signed deployment checkout/);
+ assert.doesNotThrow(()=>assertHtmlOnlySuccessor(next,previous));assert.doesNotThrow(()=>verifyOfficialHtml(next.sources[0],html));
+ assert.throws(()=>verifyOfficialHtml(next.sources[0],Buffer.from('wrong')),/Expected/);
+ const compensation=Buffer.from('<html>2026 Code Compensation Range LOBBCOMPEQZERO $0 LOBBCOMP01 Less than $22,890 LOBBCOMP02 $22,890 &#8211; $57,219.99</html>');
+ const compensationRow={...next.sources[3],sizeBytes:compensation.length,sha256:createHash('sha256').update(compensation).digest('hex')};
+ assert.doesNotThrow(()=>verifyOfficialHtml(compensationRow,compensation));
+ const wrongBand=Buffer.from(compensation.toString().replaceAll('22,890','22,240'));
+ assert.throws(()=>verifyOfficialHtml({...compensationRow,sizeBytes:wrongBand.length,sha256:createHash('sha256').update(wrongBand).digest('hex')},wrongBand),/compensation bands changed/);
+ const altered=Buffer.from('<html>'+'.'.repeat(1200)+'</html>');assert.throws(()=>verifyOfficialHtml({...next.sources[0],sizeBytes:altered.length,sha256:createHash('sha256').update(altered).digest('hex')},altered));
+ for(const change of [
+  r=>r.checkedAt=previous.checkedAt,
+  r=>r.sourceChangesSinceLastCheck=['compensation-2026'],
+  r=>r.sources[1].sha256='0'.repeat(64),
+  r=>r.sources[2].url='https://example.com/file',
+  r=>r.sources[4].sha256='0'.repeat(64),
+  r=>r.sources[5].sha256='0'.repeat(64),
+  r=>r.registrationChangedSinceEditorialReview=false,
+  r=>r.expenditures={frozen:false},
+ ]){const wrong=structuredClone(next);change(wrong);assert.throws(()=>assertHtmlOnlySuccessor(wrong,previous));}
+});
+test('exact published snapshot reconciles independently without global source restamp',async()=>{
+ const statusBytes=readFileSync(sourcePath);
+ const status=JSON.parse(statusBytes);
  const text=['December 20, 2026 3:00:47 AM','2025 1901 $63,945.62 $4,216,096.56 $367,640.25 $282,441.86 $33,830.64 $65,313.70 $14,002,768.76 $19,032,037.39','2026 1619 $232,887.65 $1,413,219.22 $256,878.06 $52,041.38 $11,693.68 $58,000.00 $344,253.45 $2,368,973.44'].join('\n');
  const fixture=parse(text);
  const fixtureSource={id:'quarterly-expenditures',url:'https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf',sizeBytes:6510,sha256:'5036de177ccd2d4964fa9a93d90af94c4d706bb0717897e0818c261168c4515d'};
@@ -189,5 +323,5 @@ test('exact published snapshot reconciles independently without global source re
   assert.deepEqual(current,fixture);
   assert.deepEqual(source[0],fixtureSource);
  }
- if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')assertExactDec20SourceState(status);
+ if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')await assertCurrentSignedState(status,statusBytes);
 });
