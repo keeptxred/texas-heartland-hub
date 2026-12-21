@@ -86,3 +86,113 @@ describe("source denial and transport response policy",()=>{
     }
   });
 });
+
+const dpsSource = {
+  name: "Texas DPS — Direct Press Releases",
+  url: "https://www.dps.texas.gov/news/press-releases",
+  mode: "html-links",
+  include: "^/news/(?!press-releases(?:/|$)|most-wanted(?:/|$))[a-z0-9][a-z0-9-]+/?$",
+};
+const recentUrl = "https://www.dps.texas.gov/news";
+const firstPath = "/news/dps-increases-traffic-enforcement-holidays";
+const secondPath = "/news/dps-crime-lab-receives-fbi-award-efforts-multi-state-capital-murder-investigation";
+// Actual public alternate index has featured headings and recent list rows,
+// both with first-party anchors followed immediately by dated <time> markup.
+const firstAnchor = '<h3><a href="'+firstPath+'" hreflang="en">DPS Increases Traffic Enforcement for Holidays</a></h3><div class="block-date-created"><time datetime="2026-12-18T10:45:36-06:00" class="datetime">December 18, 2026</time></div>';
+const secondAnchor = '<div class="views-field views-field-title"><span class="field-content"><a href="'+secondPath+'" hreflang="en">DPS Crime Lab Receives FBI Award for Efforts in Multi-State Capital Murder Investigation</a></span></div><div class="views-field views-field-created"><span class="field-content"><time datetime="2026-12-10T15:48:28-06:00" class="datetime">December 10, 2026</time></span></div>';
+const recentHtml = firstAnchor + firstAnchor + secondAnchor
+  + '<a href="/news/undated-article">A release missing its verified date</a>'
+  + '<a href="/news/stale-article">A stale archive release with a date</a><time>November 01, 2026</time>'
+  + '<a href="https://other.example/news/false-article">An unrelated publisher link with a date</a><time>December 20, 2026</time>';
+const dpsDateSource = readFileSync("src/lib/texas-dps-press-release-date.ts", "utf8").replace(/^export /gm, "");
+const lowTitleSource = readFileSync("src/lib/low-value-titles.ts", "utf8").replace(/^export /gm, "");
+const egressSource = readFileSync("src/lib/official-rss-egress.ts", "utf8").replace(/^export /gm, "");
+const dpsFunctions = [
+  worker.slice(worker.indexOf("const TEXAS_LOCATION_RE"), worker.indexOf("function pick(")),
+  worker.slice(worker.indexOf("function absoluteUrl("), worker.indexOf("function parseTpwdHtml(")),
+  worker.slice(worker.indexOf("async function fetchSource("), worker.indexOf("async function upsertFeedRowsAdaptive(")),
+  dpsDateSource, lowTitleSource, egressSource,
+].join("\n");
+const cleanDps = {status:200,text:recentHtml,attempts:1};
+const timeoutDps = {status:0,text:null,attempts:1,error:"TimeoutError: The operation was aborted due to timeout"};
+function dpsFixture(replies) {
+  let calls = [];
+  class FixedDate extends Date {
+    static now() { return Date.parse("2026-12-21T06:00:00Z"); }
+    constructor(...args) { super(...(args.length?args:[FixedDate.now()])); }
+  }
+  const fetchSource = runInNewContext(stripTypeScriptTypes(dpsFunctions)+"\nfetchSource", {
+    Date:FixedDate, URL, Set,
+    isGoogleNewsDiscoveryTransport:()=>false,
+    fetchText:async (url,accept,maxAttempts,timeoutMs)=>{
+      calls.push({url,maxAttempts,timeoutMs});
+      const row = replies[calls.length-1];
+      assert.ok(row, "Unexpected third or otherwise unplanned request");
+      return row;
+    },
+  });
+  return {calls,fetchSource};
+}
+describe("DPS same-agency partial recent-index transport", ()=>{
+  it("recovers only dated original distinct links after a no-response timeout and retains the failed full-source status",async ()=>{
+    const f=dpsFixture([timeoutDps,cleanDps]);
+    const r=await f.fetchSource(dpsSource);
+    assert.deepEqual(f.calls,[
+      {url:dpsSource.url,maxAttempts:1,timeoutMs:12000},
+      {url:recentUrl,maxAttempts:1,timeoutMs:8500}
+    ]);
+    assert.equal(r.status,0);
+    assert.equal(r.coverage,"recent-index-partial");
+    assert.equal(r.alternateIndexStatus,200);
+    assert.equal(r.alternateIndexUrl,recentUrl);
+    assert.equal(r.attempts,2);
+    assert.equal(r.relayUsed,false);
+    assert.equal(r.url,dpsSource.url);
+    assert.equal(r.source,dpsSource.name);
+    assert.ok(r.error.includes("full index unavailable"));
+    assert.equal(r.items.length,2);
+    assert.deepEqual(Array.from(r.items,x=>[x.link,x.pub_date,x.source]),[
+      ["https://www.dps.texas.gov"+firstPath,"2026-12-18T12:00:00.000Z",dpsSource.name],
+      ["https://www.dps.texas.gov"+secondPath,"2026-12-10T12:00:00.000Z",dpsSource.name],
+    ]);
+    assert.ok(r.items.every(x=>x.extracted_body===undefined));
+    // The original matrix must still count this source once as failed, not
+    // inflate checked/healthy counts because its partial listing was readable.
+    const original=fixture();
+    const baseResult=assessIngestionTransport(original);
+    original.diag[1]={...original.diag[1],...r,count:r.items.length};
+    const measured=assessIngestionTransport(original);
+    assert.equal(measured.failureRatio,baseResult.failureRatio);
+    assert.equal(measured.failedSources,baseResult.failedSources);
+    assert.equal(measured.sourcesChecked,baseResult.sourcesChecked);
+    assert.ok(measured.detail.includes("partial recent index only"));
+  });
+  it("never tries the recent index or relay on explicit denial, throttling, ordinary HTTP error, or unclassified transport error",async ()=>{
+    for(const failure of [
+      ...[401,403,404,429,503].map(status=>({status,text:null,attempts:1,error:"HTTP "+status})),
+      {status:0,text:null,attempts:1,error:"TypeError: fetch failed [ENOTFOUND]"},
+    ]) {
+      const f=dpsFixture([failure]);const r=await f.fetchSource(dpsSource);
+      assert.equal(f.calls.length,1);assert.equal(r.status,failure.status);
+      assert.equal(r.items.length,0);assert.equal(r.coverage,undefined);
+    }
+  });
+  it("never switches to a relay after timeout or after denial of the alternate; successful full primary remains unchanged",async ()=>{
+    for(const failure of [{status:403,text:null,attempts:1,error:"HTTP 403"},{status:429,text:null,attempts:1,error:"HTTP 429"},timeoutDps]){
+      const f=dpsFixture([timeoutDps,failure]);const r=await f.fetchSource(dpsSource);
+      assert.equal(f.calls.length,2);assert.equal(r.status,failure.status);
+      assert.equal(r.items.length,0);assert.equal(r.coverage,undefined);
+      assert.equal(r.attempts,2);
+    }
+    const g=dpsFixture([cleanDps]);const r=await g.fetchSource(dpsSource);
+    assert.equal(g.calls.length,1);assert.equal(r.status,200);assert.equal(r.coverage,undefined);assert.equal(r.items.length,2);
+  });
+  it("the pre-existing redirect-loop recent-index path also discloses partial coverage, without concealing the full-source failure",async ()=>{
+    const redirectLoop={status:0,text:null,attempts:1,error:"TypeError: too many redirects"};
+    const f=dpsFixture([redirectLoop,cleanDps]);const r=await f.fetchSource(dpsSource);
+    assert.equal(f.calls.length,2);assert.equal(r.status,0);assert.equal(r.coverage,"recent-index-partial");
+    const g=dpsFixture([redirectLoop,{status:429,text:null,attempts:1,error:"HTTP 429"}]);
+    const denied=await g.fetchSource(dpsSource);
+    assert.equal(g.calls.length,2);assert.equal(denied.status,429);assert.equal(denied.items.length,0);
+  });
+});

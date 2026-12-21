@@ -45,6 +45,9 @@ type FetchResult = {
   mode: SourceMode;
   items: Item[];
   relayUsed?: boolean;
+  coverage?: "recent-index-partial";
+  alternateIndexStatus?: number;
+  alternateIndexUrl?: string;
   error?: string;
 };
 
@@ -460,15 +463,19 @@ async function fetchSource(source: Source): Promise<FetchResult> {
         ...(relayed.text ? {} : { error: `direct=${direct.error ?? direct.status}; relay=${relayed.error ?? relayed.status}` }),
       }
     : direct;
-  // DPS's official /news/press-releases index sometimes loops on redirects
-  // from the Worker runtime. Only after that exact transport failure, try
-  // the agency's official /news listing once: it also displays dated release
-  // links. No third-party proxy, crawl-time dates, or relaxed readiness gate.
+  // The agency's published /news page includes original dated release links
+  // but is a recent subset, not the complete press-release index. One direct
+  // same-origin request after a no-response timeout can recover useful
+  // discovery without masking incomplete coverage. Never retry a denial.
+  const dpsPrimaryTimedOut = fetched.status === 0
+    && /^(?:TimeoutError|AbortError):|\b(?:ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT)\b/i.test(fetched.error ?? "");
   const dpsOfficialNewsFallback =
     source.name === "Texas DPS — Direct Press Releases"
+    && source.url === "https://www.dps.texas.gov/news/press-releases"
     && source.mode === "html-links"
     && !fetched.text
-    && /too many redirects/i.test(fetched.error ?? "")
+    && fetched.status === 0
+    && (dpsPrimaryTimedOut || /too many redirects/i.test(fetched.error ?? ""))
       ? await fetchText("https://www.dps.texas.gov/news", accept, 1, 8500)
       : null;
   const resolved = dpsOfficialNewsFallback
@@ -488,9 +495,14 @@ async function fetchSource(source: Source): Promise<FetchResult> {
     "https://ftkznprjljkhymknvhye.supabase.co/functions/v1/ktr-rss-relay?feed=official-texas-dps-press-index";
   const dpsRelay =
     source.name === "Texas DPS — Direct Press Releases"
+    && source.url === "https://www.dps.texas.gov/news/press-releases"
     && source.mode === "html-links"
     && !resolved.text
     && canFailoverTrustedRssStatus(resolved.status)
+    // Keep the existing redirect-loop-only relay contract. A timeout may
+    // use only the single direct official recent index, never alternate egress.
+    && fetched.status === 0
+    && !dpsPrimaryTimedOut
     && /too many redirects/i.test(fetched.error ?? "")
       ? await fetchText(dpsRelayUrl, accept, 1, 12000)
       : null;
@@ -588,6 +600,19 @@ async function fetchSource(source: Source): Promise<FetchResult> {
     : source.mode === "fox4-html" ? parseFox4DatedLocalHtml(finalResult.text, source.name)
     : source.mode === "krgv-html" ? parseKrgvDatedLocalHtml(finalResult.text, source.name)
     : parseFeed(finalResult.text, source.name);
+  if (dpsOfficialNewsFallback?.text && !dpsRelay?.text) {
+    // The same publisher's recent listing can supply dated discovery items,
+    // but it cannot certify full primary-index transport/coverage. Preserve
+    // its original failure for the unchanged strict attempted-source gate.
+    return {
+      source: source.name, url: source.url, status: fetched.status,
+      attempts: finalResult.attempts, mode: source.mode, items: items.slice(0, 30),
+      relayUsed: false, coverage: "recent-index-partial",
+      alternateIndexStatus: dpsOfficialNewsFallback.status,
+      alternateIndexUrl: "https://www.dps.texas.gov/news",
+      error: `primary-index=${fetched.error ?? fetched.status}; official-news=HTTP ${dpsOfficialNewsFallback.status}; partial recent index only (${items.length} dated discoveries); full index unavailable`,
+    };
+  }
   return { source: source.name, url: source.url, status: finalResult.status, attempts: finalResult.attempts, mode: source.mode, items: items.slice(0, 30), relayUsed: sourceRelayUsed };
 }
 
