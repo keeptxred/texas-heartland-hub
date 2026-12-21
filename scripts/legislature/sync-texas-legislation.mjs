@@ -415,7 +415,10 @@ async function recoverAbandonedRuns(session) {
     recovered += 1;
   }
   const terminal = ['completed', 'completed_with_warnings'];
-  const resumable = freshRun ? null : runs.find((run) => !terminal.includes(run.status) &&
+  // An interrupted cursor from before a terminal traversal is stale.
+  const boundary = runs.findIndex((run) => terminal.includes(run.status));
+  const unfinished = boundary < 0 ? runs : runs.slice(0, boundary);
+  const resumable = freshRun ? null : unfinished.find((run) =>
     (Number(run.cursor_after?.position) > 0 ||
       (run.cursor_after?.position === 0 && run.cursor_after?.actionTimeoutPosition === 0)));
   return { recovered, cursor: resumable?.cursor_after || null };
@@ -440,10 +443,14 @@ for (const session of sessions) {
   let position = Number(resumeCursor?.position || 0);
   let actionTimeoutPosition = resumeCursor?.actionTimeoutPosition === position ? position : null;
   let interruptionReason = 'execution_ceiling';
+  // Keep unresolved child writes visible across same-manifest resumed runs.
+  const unresolvedActionTimeouts = Array.isArray(resumeCursor?.unresolvedActionTimeouts)
+    ? resumeCursor.unresolvedActionTimeouts.slice(-50) : [];
+  let unresolvedActionTimeoutsTotal = Number(resumeCursor?.unresolvedActionTimeoutsTotal || 0);
   const errors = [];
   const run = dryRun ? { id: null } : (await rest('legislative_sync_runs', { method: 'POST', body: JSON.stringify({
     ...parts, cursor_before: resumeCursor || {},
-    cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
+    cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, unresolvedActionTimeouts, unresolvedActionTimeoutsTotal, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
   }) }).then((r) => r.json()))[0];
   console.log(`${session}: manifest ${urls.length} records, resuming at position ${position}${dryRun ? ' (dry run)' : ''}.`);
 
@@ -458,7 +465,7 @@ for (const session of sessions) {
     await rest(`legislative_sync_runs?id=eq.${run.id}`, { method: 'PATCH', body: JSON.stringify({
       records_seen: totals.processed, records_changed: totals.inserted + totals.updated,
       errors: errors.slice(-50),
-      cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, lastSourceUrl: urls[position - 1] || null, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
+      cursor_after: { session, manifestHash, manifestSize: urls.length, position, actionTimeoutPosition, unresolvedActionTimeouts, unresolvedActionTimeoutsTotal, lastSourceUrl: urls[position - 1] || null, ...totals, pid: process.pid, host: HOST, lastCheckpointAt: new Date().toISOString() },
       ...extra,
     }) });
   };
@@ -492,7 +499,12 @@ for (const session of sessions) {
           }
           // Avoid starving the rest of the manifest after one deferred attempt.
           // The source hash was never committed, so a later full pass can revisit it.
-          errors.push({ reason: 'bill_action_statement_timeout_after_deferral', position, url });
+          const receipt = { reason: 'bill_action_statement_timeout_after_deferral', position, url };
+          unresolvedActionTimeouts.push(receipt);
+          if (unresolvedActionTimeouts.length > 50) unresolvedActionTimeouts.shift();
+          unresolvedActionTimeoutsTotal += 1;
+          errors.push(receipt);
+          console.error(JSON.stringify({ session, ...receipt }));
         }
       }
       actionTimeoutPosition = null;
@@ -501,7 +513,7 @@ for (const session of sessions) {
     }
 
     if (position >= urls.length) {
-      await checkpoint({ status: errors.length ? 'completed_with_warnings' : 'completed', completed_at: new Date().toISOString() });
+      await checkpoint({ status: errors.length || unresolvedActionTimeoutsTotal ? 'completed_with_warnings' : 'completed', completed_at: new Date().toISOString() });
       if (!dryRun) {
         await reconcileCommitteesFromHistory(session, context.sessionRow);
         await rest('rpc/refresh_legislative_authority_graph', { method: 'POST', body: '{}' });
