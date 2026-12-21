@@ -275,7 +275,14 @@ const MAX_CLOUD_SITEMAP_ARTICLES = 45000;
 export const listSitemapArticles = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ articles: SitemapArticle[]; complete: boolean }> => {
     const supabase = client();
-    if (!supabase) return { articles: [], complete: true };
+    if (!supabase) {
+      // Static-only sitemap rendering is an explicit offline-preview opt-in.
+      // A missing or partially configured production provider is unavailable.
+      const staticOnly = process.env.KTR_SITEMAP_STATIC_ONLY === "true"
+        && !process.env.SUPABASE_URL
+        && !process.env.SUPABASE_PUBLISHABLE_KEY;
+      return { articles: [], complete: staticOnly };
+    }
 
     type Row = SitemapArticle & {
       discover_category?: string | null;
