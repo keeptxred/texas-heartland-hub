@@ -2391,8 +2391,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-voter-registration-guide": {
-    "updated": "2026-12-08",
-    "editorNote": "Reviewed December 8, 2026 against the Texas Election Code and Secretary of State guidance. Clarified age on Election Day, early-voting registration effectiveness, the fax follow-up rule and limited-ballot options. Registration and voter-ID rules are separate; verify the applicable election calendar and county registrar before acting.",
+    "updated": "2026-12-21",
+    "editorNote": "Reviewed December 8, 2026 against the Texas Election Code and Secretary of State guidance. Clarified age on Election Day, early-voting registration effectiveness, the fax follow-up rule and limited-ballot options. Registration and voter-ID rules are separate; verify the applicable election calendar and county registrar before acting. Targeted December 21, 2026 check of limited-ballot conditions, supporting identification and the May 2027 advisory; the earlier full review remains dated December 8.",
     "intro": [
       "Texas has separate procedures for registering to vote, changing an existing registration, and proving identity at a polling place. Mixing those steps can cause avoidable problems: the registration deadline determines eligibility for an election, while photo-ID rules generally apply when casting a ballot in person.",
       "This guide covers the ordinary Texas process using [Election Code Chapter 13](https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm) and the Secretary of State's instructions. It identifies situations where a county voter registrar or election official needs to assess individual eligibility instead of treating a short FAQ as a legal ruling."
@@ -2416,7 +2416,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "3. Calculate the effective date, not just a slogan about 30 days",
         "paragraphs": [
           "Under Election Code §13.143, an approved registration generally takes effect on the later of the 30th day after submission or the applicant’s 18th birthday, subject to statutory early-voting and deadline rules. A properly addressed, postage-paid application mailed to the registrar is treated as submitted when placed in U.S. mail; the postmark is evidence of that date. An application handed over in person uses the delivery date. A mailed application is not categorically required to arrive 30 days before the election. Fax is another statutory path, but the signed original must reach the registrar by the fourth business day after the fax is received; see §13.143(d-2).",
-          "If the ordinary 30-day deadline falls on a Saturday, Sunday, or legal holiday, Texas law can extend it to the next regular business day. As a concrete example, the deadline for the November 3, 2026 general election was **Monday, October 5, 2026**, because the 30th day fell on Sunday. That date is historical, not the deadline for every future election. Use the [Secretary of State's election calendars](https://www.sos.texas.gov/elections/important-election-dates) for the next contest.",
+          "If the ordinary 30-day deadline falls on a Saturday, Sunday, or legal holiday, Texas law can extend it to the next regular business day. As a concrete example, the deadline for the November 3, 2026 general election was **Monday, October 5, 2026**, because the 30th day fell on Sunday. That date is historical, not the deadline for every future election. Use the [Secretary of State's election calendars](https://www.sos.texas.gov/elections/important-election-dates) for the next contest. A later dated example is the Secretary of State's [May 1, 2027 election calendar](https://www.sos.texas.gov/election-advisories/may-1-2027-election), issued November 24, 2026: April 1, 2027 is the registration or effective address-change deadline for elections held on that uniform date. Local election schedules vary.",
           "Because USPS collection and postmark dates can differ, the Secretary of State recommends taking a mailed application to a USPS retail counter and requesting a free manual postmark. Keep a copy or submission details and check your registration status afterward."
         ]
       },
@@ -2431,7 +2431,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "5. Moving or changing your name: two different cases",
         "paragraphs": [
           "If you are already registered in Texas, the official [Texas.gov voter name and address service](https://txapps.texas.gov/tolapp/sos/SOSACManager) can update an existing record, including a move across county lines. Moving to another county through that service cancels the old county record and updates the new county record; it is not simply a change of precinct within the same county. Check the effective date and verify the updated record.",
-          "If you move within the same county and your change is not effective by Election Day, Texas has a statement-of-residence or 'fail-safe' procedure that may allow you to vote in your old precinct when its statutory conditions are met. If you move to a different county too close to an election, a [limited ballot may be available](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-24) during early voting at the designated main early voting location or by mail, subject to eligibility. Do not assume the two situations have the same remedy."
+          "If you move within the same county and your change is not effective by Election Day, Texas has a statement-of-residence or 'fail-safe' procedure that may allow you to vote in your old precinct when its statutory conditions are met. Moving between counties is different.",
+          "Under [Election Code Chapter 112](https://tcss.legis.texas.gov/resources/EL/htm/EL.112.htm), a limited ballot may be available when three conditions hold: the person would have qualified to vote in the former county if still residing there, was registered there when offering to vote or applying in the new county, and does not have an effective new-county registration by Election Day. In-person limited ballots are restricted to the main early voting polling place during early voting; mail also requires Chapter 82 eligibility. These ballots include statewide offices and measures and those for territorial units shared by the former and new residence, not every local contest. Section 112.003 separately permits regular voting in certain multi-county political subdivisions when the person remains in the same election precinct and the former registration is effective. County election officials can determine which procedure applies."
         ]
       },
       {
@@ -2452,7 +2453,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "7. What if you cannot reasonably obtain an accepted photo ID?",
         "paragraphs": [
-          "An otherwise eligible registered voter who does not possess and cannot reasonably obtain one of the seven photo IDs may ordinarily use a supporting document, such as a voter-registration certificate, certain government documents, a utility bill, bank statement or paycheck, together with a signed Reasonable Impediment Declaration at the polling place. The declaration requires a truthful explanation of the impediment; it is not a universal substitute for photo ID.",
+          "An otherwise eligible registered voter who lacks and cannot reasonably obtain one of the seven photo IDs may present qualifying supporting identification with a signed Reasonable Impediment Declaration. [Election Code §63.0101(b)](https://tcss.legis.texas.gov/resources/EL/htm/EL.63.htm) requires the voter's name and an address on a government document (including a voter-registration certificate), current utility bill, bank statement, government check or paycheck. A certified domestic birth certificate or another court-admissible document establishing birth and identity is a separate category. Under §63.001(c-1), the address need not match the voter registration address. The declaration must be truthful; it is not a universal substitute for photo ID.",
           "Different rules apply when a voter possesses an accepted ID but simply did not bring it, or cannot meet the supporting-document procedure. A provisional ballot may be available and may require additional action by a deadline. Ask the election judge or county election office for the applicable process; do not walk away based only on an abbreviated online ID list."
         ]
       },
@@ -2479,7 +2480,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "q": "Is a voter-registration card one of the seven photo IDs?",
-        "a": "No. It can be an eligible supporting document when a voter who cannot reasonably obtain accepted photo ID completes the Reasonable Impediment Declaration. Registration status and in-person identification are different requirements."
+        "a": "No. A voter-registration certificate is supporting identification, not photo ID. It may accompany a Reasonable Impediment Declaration when the voter does not have and cannot reasonably obtain an accepted photo ID. The certificate must show the voter's name and an address; that address does not have to match the registration list."
       },
       {
         "q": "Can someone with a past felony conviction register?",
@@ -2522,6 +2523,22 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Election Code, Chapter 11 — qualifications to vote",
         "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.11.htm"
+      },
+      {
+        "label": "Texas Election Code, Chapter 112 — limited-ballot eligibility, scope and procedures",
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.112.htm"
+      },
+      {
+        "label": "Texas Election Code, Chapter 63 — supporting identification and address mismatch",
+        "url": "https://tcss.legis.texas.gov/resources/EL/htm/EL.63.htm"
+      },
+      {
+        "label": "Texas Secretary of State — prescribed Reasonable Impediment Declaration",
+        "url": "https://www.sos.texas.gov/elections/forms/pol-sub/7-62.pdf"
+      },
+      {
+        "label": "Texas Secretary of State — May 1, 2027 election calendar, issued November 24, 2026",
+        "url": "https://www.sos.texas.gov/election-advisories/may-1-2027-election"
       }
     ],
     "related": [
