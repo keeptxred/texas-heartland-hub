@@ -306,6 +306,13 @@ function ProductDetails({ product }: { product: Product }) {
         </div>
       </section>
 
+      {!buyingGuide && product.id === "6a52e202fd678250810a14fd" && (
+        <section className="mx-auto max-w-[1200px] px-6 pb-14" aria-labelledby="related-longhorn-design">
+          <h2 id="related-longhorn-design" className="font-display text-2xl">Related longhorn design</h2>
+          <p className="mt-4 text-sm">See the <Link to="/shop/$productId" params={{ productId: "6a500b2ff2038250b80cad63" }} className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Keep Texas Red Longhorn Skull Tee</Link>.</p>
+        </section>
+      )}
+
       {buyingGuide && (
         <section className="mx-auto max-w-[1200px] px-6 pb-14" aria-labelledby="buying-guide">
           <h2 id="buying-guide" className="font-display text-2xl">Is this the right item for you?</h2>
