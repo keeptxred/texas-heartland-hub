@@ -19,7 +19,10 @@ test('priority RSS relay remains closed and bounded', () => {
   expect(relay).toContain('if (!FEEDS.has(key))');
   expect(relay).toContain('attempt <= 2');
   expect(relay).toContain('TRANSIENT.has(upstream.status)');
-  expect(relay).toContain('AbortSignal.timeout(20000)');
+  expect(relay).toContain('const PRIORITY_TOTAL_BUDGET_MS = 26000');
+  expect(relay).toContain('const PRIORITY_ATTEMPT_BUDGET_MS = 18000');
+  expect(relay).toContain('AbortSignal.timeout(Math.min(PRIORITY_ATTEMPT_BUDGET_MS, remainingMs))');
+  expect(relay).toContain('|| !retryFits()');
   expect(relay).toContain('X-KTR-RSS-Priority-Attempts');
 });
 

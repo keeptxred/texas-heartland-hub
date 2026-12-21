@@ -325,6 +325,9 @@ async function fetchText(url: string, accept: string, maxAttempts = 3, timeoutMs
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const remainingMs = SOURCE_FETCH_TOTAL_BUDGET_MS - (Date.now() - startedAt);
     if (remainingMs <= 0) break;
+    // Do not start a truncated second trusted relay request when its own
+    // upstream deadline cannot fit inside the remaining source budget.
+    if (attempt > 1 && fixedDiscoveryRelay(url) && remainingMs < timeoutMs) break;
     attemptsMade = attempt;
     try {
       const response = await fetch(url, {
@@ -340,13 +343,14 @@ async function fetchText(url: string, accept: string, maxAttempts = 3, timeoutMs
       lastStatus = response.status;
       if (response.ok) return { status: response.status, text: await response.text(), attempts: attempt };
       lastError = `HTTP ${response.status}`;
-      // Existing base/north relays set this marker only when returning an
-      // upstream HTTP response. A missing or mismatched marker proves nothing.
-      const relay = /^https:\/\/ftkznprjljkhymknvhye\.supabase\.co\/functions\/v1\/ktr-rss-relay(-north)?\?feed=([a-z0-9-]+)$/.exec(url);
+      // A source marker proves an upstream HTTP response only for the exact
+      // non-redirected fixed relay request. Priority also needs its own marker.
+      const relay = fixedDiscoveryRelay(url);
       if (relay) {
         const matched = response.url === url && !response.redirected &&
-          response.headers.get("X-KTR-RSS-Source") === relay[2];
-        lastError += ` [relay=${relay[1] ? "north" : "base"}; provenance=${matched ? "marked-upstream-http" : "unconfirmed"}]`;
+          response.headers.get("X-KTR-RSS-Source") === relay.key &&
+          (relay.kind !== "priority" || response.headers.get("X-KTR-RSS-Priority-Source") === relay.key);
+        lastError += ` [relay=${relay.kind}; provenance=${matched ? "marked-upstream-http" : "unconfirmed"}]`;
       }
       if (!TRANSIENT_STATUS.has(response.status)) return { status: response.status, text: null, attempts: attempt, error: lastError };
     } catch (error) {
@@ -359,10 +363,18 @@ async function fetchText(url: string, accept: string, maxAttempts = 3, timeoutMs
     if (attempt < maxAttempts) {
       const retryDelayMs = 500 * attempt + Math.floor(Math.random() * 250);
       if (Date.now() - startedAt + retryDelayMs >= SOURCE_FETCH_TOTAL_BUDGET_MS) break;
+      if (fixedDiscoveryRelay(url) && SOURCE_FETCH_TOTAL_BUDGET_MS - (Date.now() - startedAt) - retryDelayMs < timeoutMs) break;
       await sleep(retryDelayMs);
     }
   }
   return { status: lastStatus, text: null, attempts: attemptsMade, error: lastError };
+}
+
+// Only these exact already-configured relay transports have longer nested
+// deadlines. Reject extra/duplicate parameters, spoofed hosts, paths and URLs.
+function fixedDiscoveryRelay(url: string): { kind: string; key: string } | null {
+  const match = /^https:\/\/ftkznprjljkhymknvhye\.supabase\.co\/functions\/v1\/ktr-rss-relay(-priority|-north|-sports)?\?(?:feed=([a-z0-9-]+)(?:&transport=relay)?|transport=relay&feed=([a-z0-9-]+))$/.exec(url);
+  return match ? { kind: match[1]?.slice(1) ?? "base", key: match[2] ?? match[3] } : null;
 }
 
 async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -452,8 +464,19 @@ function rotateGoogleSources(sources: Source[]): Source[] {
 function sourceOuterFetchAttempts(url: string, fixedRelayUrl: string | null, isGoogle: boolean, isHtmlLinks: boolean): number {
   // This priority relay already makes the bounded transient retry. Do not
   // repeat the entire relay operation from the Worker on another 503/timeout.
-  const priorityRelay = isGoogle && /^https:\/\/ftkznprjljkhymknvhye\.supabase\.co\/functions\/v1\/ktr-rss-relay-priority\?feed=/.test(url);
+  const priorityRelay = isGoogle && fixedDiscoveryRelay(url)?.kind === "priority";
   return fixedRelayUrl || priorityRelay ? 1 : isGoogle ? 2 : isHtmlLinks ? 1 : 2;
+}
+
+function sourceOuterFetchTimeout(url: string, fixedRelayUrl: string | null, isGoogle: boolean, isHtmlLinks: boolean): number {
+  if (fixedRelayUrl) return 7000;
+  if (isGoogle) {
+    const relay = fixedDiscoveryRelay(url);
+    // Base/north/sports permit 15s upstream. Priority permits a bounded
+    // whole 26s operation; leave transport headroom beneath the 30s cap.
+    return relay?.kind === "priority" ? 29000 : relay ? 18000 : 10000;
+  }
+  return isHtmlLinks ? 12000 : 14000;
 }
 
 async function fetchSource(source: Source): Promise<FetchResult> {
@@ -468,7 +491,7 @@ async function fetchSource(source: Source): Promise<FetchResult> {
   const direct = await fetchText(
     source.url, accept,
     sourceOuterFetchAttempts(source.url, fixedRelayUrl, isGoogle, isHtmlLinks),
-    fixedRelayUrl ? 7000 : isGoogle ? 10000 : isHtmlLinks ? 12000 : 14000,
+    sourceOuterFetchTimeout(source.url, fixedRelayUrl, isGoogle, isHtmlLinks),
   );
   const relayed = fixedRelayUrl && !direct.text && canFailoverTrustedRssStatus(direct.status)
     ? await fetchText(fixedRelayUrl, accept, 1, 19000)
