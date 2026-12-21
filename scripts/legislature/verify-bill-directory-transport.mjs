@@ -153,7 +153,7 @@ try {
           const doc=new DOMParser().parseFromString(html,"text/html");
           const headers=[...doc.querySelectorAll("main h2")].filter(node=>node.textContent.trim()==="Matching Texas bills");
           const titles=[...doc.querySelectorAll("main p, main h3, main h4")].map(node=>node.textContent.trim())
-            .filter(value=>/^Deep exact fixture row fixture-\\d+$/.test(value));
+            .filter(value=>/^Deep exact fixture row fixture-[0-9]+$/.test(value));
           return {count:headers.length===1 ? headers[0].nextElementSibling?.textContent?.trim() : null,titles};
         },await healthy.text());
         assert.equal(observed.count,"3,600 bills");
