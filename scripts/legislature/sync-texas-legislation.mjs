@@ -109,6 +109,8 @@ async function request(url, init = {}) {
   const response = await fetch(url, init);
   if (!response.ok) {
     const error = new Error(`${response.status} ${response.statusText}: ${url}`);
+    if (response.status === 401 && url.startsWith(`${SUPABASE_URL}/rest/v1/`))
+      error.legislationProxyDenied = true;
     if (await actionStatementCancelled(response, url, init)) error.billActionStatementCancelled = true;
     throw error;
   }
@@ -487,6 +489,7 @@ for (const session of sessions) {
         const { result } = await importBill(session, url, context);
         totals[result] += 1; totals.processed += 1;
       } catch (error) {
+        if (error.legislationProxyDenied === true) throw error;
         totals.errorCount += 1; errors.push({ url, message: error.message });
         console.error(`${session}: ${url} -> ${error.message}`);
         if (error.billActionStatementCancelled === true) {
@@ -527,7 +530,13 @@ for (const session of sessions) {
   } catch (error) {
     console.error(`${session}: aborted — ${error.message}`);
     errors.push({ reason: 'aborted', message: error.message, at: new Date().toISOString() });
-    await checkpoint(interruptedPatch()).catch((patchError) => console.error(`checkpoint write failed: ${patchError.message}`));
+    if (error.legislationProxyDenied === true) {
+      // Do not advance, replay the write, or submit another authenticated write.
+      // A later ordinary run uses the last durable checkpoint and stale-run guard.
+      console.error(`${session}: protected importer authorization denied; last durable checkpoint unchanged.`);
+    } else {
+      await checkpoint(interruptedPatch()).catch((patchError) => console.error(`checkpoint write failed: ${patchError.message}`));
+    }
     throw error;
   }
 }
