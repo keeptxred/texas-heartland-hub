@@ -85,7 +85,7 @@ export function Lobbying2026Panel() {
           Three examples from the 2026 TEC client-sorted registry reviewed December 3, 2026.
           These are illustrative records, not a complete or ranked directory. PROSPECT is not proof money was paid.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border">
+        <div role="region" aria-label="Example client–lobbyist registrations, scroll horizontally" tabIndex={0} className="mt-4 overflow-x-auto rounded-xl border focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full min-w-[680px] text-left text-sm">
             <caption className="sr-only">Examples from 2026 TEC lobbying registrations, including client, lobbyist, filer ID and disclosed compensation classification</caption>
             <thead className="bg-muted/70">
@@ -118,7 +118,7 @@ export function Lobbying2026Panel() {
           A client compensation band is not an exact payment, reportable activity expenditure or campaign contribution.
           The highest tier is open-ended; summing band upper bounds cannot produce a valid exact total.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border">
+        <div role="region" aria-label="2026 client compensation code ranges, scroll horizontally" tabIndex={0} className="mt-4 overflow-x-auto rounded-xl border focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full min-w-[350px] text-left text-sm">
             <caption className="sr-only">Texas Ethics Commission 2026 lobby registration compensation code ranges</caption>
             <thead className="bg-muted/70"><tr><th scope="col" className="px-4 py-3">2026 TEC code</th><th scope="col" className="px-4 py-3">Disclosed range</th></tr></thead>
@@ -142,7 +142,7 @@ export function Lobbying2026Panel() {
           not campaign contributions.</strong> TEC says the spending summary is updated quarterly. Each category
           must reconcile to the published total before an automated source update is proposed.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border">
+        <div role="region" aria-label="2026 reported activity spending, scroll horizontally" tabIndex={0} className="mt-4 overflow-x-auto rounded-xl border focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">TEC 2026 lobbying expenditure categories in the PDF printed {expenditures.reportPrintedAt}</caption>
             <thead className="bg-muted/70"><tr><th scope="col" className="px-4 py-3">2026 reported expenditure category</th><th scope="col" className="px-4 py-3 text-right">Amount in dated report</th></tr></thead>

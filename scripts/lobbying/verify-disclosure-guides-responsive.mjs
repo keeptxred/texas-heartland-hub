@@ -88,6 +88,31 @@ function verify(r,{slug,width}){
   assert.ok(r.sourceLinks.some(x=>/^https:\/\/www\.ethics\.texas\.gov\//.test(x)));
  }
 }
+
+const scrollRegionLabels=['Example client–lobbyist registrations, scroll horizontally','2026 client compensation code ranges, scroll horizontally','2026 reported activity spending, scroll horizontally'];
+async function verifyDisclosureTableKeyboard(page,width){
+ const regions=page.locator('main [role="region"][aria-label$=", scroll horizontally"]');
+ assert.equal(await regions.count(),3,'exact named disclosure table scrolling regions');
+ let overflowing=0;
+ for(let i=0;i<scrollRegionLabels.length;i++){
+  const r=regions.nth(i);
+  assert.equal(await r.getAttribute('aria-label'),scrollRegionLabels[i]);
+  assert.equal(await r.getAttribute('tabindex'),'0','table scrolling region is not a keyboard tab stop');
+  assert.equal(await r.locator(':scope > table > caption').count(),1,'scrolling region lost its captioned table');
+  await r.focus();
+  assert.ok(await r.evaluate(el=>document.activeElement===el),'table region did not receive keyboard focus');
+  await r.press('ArrowRight');
+  const geometry=await r.evaluate(el=>({overflow:el.scrollWidth>el.clientWidth+1,outline:getComputedStyle(el).outlineStyle,outlineWidth:parseFloat(getComputedStyle(el).outlineWidth)}));
+  assert.ok(geometry.outline!=='none'&&geometry.outlineWidth>=2,'table scrolling region has no visible focus outline');
+  if(geometry.overflow){
+   overflowing++;
+   await page.waitForFunction(el=>el.scrollLeft>0,await r.elementHandle(),{timeout:3000});
+  }
+ }
+ if(width===390)assert.ok(overflowing>0,'mobile keyboard scroll fixture did not exercise overflow');
+ return {regions:3,overflowing};
+}
+
 function testScopedOracles(){
  for(const slug of slugs){
   const n=slug===slugs[0]?6:4;
@@ -166,6 +191,20 @@ try{
   assert.throws(()=>initial({...r,bodyScroll:410},slugs[0],390),/overflows/);
   assert.throws(()=>initial({...r,robots:['noindex,follow']},slugs[0],390),/index/);
   assert.throws(()=>verify(r,{slug:slugs[0],width:390}),/canonical/);
+  await page.locator('main').evaluate((m,labels)=>{
+   m.insertAdjacentHTML('beforeend','<style>.table-scroll{overflow-x:auto;width:100%;max-width:330px}.table-scroll:focus-visible{outline:2px solid #234;outline-offset:2px}.table-scroll table{min-width:680px}</style>'+labels.map(label=>'<div class="table-scroll" role="region" aria-label="'+label+'" tabindex="0"><table><caption>'+label+'</caption><tbody><tr><th scope="row">Code</th><td>Illustrative data</td></tr></tbody></table></div>').join(''));
+  },scrollRegionLabels);
+  assert.deepEqual(await verifyDisclosureTableKeyboard(page,390),{regions:3,overflowing:3});
+  const scrollAxe=await page.evaluate(async()=>await window.axe.run({runOnly:['scrollable-region-focusable']}));
+  assert.equal(scrollAxe.violations.length,0,'scroll region fixture axe failure');
+  const firstRegion=page.locator('main .table-scroll').first();
+  await firstRegion.evaluate(el=>el.removeAttribute('tabindex'));
+  await assert.rejects(verifyDisclosureTableKeyboard(page,390),/not a keyboard tab stop/);
+  await firstRegion.evaluate(el=>{el.tabIndex=0;el.setAttribute('aria-label','Wrong region, scroll horizontally')});
+  await assert.rejects(verifyDisclosureTableKeyboard(page,390),/Expected values to be strictly equal/);
+  await firstRegion.evaluate((el,label)=>el.setAttribute('aria-label',label),scrollRegionLabels[0]);
+  await firstRegion.evaluate(el=>el.style.setProperty('outline','none','important'));
+  await assert.rejects(verifyDisclosureTableKeyboard(page,390),/no visible focus outline/);
   await context.close();
   console.log('Chromium/axe fixture self-test PASS; rejects wrong canonical, overflow and noindex');
  }else{
@@ -197,6 +236,7 @@ try{
     assert.equal(await skip.evaluate(x=>document.activeElement===x),true,'skip link not keyboard focusable');
     await skip.press('Enter');
     assert.equal(await p.evaluate(()=>location.hash),'#main-content');
+    if(slug===slugs[0])row.tableKeyboard=await verifyDisclosureTableKeyboard(p,width);
     await p.addScriptTag({path:axePath});
     const audit=await p.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
     row.axe=audit.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));
