@@ -73,7 +73,15 @@ const articleSource=read('src/data/articles.ts').replace(/^import (\w+) from "@\
 const policySource=read('src/lib/static-article-indexability.ts').replace(/^import .*;$/gm,'');
 const retiredSource=read('src/lib/retired-static-news.ts');
 assert.ok(!/^import /m.test(articleSource)&&!/^import /m.test(bodySource)&&!/^import /m.test(policySource)&&!/^import /m.test(retiredSource),'source import contract changed');
-const bodies=JSON.parse(run(bodySource,'ARTICLE_BODIES'));
+const rawBodies=JSON.parse(run(bodySource,'ARTICLE_BODIES'));
+const votingGuideSlug='texas-voting-guide-2026';
+const votingUpgradeSource=read('src/lib/static-voting-guide-upgrade.ts');
+assert.ok(!/^import /m.test(votingUpgradeSource),'voting guide upgrade import contract changed');
+const upgradedVotingBody=JSON.parse(run(votingUpgradeSource,'applyVotingGuide2026Upgrade(rawBody)',{rawBody:rawBodies[votingGuideSlug]}));
+assert.equal(upgradedVotingBody.updated,'2026-12-08');
+assert.match(upgradedVotingBody.editorNote,/^Historical 2026 election calendar, reviewed December 8, 2026/);
+assert.notEqual(upgradedVotingBody.editorNote,rawBodies[votingGuideSlug].editorNote);
+const bodies={...rawBodies,[votingGuideSlug]:upgradedVotingBody};
 const articles=JSON.parse(run(articleSource,'ARTICLES'));
 const now=new Date();
 const classified=JSON.parse(run(retiredSource+'\n'+policySource,'ARTICLES.map(a=>({slug:a.slug,eligible:isStaticArticleIndexable(a)}))',{ARTICLES:articles}));
@@ -128,6 +136,11 @@ async function contrast(page){
  return {computed,axe:contrastPass(audit)};
 }
 function sourceControls(){
+ assert.equal(Object.keys(bodies).length,Object.keys(rawBodies).length);
+ assert.deepEqual(Object.keys(bodies).filter(slug=>bodies[slug]!==rawBodies[slug]),[votingGuideSlug]);
+ const votingData={main:1,h1:1,label:["Editor's Note"],noteText:norm(upgradedVotingBody.editorNote),classes:'not-italic text-foreground',canonical:[publicOrigin+'/news/'+votingGuideSlug],robots:['index,follow'],title:['title'],description:['desc']};
+ verifyMarkup(votingData,votingGuideSlug);
+ assert.throws(()=>verifyMarkup({...votingData,noteText:norm(rawBodies[votingGuideSlug].editorNote)},votingGuideSlug));
  assert.throws(()=>rosterCheck(noteSlugs.slice(1),classified));
  assert.throws(()=>rosterCheck([...noteSlugs,noteSlugs[0]],classified));
  assert.throws(()=>rosterCheck(noteSlugs,classified.map(x=>x.slug===eligible[0]?{...x,eligible:false}:x)));
