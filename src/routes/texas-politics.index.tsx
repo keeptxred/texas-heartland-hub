@@ -52,7 +52,10 @@ const POLITICS_TOPICS = [
   { id: "voting-policy", label: "Voting & Policy" },
 ];
 const POLITICS_TITLE = "Texas Politics, Elections & Political History";
-const POLITICS_DESCRIPTION = "Coverage of Texas elections, political geography, Republic and state-formation history, political eras, constitutional history, redistricting, voting rights, legislative districts, government, policy trackers, Texas law guides, official data sources, and political developments.";
+const POLITICS_DESCRIPTION = "Explore Texas politics from statehood and redistricting to present-day elections, political geography, voting rights and government accountability.";
+const POLITICS_UPDATED = "2026-12-21";
+const TEXAS_ADMISSION_RECORD = "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html";
+const REPUBLIC_HANDOVER_RECORD = "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html";
 
 export function texasPoliticsHead(topic = "") {
   const seo = buildSeo({
@@ -63,7 +66,7 @@ export function texasPoliticsHead(topic = "") {
     imageAlt: "Keep TX Red Texas politics, elections, and political history coverage",
     noindex: Boolean(topic.trim()),
   });
-  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, modifiedAt: "2026-12-09", sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/"] }) };
+  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, modifiedAt: POLITICS_UPDATED, sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/", TEXAS_ADMISSION_RECORD, REPUBLIC_HANDOVER_RECORD] }) };
 }
 
 export const Route = createFileRoute("/texas-politics/")({
@@ -128,6 +131,17 @@ function TexasPoliticsPage() {
               </a>
             ))}
           </div>
+        </section>
+
+        <section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-labelledby="statehood-record-example">
+          <h2 id="statehood-record-example" className="font-display text-2xl tracking-tight">When did Texas become a state?</h2>
+          <p className="mt-3 leading-7">Texas was admitted to the United States on <strong>December 29, 1845</strong>. The Republic’s formal transfer of government took place later, on <strong>February 19, 1846</strong>. Both dates appear in Texas history because the congressional act and the transfer ceremony record different events.</p>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6">
+            <li>Read the <a href={TEXAS_ADMISSION_RECORD} className="font-semibold text-primary underline underline-offset-4">Congressional admission resolution, approved December 29, 1845</a>, preserved by the Texas State Library and Archives Commission.</li>
+            <li>Compare the <a href={REPUBLIC_HANDOVER_RECORD} className="font-semibold text-primary underline underline-offset-4">February 19, 1846 Anson Jones valedictory address and ceremony record</a>. It documents the transfer of governing institutions, not a second admission to the Union.</li>
+          </ol>
+          <p className="mt-3 text-sm leading-6">The same record-reading distinction matters today: distinguish the legal event that creates authority from the date a person actually assumes office. For the historical sequence, see the <a href="/texas-politics/republic-of-texas-government-history" className="font-semibold text-primary underline underline-offset-4">Republic government guide</a>.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Historical example checked <time dateTime={POLITICS_UPDATED}>December 21, 2026</time>; other records retain their own dates.</p>
         </section>
 
         <section className="mt-10 max-w-3xl">

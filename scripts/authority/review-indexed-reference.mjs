@@ -11,6 +11,8 @@ allowed.add("lmi.twc.texas.gov");
 allowed.add("www.nrc.gov");
 allowed.add("ferc.gov");
 allowed.add("teamrv-mvp.sos.texas.gov"); // exact official My Voter Portal referenced in county election guidance
+// TSLAC primary archival transcripts used by the politics-hub statehood example.
+allowed.add("www.tsl.texas.gov");
 // Official Harris County service and Austin City Clerk records.
 for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.austintexas.gov"]) allowed.add(host);
 // Exact public PDF issued by Leander ISD on its BoardBook meeting portal.

@@ -64,11 +64,17 @@
       "id": 6,
       "url": "https://keeptxred.com/texas-politics",
       "requiredText": [
-        "Verify a Texas political claim"
+        "Verify a Texas political claim",
+        "When did Texas become a state?",
+        "December 29, 1845",
+        "February 19, 1846"
       ],
       "requiredLinks": [
         "https://www.sos.texas.gov/elections/research-election-data",
-        "/glossary"
+        "/glossary",
+        "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html",
+        "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html",
+        "/register-to-vote"
       ]
     },
     {
@@ -913,11 +919,20 @@
       "url": "https://keeptxred.com/register-to-vote",
       "requiredText": [
         "Register at least 30 days before the election",
-        "November 3 general election is past"
+        "Thursday, April 1, 2027",
+        "Saturday, May 1, 2027",
+        "Statement of Residence",
+        "only during early voting",
+        "not on Election Day",
+        "four business days"
       ],
       "requiredLinks": [
         "/county-elections",
-        "https://www.sos.texas.gov/elections/important-election-dates"
+        "https://www.sos.texas.gov/elections/important-election-dates",
+        "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf",
+        "/texas-politics"
       ]
     },
     {
