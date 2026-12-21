@@ -23,7 +23,9 @@
         "https://www.sos.texas.gov/elections/election-officials-and-officeholders",
         "https://www.sos.texas.gov/elections/conduct-an-election/elections-roles-and-responsibilities",
         "https://www.sos.texas.gov/elections/important-election-dates",
-        "https://www.votetexas.gov/faq/early-voting"
+        "https://www.votetexas.gov/faq/early-voting",
+        "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
+        "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do"
       ]
     },
     {
@@ -679,7 +681,12 @@
       "sources": [
         "https://keeptxred.com/authors",
         "https://keeptxred.com/editorial-standards",
-        "https://keeptxred.com/contact"
+        "https://keeptxred.com/contact",
+        "https://keeptxred.com/shop",
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/terms-of-service",
+        "https://keeptxred.com/privacy"
       ]
     },
     {
@@ -776,7 +783,8 @@
       "group": "store-availability",
       "sources": [
         "https://keeptxred.com/shipping-policy",
-        "https://keeptxred.com/return-refund-policy"
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a442df46ffc0e3b360ce6bd"
       ]
     },
     {
@@ -834,7 +842,8 @@
       "group": "store-availability",
       "sources": [
         "https://keeptxred.com/shipping-policy",
-        "https://keeptxred.com/return-refund-policy"
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a52e202fd678250810a14fd"
       ]
     },
     {
@@ -866,7 +875,8 @@
       "group": "store-availability",
       "sources": [
         "https://keeptxred.com/shipping-policy",
-        "https://keeptxred.com/return-refund-policy"
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a500b2ff2038250b80cad63"
       ]
     },
     {
