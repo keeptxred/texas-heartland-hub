@@ -448,7 +448,7 @@ function ArticlePage() {
 
       {body.editorNote ? (
         <p className="mt-5 text-sm bg-accent/10 border-l-4 border-accent px-4 py-3 italic text-foreground/80 leading-6">
-          <strong className="not-italic font-semibold text-accent uppercase tracking-wider text-[10px] block mb-1">Editor's Note</strong>
+          <strong className="not-italic font-semibold text-foreground uppercase tracking-wider text-[10px] block mb-1">Editor's Note</strong>
           {body.editorNote}
         </p>
       ) : null}

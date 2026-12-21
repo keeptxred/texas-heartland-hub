@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright-core');
@@ -184,10 +185,37 @@ function fixtures(){
  }
 }
 fixtures();
+async function verifyEditorNoteContrastFixture(browser){
+ // Read exact current source tokens and label class; independently prove the
+ // reproduced old gold-on-pale-note defect and the new ink label in real axe.
+ const paletteSource=readFileSync(new URL('../../src/styles.css',import.meta.url),'utf8');
+ const jsx=readFileSync(new URL('../../src/routes/news.$slug.tsx',import.meta.url),'utf8');
+ const palette=paletteSource.match(/:root\s*\{([^}]+)\}/)?.[1];
+ assert.ok(palette?.includes('--accent: var(--tx-gold)')&&palette.includes('--foreground: var(--tx-ink)'),'exact source palette changed; review contrast fixture');
+ const labels=[...jsx.matchAll(/<strong className="([^"]+)">Editor's Note<\/strong>/g)];
+ assert.equal(labels.length,1,'one actual shared note label');
+ const actualClass=labels[0][1];
+ assert.ok(actualClass.split(/\s+/).includes('text-foreground'));
+ assert.ok(!actualClass.split(/\s+/).includes('text-accent'));
+ const formerClass=actualClass.replace('text-foreground','text-accent');
+ const page=await browser.newPage({viewport:{width:320,height:800}});
+ try{
+  for(const [className,former] of [[formerClass,true],[actualClass,false]]){
+   await page.setContent('<html lang="en"><head><title>Source-derived note contrast fixture</title><style>:root{'+palette+'}body{background:var(--background);color:var(--foreground)}.note{background:color-mix(in oklab,var(--accent) 10%,transparent);color:color-mix(in oklab,var(--foreground) 80%,transparent);border-left:4px solid var(--accent);padding:12px 16px;font-size:14px;font-style:italic}.not-italic{font-style:normal;font-size:10px;font-weight:600;display:block;text-transform:uppercase}.text-accent{color:var(--accent)}.text-foreground{color:var(--foreground)}</style></head><body><main><h1>Editorial note contrast</h1><p class="note"><strong class="'+className+'">Editor&#39;s Note</strong>Verified historical editorial review.</p></main></body></html>');
+   const label=page.locator('main strong.not-italic');assert.equal(await label.count(),1);
+   const style=await label.evaluate(el=>({fg:getComputedStyle(el).color,bg:getComputedStyle(el.parentElement).backgroundColor,size:getComputedStyle(el).fontSize}));
+   assert.equal(style.size,'10px');
+   await page.addScriptTag({path:axePath});const result=await page.evaluate(()=>window.axe.run({runOnly:{type:'rule',values:['color-contrast']}}));
+   if(former)assert.ok(result.violations.some(v=>v.id==='color-contrast'&&v.nodes.some(n=>n.html?.includes('not-italic')&&n.html?.includes('Editor'))),'axe must reject the former gold editorial label');
+   else{assert.ok(result.passes.some(v=>v.id==='color-contrast'));assert.deepEqual(result.violations,[],'new source-derived normal-sized label must meet contrast');}
+  }
+ }finally{await page.close();}
+}
 if(!self){assert.match(worker??'',/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);assert.match(account??'',/^[a-f0-9]{32}$/);assert.ok(token);await mkdir(out,{recursive:true});}
 const browser=await chromium.launch({headless:true});
 try{
  if(self){
+  await verifyEditorNoteContrastFixture(browser);
   const page=await browser.newPage({viewport:{width:390,height:900}});
   await page.setContent('<html lang="en"><head><title>Offline keyboard fixture</title><style>a:focus-visible{outline:2px solid currentColor}</style></head><body><a href="#main-content">Skip to main</a><main id="main-content"><h1>Fixture</h1><a href="#main-content">Return</a></main></body></html>');
   await page.addScriptTag({path:axePath});
@@ -220,9 +248,14 @@ try{
     assert.equal(await editorial.evaluate(x=>getComputedStyle(x).textDecorationLine.split(' ').includes('underline')),true);
     await page.keyboard.press('Tab');await editorial.focus();
     assert.equal(await editorial.evaluate(x=>{const css=getComputedStyle(x);return document.activeElement===x&&x.matches(':focus-visible')&&css.outlineStyle==='solid'&&parseFloat(css.outlineWidth)>=2}),true);
+    const note=page.locator('main strong.not-italic').filter({hasText:/^Editor's Note$/});
+    assert.equal(await note.count(),1);await note.waitFor({state:'visible'});
+    row.editorNote=await note.evaluate(el=>({text:el.textContent.trim(),className:el.className,fg:getComputedStyle(el).color,bg:getComputedStyle(el.parentElement).backgroundColor,size:getComputedStyle(el).fontSize}));
+    assert.ok(row.editorNote.className.split(/\s+/).includes('text-foreground'),'actual repaired note label missing');
+    assert.ok(!row.editorNote.className.split(/\s+/).includes('text-accent'),'old low-contrast label resurfaced');
     await page.addScriptTag({path:axePath});
     const axe=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
-    row.axe=axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));row.axePasses=axe.passes.length;assert.ok(row.axePasses>0);assert.deepEqual(row.axe,[]);assert.deepEqual(errors,[]);
+    row.axe=axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target),failureSummary:v.nodes.map(n=>n.failureSummary??'').filter(Boolean)}));row.axePasses=axe.passes.length;assert.ok(row.axePasses>0);assert.deepEqual(row.axe,[]);assert.deepEqual(errors,[]);
     await page.screenshot({path:resolve(out,new URL(origin).hostname+'-row'+expected[path].row+'-'+width+'.png'),fullPage:true});
     row.pass=true;
    }catch(e){row.pass=false;row.error=String(e.message).slice(0,1600);}

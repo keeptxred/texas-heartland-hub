@@ -12,6 +12,10 @@ on:
       - 'scripts/lobbying/responsive-deps/package-lock.json'
       - 'src/data/article-bodies.ts'
       - 'src/routes/news.$slug.tsx'
+      - 'scripts/newsroom/verify-editor-note-labels-responsive.mjs'
+      - 'src/lib/static-article-indexability.ts'
+      - 'src/lib/retired-static-news.ts'
+      - 'src/data/articles.ts'
   workflow_dispatch:
     inputs:
       deploy_run_id:
@@ -27,6 +31,7 @@ on:
           - rows14-19
           - row22
           - row25
+          - editor-note-labels
 
 permissions:
   actions: read
@@ -63,6 +68,7 @@ jobs:
           node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test
           node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test
           KTR_HISTORICAL_ROW=25 node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test
+          node scripts/newsroom/verify-editor-note-labels-responsive.mjs --self-test
 
   responsive:
     if: github.event_name == 'workflow_dispatch'
@@ -238,6 +244,7 @@ jobs:
             rows14-19) node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test ;;
             row22) node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test ;;
             row25) KTR_HISTORICAL_ROW=25 node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test ;;
+            editor-note-labels) node scripts/newsroom/verify-editor-note-labels-responsive.mjs --self-test ;;
             *) exit 2 ;;
           esac
       - name: Verify two civic guide routes at 320, 390 and 1440 pixels
@@ -265,6 +272,22 @@ jobs:
           KTR_HISTORICAL_ROW: '25'
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-civic-guide-22-responsive.mjs
+      - name: Verify additional static editorial note labels at 390 pixels
+        if: inputs.scope == 'editor-note-labels'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-editor-note-labels-responsive.mjs
+      - name: Upload additional static editorial note label report
+        if: ${{ always() && inputs.scope == 'editor-note-labels' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-editor-note-labels-responsive/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-editor-note-labels-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-editor-note-labels-responsive/
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload scoped report and screenshots
         if: ${{ always() && inputs.scope == 'rows14-19' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-14-19-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
