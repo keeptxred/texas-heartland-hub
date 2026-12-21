@@ -51,7 +51,9 @@ describe("shared government-history landmark ownership", () => {
   it.each(pages)("renders only the root landmark with unchanged visible layout for $slug",(page)=>{
     const html=renderToStaticMarkup(createElement("main",{id:"main-content",tabIndex:-1},createElement(GovernmentHistoryAuthorityPage,{page})));
     expect(html.match(/<main\b/g)).toHaveLength(1);
-    expect(html).not.toMatch(/role=["']main["']/);
+    expect(html).not.toMatch(/role=["']main["']/); 
+    expect(html).toMatch(/<div role="region" aria-label="Key timeline table" tabindex="0"[^>]*>\s*<table\b/);
+    expect(html).toContain("focus-visible:outline-primary");
     expect(html).toContain('<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain(page.slug+"-short-answer");

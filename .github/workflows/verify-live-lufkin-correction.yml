@@ -1,6 +1,16 @@
 name: Verify live Lufkin correction and municipal guide
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-live-lufkin-correction.yml'
+      - 'scripts/newsroom/verify-lufkin-correction-responsive.mjs'
+      - 'scripts/lobbying/responsive-deps/package.json'
+      - 'scripts/lobbying/responsive-deps/package-lock.json'
+      - 'src/components/government-history-authority-page.tsx'
+      - 'src/components/government-history-authority-page.test.ts'
+      - 'src/routes/news.$slug.tsx'
   workflow_dispatch:
     inputs:
       deploy_run_id:
@@ -17,6 +27,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  fixture:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install locked tools and their Chromium build
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Run offline Chromium and axe positive and negative controls
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-lufkin-correction-responsive.mjs --self-test
+
   responsive:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
