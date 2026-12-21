@@ -384,3 +384,125 @@ describe("public committee/chamber short coalescing", () => {
     } finally { time.mockRestore(); }
   });
 });
+
+describe("bounded public directory selection, range recovery and hydration", () => {
+  const page = Array.from({ length: 24 }, (_, i) => ({ id: `b${i}` }));
+  const timeout = Object.assign(new Error("statement timeout"), { code: "57014" });
+  const rangeError = Object.assign(new Error("Requested range not satisfiable"), { code: "PGRST103" });
+  const signals = (mock: ReturnType<typeof mockQuery>) =>
+    mock.calls.filter(call => call.method === "abortSignal").map(call => call.args[0]);
+  beforeEach(() => { clearPublicBillCache(); fromMock.mockReset(); rpcMock.mockReset(); });
+
+  it("bounds a previously uncached ordinary substantive page without modifying filters, count or sort", async () => {
+    const select = mockQuery({ data: page, count: 49 });
+    fromMock.mockReturnValueOnce(select.builder);
+    expect(await listBills({ kind: "substantive", chamber: "house", offset: 24 }))
+      .toEqual({ bills: page, count: 49 });
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(select.calls).toContainEqual({ method: "retry", args: [false] });
+    expect(signals(select)).toEqual([expect.any(AbortSignal)]);
+    expect(select.calls).toContainEqual({ method: "range", args: [24, 47] });
+    expect(select.calls).toContainEqual({ method: "in", args: ["bill_type", ["hb", "sb"]] });
+    expect(select.calls).toContainEqual({ method: "eq", args: ["chamber", "house"] });
+    expect(select.calls).toContainEqual({ method: "order", args: ["last_action_date", { ascending: false, nullsFirst: false }] });
+    expect(select.calls).toContainEqual({ method: "order", args: ["id", { ascending: true }] });
+    expect(select.calls.find(call => call.method === "select")?.args[1]).toEqual({ count: "exact" });
+  });
+
+  it("shares one deadline across ordinary deep index selection and ordered hydration", async () => {
+    const select = mockQuery({ data: page, count: 505 });
+    const hydrate = mockQuery({ data: [...page].reverse() });
+    fromMock.mockReturnValueOnce(select.builder).mockReturnValueOnce(hydrate.builder);
+    expect(await listBills({ kind: "substantive", offset: 480 })).toEqual({ bills: page, count: 505 });
+    expect(fromMock).toHaveBeenCalledTimes(2);
+    expect(select.calls).toContainEqual({ method: "retry", args: [false] });
+    expect(hydrate.calls).toContainEqual({ method: "retry", args: [false] });
+    expect(signals(select)).toEqual([expect.any(AbortSignal)]);
+    expect(signals(hydrate)).toEqual(signals(select));
+    expect(hydrate.calls).toContainEqual({ method: "in", args: ["id", page.map(row => row.id)] });
+  });
+
+  it.each([57014, 500, 503, 520])("does not replay an ordinary directory failure (%s)", async code => {
+    const failure = Object.assign(new Error("required directory failed"), { code: String(code) });
+    const select = mockQuery({ data: null, error: failure });
+    fromMock.mockReturnValueOnce(select.builder);
+    await expect(listBills({ offset: 24 })).rejects.toThrow("required directory failed");
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(select.calls.filter(call => call.method === "retry")).toEqual([{ method: "retry", args: [false] }]);
+    expect(select.calls.filter(call => call.method === "range")).toEqual([{ method: "range", args: [24, 47] }]);
+  });
+
+  it("uses the same no-retry deadline for the only permitted range recovery", async () => {
+    const probe = mockQuery({ data: null });
+    let requests = 0;
+    probe.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+      Promise.resolve(requests++ === 0 ? { data: null, error: rangeError } : { data: [page[0]], count: 32 }).then(resolve, reject);
+    fromMock.mockReturnValueOnce(probe.builder);
+    expect(await listBills({ offset: 480 })).toEqual({ bills: [], count: 32 });
+    expect(requests).toBe(2);
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(signals(probe)).toHaveLength(2);
+    expect(signals(probe)[0]).toBe(signals(probe)[1]);
+    expect(probe.calls.filter(call => call.method === "retry")).toEqual([
+      { method: "retry", args: [false] }, { method: "retry", args: [false] },
+    ]);
+  });
+
+  it.each([null, 700])("does not convert an unproven range count (%s) into a false 404", async count => {
+    const probe = mockQuery({ data: null });
+    let attempts = 0;
+    probe.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+      Promise.resolve(attempts++ === 0 ? { data: null, error: rangeError } : { data: [page[0]], count }).then(resolve, reject);
+    fromMock.mockReturnValueOnce(probe.builder);
+    await expect(listBills({ offset: 480 })).rejects.toThrow("Requested range not satisfiable");
+    expect(attempts).toBe(2);
+  });
+
+  it("does not probe a first-page range error", async () => {
+    const select = mockQuery({ data: null, error: rangeError });
+    fromMock.mockReturnValueOnce(select.builder);
+    await expect(listBills({ offset: 0 })).rejects.toThrow("Requested range not satisfiable");
+    expect(select.calls.filter(call => call.method === "range")).toHaveLength(1);
+  });
+
+  it("does not return partial data carried alongside a hydration timeout", async () => {
+    const select = mockQuery({ data: page, count: 505 });
+    const hydrate = mockQuery({ data: [page[0]], error: timeout });
+    fromMock.mockReturnValueOnce(select.builder).mockReturnValueOnce(hydrate.builder);
+    await expect(listBills({ offset: 480 })).rejects.toThrow("statement timeout");
+    expect(fromMock).toHaveBeenCalledTimes(2);
+    expect(signals(hydrate)).toEqual(signals(select));
+  });
+
+  it.each(["selection", "range", "hydration"])("rejects a late nominally successful %s response after the deadline", async phase => {
+    const controller = new AbortController();
+    const clock = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    const select = mockQuery({ data: page, count: 505 });
+    const hydrate = mockQuery({ data: [...page].reverse() });
+    let requests = 0;
+    const late = () => { controller.abort(new Error("directory deadline")); };
+    try {
+      if (phase === "selection") {
+        select.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+          Promise.resolve().then(() => { late(); return { data: page, count: 505 }; }).then(resolve, reject);
+        fromMock.mockReturnValueOnce(select.builder);
+      } else if (phase === "range") {
+        select.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+          Promise.resolve().then(() => requests++ === 0
+            ? { data: null, error: rangeError }
+            : (late(), { data: [page[0]], count: 32 })).then(resolve, reject);
+        fromMock.mockReturnValueOnce(select.builder);
+      } else {
+        hydrate.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+          Promise.resolve().then(() => { late(); return { data: [...page].reverse() }; }).then(resolve, reject);
+        fromMock.mockReturnValueOnce(select.builder).mockReturnValueOnce(hydrate.builder);
+      }
+      await expect(listBills({ offset: 480 })).rejects.toThrow("directory deadline");
+      expect(clock).toHaveBeenCalledTimes(1);
+      expect(clock).toHaveBeenCalledWith(10000);
+      expect(fromMock).toHaveBeenCalledTimes(phase === "hydration" ? 2 : 1);
+      if (phase === "range") expect(requests).toBe(2);
+      if (phase === "hydration") expect(signals(hydrate)).toEqual(signals(select));
+    } finally { clock.mockRestore(); }
+  });
+});
