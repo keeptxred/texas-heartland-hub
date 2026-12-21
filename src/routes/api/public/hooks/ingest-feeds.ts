@@ -340,6 +340,14 @@ async function fetchText(url: string, accept: string, maxAttempts = 3, timeoutMs
       lastStatus = response.status;
       if (response.ok) return { status: response.status, text: await response.text(), attempts: attempt };
       lastError = `HTTP ${response.status}`;
+      // Existing base/north relays set this marker only when returning an
+      // upstream HTTP response. A missing or mismatched marker proves nothing.
+      const relay = /^https:\/\/ftkznprjljkhymknvhye\.supabase\.co\/functions\/v1\/ktr-rss-relay(-north)?\?feed=([a-z0-9-]+)$/.exec(url);
+      if (relay) {
+        const matched = response.url === url && !response.redirected &&
+          response.headers.get("X-KTR-RSS-Source") === relay[2];
+        lastError += ` [relay=${relay[1] ? "north" : "base"}; provenance=${matched ? "marked-upstream-http" : "unconfirmed"}]`;
+      }
       if (!TRANSIENT_STATUS.has(response.status)) return { status: response.status, text: null, attempts: attempt, error: lastError };
     } catch (error) {
       // A later transport throw must not be reported as an earlier HTTP response.
