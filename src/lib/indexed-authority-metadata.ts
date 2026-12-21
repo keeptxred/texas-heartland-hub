@@ -18,7 +18,7 @@ export const INDEXED_AUTHORITY_METADATA: Readonly<Record<string, { title?: strin
     "description": "Meet the Keep TX Red Energy Desk editorial byline, its coverage of ERCOT and oil and gas, and its official-source research methods."
   },
   "/about": {
-    "description": "Learn who publishes Keep TX Red, its Texas political coverage, editorial standards, AI disclosure, corrections and shop operations."
+    "description": "Learn who publishes Keep TX Red, its conservative editorial perspective, source and AI disclosures, corrections process, shop and contact options."
   },
   "/data": {
     "description": "Find official Texas data for property taxes, state budgets, elections, electricity, crime and border spending, with guidance on comparing records."

@@ -43,7 +43,7 @@ describe("Merchant trust and transparency contract", () => {
     expect(about).toContain('id="store-business-information"');
     expect(about).toContain("ordinary retail merchandise purchases");
     expect(about).toContain("third-party print-on-demand production partners");
-    expect(about).toContain("processed securely through Stripe");
+    expect(about).toContain("Card payments at checkout are processed through Stripe; do not email payment-card details.");
     expect(about).toContain("not a government entity");
   });
 
