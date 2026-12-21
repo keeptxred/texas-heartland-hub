@@ -1,6 +1,6 @@
 import { validArticleDate } from "./article-visible-dates";
 
-type ReferenceContext = { heading: string; paragraphs: string[]; updated?: string };
+type ReferenceContext = { heading: string; paragraphs: string[]; updated?: string; keyTakeawayCorrection?: { from: string; to: string } };
 const CONTEXT: Record<string, ReferenceContext> = {
   "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc": {
     heading: "Trace the regulatory process",
@@ -22,8 +22,15 @@ const CONTEXT: Record<string, ReferenceContext> = {
   },
   "live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg": {
     heading: "Distinguish corporate filings from economic outcomes",
+    updated: "2026-12-20",
+    keyTakeawayCorrection: {
+      from: "Axiom Space changed its legal domicile from Delaware to Texas on June 23, 2026.",
+      to: "Axiom Space and the governor publicly announced the Delaware-to-Texas legal-domicile change on June 23, 2026.",
+    },
     paragraphs: [
-      "The [Texas secretary of state guide](/texas-government/secretary-of-state) explains the role of official business filings. A corporate domicile filing can establish a change in legal jurisdiction but does not itself verify added jobs, investment or a new operational location.",
+      "The [Texas secretary of state guide](/texas-government/secretary-of-state) explains the role of official business filings. A corporate domicile filing can establish a change in legal jurisdiction but does not itself verify added jobs, investment or a new operational location. The June 23, 2026 releases document the public announcement of the change; neither cited announcement provides the filed instrument or separately establishes its legal effective date. Do not treat the announcement date as an independently verified filing date.",
+      "The Texas Space Commission's [May 22, 2025 board decision](https://space.texas.gov/upload/file/TSC-press-release-BOD-meeting-22May25.pdf#page=1) lists Axiom Space of Houston for an award of up to $5.5 million. Its [September 9, 2025 notice to the Legislative Budget Board](https://space.texas.gov/upload/file/Axiom-LBB-Grant-Award-Notice-Sept2025.pdf#page=1) records a grant agreement executed by both parties that day for orbital data centers. The agency's [award description](https://space.texas.gov/news/release/texas-space-commission-awards-grant-to-axiom-space-inc) explains that eligible project costs are reimbursable and lists a November 30, 2027 termination date. The board approval and executed agreement predate the June 23, 2026 domicile announcement. These records establish the authorized maximum and purpose, not the amount actually paid, new jobs, or whether the grant caused the domicile change.",
+      "Separate company financing announcements should also be reconciled rather than added together. Axiom's [February 12, 2026 announcement](https://www.axiomspace.com/release/axiom-space-secures-350m-financing-to-accelerate-space-station-spacesuit-development) reported $350 million of financing including equity and debt. Its [June 4, 2026 final-close announcement](https://www.axiomspace.com/release/axiom-space-closes-oversubscribed-financing-at-525m) reports more than $525 million for that previously reported financing. Do not add the February figure to the final total or treat company financing as Texas public grant spending. Both financing announcements preceded the domicile announcement; neither establishes actual capital spending or a particular number of jobs in Texas.",
       "Use [Texas economic records and reporting](/texas-economy) to evaluate separately documented employment and investment claims. Preserve the June announcement as historical evidence rather than treating its publicity as a current economic measurement."
     ]
   }
@@ -42,4 +49,11 @@ export function historicalNewsReferenceUpdatedAt<T extends string | null | undef
   if (!curated) return existing;
   const previous = validArticleDate(existing);
   return !previous || Date.parse(curated) > Date.parse(previous) ? curated : existing;
+}
+
+/** Correct a single known historical takeaway without replacing unrelated/provider-updated text. */
+export function historicalNewsReferenceTakeaways(slug: string, kind: string, existing: string[] | undefined): string[] | undefined {
+  const correction = kind === "news" ? historicalNewsReferenceContext(slug)?.keyTakeawayCorrection : undefined;
+  if (!correction || !existing?.includes(correction.from)) return existing;
+  return existing.map((item) => item === correction.from ? correction.to : item);
 }

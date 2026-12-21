@@ -25,7 +25,7 @@ import {
   SITE_URL,
   WEBSITE_ID,
 } from "@/lib/seo";
-import { historicalNewsReferenceContext, historicalNewsReferenceUpdatedAt } from "@/lib/historical-news-reference-context";
+import { historicalNewsReferenceContext, historicalNewsReferenceUpdatedAt, historicalNewsReferenceTakeaways } from "@/lib/historical-news-reference-context";
 import { dedupeArticleBody } from "@/lib/article-dedupe";
 import { articleInlinePlainText, articleInlineTokens } from "@/lib/article-inline";
 import { resolveArticleImage } from "@/lib/seo-headline";
@@ -184,7 +184,7 @@ export const Route = createFileRoute("/news/$slug")({
       sources: ever.body.sources,
       related: materials.defaultRelatedSlugs,
       cta: { label: "Browse the Newsroom", href: "/news" },
-      keyTakeaways: ever.body.keyTakeaways,
+      keyTakeaways: historicalNewsReferenceTakeaways(ever.slug, ever.kind, ever.body.keyTakeaways),
       entities: ever.body.entities,
     };
     return {

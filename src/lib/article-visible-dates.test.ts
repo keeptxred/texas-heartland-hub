@@ -36,7 +36,8 @@ describe("visible article chronology", () => {
     expect(historicalNewsReferenceUpdatedAt(slug, "evergreen", previous)).toBe(previous);
     expect(historicalNewsReferenceUpdatedAt("unrecognized", "news", previous)).toBe(previous);
     expect(historicalNewsReferenceUpdatedAt("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc", "news", previous)).toBe(previous);
-    expect(historicalNewsReferenceUpdatedAt("live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg", "news", previous)).toBe(previous);
+    // Row 25 is now independently researched; its own dated context is intentionally projected.
+    expect(historicalNewsReferenceUpdatedAt("live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg", "news", previous)).toBe("2026-12-20");
 
     const source = readFileSync(new URL("../routes/news.$slug.tsx", import.meta.url), "utf8");
     expect(source).toContain("updated: historicalNewsReferenceUpdatedAt(ever.slug, ever.kind, ever.body.updated)");
