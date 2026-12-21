@@ -212,6 +212,13 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
   const indexedSubstantive = kind === 'substantive' && !billType;
   const indexFirst = sort === 'latest' && !sessionCode && offset >= INDEX_FIRST_BILL_PAGE_OFFSET && !search &&
     (indexedDirectory || indexedLegislature || indexedChamberStatus || indexedStatusOnly || indexedSubstantive);
+  const boundedDeepCommittee = indexFirst && kind === 'substantive' &&
+    status === 'in-committee' && (chamber === 'house' || chamber === 'senate') &&
+    !legislature && !billType && limit === 24 &&
+    Number.isSafeInteger(offset) && offset % limit === 0;
+  // One budget covers ID selection, range recovery, and hydration. Do not
+  // admit deep pages to the finite shallow cache or replay timed-out reads.
+  const deepSignal = boundedDeepCommittee ? AbortSignal.timeout(10_000) : undefined;
   let query = db
     .from('bills')
     .select(indexFirst ? 'id' : BILL_LIST_COLUMNS, { count: 'exact' })
@@ -235,7 +242,8 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     const safe = search.replace(/[,%()]/g, ' ').trim();
     query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
   }
-  const { data, error, count } = await (boundedDirectory ? boundBillDirectoryRequest(query, 10_000) : query);
+  const { data, error, count } = await (deepSignal ? query.retry(false).abortSignal(deepSignal) :
+    boundedDirectory ? boundBillDirectoryRequest(query, 10_000) : query);
   if (error) {
     // PostgREST returns PGRST103 (HTTP 416) for a range beyond the final
     // filtered result. Recover the actual count with one cheap first-row
@@ -253,10 +261,12 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
   const ids = (data ?? []).map((row: { id: string }) => row.id);
   if (!ids.length) return { bills: [] as Bill[], count: count ?? 0 };
 
-  const { data: fullRows, error: hydrationError } = await db
+  const hydration = db
     .from('bills')
     .select(BILL_LIST_COLUMNS)
     .in('id', ids);
+  const { data: fullRows, error: hydrationError } = await
+    (deepSignal ? hydration.retry(false).abortSignal(deepSignal) : hydration);
   if (hydrationError) throw hydrationError;
 
   // PostgREST .in() does not promise ID order. Keep the original stable
