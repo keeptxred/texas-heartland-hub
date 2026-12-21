@@ -27,10 +27,10 @@ function verify(data,path,width,raw=false){
  const schema=data.schemas.filter(x=>x['@type']===e.type);assert.equal(schema.length,1);assert.equal(schema[0].url,publicOrigin+path);assert.equal(schema[0].dateModified,date);
  assert.equal(data.schemas.filter(x=>x['@id']===publicOrigin+'/#organization').length,1,'exact one global publisher identity');
  assert.ok(!data.schemas.some(x=>['NewsArticle','Article','FAQPage'].includes(x['@type'])),'static service/reference must not masquerade as news');
- if(path==='/about'){assert.deepEqual(data.modDates,[date]);assert.equal(schema[0].about?.name,'Keep TX Red');assert.equal(data.countyLinks.length,0);}
+ if(path==='/about'){assert.deepEqual(data.modDates,[date]);assert.equal(schema[0].about?.name,'Keep TX Red');assert.equal(data.countyLinks.length,0,"about contains no county directory cards");}
  else{assert.equal(data.schemas.filter(x=>x['@type']==='BreadcrumbList').length,1);for(const u of e.links.filter(x=>x.startsWith('https://')))assert.ok(schema[0].isBasedOn?.includes(u),'missing official schema source '+u);assert.deepEqual(data.countyLinks,countyLinks);assert.equal(data.countyCount,'254 of 254 counties');assert.equal(data.filterLabel,'Find a county by name');}
- assert.equal(data.missingAlt,0);
- if(!raw){assert.equal(data.width,width);assert.ok(data.scroll<=width&&data.body<=width,'horizontal overflow');assert.equal(data.unnamed,0);}
+ assert.equal(data.missingAlt,0,"main image missing alt count");
+ if(!raw){assert.equal(data.width,width);assert.ok(data.scroll<=width&&data.body<=width,'horizontal overflow');assert.equal(data.unnamed,0,"main unnamed link/button count");}
 }
 async function inspect(page,raw=null){
  return page.evaluate(raw=>{
@@ -46,10 +46,49 @@ async function filterCounty(page){
  const initialUrl=page.url();let navigations=0;const onNavigation=frame=>{if(frame===page.mainFrame())navigations++;};page.on('framenavigated',onNavigation);
  const input=page.getByRole('searchbox',{name:'Find a county by name'});await input.focus();await input.pressSequentially('Travis County');
  await page.getByText('1 of 254 counties',{exact:true}).waitFor({state:'visible',timeout:10000});
- assert.equal(await input.inputValue(),'Travis County');let selected=await page.locator('main article a[aria-label^="Official election directory for "]').all();assert.equal(selected.length,1);assert.equal(await selected[0].getAttribute('href'),countyHref('Travis County'));
- const clear=async()=>{await input.press('ControlOrMeta+A');await input.press('Backspace');await page.getByText('254 of 254 counties',{exact:true}).waitFor({state:'visible',timeout:10000});assert.equal(await input.inputValue(),'');assert.equal(await page.locator('main article a[aria-label^="Official election directory for "]').count(),254);};
- await clear();await input.pressSequentially('zzzzzz');await page.getByText('0 of 254 counties',{exact:true}).waitFor({state:'visible',timeout:10000});assert.equal(await page.locator('main article a[aria-label^="Official election directory for "]').count(),0);await page.getByText('No matching county. Try a shorter name.',{exact:true}).waitFor({state:'visible',timeout:10000});await clear();page.off('framenavigated',onNavigation);assert.equal(page.url(),initialUrl);assert.equal(navigations,0);return {travis:1,empty:0,restored:254,href:countyHref('Travis County'),mainFrameNavigations:navigations};
+ assert.equal(await input.inputValue(),'Travis County','Travis filter input value');let selected=await page.locator('main article a[aria-label^="Official election directory for "]').all();assert.equal(selected.length,1,'Travis filter card count');assert.equal(await selected[0].getAttribute('href'),countyHref('Travis County'),'Travis official directory href');
+ const clear=async(label)=>{await input.press('ControlOrMeta+A');await input.press('Backspace');await page.getByText('254 of 254 counties',{exact:true}).waitFor({state:'visible',timeout:10000});assert.equal(await input.inputValue(),'',label+' reset input value');assert.equal(await page.locator('main article a[aria-label^="Official election directory for "]').count(),254,label+' restored card count');};
+ await clear('after Travis');await input.pressSequentially('zzzzzz');await page.getByText('0 of 254 counties',{exact:true}).waitFor({state:'visible',timeout:10000});assert.equal(await page.locator('main article a[aria-label^="Official election directory for "]').count(),0,'unmatched filter card count');await page.getByText('No matching county. Try a shorter name.',{exact:true}).waitFor({state:'visible',timeout:10000});await clear('after unmatched query');page.off('framenavigated',onNavigation);assert.equal(page.url(),initialUrl,'county filter must preserve URL');assert.equal(navigations,0,'county filter main-frame navigation count');return {travis:1,empty:0,restored:254,href:countyHref('Travis County'),mainFrameNavigations:navigations};
 }
+
+const storeHrefs=['/shop','mailto:admin@keeptxred.com','/shipping-policy','/return-refund-policy','/terms-of-service','/privacy','/contact'];
+async function verifyStoreLinks(page){
+ const panel=page.locator('#store-business-information');assert.equal(await panel.count(),1,'exact About store panel');
+ const label=panel.locator(':scope > span'),links=panel.locator('a[href]');
+ assert.equal(await label.count(),1);assert.equal(await links.count(),7,'exact seven store links');
+ const ink=await panel.evaluate(el=>getComputedStyle(el).color),sample=[];
+ assert.equal(await label.evaluate(el=>getComputedStyle(el).color),ink,'store label foreground');
+ for(const link of await links.all()){
+  const d=await link.evaluate(el=>{const s=getComputedStyle(el);return {href:el.getAttribute('href'),color:s.color,underline:s.textDecorationLine,offset:s.textUnderlineOffset};});
+  assert.equal(d.color,ink,'store link foreground '+d.href);assert.match(d.underline,/underline/,'store link underline '+d.href);assert.equal(d.offset,'4px');sample.push(d);
+ }
+ assert.deepEqual(sample.map(x=>x.href),storeHrefs);
+ for(const link of [links.first(),links.nth(1),links.nth(2)]){
+  await link.hover();const hover=await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,underline:s.textDecorationLine,thickness:s.textDecorationThickness};});
+  assert.equal(hover.color,ink);assert.match(hover.underline,/underline/);assert.equal(hover.thickness,'2px');
+  await page.keyboard.press('Tab');await link.focus();const focus=await link.evaluate(el=>{const s=getComputedStyle(el);return {focused:document.activeElement===el,visible:el.matches(':focus-visible'),style:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset,color:s.outlineColor};});
+  assert.deepEqual(focus,{focused:true,visible:true,style:'solid',width:'2px',offset:'2px',color:ink});
+ }
+ return {labelForeground:ink,links:sample,hoverFocus:true};
+}
+async function storeAccessibilityFixture(page){
+ const styles=readFileSync(new URL('../../src/styles.css',import.meta.url),'utf8'),source=readFileSync(new URL('../../src/routes/about.tsx',import.meta.url),'utf8');
+ const token=name=>{const matches=[...styles.matchAll(new RegExp('--'+name+':\\s*([^;]+);','g'))];assert.equal(matches.length,1);return matches[0][1];};
+ const ink=token('tx-ink'),cream=token('tx-cream'),red=token('tx-red'),navy=token('tx-navy');
+ const repaired=source.match(/const ACCESSIBLE_STORE_LINK = "([^"]+)";/);assert.ok(repaired);
+ for(const part of ['text-foreground','underline','underline-offset-4','hover:decoration-2','focus-visible:outline','focus-visible:outline-2','focus-visible:outline-offset-2','focus-visible:outline-foreground'])assert.ok(repaired[1].split(' ').includes(part),'missing scoped class '+part);
+ const panel=source.slice(source.indexOf('<section id="store-business-information"'),source.indexOf('</section>',source.indexOf('<section id="store-business-information"')));
+ assert.equal([...panel.matchAll(/ACCESSIBLE_STORE_LINK/g)].length,7);assert.equal([...source.matchAll(/ACCESSIBLE_STORE_LINK/g)].length,8);assert.match(panel,/text-foreground">Store &amp; Business Information/);
+ assert.deepEqual([...panel.matchAll(/<a href="([^"]+)"/g)].map(x=>x[1]),storeHrefs);
+ const shell='<html lang="en"><head><title>About store fixture</title><style>body{background:'+cream+';color:'+ink+'}#store-business-information{background:color-mix(in oklab,'+navy+' 30%,transparent)}.old{color:'+red+';text-decoration:underline}.fixed{color:'+ink+';text-decoration:underline;text-underline-offset:4px}.fixed:hover{text-decoration-thickness:2px}.fixed:focus-visible{outline:2px solid '+ink+';outline-offset:2px}.label{font-size:10px;font-weight:bold;color:'+ink+'}.label.old{color:'+red+'}.broken{text-decoration:none}</style></head><body><main><h1>About fixture</h1>';
+ const markup=(label,link)=>shell+'<section id="store-business-information"><span id="store-label" class="label '+label+'">Store &amp; Business Information</span><p>Shop links '+storeHrefs.map((href,i)=>'<a id="store-link-'+i+'" href="'+href+'" class="'+link+'">Link '+i+'</a>').join(' ')+'</p></section></main></body></html>';
+ async function audit(label,link){await page.setContent(markup(label,link));await page.addScriptTag({path:axePath});return page.evaluate(()=>window.axe.run(document,{runOnly:{type:'rule',values:['color-contrast','link-in-text-block']}}));}
+ const old=await audit('old','old');assert.ok(old.violations.some(x=>x.id==='color-contrast'&&x.nodes.some(n=>n.target.includes('#store-label'))&&x.nodes.some(n=>n.target.includes('#store-link-0'))),'old label and link contrast fail');
+ const next=await audit('','fixed');assert.deepEqual(next.violations,[]);assert.deepEqual(next.incomplete,[]);await verifyStoreLinks(page);
+ await page.locator('#store-link-3').evaluate(el=>el.className='fixed broken');await assert.rejects(()=>verifyStoreLinks(page),/store link underline/);
+ console.log('Source-derived About store label/link contrast, seven foreground/underline controls and three keyboard/hover checks PASS; old contrast and missing underline rejected');
+}
+
 function fixture(path){const e=expected[path],schema={'@type':e.type,url:publicOrigin+path,dateModified:date,...(path==='/about'?{about:{name:'Keep TX Red'}}:{isBasedOn:e.links.filter(x=>x.startsWith('https://'))})};
  return {main:1,h1:[e.h1],lang:'en',skip:true,skipTarget:true,title:[e.title],description:[e.description],canonical:[publicOrigin+path],robots:['index,follow'],text:e.claims.join(' '),links:e.links.map(absolute),schemas:[schema,{'@type':'NewsMediaOrganization','@id':publicOrigin+'/#organization'},...(path==='/county-elections'?[{'@type':'BreadcrumbList'}]:[])],modDates:path==='/about'?[date]:[],countyLinks:path==='/county-elections'?countyLinks:[],countyCount:'254 of 254 counties',filterLabel:'Find a county by name',missingAlt:0,width:390,scroll:390,body:390,unnamed:0};
 }
@@ -74,18 +113,19 @@ try{
    if(path==='/county-elections'){await page.evaluate(()=>{const i=document.getElementById('county-filter'),list=document.getElementById('counties'),all=[...list.querySelectorAll('article')].map(x=>x.cloneNode(true));i.addEventListener('input',()=>{const q=i.value.trim().toLowerCase().replace(/\s+county$/,'');const rows=all.filter(x=>x.querySelector('h3').textContent.toLowerCase().includes(q));list.replaceChildren(...rows.map(x=>x.cloneNode(true)));document.querySelector('[aria-live]').textContent=rows.length+' of 254 counties';document.getElementById('empty').hidden=!!rows.length;});});await filterCounty(page);}
    await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations.map(x=>x.id),[]);
   }
-  await page.close();console.log('Exact source-derived county roster, service metadata, keyboard filter and 26 negative controls PASS');
+  await storeAccessibilityFixture(page);await page.close();console.log('Exact source-derived county roster, service metadata, keyboard filter and 26 negative controls PASS');
  }else{
   const opening=await currentWorker(),rows=[],inbound=[],sitemaps=[];
   for(const origin of [publicOrigin,directOrigin])for(const width of widths)for(const path of Object.keys(expected)){
    const row={origin,width,path,row:expected[path].row};rows.push(row);
    const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block',extraHTTPHeaders:origin===directOrigin?{'x-keeptxred-deployment-smoke':'canonical'}:{}});
-   try{const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));const url=origin+path+'?protected-verification='+worker,res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});assert.equal(res?.status(),200);assert.equal(page.url(),url);assert.doesNotMatch(res.headers()['x-robots-tag']??'',/noindex|nofollow/i);
-    verify(await inspect(page,await res.text()),path,width,true);await page.locator('main h1').waitFor({state:'visible',timeout:15000});await page.keyboard.press('Tab');await page.keyboard.press('Escape');const data=await inspect(page);verify(data,path,width,false);
-    if(path==='/county-elections')row.filter=await filterCounty(page);
+   let stage='navigation';try{const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));const url=origin+path+'?protected-verification='+worker,res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});assert.equal(res?.status(),200);assert.equal(page.url(),url);assert.doesNotMatch(res.headers()['x-robots-tag']??'',/noindex|nofollow/i);
+    stage='raw-source';verify(await inspect(page,await res.text()),path,width,true);stage='visible-hydrated-source';await page.locator('main h1').waitFor({state:'visible',timeout:15000});await page.keyboard.press('Tab');await page.keyboard.press('Escape');const data=await inspect(page);verify(data,path,width,false);
+    if(path==='/county-elections'){stage='county-keyboard-filter';row.filter=await filterCounty(page);}else{stage='about-store-links';row.storeLinkAccessibility=await verifyStoreLinks(page);}
+    stage='axe-and-runtime';
     await page.addScriptTag({path:axePath});const audit=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations.map(x=>({id:x.id,nodes:x.nodes.slice(0,6).map(n=>n.target)})),[]);assert.deepEqual(errors,[]);
-    row.data={title:data.title,description:data.description,canonical:data.canonical,h1:data.h1,robots:data.robots,schema:expected[path].type,date,exactClaims:expected[path].claims.length,links:expected[path].links,countyCount:data.countyLinks.length,layout:{width:data.width,scroll:data.scroll,body:data.body}};row.axePasses=audit.passes.length;assert.ok(row.axePasses>0);row.axeIncomplete=audit.incomplete.map(x=>x.id);await page.evaluate(()=>window.scrollTo(0,0));row.png=new URL(origin).hostname+'-row'+row.row+'-'+width+'.png';await page.screenshot({path:resolve(out,row.png),fullPage:false});row.pass=true;
-   }catch(e){row.pass=false;row.error=String(e.message).slice(0,2000);}finally{await context.close();}
+    row.data={title:data.title,description:data.description,canonical:data.canonical,h1:data.h1,robots:data.robots,schema:expected[path].type,date,exactClaims:expected[path].claims.length,links:expected[path].links,countyCount:data.countyLinks.length,layout:{width:data.width,scroll:data.scroll,body:data.body}};row.axePasses=audit.passes.length;assert.ok(row.axePasses>0);row.axeIncomplete=audit.incomplete.map(x=>x.id);row.axeIncompleteTargets=audit.incomplete.map(x=>({id:x.id,nodes:x.nodes.slice(0,12).map(n=>({target:n.target})) ,totalNodes:x.nodes.length}));stage='screenshot';await page.evaluate(()=>window.scrollTo(0,0));row.png=new URL(origin).hostname+'-row'+row.row+'-'+width+'.png';await page.screenshot({path:resolve(out,row.png),fullPage:false});row.pass=true;
+   }catch(e){row.pass=false;row.failedStage=stage;row.error=String(e.message).slice(0,2000);}finally{await context.close();}
   }
   for(const [path,e] of Object.entries(expected))for(const route of e.inbound){const row={path,route};inbound.push(row);const c=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:'block'});try{const p=await c.newPage(),url=publicOrigin+route+'?protected-verification='+worker,res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:20000});assert.equal(res?.status(),200);assert.equal(p.url(),url);let raw=await res.text();assert.ok(await p.evaluate(({raw,path})=>[...new DOMParser().parseFromString(raw,'text/html').querySelectorAll('main a[href]')].some(a=>new URL(a.getAttribute('href'),'https://keeptxred.com').pathname===path),{raw,path}));assert.ok(await p.locator('main a[href="'+path+'"],main a[href="'+publicOrigin+path+'"]').count()>0);row.pass=true;}catch(e){row.pass=false;row.error=String(e.message).slice(0,1000);}finally{await c.close();}}
   for(const origin of [publicOrigin,directOrigin]){const row={origin};sitemaps.push(row);try{const res=await fetch(origin+'/sitemap-pages.xml?protected-verification='+worker,{headers:origin===directOrigin?{'x-keeptxred-deployment-smoke':'canonical'}:{},signal:AbortSignal.timeout(20000)});assert.equal(res.status,200);const raw=await res.text();const c=await browser.newContext();try{const p=await c.newPage();row.entries=await p.evaluate(({raw,paths})=>{const d=new DOMParser().parseFromString(raw,'application/xml');if(d.querySelector('parsererror'))throw new Error('invalid XML');return paths.map(path=>({path,values:[...d.querySelectorAll('url')].filter(x=>x.querySelector('loc')?.textContent==='https://keeptxred.com'+path).map(x=>x.querySelector('lastmod')?.textContent)}));},{raw,paths:Object.keys(expected)});}finally{await c.close();}for(const x of row.entries){assert.equal(x.values.length,1);assert.ok(x.values[0]?.startsWith(date));}row.pass=true;}catch(e){row.pass=false;row.error=String(e.message).slice(0,1000);}}

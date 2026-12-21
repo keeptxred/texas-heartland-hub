@@ -1,4 +1,33 @@
+import { useEffect, useRef } from "react";
 import { useCart } from "@/lib/cart-context";
+
+function attachCartDialogBoundary(dialog: HTMLElement) {
+  const doc = dialog.ownerDocument;
+  const controls = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+    'button, a[href], input, select, textarea, [tabindex], [contenteditable="true"]',
+  )).filter((item) => item.tabIndex >= 0 && !item.matches(":disabled") &&
+    !item.closest('[inert], [aria-hidden="true"]') && item.getClientRects().length > 0 &&
+    doc.defaultView?.getComputedStyle(item).visibility === "visible");
+  const onTab = (event: KeyboardEvent) => {
+    if (event.key !== "Tab" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const enabled = controls();
+    const active = doc.activeElement;
+    const edge = event.shiftKey ? enabled[0] : enabled.at(-1);
+    if (!enabled.length || !active || !enabled.includes(active as HTMLElement) || active === edge) {
+      event.preventDefault();
+      (event.shiftKey ? enabled.at(-1) ?? dialog : enabled[0] ?? dialog).focus();
+    }
+  };
+  const onFocus = (event: FocusEvent) => {
+    if (event.target instanceof Node && !dialog.contains(event.target)) (controls()[0] ?? dialog).focus();
+  };
+  doc.addEventListener("keydown", onTab);
+  doc.addEventListener("focusin", onFocus);
+  return () => {
+    doc.removeEventListener("keydown", onTab);
+    doc.removeEventListener("focusin", onFocus);
+  };
+}
 
 export function CartButton() {
   const { count, open } = useCart();
@@ -19,6 +48,20 @@ export function CartButton() {
 export function CartDrawer() {
   const { items, isOpen, close, updateQty, remove, subtotal, count, checkout } = useCart();
 
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
+    const previous = document.activeElement;
+    const releaseBoundary = attachCartDialogBoundary(dialog);
+    (closeButton.current ?? dialog).focus();
+    return () => {
+      releaseBoundary();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, [isOpen]);
+
   const subtotalFormatted = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: items[0]?.currency ?? "USD",
@@ -28,9 +71,19 @@ export function CartDrawer() {
     <div
       className={`fixed inset-0 z-[110] transition-opacity ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
       aria-hidden={!isOpen}
+      inert={!isOpen}
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }
+      }}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={close} />
       <aside
+        ref={dialogRef}
+        tabIndex={-1}
         className={`absolute right-0 top-0 h-full w-full max-w-md bg-card shadow-2xl flex flex-col transition-transform duration-300 ease-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         role="dialog"
         aria-modal="true"
@@ -44,6 +97,7 @@ export function CartDrawer() {
             </p>
           </div>
           <button
+            ref={closeButton}
             onClick={close}
             aria-label="Close bag"
             className="text-muted-foreground hover:text-foreground text-2xl leading-none"
