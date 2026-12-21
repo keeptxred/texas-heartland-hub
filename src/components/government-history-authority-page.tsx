@@ -92,7 +92,7 @@ export function GovernmentHistoryAuthorityPage({ page }: { page: GovernmentHisto
   const relatedLinks = availableElectionReferences(getGovernmentHistoryRelatedLinks(page));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <nav className="mb-6 text-sm text-muted-foreground" aria-label="Breadcrumb">
         <a href="/" className="hover:text-primary">Home</a><span aria-hidden="true"> / </span>
         <a href="/texas-government" className="hover:text-primary">Texas Government</a><span aria-hidden="true"> / </span>
@@ -117,7 +117,7 @@ export function GovernmentHistoryAuthorityPage({ page }: { page: GovernmentHisto
 
       <section className="mt-10" aria-labelledby={`${page.slug}-timeline`}>
         <h2 id={`${page.slug}-timeline`} className="text-3xl font-bold">Key timeline</h2>
-        <div className="mt-6 overflow-x-auto rounded-xl border bg-card">
+        <div role="region" aria-label="Key timeline table" tabIndex={0} className="mt-6 overflow-x-auto rounded-xl border bg-card focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full min-w-[760px] text-left">
             <thead className="border-b bg-muted/40 text-sm"><tr><th className="px-5 py-4 font-bold">Period</th><th className="px-5 py-4 font-bold">Milestone</th><th className="px-5 py-4 font-bold">Why it mattered</th></tr></thead>
             <tbody>{page.timeline.map((item) => <tr key={`${item.year}-${item.event}`} className="border-b align-top last:border-b-0"><td className="px-5 py-4 font-bold text-primary">{item.year}</td><td className="px-5 py-4 font-semibold">{item.event}</td><td className="px-5 py-4 leading-7 text-muted-foreground">{item.meaning}</td></tr>)}</tbody>
@@ -143,6 +143,6 @@ export function GovernmentHistoryAuthorityPage({ page }: { page: GovernmentHisto
         <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Primary and institutional sources</p><h2 id={`${page.slug}-sources`} className="mt-2 text-3xl font-bold">Sources and further reading</h2></div><p className="text-sm text-muted-foreground">Reviewed {page.reviewed}</p></div>
         <ul className="mt-6 space-y-3">{page.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-4">{source.label}</a></li>)}</ul>
       </section>
-    </main>
+    </div>
   );
 }

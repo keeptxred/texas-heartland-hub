@@ -1,0 +1,38 @@
+name: Verify disclosure table keyboard fixture
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/verify-disclosure-scroll-fixture.yml"
+      - "src/components/lobbying-2026-panel.tsx"
+      - "src/data/lobbying-2026-automation.test.ts"
+      - "scripts/lobbying/verify-disclosure-guides-responsive.mjs"
+      - "scripts/lobbying/responsive-deps/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disclosure-scroll-fixture-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  disclosure-scroll-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install pinned browser fixture dependencies
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify disclosure browser fixtures and negative controls
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/lobbying/verify-disclosure-guides-responsive.mjs --self-test

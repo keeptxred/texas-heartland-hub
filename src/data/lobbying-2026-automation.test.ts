@@ -23,6 +23,14 @@ describe("Texas lobbying source refresh protected PR publication", () => {
     }
   });
 
+  it("provides named, keyboard-focusable scrolling regions for each disclosure table", () => {
+    const panel = readFileSync("src/components/lobbying-2026-panel.tsx", "utf8");
+    const regions = [...panel.matchAll(/<div role="region" aria-label="([^"]+)" tabIndex=\{0\} className="mt-4 overflow-x-auto rounded-xl border focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">/g)];
+    expect(regions.map(region => region[1])).toEqual(["Example client–lobbyist registrations, scroll horizontally","2026 client compensation code ranges, scroll horizontally","2026 reported activity spending, scroll horizontally"]);
+    expect(panel.match(/<table /g)).toHaveLength(3);
+    expect(panel).not.toContain('<div className="mt-4 overflow-x-auto rounded-xl border">');
+  });
+
   it("preserves weekly TEC checking and protected publication without bypassing required verify", () => {
     expect(workflow).toContain('cron: "23 14 * * 1"');
     expect(workflow).toContain("node scripts/lobbying/verify-texas-2026-sources.mjs");
