@@ -55,20 +55,66 @@ function parseWorkflowCredential(request: Request) {
   return { token, runId };
 }
 
+// Store only bounded conditional-validation proof, never credentials or a
+// cache-only authorization. Every request still asks GitHub about the run.
+const VERIFIED_RUN_ETAG_TTL_MS = 30_000;
+const VERIFIED_RUN_ETAG_MAX = 32;
+const verifiedRunEtags = new Map<string,{ etag: string; headSha: string; expiresAt: number }>();
+
 async function verifyGithubRun(request: Request) {
   const credential = parseWorkflowCredential(request);
   if (!credential) return false;
+  const keyBytes = await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(credential.runId + "\\0" + credential.token));
+  const key = Array.from(new Uint8Array(keyBytes)).map(v=>v.toString(16).padStart(2,"0")).join("");
+  const prior = verifiedRunEtags.get(key);
+  const stored = prior && prior.expiresAt > Date.now() ? prior : undefined;
+  if (prior && !stored) verifiedRunEtags.delete(key);
   const response = await fetch(`https://api.github.com/repos/${EXPECTED_REPOSITORY}/actions/runs/${credential.runId}`, {
+    cache: "no-store",
     headers: {
       Authorization: `Bearer ${credential.token}`,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "KeepTXRed-legislation-sync",
+      ...(stored ? { "If-None-Match": stored.etag } : {}),
     },
   });
-  if (!response.ok) return false;
+  if (response.status === 304) {
+    const current = verifiedRunEtags.get(key);
+    const matched = Boolean(stored && current && response.headers.get("etag") === stored.etag &&
+      stored.expiresAt > Date.now() && current.expiresAt > Date.now() &&
+      current.etag === stored.etag && current.headSha === stored.headSha);
+    if (!matched) console.warn("legislation_proxy_github_conditional_denied");
+    return matched;
+  }
+  if (!response.ok) {
+    verifiedRunEtags.delete(key);
+    const rateLimited = response.status === 429 ||
+      (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" ||
+        response.headers.has("retry-after")));
+    console.warn("legislation_proxy_github_verification_denied", {
+      githubStatus: response.status, rateLimited,
+    });
+    return false;
+  }
   const run = await response.json() as Record<string, any>;
-  return permittedLegislativeRun(run);
+  if (!permittedLegislativeRun(run)) {
+    verifiedRunEtags.delete(key);
+    console.warn("legislation_proxy_run_identity_denied");
+    return false;
+  }
+  const etag = response.headers.get("etag");
+  const headSha = String(run.head_sha || "");
+  if (etag && etag.length <= 256 && /^[0-9a-f]{40}$/.test(headSha)) {
+    verifiedRunEtags.delete(key);
+    verifiedRunEtags.set(key, { etag, headSha, expiresAt: Date.now() + VERIFIED_RUN_ETAG_TTL_MS });
+    while (verifiedRunEtags.size > VERIFIED_RUN_ETAG_MAX) {
+      const oldest = verifiedRunEtags.keys().next().value;
+      if (oldest !== undefined) verifiedRunEtags.delete(oldest);
+    }
+  } else verifiedRunEtags.delete(key);
+  return true;
 }
 
 function databaseHeaders(serviceKey: string, request: Request) {
@@ -102,6 +148,7 @@ async function handle(request: Request) {
     headers: databaseHeaders(serviceKey, request),
     body,
   });
+  if (upstream.status === 401) console.warn("legislation_proxy_database_auth_denied");
   const text = await upstream.text();
   return new Response(text, {
     status: upstream.status,

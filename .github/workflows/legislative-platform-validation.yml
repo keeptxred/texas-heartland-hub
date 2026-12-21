@@ -9,6 +9,8 @@ on:
       - 'src/routes/bills/**'
       - 'src/routes/admin/bills/**'
       - 'src/routes/news.$slug.tsx'
+      - 'src/routes/api/admin/legislation-sync-proxy.$.ts'
+      - 'src/routes/api/admin/legislation-sync-proxy.contract.test.ts'
       - 'src/components/bills/**'
       - 'src/components/newsletter-signup.tsx'
       - 'src/lib/bills.ts'
@@ -43,8 +45,10 @@ jobs:
         with:
           bun-version: 1.3.14
       - run: bun install --frozen-lockfile
+      - name: Test protected importer proxy with a mocked GitHub and database
+        run: bunx vitest run src/routes/api/admin/legislation-sync-proxy.contract.test.ts
       - name: Test Texas instrument statuses, session IDs and subject-file attribution
-        run: node --test scripts/legislature/status-normalization.check.mjs scripts/legislature/session-identity.check.mjs scripts/legislature/plan-sessions.check.mjs scripts/legislature/bill-action-timeout-checkpoint.check.mjs
+        run: node --test scripts/legislature/status-normalization.check.mjs scripts/legislature/session-identity.check.mjs scripts/legislature/plan-sessions.check.mjs scripts/legislature/bill-action-timeout-checkpoint.check.mjs scripts/legislature/verify-quarterly-push-production-current.check.mjs
       - name: Validate legislative architecture
         run: bun run legislature:validate
       - name: Validate bill crawl URLs
