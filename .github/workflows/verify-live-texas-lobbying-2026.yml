@@ -148,7 +148,7 @@ jobs:
       - name: Run exact signed source and browser fixture checks
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
-          KTR_EXACT_DEC20_DISCLOSURE_PROOF: "1"
+          KTR_EXACT_DEC21_DISCLOSURE_PROOF: "1"
         run: |
           node --test scripts/lobbying/disclosure-example-postflight.node-test.mjs
           node scripts/lobbying/verify-disclosure-guides-responsive.mjs --self-test
