@@ -67,7 +67,7 @@ try{
         assert.equal(res.status,200,mode);
         const results=await page.evaluate(markup=>{
           const doc=new DOMParser().parseFromString(markup,"text/html");
-          const headings=[...doc.querySelectorAll("main h2")].filter(n=>n.textContent.trim()==="Matching Texas bills");
+          const headings=[...doc.querySelectorAll("main h2")].filter(n=>n.textContent.trim()==="Recently updated Texas bills");
           const rows=[...doc.querySelectorAll("main p,main h3,main h4")].map(n=>n.textContent.trim()).filter(x=>/^Deep default fixture row [0-9]+$/.test(x));
           return {count:headings.length===1?headings[0].nextElementSibling?.textContent.trim():null,rows};
         },html);
