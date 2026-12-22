@@ -145,11 +145,18 @@ jobs:
           jq -er 'select(.encoding == "base64") | .content' <<< "$prior" | base64 -d > "$prior_path"
           [[ "$(git hash-object "$prior_path")" == "$prior_blob" ]]
           printf 'KTR_SIGNED_TEC_STATUS_BLOB=%s\nKTR_PRIOR_TEC_STATUS_BLOB=%s\nKTR_PRIOR_TEC_STATUS_PATH=%s\n' "$blob" "$prior_blob" "$prior_path" >> "$GITHUB_ENV"
+      - name: Install PDF text extractor if unavailable
+        run: |
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
       - name: Run exact signed source and browser fixture checks
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
           KTR_EXACT_DEC21_DISCLOSURE_PROOF: "1"
         run: |
+          python3 scripts/lobbying/verify-current-client-rows.py self-test
           node --test scripts/lobbying/disclosure-example-postflight.node-test.mjs
           node scripts/lobbying/verify-disclosure-guides-responsive.mjs --self-test
       - name: Verify both guides on both live origins at 390 and 1440 pixels

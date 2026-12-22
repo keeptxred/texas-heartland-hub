@@ -466,13 +466,98 @@ test('exact published snapshot reconciles independently without global source re
   assert.equal(previous.explanation,dec21Exact.explanation);
   assertHtmlOnlySuccessor(status,previous,dec21Exact);
  }
+
+ function expenditureFacts(report){const {reportPrintedAt,...facts}=report;return facts;}
+ function reportTime(report){const t=Date.parse(report?.reportPrintedAt+' UTC');assert.ok(Number.isFinite(t),'invalid report print time');return t;}
+ function assertSemanticSnapshotSuccessor(status,previous){
+  assert.equal(new Date(status.checkedAt).toISOString(),status.checkedAt);
+  assert.equal(new Date(previous.checkedAt).toISOString(),previous.checkedAt);
+  assert.ok(Date.parse(previous.checkedAt)>=Date.parse(dec21Exact.checkedAt),'predecessor predates reviewed disclosure receipt');
+  assert.ok(Date.parse(status.checkedAt)>Date.parse(previous.checkedAt),'signed snapshot time not advancing');
+  assert.equal(status.explanation,dec21Exact.explanation);assert.equal(previous.explanation,dec21Exact.explanation);
+  assert.equal(status.registrationChangedSinceEditorialReview,true);assert.equal(previous.registrationChangedSinceEditorialReview,true);
+  for(const snapshot of [status,previous]){
+   assert.deepEqual(expenditureFacts(snapshot.expenditures),expenditureFacts(dec21Exact.expenditures),'published material expenditure evidence changed');
+   assert.ok(reportTime(snapshot.expenditures)>=reportTime(dec21Exact.expenditures));
+   assert.ok(reportTime(snapshot.expenditures)<=Date.parse(snapshot.checkedAt),'report date after signed source check');
+   assert.equal(snapshot.sources.length,6);
+   for(let i=0;i<6;i++){
+    const row=snapshot.sources[i],pin=dec21Exact.sources[i];
+    assert.deepEqual(Object.keys(row).sort(),['id','sha256','sizeBytes','url']);
+    assert.equal(row.id,pin.id);assert.equal(row.url,pin.url);
+    assert.match(row.sha256,/^[a-f0-9]{64}$/);assert.ok(Number.isSafeInteger(row.sizeBytes)&&row.sizeBytes>0&&row.sizeBytes<=4_000_000);
+    if(row.id==='adopted-rules')assert.deepEqual(row,pin,'adopted rules require new editorial review');
+   }
+  }
+  assert.ok(reportTime(status.expenditures)>=reportTime(previous.expenditures),'report printed time regressed');
+  const changed=status.sources.filter((row,i)=>row.sha256!==previous.sources[i].sha256||row.url!==previous.sources[i].url).map(r=>r.id);
+  assert.ok(changed.length>0);assert.deepEqual(status.sourceChangesSinceLastCheck,changed,'changed-source flags not authenticated predecessor diff');
+ }
+ async function readExactOfficialDocument(row) {
+  // All URLs originate in the independently audited six-source allowlist.
+  assert.ok(dec21Exact.sources.some(pin=>pin.id===row.id&&pin.url===row.url));
+  const res=await fetch(row.url,{redirect:'error',signal:AbortSignal.timeout(30000),headers:{'User-Agent':'KeepTXRed-SourceVerification/1.0 (+https://keeptxred.com/texas-government/reference/texas-lobbying-2026)','Accept':'*/*'}});
+  assert.equal(res.status,200,row.id+' official source unavailable');
+  assert.ok(Number(res.headers.get('content-length')??0)<=4_000_000);
+  const parts=[];let n=0;for await(const chunk of res.body){n+=chunk.length;assert.ok(n<=4_000_000);parts.push(chunk);}
+  const bytes=Buffer.concat(parts);
+  assert.equal(bytes.length,row.sizeBytes,row.id+' live official bytes differ from signed snapshot size');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256,row.id+' live official bytes differ from signed snapshot hash');
+  return bytes;
+ }
+ const reviewedClientFacts={"#1 A LifeSafer of Texas Interlock, Inc.":["54009","Cantella, Richard C.","02/16/2026","12/31/2026","PROSPECT","LOBBCOMP03"],"1A Smart Start LLC":["65598","Coffey, Debra","01/01/2026","12/31/2026","PAID","LOBBCOMP01"],"1AU Technologies, Inc":["70972","Hughs, Ruth R.","05/05/2026","12/31/2026","PROSPECT","LOBBCOMP04"]};
+ function checkCurrentFactReceipt(pdf,xlsx,report,status){
+  assert.deepEqual(pdf.facts,xlsx.facts,'client PDF and workbook disagree on illustrative rows');
+  assert.deepEqual(pdf.facts,reviewedClientFacts,'illustrative client evidence differs from independently reviewed reader claims');
+  assert.ok(pdf.printedDate>='2026-12-21'&&pdf.printedDate<=status.checkedAt.slice(0,10),'PDF print date is not a current source receipt');
+  assert.deepEqual(report,status.expenditures,'independent official expenditure PDF parse differs from authenticated snapshot');
+  assert.deepEqual(expenditureFacts(report),expenditureFacts(dec21Exact.expenditures),'new material reader claim requires editorial review');
+  assert.equal((100*report.year2026.categories[1].amount/report.year2026.total).toFixed(1),'59.7');
+ }
+ async function verifyMateriallyUnchangedOfficialSources(status){
+  // No fallback, mirror, data-only trust or hash waiver. Parse the same exact
+  // signed official bytes; a new row or new expenditure fact stops the gate.
+  const {execFileSync}=await import('node:child_process');
+  const helper=new URL('./verify-current-client-rows.py',import.meta.url);
+  const get=id=>readExactOfficialDocument(status.sources.find(x=>x.id===id));
+  for(const row of status.sources.filter(x=>htmlIds.has(x.id)))verifyOfficialHtml(row,await get(row.id));
+  const pdf=await get('2026-client-pdf'),xlsx=await get('2026-client-excel'),exp=await get('quarterly-expenditures');
+  assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.equal(exp.subarray(0,5).toString(),'%PDF-');
+  const page=execFileSync('pdftotext',['-f','1','-l','1','-layout','-','-'],{input:pdf,maxBuffer:1_000_000,timeout:30000});
+  const pdfRows=JSON.parse(execFileSync('python3',[helper.pathname,'pdf'],{input:page,maxBuffer:100_000,timeout:30000}).toString());
+  const xlsxRows=JSON.parse(execFileSync('python3',[helper.pathname,'xlsx'],{input:xlsx,maxBuffer:100_000,timeout:30000}).toString());
+  const report=parse(execFileSync('pdftotext',['-layout','-','-'],{input:exp,encoding:'utf8',maxBuffer:1_000_000,timeout:30000}));
+  checkCurrentFactReceipt(pdfRows,xlsxRows,report,status);
+  console.log(JSON.stringify({verifiedSourceCheckedAt:status.checkedAt,registryPrintedDate:pdfRows.printedDate,expenditurePrintedAt:report.reportPrintedAt,exactIllustrativeRows:3,expenditureCategories:report.year2026.categories.length,lobbyistCount:report.year2026.lobbyistCount,partialTotal:report.year2026.total,sourceFingerprints:status.sources.map(r=>({id:r.id,sha256:r.sha256,sizeBytes:r.sizeBytes}))}));
+ }
+ test('semantic successor requires authenticated official current facts, not only hashes',()=>{
+  const previous=structuredClone(dec21Exact),next=structuredClone(previous);
+  next.checkedAt='2026-12-22T14:06:00.895Z';next.expenditures.reportPrintedAt='December 22, 2026 3:00:32 AM';
+  for(let i of [1,2,4])next.sources[i].sha256='a'.repeat(64);
+  next.sourceChangesSinceLastCheck=['2026-client-pdf','2026-client-excel','quarterly-expenditures'];
+  assert.doesNotThrow(()=>assertSemanticSnapshotSuccessor(next,previous));
+  for(const change of [x=>x.expenditures.year2026.lobbyistCount=1619,x=>x.expenditures.year2026.categories[1].amount=1,x=>x.expenditures.year2026.total=1,x=>x.expenditures.year2025.lobbyistCount=1,x=>x.expenditures.reportPrintedAt='December 20, 2026 3:00:47 AM',x=>x.sources[5].sha256='a'.repeat(64),x=>x.sources[1].url='https://example.com/',x=>x.sourceChangesSinceLastCheck=['2026-client-pdf'],x=>x.registrationChangedSinceEditorialReview=false,x=>x.checkedAt=previous.checkedAt]){
+   const wrong=structuredClone(next);change(wrong);assert.throws(()=>assertSemanticSnapshotSuccessor(wrong,previous));
+  }
+  const pdf={printedDate:'2026-12-22',facts:structuredClone(reviewedClientFacts)},xlsx={facts:structuredClone(pdf.facts)};
+  assert.doesNotThrow(()=>checkCurrentFactReceipt(pdf,xlsx,next.expenditures,next));
+  assert.throws(()=>checkCurrentFactReceipt(pdf,{facts:{...xlsx.facts,a:['changed']}},next.expenditures,next));
+  assert.throws(()=>checkCurrentFactReceipt({...pdf,printedDate:'2026-12-20'},xlsx,next.expenditures,next));
+  const changedFacts=structuredClone(pdf.facts);changedFacts['1A Smart Start LLC'][4]='PROSPECT';assert.throws(()=>checkCurrentFactReceipt({...pdf,facts:changedFacts},{facts:changedFacts},next.expenditures,next));
+  const report=structuredClone(next.expenditures);report.year2026.total++;
+  assert.throws(()=>checkCurrentFactReceipt(pdf,xlsx,report,next));
+ });
+
  async function assertCurrentDec21SignedState(status,bytes){
   assertSignedBlob(bytes,process.env.KTR_SIGNED_TEC_STATUS_BLOB);
   if(status.checkedAt===dec21Exact.checkedAt){assertDec21Snapshot(status);return;}
   const prior=readFileSync(process.env.KTR_PRIOR_TEC_STATUS_PATH??'');
   assertSignedBlob(prior,process.env.KTR_PRIOR_TEC_STATUS_BLOB);
-  assertDec21HtmlSuccessor(status,JSON.parse(prior));
-  await verifyLiveOfficialHtml(status);
+  const previous=JSON.parse(prior);
+  const onlyHtml=JSON.stringify(status.expenditures)===JSON.stringify(dec21Exact.expenditures)&&status.sources.every((r,i)=>htmlIds.has(r.id)||JSON.stringify(r)===JSON.stringify(dec21Exact.sources[i]))&&previous.sources.every((r,i)=>htmlIds.has(r.id)||JSON.stringify(r)===JSON.stringify(dec21Exact.sources[i]));
+  if(onlyHtml){assertDec21HtmlSuccessor(status,previous);await verifyLiveOfficialHtml(status);return;}
+  assertSemanticSnapshotSuccessor(status,previous);
+  await verifyMateriallyUnchangedOfficialSources(status);
  }
  test('authenticated Dec21 HTML-only successors retain content-critical evidence',()=>{
   const previous=structuredClone(dec21Exact);
