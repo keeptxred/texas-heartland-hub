@@ -169,7 +169,7 @@ function assertSignedBlob(bytes,expected){
  assert.match(expected??'',/^[0-9a-f]{40}$/,'authenticated signed source blob missing');
  assert.equal(gitBlob(bytes),expected,'source status bytes differ from signed deployment checkout');
 }
-function assertHtmlOnlySuccessor(status,previous){
+function assertHtmlOnlySuccessor(status,previous,reviewed=reviewedState){
  assert.ok(previous&&Array.isArray(previous.sources),'authenticated previous source state required');
  assert.equal(new Date(status.checkedAt).toISOString(),status.checkedAt);
  assert.ok(Date.parse(status.checkedAt)>Date.parse(previous.checkedAt),'source check timestamp did not advance');
@@ -177,7 +177,7 @@ function assertHtmlOnlySuccessor(status,previous){
  assert.equal(status.explanation,'Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.');
  assert.equal(status.sources.length,6);assert.equal(previous.sources.length,6);
  for(let i=0;i<6;i++){
-  const row=status.sources[i],before=previous.sources[i],pin=reviewedState.sources[i];
+  const row=status.sources[i],before=previous.sources[i],pin=reviewed.sources[i];
   assert.deepEqual(Object.keys(row).sort(),['id','sha256','sizeBytes','url']);
   assert.equal(row.id,pin.id);assert.equal(row.url,pin.url);
   assert.equal(before.id,pin.id);assert.equal(before.url,pin.url);
@@ -211,6 +211,9 @@ async function assertCurrentSignedState(status,bytes){
  assertSignedBlob(previousBytes,process.env.KTR_PRIOR_TEC_STATUS_BLOB);
  const previous=JSON.parse(previousBytes);
  assertHtmlOnlySuccessor(status,previous);
+ await verifyLiveOfficialHtml(status);
+}
+async function verifyLiveOfficialHtml(status){
  // A later automatic HTML-only check may proceed only if the actual official
  // bytes still match the signed snapshot and retained reader-facing facts.
  // Changed PDFs, spreadsheet, rules, or spending require a fresh editorial audit.
@@ -451,6 +454,55 @@ test('exact published snapshot reconciles independently without global source re
   ]
 };
  function assertDec21Snapshot(current){assert.deepEqual(current,dec21Exact,'Source snapshot must exactly equal the independently reviewed December 21 receipt');}
+
+ function assertDec21HtmlSuccessor(status,previous){
+  // Both versions must preserve Dec21's independently audited content-critical
+  // source records and expenditure facts; a later check is not a new editorial review.
+  assert.equal(new Date(previous.checkedAt).toISOString(),previous.checkedAt);
+  assert.ok(Date.parse(previous.checkedAt)>=Date.parse(dec21Exact.checkedAt),'authenticated predecessor predates the independently reviewed receipt');
+  assert.deepEqual(previous.expenditures,dec21Exact.expenditures,'prior expenditure differs from reviewed Dec21');
+  assert.deepEqual(status.expenditures,dec21Exact.expenditures,'current expenditure differs from reviewed Dec21');
+  assert.equal(previous.registrationChangedSinceEditorialReview,true);
+  assert.equal(previous.explanation,dec21Exact.explanation);
+  assertHtmlOnlySuccessor(status,previous,dec21Exact);
+ }
+ async function assertCurrentDec21SignedState(status,bytes){
+  assertSignedBlob(bytes,process.env.KTR_SIGNED_TEC_STATUS_BLOB);
+  if(status.checkedAt===dec21Exact.checkedAt){assertDec21Snapshot(status);return;}
+  const prior=readFileSync(process.env.KTR_PRIOR_TEC_STATUS_PATH??'');
+  assertSignedBlob(prior,process.env.KTR_PRIOR_TEC_STATUS_BLOB);
+  assertDec21HtmlSuccessor(status,JSON.parse(prior));
+  await verifyLiveOfficialHtml(status);
+ }
+ test('authenticated Dec21 HTML-only successors retain content-critical evidence',()=>{
+  const previous=structuredClone(dec21Exact);
+  const html=Buffer.from('<html>2026LobbyGroupByClient.pdf 2026LobbyGroupByClient.xlsx '+'.'.repeat(1200)+'</html>');
+  const next=structuredClone(previous);next.checkedAt='2026-12-22T07:02:06.898Z';next.sourceChangesSinceLastCheck=['registration-list'];
+  next.sources[0].sizeBytes=html.length;next.sources[0].sha256=createHash('sha256').update(html).digest('hex');
+  assert.doesNotThrow(()=>assertDec21HtmlSuccessor(next,previous));
+  assert.doesNotThrow(()=>verifyOfficialHtml(next.sources[0],html));
+  const third=structuredClone(next);third.checkedAt='2026-12-22T09:00:00.000Z';third.sourceChangesSinceLastCheck=['compensation-2026'];
+  const bands=Buffer.from('<html>2026 Code Compensation Range LOBBCOMPEQZERO $0 LOBBCOMP01 Less than $22,890 LOBBCOMP02 $22,890 &#8211; $57,219.99</html>');
+  // HTML source-size bounds are preserved, including substantial real source size.
+  const substantialBands=Buffer.concat([bands,Buffer.from('.'.repeat(1200))]);
+  third.sources[3].sha256=createHash('sha256').update(substantialBands).digest('hex');third.sources[3].sizeBytes=substantialBands.length;
+  assert.doesNotThrow(()=>assertDec21HtmlSuccessor(third,next));assert.doesNotThrow(()=>verifyOfficialHtml(third.sources[3],substantialBands));
+  for(const mutate of [
+   x=>x.checkedAt=previous.checkedAt,x=>x.sourceChangesSinceLastCheck=['compensation-2026'],
+   x=>x.sources[1].sha256='0'.repeat(64),x=>x.sources[2].sizeBytes++,x=>x.sources[4].sha256='0'.repeat(64),
+   x=>x.sources[5].sha256='0'.repeat(64),x=>x.registrationChangedSinceEditorialReview=false,
+   x=>x.expenditures.year2026.lobbyistCount=1619,
+  ]){const wrong=structuredClone(next);mutate(wrong);assert.throws(()=>assertDec21HtmlSuccessor(wrong,previous));}
+  for(const mutate of [
+   x=>x.checkedAt='2026-12-20T23:40:31.320Z',x=>x.expenditures.year2026.lobbyistCount=1619,x=>x.sources[1].sha256='0'.repeat(64)
+  ]){const wrong=structuredClone(previous);mutate(wrong);assert.throws(()=>assertDec21HtmlSuccessor(next,wrong));}
+  const bytes=Buffer.from(JSON.stringify(next));const pin=gitBlob(bytes);assert.doesNotThrow(()=>assertSignedBlob(bytes,pin));
+  assert.throws(()=>assertSignedBlob(bytes,'0'.repeat(40)),/signed deployment checkout/);
+  assert.throws(()=>verifyOfficialHtml(next.sources[0],Buffer.from('<html>unverified</html>')));
+  const wrong=Buffer.from(substantialBands.toString().replaceAll('22,890','22,240'));
+  assert.throws(()=>verifyOfficialHtml({...third.sources[3],sha256:createHash('sha256').update(wrong).digest('hex')},wrong),/compensation bands changed/);
+ });
+
  test('December 21 receipt rejects mixed or unreviewed content-critical source states',()=>{
   assert.doesNotThrow(()=>assertDec21Snapshot(structuredClone(dec21Exact)));
   for(const mutate of [
@@ -464,14 +516,14 @@ test('exact published snapshot reconciles independently without global source re
    x=>x.registrationChangedSinceEditorialReview=false,
   ]){const altered=structuredClone(dec21Exact);mutate(altered);assert.throws(()=>assertDec21Snapshot(altered),/independently reviewed December 21 receipt/);}
  });
- test('December 21 expenditure report parses and reconciles independently',()=>{
+ test('December 21 expenditure report parses and reconciles independently',async()=>{
   const text=['December 21, 2026 3:00:41 AM','2025 1901 $63,945.62 $4,216,096.56 $367,640.25 $282,441.86 $33,830.64 $65,313.70 $14,002,768.76 $19,032,037.39','2026 1621 $232,887.65 $1,413,219.22 $256,878.06 $52,041.38 $11,693.68 $58,000.00 $344,253.45 $2,368,973.44'].join('\n');
   const fixture=parse(text);
   assert.deepEqual(fixture,dec21Exact.expenditures);
   assert.equal((100*fixture.year2026.categories[1].amount/fixture.year2026.total).toFixed(1),'59.7');
   assert.throws(()=>parse(text.replace('52,041.38','52,041.39')),/categories do not add to total for 2026/);
   if(process.env.KTR_EXACT_DEC21_DISCLOSURE_PROOF==='1'){
-   const bytes=readFileSync(sourcePath);assertSignedBlob(bytes,process.env.KTR_SIGNED_TEC_STATUS_BLOB);
-   assertDec21Snapshot(JSON.parse(bytes));
+   const bytes=readFileSync(sourcePath);
+   await assertCurrentDec21SignedState(JSON.parse(bytes),bytes);
   }
  });
