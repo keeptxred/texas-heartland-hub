@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import { SEARCH_RECOVERY_AUTHORITY_GUIDES as guides } from '../../src/data/search-recovery-authority.ts';
 test('comparison uses lobbying activity year and exact official bands, not filing year',()=>{
  const g=guides['texas-lobbying-2026'];
- if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')assert.equal(g.updated,'2026-12-03');
+ if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1'||process.env.KTR_EXACT_DEC21_DISCLOSURE_PROOF==='1')assert.equal(g.updated,'2026-12-03');
  const s=g.sections.find(x=>x.heading.startsWith('Worked example'));
  assert.match(s.heading,/activity year/);assert.doesNotMatch(s.heading,/filing year/);
  assert.match(s.paragraphs.join(' '),/\$23,000 falls in LOBBCOMP02.*\$22,890.*LOBBCOMP01.*\$23,500/);
  assert.match(s.paragraphs[1],/even if you file, amend or look up the record in another year/);
  assert.match(s.paragraphs[1],/not an actual filer payment, estimate of spending, or a registration threshold/);
  if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')assert.ok(g.sections.some(x=>x.paragraphs.some(p=>p.includes('same three rows and classification codes were confirmed')&&p.includes('PDF printed December 20, 2026'))));
+ if(process.env.KTR_EXACT_DEC21_DISCLOSURE_PROOF==='1'){const row=g.sections.find(x=>x.heading==='Real 2026 client–lobbyist disclosure examples');assert.ok(row?.paragraphs.some(p=>p.includes('PDF printed December 21, 2026')&&p.includes('match the filer ID under the specific client name')&&p.includes('compare the displayed start and end dates, classification and code')));}
 });
 test('unchanged Travis example distinguishes local filing and gap from no report',()=>{
- const g=guides['texas-campaign-finance-2026'];if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')assert.equal(g.updated,'2026-11-25');
+ const g=guides['texas-campaign-finance-2026'];if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1'||process.env.KTR_EXACT_DEC21_DISCLOSURE_PROOF==='1')assert.equal(g.updated,'2026-11-25');
  assert.ok(g.sections.some(s=>s.paragraphs.some(p=>p.includes('November 11, 2021 – Present')&&p.includes('does not establish that it was not filed'))));
 });
 import {readFileSync} from 'node:fs';
@@ -325,3 +326,152 @@ test('exact published snapshot reconciles independently without global source re
  }
  if(process.env.KTR_EXACT_DEC20_DISCLOSURE_PROOF==='1')await assertCurrentSignedState(status,statusBytes);
 });
+
+ // Dec21 is a separate independently reviewed receipt; do not reinterpret the
+ // historical Dec20 release or allow unknown source hashes to pass.
+ const dec21Exact = {
+  "checkedAt": "2026-12-21T22:09:21.659Z",
+  "explanation": "Last changed fingerprints of official sources, not the date of the latest GitHub Actions check or the currentness of any individual registration.",
+  "sourceChangesSinceLastCheck": [
+    "registration-list",
+    "2026-client-pdf",
+    "2026-client-excel",
+    "compensation-2026",
+    "quarterly-expenditures"
+  ],
+  "expenditures": {
+    "reportPrintedAt": "December 21, 2026 3:00:41 AM",
+    "year2025": {
+      "lobbyistCount": 1901,
+      "categories": [
+        {
+          "category": "Transportation",
+          "amount": 63945.62
+        },
+        {
+          "category": "Food and beverages",
+          "amount": 4216096.56
+        },
+        {
+          "category": "Entertainment",
+          "amount": 367640.25
+        },
+        {
+          "category": "Gifts",
+          "amount": 282441.86
+        },
+        {
+          "category": "Awards",
+          "amount": 33830.64
+        },
+        {
+          "category": "Events",
+          "amount": 65313.7
+        },
+        {
+          "category": "Media",
+          "amount": 14002768.76
+        }
+      ],
+      "total": 19032037.39
+    },
+    "year2026": {
+      "lobbyistCount": 1621,
+      "categories": [
+        {
+          "category": "Transportation",
+          "amount": 232887.65
+        },
+        {
+          "category": "Food and beverages",
+          "amount": 1413219.22
+        },
+        {
+          "category": "Entertainment",
+          "amount": 256878.06
+        },
+        {
+          "category": "Gifts",
+          "amount": 52041.38
+        },
+        {
+          "category": "Awards",
+          "amount": 11693.68
+        },
+        {
+          "category": "Events",
+          "amount": 58000
+        },
+        {
+          "category": "Media",
+          "amount": 344253.45
+        }
+      ],
+      "total": 2368973.44
+    }
+  },
+  "registrationChangedSinceEditorialReview": true,
+  "sources": [
+    {
+      "id": "registration-list",
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
+      "sizeBytes": 160304,
+      "sha256": "d1a75acad297a209b068a6a45d210d1d68af1cd7576d4cc13e324ebea51581b3"
+    },
+    {
+      "id": "2026-client-pdf",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf",
+      "sizeBytes": 1644131,
+      "sha256": "ff67b5b253908a0ef09e983f54b2828ba19dcdebd0e5b0fca01e4ea13c61bcf0"
+    },
+    {
+      "id": "2026-client-excel",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.xlsx",
+      "sizeBytes": 591970,
+      "sha256": "462eced1b14159a555fe44b61f2e43ba3e6c810c4e77dbc75c0ed014ec23135f"
+    },
+    {
+      "id": "compensation-2026",
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/",
+      "sizeBytes": 144987,
+      "sha256": "1fad1d877d022e5a79ca558637e63bef0265290169990e8b9d3b3b675cb6e54b"
+    },
+    {
+      "id": "quarterly-expenditures",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/LobbyExpendituresByCategory.pdf",
+      "sizeBytes": 6513,
+      "sha256": "96c8192e9d2c985f56ee9c6f36266984909cde8fc9290c32933f9f3ce19a0823"
+    },
+    {
+      "id": "adopted-rules",
+      "url": "https://www.ethics.texas.gov/wp-content/uploads/2025/07/Rules.pdf",
+      "sizeBytes": 1010057,
+      "sha256": "acaeb3bf6a6f0bd9a8b1a2b0b2a4659ef3298fc287097605f3839afb5cd184c2"
+    }
+  ]
+};
+ function assertDec21Snapshot(current){assert.deepEqual(current,dec21Exact,'Source snapshot must exactly equal the independently reviewed December 21 receipt');}
+ test('December 21 receipt rejects mixed or unreviewed content-critical source states',()=>{
+  assert.doesNotThrow(()=>assertDec21Snapshot(structuredClone(dec21Exact)));
+  for(const mutate of [
+   x=>x.checkedAt='2026-12-21T22:09:21.660Z',
+   x=>x.sources[1].sha256='0'.repeat(64),
+   x=>x.sources[2].sizeBytes++,
+   x=>x.sources[4].sha256='0'.repeat(64),
+   x=>x.expenditures.reportPrintedAt='December 20, 2026 3:00:47 AM',
+   x=>x.expenditures.year2026.lobbyistCount=1619,
+   x=>x.sourceChangesSinceLastCheck=[],
+   x=>x.registrationChangedSinceEditorialReview=false,
+  ]){const altered=structuredClone(dec21Exact);mutate(altered);assert.throws(()=>assertDec21Snapshot(altered),/independently reviewed December 21 receipt/);}
+ });
+ test('December 21 expenditure report parses and reconciles independently',()=>{
+  const text=['December 21, 2026 3:00:41 AM','2025 1901 $63,945.62 $4,216,096.56 $367,640.25 $282,441.86 $33,830.64 $65,313.70 $14,002,768.76 $19,032,037.39','2026 1621 $232,887.65 $1,413,219.22 $256,878.06 $52,041.38 $11,693.68 $58,000.00 $344,253.45 $2,368,973.44'].join('\n');
+  const fixture=parse(text);
+  assert.deepEqual(fixture,dec21Exact.expenditures);
+  assert.equal((100*fixture.year2026.categories[1].amount/fixture.year2026.total).toFixed(1),'59.7');
+  assert.throws(()=>parse(text.replace('52,041.38','52,041.39')),/categories do not add to total for 2026/);
+  if(process.env.KTR_EXACT_DEC21_DISCLOSURE_PROOF==='1'){
+   const bytes=readFileSync(sourcePath);assertSignedBlob(bytes,process.env.KTR_SIGNED_TEC_STATUS_BLOB);
+   assertDec21Snapshot(JSON.parse(bytes));
+  }
+ });

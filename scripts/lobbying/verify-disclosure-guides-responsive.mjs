@@ -60,6 +60,13 @@ async function verifyDirectRedirect(slug){
  assert.equal(r.headers.get('location'),publicOrigin+urlFor(slug),'unmarked direct origin canonical redirect');
  await r.body?.cancel();
 }
+function verifyDec21VisibleReceipt(r){
+ assert.match(r.mainText,/December 21, 2026 3:00:41 AM/);
+ assert.match(r.mainText,/PDF printed December 21, 2026\./);
+ assert.match(r.mainText,/match the filer ID under the specific client name, then compare the displayed start and end dates, classification and code/);
+ assert.match(r.mainText,/59\.7% of the \$2,368,973\.44 reported in the partial 2026 row/);
+ assert.match(r.mainText,/lobbyist count of 1,621 for that row/);
+}
 function verify(r,{slug,width}){
  initial(r,slug,width);
  const website=publicOrigin+urlFor(slug);
@@ -78,7 +85,7 @@ function verify(r,{slug,width}){
   assert.match(r.mainText,/even if you file, amend or look up the record in another year/);
   assert.deepEqual(r.exampleLinks,[band2026,band2027]);
   assert.ok(r.sourceLinks.includes(expenditure));
-  assert.match(r.mainText,/December 20, 2026 3:00:47 AM/);
+  verifyDec21VisibleReceipt(r);
   verifySpending(r);
   assert.match(r.mainText,/partial snapshot, not complete 2026 annual spending/);
   assert.equal(r.scopedTables,3);
@@ -128,6 +135,9 @@ function testScopedOracles(){
  assert.throws(()=>verifySpending({...r,spendText:r.spendText+' $19,032,037.39'}),/incorrectly placed/);
  assert.throws(()=>verifySpending({...r,spendComparisonText:''}),/same dated report/);
  assert.throws(()=>verifySpending({...r,spendText:'$1,413,219.22 $52,041.38'}),/not in correct partial snapshot/);
+ const receipt={mainText:'December 21, 2026 3:00:41 AM. PDF printed December 21, 2026. match the filer ID under the specific client name, then compare the displayed start and end dates, classification and code. 59.7% of the $2,368,973.44 reported in the partial 2026 row. lobbyist count of 1,621 for that row'};
+ verifyDec21VisibleReceipt(receipt);
+ for(const [expected,wrong] of [['December 21, 2026 3:00:41 AM','December 20, 2026 3:00:47 AM'],['PDF printed December 21, 2026','PDF printed December 20, 2026'],['specific client name','lobbyist name alone'],['59.7%','60%'],['1,621','1,619']])assert.throws(()=>verifyDec21VisibleReceipt({mainText:receipt.mainText.replace(expected,wrong)}));
  assert.deepEqual(contextHeaders(publicOrigin),{});
  assert.deepEqual(contextHeaders(directOrigin),{'x-keeptxred-deployment-smoke':'canonical'});
 }
