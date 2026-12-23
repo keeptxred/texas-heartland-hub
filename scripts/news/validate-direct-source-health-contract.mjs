@@ -19,8 +19,23 @@ const sourceBudgetMs = Number(sourceBudgetMatch?.[1]?.replaceAll('_', ''));
 if (!Number.isFinite(sourceBudgetMs) || sourceBudgetMs < 15_000 || sourceBudgetMs > 45_000) {
   throw new Error('Every feed needs a bounded, retry-inclusive 15–45s source deadline');
 }
+const rotatedOfficialRss = fs.readFileSync('src/lib/newsroom-rotated-official-rss.ts', 'utf8');
+const coreSourceDeclaration = text.slice(text.indexOf('const DIRECT_SOURCES:'), text.indexOf('const VERIFIED_YOUTUBE'));
+for (const feed of ['https://news.utexas.edu/feed/', 'https://www.tsl.texas.gov/ld/librarydevelopments/feed/']) {
+  if (!rotatedOfficialRss.includes(feed) || coreSourceDeclaration.includes(feed)) throw new Error('Verified original RSS must remain supplemental: ' + feed);
+}
+for (const marker of [
+  'const GOOGLE_FEEDS_PER_RUN = 10;',
+  'const SUPPLEMENTAL_DIRECT_FEEDS_PER_RUN = 12;',
+  'const list: Source[] = [...DIRECT_SOURCES, ...ROTATED_OFFICIAL_RSS_SOURCES];',
+  'const guardedDate = rotatedOfficialRssDate(fallbackSource, link, pubDate);',
+  'if (guardedDate === null) continue;',
+  'pub_date: guardedDate ?? resolvePublishTimestamp(rawDate || null),',
+  'guardedDate === undefined ? extractFirstPartyRssArticleBody(block, fallbackSource, link) : null;',
+  'const rotated = rotatedOfficialRssSource(url);',
+]) if (!text.includes(marker)) throw new Error('Bounded official RSS contract missing: ' + marker);
 const partition = fs.readFileSync('src/lib/ingest-link-lookup.ts', 'utf8');
-const lookupMatch = partition.match(/export const INGEST_EXISTING_LINK_LOOKUP_BATCH_SIZE = (\\d+);/);
+const lookupMatch = partition.match(/export const INGEST_EXISTING_LINK_LOOKUP_BATCH_SIZE = (\d+);/);
 const lookupSize = Number(lookupMatch?.[1]);
 if (!Number.isInteger(lookupSize) || lookupSize < 1 || lookupSize > 25) {
   throw new Error('PostgREST link query must use no more than 25 source URLs');
