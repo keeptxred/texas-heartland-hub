@@ -11,6 +11,17 @@ const EPHEMERAL = new Set([
   "selectionScore", "selectionTier",
 ]);
 
+/** Only the signed rescue updater owns this lifecycle receipt. Ranking must
+ * neither synthesize nor discard it when replacing numeric score inputs. */
+export function preserveCandidateResearchRescue(previous: unknown, next: Record<string, unknown>): Record<string, unknown> {
+  const ranked = { ...next };
+  delete ranked.research_rescue;
+  if (previous && typeof previous === "object" && !Array.isArray(previous) && Object.prototype.hasOwnProperty.call(previous, "research_rescue")) {
+    return { ...ranked, research_rescue: (previous as Record<string, unknown>).research_rescue };
+  }
+  return ranked;
+}
+
 function stable(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "undefined";
   if (Array.isArray(value)) return `[${value.map(stable).join(",")}]`;

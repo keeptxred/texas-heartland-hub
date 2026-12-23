@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { buildResearchPacket, type ResearchPacket } from "./newsroom-research-packet";
+import { preserveCandidateResearchRescue } from "./newsroom-score-write-gate";
 import {
   evaluateResearchRescue,
   isRecoverableResearchFailure,
@@ -46,6 +47,20 @@ describe("zero-AI failed-story research rescue", () => {
     expect(d.retry).toBe(true);
     expect(d.reason).toBe("transient_provider");
     expect(d.evidenceChars).toBeGreaterThan(5000);
+  });
+
+  it("does not restore a consumed retry after a material rescore or malformed receipt", () => {
+    const initial = candidate();
+    const facts = packet();
+    expect(evaluateResearchRescue({ candidate: initial, packet: facts, previousPacket: facts, nowMs: NOW }).retry).toBe(true);
+    const receipt = { attempts: 1, reason: "transient_provider", retried_at: "2026-11-09T21:30:00Z" };
+    for (const marker of [receipt, null, [], { attempts: 0 }, { attempts: "1" }, { attempts: -1 }, {}]) {
+      const prior = { research_rescue: marker, recency: 2, evidence: 1 };
+      const refreshed = preserveCandidateResearchRescue(prior, { recency: 3, evidence: 2 });
+      expect(refreshed.research_rescue).toEqual(marker);
+      expect(evaluateResearchRescue({ candidate: candidate({ score_breakdown: refreshed }), packet: facts, previousPacket: facts, nowMs: NOW }).retry).toBe(false);
+    }
+    expect(evaluateResearchRescue({ candidate: candidate({ score_breakdown: preserveCandidateResearchRescue({}, { recency: 3 }) }), packet: facts, previousPacket: facts, nowMs: NOW }).retry).toBe(true);
   });
 
   it("recognizes the observed malformed JSON provider response as a transient failure, not a fact-check bypass", () => {
