@@ -16,7 +16,7 @@ export async function loadOptionalBillFilterOptions<T extends BillDirectoryFilte
   }
 }
 
-/** Selected deep directory cohorts get their mandatory exact result before optional facets. */
+/** Selected directory cohorts get their mandatory exact result before optional facets. */
 export async function loadBillDirectoryData<R, O>(
   required: () => Promise<R>, optional: () => Promise<O>, mandatoryFirst: boolean,
 ): Promise<[R, O]> {
