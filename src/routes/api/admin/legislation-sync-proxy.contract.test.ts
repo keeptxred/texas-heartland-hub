@@ -77,7 +77,7 @@ describe("legislation proxy runtime conditional verification", () => {
     let clock=1_000,github=0,db=0,dbStatus=200;
     vi.spyOn(Date,"now").mockImplementation(()=>clock);
     const logs=vi.spyOn(console,"warn").mockImplementation(()=>{});
-    type Plan = (headers: Headers, url: string)=>Response;
+    type Plan = (headers: Headers, url: string)=>Response | Promise<Response>;
     const planned: Plan[]=[];
     vi.stubGlobal("fetch",vi.fn(async (url: string,init: RequestInit)=>{
       const headers=new Headers(init.headers);
@@ -85,6 +85,8 @@ describe("legislation proxy runtime conditional verification", () => {
         github++;
         expect(headers.get("authorization")).toMatch(/^Bearer synthetic-/);
         expect(init.cache).toBe("no-store");
+        expect(init.method).toBe("GET");
+        expect(init.redirect).toBe("error");
         const next=planned.shift();
         if(!next)throw new Error("unexpected fallback or retry");
         return next(headers,url);
@@ -94,7 +96,7 @@ describe("legislation proxy runtime conditional verification", () => {
       db++;
       return new Response('{"from":"database"}',{status:dbStatus,headers:{"content-type":"application/json"}});
     }));
-    const run = {repository:{full_name:"keeptxred/texas-heartland-hub"},event:"push",status:"in_progress",
+    const run = {id:701,repository:{full_name:"keeptxred/texas-heartland-hub"},head_repository:{full_name:"keeptxred/texas-heartland-hub"},event:"push",status:"in_progress",
       head_branch:"main",head_sha:"a".repeat(40),path:".github/workflows/quarterly-texas-legislation.yml"};
     const complete=(changed={},tag: string|null='"fixture-etag"')=>Response.json({...run,...changed},
       {headers:tag?{etag:tag}:{}});
@@ -102,12 +104,13 @@ describe("legislation proxy runtime conditional verification", () => {
       headers:tag?{etag:tag}:{}});
     const none=(h: Headers)=>expect(h.get("if-none-match")).toBeNull();
     const known=(h: Headers)=>expect(h.get("if-none-match")).toBe('"fixture-etag"');
-    const check=async (plan:Plan,status:number,token="synthetic-leader",id="701")=>{
+    const check=async (plan:Plan | Plan[],status:number,token="synthetic-leader",id="701")=>{
       const before=github;
-      planned.push(plan);
+      const list=Array.isArray(plan)?plan:[plan];
+      planned.push(...list);
       const result=await call(token,id);
       expect(result.status).toBe(status);
-      expect(github).toBe(before+1);
+      expect(github).toBe(before+list.length);
       expect(planned).toHaveLength(0);
       return result;
     };
@@ -116,15 +119,59 @@ describe("legislation proxy runtime conditional verification", () => {
     const beforeReject=db;
     await check(h=>{none(h);return notModified();},401,"synthetic-rotated");
     await check(h=>{none(h);return notModified();},401,"synthetic-leader","702");
-    await check(h=>{known(h);return notModified(null);},401);
-    await check(h=>{known(h);return notModified('"mismatch"');},401);
+    expect(db).toBe(beforeReject);
+    // An unusable sent conditional may perform exactly one full read. It does
+    // not authorize a DB request until the full exact run response is checked.
+    await check([h=>{known(h);return notModified(null);},h=>{none(h);return new Response(null,{status:401});}],401);
+    await check(h=>{none(h);return complete();},200);
+    const beforeMissing=db;
+    await check([h=>{known(h);return notModified(null);},h=>{none(h);expect(db).toBe(beforeMissing);return complete();}],200);
+    expect(db).toBe(beforeMissing+1);
+    const beforeMismatch=db;
+    await check([h=>{known(h);return notModified('"mismatch"');},h=>{none(h);expect(db).toBe(beforeMismatch);return complete();}],200);
+    expect(db).toBe(beforeMismatch+1);
+    for(const invalid of [
+      {id:702}, {repository:{full_name:"different/repo"}}, {head_repository:{full_name:"different/repo"}},
+      {event:"pull_request"}, {path:".github/workflows/untrusted.yml"}, {status:"completed"}, {head_branch:"feature"},
+      {head_sha:"b".repeat(40)}, {head_sha:"missing"},
+    ]){
+      const before=db;
+      await check([h=>{known(h);return notModified(null);},h=>{none(h);return complete(invalid);}],401);
+      expect(db).toBe(before);
+      await check(h=>{none(h);return complete();},200);
+    }
+    for(const status of [304,403,429,500]){
+      const before=db;
+      await check([h=>{known(h);return notModified(null);},h=>{none(h);return new Response(null,{status});}],401);
+      expect(db).toBe(before);
+      await check(h=>{none(h);return complete();},200);
+    }
+    const beforeBroken=db;
+    await check([h=>{known(h);return notModified(null);},h=>{none(h);return new Response("not JSON",{status:200});}],401);
+    expect(db).toBe(beforeBroken);
+    await check(h=>{none(h);return complete();},200);
+    await check([h=>{known(h);return notModified(null);},h=>{none(h);throw new Error("synthetic full validation transport");}],401);
+    expect(db).toBe(beforeBroken+1);
+    await check(h=>{none(h);return complete();},200);
+    // An expired proof while the conditional is in flight cannot authenticate.
+    const beforeExpired=db;
+    await check([h=>{known(h);clock+=30_001;return notModified();},h=>{none(h);expect(db).toBe(beforeExpired);return complete();}],200);
+    expect(db).toBe(beforeExpired+1);
+    const beforeRate=db;
+    await check(h=>{known(h);return new Response(null,{status:304,headers:{"x-ratelimit-remaining":"0"}});},401);
+    expect(db).toBe(beforeRate);
+    await check(h=>{none(h);return complete();},200);
+    await check(h=>{known(h);return new Response(null,{status:304,headers:{"retry-after":"10"}});},401);
+    expect(db).toBe(beforeRate+1);
+    await check(h=>{none(h);return complete();},200);
+    const beforeDirectDenial=db;
     await check(h=>{known(h);return new Response(null,{status:401});},401);
     await check(h=>{none(h);return notModified();},401);
     await check(h=>{none(h);return new Response(null,{status:403,headers:{"x-ratelimit-remaining":"0"}});},401);
     await check(h=>{none(h);return new Response(null,{status:429});},401);
     await check(h=>{none(h);return complete({status:"completed"});},401);
     await check(h=>{none(h);return complete({head_branch:"feature"});},401);
-    expect(db).toBe(beforeReject);
+    expect(db).toBe(beforeDirectDenial);
     await check(h=>{none(h);return complete({},null);},200);
     await check(h=>{none(h);return notModified();},401);
     await check(h=>{none(h);return complete();},200);
@@ -137,18 +184,38 @@ describe("legislation proxy runtime conditional verification", () => {
     expect(simultaneous.map(result=>result.status)).toEqual(Array(32).fill(200));
     expect(github-beforeConcurrentGithub).toBe(32);
     expect(db-beforeConcurrentDb).toBe(32);
+    // The in-flight old conditional cannot authenticate against a concurrently
+    // replaced proof. Both operations independently require full valid responses.
+    let started!:()=>void,release!: (response:Response)=>void;
+    const entered=new Promise<void>(r=>{started=r;});
+    const held=new Promise<Response>(r=>{release=r;});
+    const raceGithub=github,raceDb=db;
+    planned.push(h=>{known(h);started();return held;});
+    const older=call("synthetic-leader","701");
+    await entered;
+    planned.push(h=>{known(h);return notModified(null);},h=>{none(h);return complete({},'"new-fixture-etag"');});
+    expect((await call("synthetic-leader","701")).status).toBe(200);
+    expect(db).toBe(raceDb+1);
+    planned.push(h=>{none(h);return complete();});
+    release(notModified());
+    expect((await older).status).toBe(200);
+    expect(github-raceGithub).toBe(4);
+    expect(db-raceDb).toBe(2);
+    expect(planned).toHaveLength(0);
+    expect(logs.mock.calls.some(x=>x[0]==="legislation_proxy_github_conditional_revalidate" &&
+      (x[1] as {reason?:string})?.reason==="concurrent_proof_changed")).toBe(true);
     // A bounded map cannot retain the stale leader proof after 33 newer runs.
-    for(let i=0;i<33;i++) await check(h=>{none(h);return complete();},200,
+    for(let i=0;i<33;i++) await check(h=>{none(h);return complete({id:1000+i});},200,
       "synthetic-churn-"+i,String(1000+i));
     await check(h=>{none(h);return notModified();},401);
     dbStatus=401;
-    const upstream=await check(h=>{none(h);return complete();},401,"synthetic-new","7000");
+    const upstream=await check(h=>{none(h);return complete({id:7000});},401,"synthetic-new","7000");
     expect(await upstream.text()).toBe('{"from":"database"}');
     expect(upstream.headers.get("content-type")).toBe("application/json");
     expect(logs.mock.calls.some(x=>x[0]==="legislation_proxy_database_auth_denied")).toBe(true);
     expect(logs.mock.calls.some(x=>x[0]==="legislation_proxy_github_verification_denied" &&
       (x[1] as {rateLimited?:boolean})?.rateLimited===true)).toBe(true);
-    for (const privateToken of ["synthetic-leader","synthetic-rotated","sb_secret_synthetic","fixture-etag"])
+    for (const privateToken of ["synthetic-leader","synthetic-rotated","sb_secret_synthetic","fixture-etag","new-fixture-etag"])
       expect(JSON.stringify(logs.mock.calls)).not.toContain(privateToken);
   });
 });
