@@ -223,6 +223,18 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
  */
 export function newsroomAbstractPolicyVisualSubject(row: Pick<ArticleRow, "slug" | "title">, subject: SubjectExtract): SubjectExtract {
   const visualAssignments: Record<string, { domain: Domain; scene: string }> = {
+    "2026-12-16-tsmc-selects-brazos-county-for-22-6-billion-semiconductor-campus": {
+      domain: "general",
+      scene: "Close illustrative documentary view of semiconductor manufacturing equipment in an anonymous generic cleanroom: a prominent circular patterned silicon wafer on a wafer-inspection stage, stainless steel wafer-handling equipment and sealed wafer carriers. The wafer fabrication equipment must dominate the frame. This represents the type of semiconductor manufacturing discussed in the announced investment, NOT the actual planned Brazos County campus, TSMC equipment, construction progress, or the governor signing the Texas CHIPS Act. No people, named facilities, company branding, readable text, podium, government building or fabricated official event.",
+    },
+    "2026-12-15-texas-secures-1-billion-settlement-with-meta-over-child-safety-reforms": {
+      domain: "general",
+      scene: "An object-only illustrative editorial photograph of a parent's anonymous home device-supervision workspace. Foreground: a smartphone showing a generic settings panel with simple abstract time-control and lock controls, an ordinary bedside alarm clock, and a paper screen-time schedule with every word and number unreadable. The phone and physical time-control objects fill the frame. This illustrates social-media time limits and parental oversight addressed in the settlement, NOT an actual Meta app interface, implemented feature, signed settlement, identified teen, or evidence of compliance. No children, people, faces, names, logos, readable text, government building or official-event reenactment.",
+    },
+    "2026-12-11-texas-senate-bill-503-proposes-new-requirements-for-medical-board-complaints": {
+      domain: "general",
+      scene: "Object-only illustrative editorial photograph of an anonymous medical-regulatory complaint intake desk: a prominent blank complaint form with empty ruled fields, a separate blank affidavit sheet with signature lines, an ordinary closed document scanner and a plain file folder. A second paper copy contains an illustrative black redaction bar over an otherwise blank name field; no personal data or readable text. Complaint and affidavit paperwork must dominate the frame, not a gavel or law book. This illustrates the complaint and affidavit process discussed in introduced SB 503, NOT an actual Texas Medical Board filing, notarized affidavit, enacted requirement, physician investigation, or patient record. No people, medical details, agency seals, notary stamps, named facilities, or fabricated documents.",
+    },
     "2026-10-15-texas-appeals-order-requiring-prison-air-conditioning": {
       domain: "general",
       scene: "Interior ventilation and cooling infrastructure in an anonymous institutional correctional building: large visible wall-mounted air-conditioning supply vents, clearly recognizable metal cooling ducts, a thermostatic control box with no readable numbers, concrete-block walls and a secured metal doorway. The air-conditioning equipment must fill the composition. This is an illustrative prison-temperature-control setting, NOT a depiction of a specific Texas prison, the reported appeal hearing, or a claimed installed improvement. No inmates, officers, nameplates, fake court scene or readable text.",
