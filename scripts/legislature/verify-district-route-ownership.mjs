@@ -176,6 +176,34 @@ try{
       assert.match(await retired.text(),/temporarily unavailable between election cycles/i);
       assert.ok(seen.includes("sponsor-"+c.slot)&&seen.includes("bill-"+c.slot),"actual detail loader used fake data");
     }
+    // Same two confirmed rights assets also appeared in the representative
+    // directory. Verify actual rendered cards and profiles, not data-only logic.
+    for(const page of [ssr,hydrated]){
+      assert.equal((await page.goto(worker+"/representatives",{waitUntil:"domcontentloaded"})).status(),200);
+      assert.equal(await page.locator('main a[href="/representatives/joanne-shofner"]').count(),1);
+      assert.equal(await page.locator('main a[href="/representatives/robert-nichols"]').count(),1);
+      assert.equal(await page.locator('main img[src*="/4755.jpg"], main img[src*="/d03/img/headshot.jpg"]').count(),0);
+      assert.ok(await page.locator("main img").count()>0,"unrelated cards must not lose all portraits");
+      for(const c of cases){
+        const profile="/representatives/"+c.sponsor;
+        assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);
+        await page.getByRole("heading",{level:1,name:c.member,exact:true}).waitFor();
+        const m=await facts(page);
+        assert.deepEqual(m.h1,[c.member]);assert.equal(m.mainCount,1);
+        assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
+        assert.equal(m.robots.length,1);assert.match(m.robots[0],/^index,follow/);
+        assert.equal(await page.locator("main img").count(),0,profile+" must not embed held portrait");
+        assert.ok(m.links.includes(c.path),"profile district backlink missing");
+        assert.ok(m.text.includes(c.slot==="house"?"including Nacogdoches, Newton, Panola, Rusk, Shelby, and Sabine counties":"he has served since 2007, holds an industrial engineering degree from Lamar University"),profile+" original facts missing");
+        const official=c.slot==="house"?"https://house.texas.gov/members/4755/biography":"https://senate.texas.gov/member.php?d=3";
+        assert.equal(await page.getByRole("link",{name:"Read the official biography →",exact:true}).getAttribute("href"),official);
+        const whole=m.text+JSON.stringify(m.graphs);
+        assert.ok(!whole.includes("deeply held values of faith, family, freedom, and service")&&!whole.includes("No committee assignments to display at this time.")&&!whole.includes("currently serves as Chairman of the Senate Transportation Committee")&&!whole.includes("lists his roles on Transportation, Finance"),profile+" copied or unconfirmed content leaked");
+        if(c.slot==="house") assert.ok(m.text.includes("Higher Education")&&m.text.includes("Public Health"));
+        else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
+      }
+    }
+    console.log("PASS exact profile and directory two-portrait rights/source corrections");
     assert.equal((await ssr.goto(worker+"/districts/texas-house-999",{waitUntil:"domcontentloaded"})).status(),404);
     assert.match((await facts(ssr)).text,/That page moved or no longer exists/i);
     assert.ok(!(await facts(ssr)).text.includes("Permanent district identities that stay put"));

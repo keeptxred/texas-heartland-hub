@@ -13,7 +13,7 @@ import {
   representativeSlug,
   TEXAS_ROSTER_REVIEWED_AT,
   type Rep,
-  verifiedOfficialPortraitUrl,
+  representativePortraitForDisplay,
 } from "@/data/representatives";
 
 const ALL_REPRESENTATIVES = [
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/representatives")({
 });
 
 function RepCard({ rep }: { rep: Rep }) {
-  const portrait = verifiedOfficialPortraitUrl(rep.imageUrl);
+  const portrait = representativePortraitForDisplay(rep);
   return (
     <div className="border-2 border-foreground/10 bg-card p-5">
       <div className="flex items-start justify-between gap-2">
