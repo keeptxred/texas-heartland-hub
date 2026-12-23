@@ -10,6 +10,7 @@ import {
   type EvergreenBody,
 } from "@/lib/evergreen.functions";
 import { getCloudArticleIndexability } from "@/lib/article-indexability.functions";
+import { reviewedNewsMetadata } from "@/lib/reviewed-news-metadata";
 import { isBadYearSlug, parseArticleSlug } from "@/lib/article-slug-integrity";
 import { normalizeCategoryName, type CategoryName } from "@/lib/articles-by-category";
 import { AdSlot } from "@/components/ad-slot";
@@ -221,9 +222,10 @@ export const Route = createFileRoute("/news/$slug")({
       "texas-school-finance-explained": "Texas School Finance: Recapture & Funding",
       "texas-energy-economy-overview": "Texas Energy Economy: Oil, Gas, Power & ERCOT",
     };
+    const reviewedMetadata = reviewedNewsMetadata(article);
     const seo = buildSeo({
-      title: indexedGuideTitle[article.slug] ?? article.title,
-      description: article.dek,
+      title: reviewedMetadata?.title ?? indexedGuideTitle[article.slug] ?? article.title,
+      description: reviewedMetadata?.description ?? article.dek,
       path,
       image: article.image,
       imageAlt,
