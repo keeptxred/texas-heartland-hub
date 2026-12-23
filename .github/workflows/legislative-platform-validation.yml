@@ -86,3 +86,4 @@ jobs:
           bunx playwright install --only-shell chromium
           bun run build
           bun scripts/legislature/verify-bill-directory-transport.mjs
+          bun scripts/legislature/verify-bill-directory-deep-default.mjs
