@@ -241,7 +241,7 @@ function KeepTexasRedPage() {
 
       <Section id="accountability" title="Keeping Red Government Accountable">
         <p>
-          Supporting conservative government does not require accepting every claim from a Republican officeholder. Accountability means checking bill text, votes, budgets, contracts, agency rules, court filings, campaign-finance records and official results. It also means distinguishing proposals from enacted laws and announcements from measurable implementation.
+          Supporting conservative government does not require accepting every claim from a Republican officeholder. In practice, government accountability means checking bill text, votes, budgets, contracts, agency rules, court filings, campaign-finance records and official results. It also means distinguishing proposals from enacted laws and announcements from measurable implementation.
         </p>
         <p>
           Keep TX Red exists to connect political news to the institutions and records behind it. The goal is to help Texans understand who made a decision, what authority they used, what the policy actually does and what voters can do next.
