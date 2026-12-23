@@ -62,7 +62,7 @@ export const Route = createFileRoute("/sitemap-news.xml")({
         }
 
         const cloud = await listSitemapArticles().catch(() => null);
-        if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();
+        if (!cloud || cloud.complete !== true || !Array.isArray(cloud.articles)) return cloudSitemapUnavailableResponse();
         try {
           const { articles } = cloud;
           const recentCloud = articles.filter((a) => {
@@ -98,6 +98,7 @@ export const Route = createFileRoute("/sitemap-news.xml")({
           }
         } catch (e) {
           console.error("sitemap-news: cloud fetch failed", e);
+          return cloudSitemapUnavailableResponse();
         }
 
         items.sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
@@ -115,6 +116,8 @@ export const Route = createFileRoute("/sitemap-news.xml")({
         }
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${rows.join("\n")}\n</urlset>`;
+        // Google explicitly allows an intentionally empty 48-hour News sitemap.
+        // Never confuse this policy-supported result with unavailable/partial input.
         return xmlResponse(xml);
       },
     },

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { BASE_URL, renderUrlset, xmlResponse, toIsoDate, type UrlEntry } from "@/lib/sitemap-shared";
+import { BASE_URL, renderUrlset, xmlResponse, cloudSitemapUnavailableResponse, toIsoDate, type UrlEntry } from "@/lib/sitemap-shared";
 import { getProducts } from "@/lib/products.functions";
 
 // Stable fallback for any legacy live row that predates synced_at. Current live
@@ -11,12 +11,15 @@ export const Route = createFileRoute("/sitemap-products.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries: UrlEntry[] = [];
+        // The actual canonical shop collection, now owned here rather than pages.xml.
+        // A verified zero-product catalog remains a useful collection sitemap.
+        const entries: UrlEntry[] = [{ loc: `${BASE_URL}/shop` }];
         try {
-          const { products, isFallback } = await getProducts();
-          if (isFallback) {
+          const { products, isFallback, catalogEmpty, error } = await getProducts();
+          if (catalogEmpty === true && isFallback === true) return xmlResponse(renderUrlset(entries));
+          if (isFallback !== false || error || !Array.isArray(products)) {
             console.error("sitemap-products: live catalog unavailable; omitting demo products");
-            return xmlResponse(renderUrlset(entries));
+            return cloudSitemapUnavailableResponse();
           }
           for (const p of products) {
             const id = String(p.id ?? "").trim();
@@ -30,6 +33,7 @@ export const Route = createFileRoute("/sitemap-products.xml")({
           }
         } catch (e) {
           console.error("sitemap-products: fetch failed", e);
+          return cloudSitemapUnavailableResponse();
         }
         return xmlResponse(renderUrlset(entries));
       },
