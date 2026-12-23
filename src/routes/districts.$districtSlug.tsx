@@ -4,6 +4,7 @@ import {
   STATE_DISTRICT_OFFICIAL_LINKS,
   STATE_DISTRICT_PLANS,
   electionDistrictSlug,
+  districtCommitteePresentation,
   has2026ElectionDistrict,
   partyLabel,
 } from "@/lib/state-districts";
@@ -80,6 +81,7 @@ export const Route = createFileRoute("/districts/$districtSlug")({
 function StateDistrictPage() {
   const { district } = Route.useLoaderData();
   const plan = STATE_DISTRICT_PLANS[district.chamber];
+  const { committees, biography } = districtCommitteePresentation(district);
   const electionSlug = electionDistrictSlug(district.chamber, district.district);
   const hasElectionDistrict = has2026ElectionDistrict(district.chamber, district.district);
   const electionHref = `/elections/districts/${electionSlug}`;
@@ -130,7 +132,7 @@ function StateDistrictPage() {
                 <div>
                   <h3 className="text-xl font-bold">{district.currentMember}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{plan.memberLabel} · {partyLabel(district.party)}</p>
-                  {district.biography ? <p className="mt-4 max-w-2xl text-sm leading-7">{district.biography}</p> : null}
+                  {biography ? <p className="mt-4 max-w-2xl text-sm leading-7">{biography}</p> : null}
                   <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
                     {district.currentMemberSlug ? <a href={`/representatives/${district.currentMemberSlug}`} className="text-primary hover:underline">Full authority profile →</a> : null}
                     {district.memberWebsite ? <a href={district.memberWebsite} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Official member page →</a> : null}
@@ -154,7 +156,7 @@ function StateDistrictPage() {
 
           <section className="rounded-xl border bg-card p-6">
             <h2 className="text-2xl font-bold">Committee assignments and governing role</h2>
-            {district.committees.length ? <ul className="mt-5 space-y-3">{district.committees.map((committee) => <li key={committee} className="flex gap-3 leading-7"><span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" /><span>{committee}</span></li>)}</ul> : <p className="mt-4 text-muted-foreground">No verified committee summary is attached to the current seat record. Use the member's official page for the latest assignment.</p>}
+            {committees.length ? <ul className="mt-5 space-y-3">{committees.map((committee) => <li key={committee} className="flex gap-3 leading-7"><span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" /><span>{committee}</span></li>)}</ul> : <p className="mt-4 text-muted-foreground">Current committee assignments are not confirmed in this district record. This does not mean the officeholder has no assignments. {district.memberWebsite ? <a href={district.memberWebsite} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Check the official member page for the latest information.</a> : "Check the official legislative directory for the latest information."}</p>}
           </section>
 
           <section className="rounded-xl border bg-card p-6">

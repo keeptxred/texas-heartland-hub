@@ -1,6 +1,21 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
+import { districtCommitteePresentation } from "../../src/lib/state-districts.ts";
+
+
+// Exercise actual presentation helper with all current known placeholders,
+// still-valid committee roles, mixed records, and absent committee data.
+const sourceBio="First elected in 2007. Currently serves as chairman of a Committee. Represents East Texas.";
+for(const sentinel of ["No committee assignments to display at this time.","No current committee assignment is published by the Texas Senate.","No current committee assignment is published by the Texas Senate as of December 8, 2026.","No current committee assignment is published by the Texas House."]){
+  assert.deepEqual(districtCommitteePresentation({committees:[sentinel],biography:sourceBio}),{committees:[],biography:"First elected in 2007. Represents East Texas."});
+}
+for(const list of [["Higher Education","Public Health"],["Committee on Finance — Chair"],["No committee assignments to display at this time.","Transportation — Chair"]]){
+  assert.deepEqual(districtCommitteePresentation({committees:list,biography:sourceBio}),{committees:list.filter(x=>!x.startsWith("No committee")),biography:sourceBio});
+}
+for(const biography of ["First elected in 2007.","","No inference of current committee membership."]){
+  assert.deepEqual(districtCommitteePresentation({committees:[],biography}),{committees:[],biography:biography.includes("committee")?"":biography});
+}
 
 const upstream = "http://127.0.0.1:4186";
 const worker = "http://127.0.0.1:4185";
@@ -100,6 +115,14 @@ async function detail(page,c,fromDirectory=false) {
   assert.equal((await kicker.innerText()).trim().toUpperCase(),"PERMANENT DISTRICT AUTHORITY PAGE");
   for(const text of [c.member,c.plan,"District fixture bill "+c.slot,"Primary and authority sources","not currently published"])assert.ok(f.text.includes(text),c.path+" missing "+text);
   assert.ok(!f.text.includes("Permanent district identities that stay put"),"detail cannot be the list body");
+  if(c.slot==="house"){
+    for(const committee of ["Higher Education","Public Health"])assert.ok(f.text.includes(committee),c.path+" missing an actually published committee");
+  }else{
+    assert.ok(f.text.includes("Current committee assignments are not confirmed in this district record.")&&f.text.includes("This does not mean the officeholder has no assignments."),c.path+" must disclose source gap");
+    assert.ok(f.text.includes("First elected to the Texas Senate in 2007"),c.path+" must preserve verified non-committee biography");
+    assert.ok(!f.text.includes("No committee assignments to display at this time.")&&!f.text.includes("currently serves as Chairman of the Senate Transportation Committee"),c.path+" must not imply absence or present old biography role as confirmed current");
+    assert.equal(await page.getByRole("link",{name:"Check the official member page for the latest information.",exact:true}).getAttribute("href"),"https://senate.texas.gov/member.php?d=3");
+  }
   assert.ok(f.links.includes("/districts") && f.links.includes("/representatives/"+c.sponsor) && f.links.includes("/county-elections"));
   assert.ok(!f.links.some(x=>{ const u=new URL(x,"https://keeptxred.com");return /^(?:www\.)?keeptxred\.com$/.test(u.hostname)&&/^\/elections(?:\/|$)/.test(u.pathname); }),"retired cycle link leaked");
   assert.equal(f.graphs.filter(x=>x["@type"]==="ItemList"||x["@type"]==="CollectionPage").length,0,"parent directory schema leaked");
