@@ -91,7 +91,14 @@ async function detail(page,c,fromDirectory=false) {
   assert.deepEqual(f.h1,[c.title]);assert.ok(f.title.includes(c.title));assert.equal(f.mainCount,1);assert.equal(f.mainId,"main-content");
   assert.deepEqual(f.canonical,["https://keeptxred.com"+c.path]);
   assert.equal(f.robots.length,1);assert.match(f.robots[0],/^index,follow/);
-  for(const text of ["Permanent district authority page",c.member,c.plan,"District fixture bill "+c.slot,"Primary and authority sources","not currently published"])assert.ok(f.text.includes(text),c.path+" missing "+text);
+  // innerText reflects CSS text-transform: the visible kicker is uppercase.
+  // Check the actual authored text and visibility, not the presentation case.
+  const kicker=page.locator("main header p").filter({hasText:/^Permanent district authority page$/});
+  assert.equal(await kicker.count(),1,c.path+" missing or duplicated detail kicker");
+  assert.equal(await kicker.isVisible(),true,c.path+" detail kicker is not visible");
+  assert.equal((await kicker.textContent()).trim(),"Permanent district authority page");
+  assert.equal((await kicker.innerText()).trim().toUpperCase(),"PERMANENT DISTRICT AUTHORITY PAGE");
+  for(const text of [c.member,c.plan,"District fixture bill "+c.slot,"Primary and authority sources","not currently published"])assert.ok(f.text.includes(text),c.path+" missing "+text);
   assert.ok(!f.text.includes("Permanent district identities that stay put"),"detail cannot be the list body");
   assert.ok(f.links.includes("/districts") && f.links.includes("/representatives/"+c.sponsor) && f.links.includes("/county-elections"));
   assert.ok(!f.links.some(x=>{ const u=new URL(x,"https://keeptxred.com");return /^(?:www\.)?keeptxred\.com$/.test(u.hostname)&&/^\/elections(?:\/|$)/.test(u.pathname); }),"retired cycle link leaked");
