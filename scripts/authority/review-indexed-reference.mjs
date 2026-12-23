@@ -10,13 +10,18 @@ const expanded = JSON.parse(await readFile(new URL("./indexed-authority-snapshot
 allowed.add("lmi.twc.texas.gov");
 allowed.add("www.nrc.gov");
 allowed.add("ferc.gov");
+allowed.add("teamrv-mvp.sos.texas.gov"); // exact official My Voter Portal referenced in county election guidance
+// TSLAC primary archival transcripts used by the politics-hub statehood example.
+allowed.add("www.tsl.texas.gov");
 // Official Harris County service and Austin City Clerk records.
 for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.austintexas.gov"]) allowed.add(host);
 // Exact public PDF issued by Leander ISD on its BoardBook meeting portal.
 const approvedBoardPacket = "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668";
+// Public UNT-hosted CV, exact document only; the public citations refer to its published-works section.
+const approvedUntCv = "https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf";
 function isApprovedSource(url) {
   return url.protocol === "https:" && (allowed.has(url.hostname) ||
-    (!url.username && !url.password && `${url.origin}${url.pathname}${url.search}` === approvedBoardPacket));
+    (!url.username && !url.password && [approvedBoardPacket, approvedUntCv].includes(`${url.origin}${url.pathname}${url.search}`)));
 }
 const urls = new Set();
 const paths = new Set();
@@ -46,8 +51,19 @@ async function probe(url) {
       const final = new URL(response.url);
       const body = await response.text();
       const valid = response.ok && isApprovedSource(final) && !(final.hostname === "www.sos.texas.gov" && final.pathname === "/redirect") && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
-      const result = { url, final: response.url, status: response.status, valid };
-      if (valid || attempt === 1) return result;
+      // Exact existing public catalog records, not an upstream Printify mutation or price promise.
+      const requestUrl = new URL(url);
+      let exactCatalog = true;
+      if (requestUrl.origin === origin && requestUrl.pathname === "/api/public/store-products") {
+        const id = requestUrl.searchParams.get("id");
+        exactCatalog = false;
+        try {
+          const data = JSON.parse(body);
+          exactCatalog = final.href === requestUrl.href && requestUrl.searchParams.get("site") === "keeptxred" && /^[a-f0-9]{24}$/.test(id ?? "") && data.ok === true && data.site === "keeptxred" && Array.isArray(data.products) && data.products.length === 1 && data.products[0].id === id && Number.isFinite(Number(data.products[0].price)) && Number(data.products[0].price) > 0 && Array.isArray(data.products[0].variants) && data.products[0].variants.some(v => v?.is_enabled !== false && Number.isFinite(Number(v?.price)) && Number(v?.price)>0);
+        } catch { /* invalid/missing/unpublished record requires actual reconciliation */ }
+      }
+      const result = { url, final: response.url, status: response.status, valid: valid && exactCatalog };
+      if (result.valid || attempt === 1) return result;
       last = result;
     } catch (error) { last = { url, valid: false, error: String(error) }; }
   }
@@ -65,7 +81,7 @@ const items = records.map(row => {
 await mkdir("artifacts", { recursive: true });
 await writeFile("artifacts/indexed-reference-review.json", JSON.stringify({ checkedAt: now.toISOString(), items, sourceResults: [...results.values()] }, null, 2) + "\n");
 const actionable = items.filter(row => row.overdue || row.sourceFailures.length);
-const summary = ["## Civic and legislative authority source review", "", "Network availability does not establish factual accuracy or update editorial review dates. Internal references check navigation and policy consistency; source and editorial reviews remain necessary.", "", ...actionable.map(row => "- " + origin + row.path + ": " + [row.overdue ? "editorial review due" : "", row.sourceFailures.length ? row.sourceFailures.length + " source checks need investigation" : ""].filter(Boolean).join("; "))].join("\n");
+const summary = ["## Civic and legislative authority action queue", "", "Network availability does not establish factual accuracy or advance editorial review dates. Existing scheduled operations must independently verify source evidence, correct material claims or links, test, protected deploy, verify live and regrade each affected canonical. Do not infer supplier prices/availability, change payment or legal terms without authorization, or trigger broad database writes.", "", ...actionable.map(row => "- " + origin + row.path + ": " + [row.overdue ? "editorial review due" : "", row.sourceFailures.length ? "exact source failure(s): " + row.sourceFailures.join(", ") : ""].filter(Boolean).join("; ") + " — sources: " + row.sources.join(", "))].join("\n");
 await writeFile("artifacts/indexed-reference-review.md", summary + "\n");
 console.log(summary);
 for (const result of results.values()) if (!result.valid) console.log("INDEXED_REFERENCE_SOURCE_FAILURE " + JSON.stringify(result));

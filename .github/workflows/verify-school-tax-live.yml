@@ -46,6 +46,9 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           UPSTREAM_NAME: ${{ github.event.workflow_run.name }}
+          UPSTREAM_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          UPSTREAM_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         run: bash scripts/authority/school-tax-live-revision.sh
 

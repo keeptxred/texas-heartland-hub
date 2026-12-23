@@ -8,6 +8,7 @@ import { billSearchPath } from '@/lib/bill-public-path';
 import { cachedPublicBill } from '@/lib/public-bill-cache';
 
 import { boundBillDirectoryRequest } from '@/lib/bill-directory-transport';
+import { observeDefaultBillDirectoryRead } from '@/lib/bill-directory-diagnostics';
 
 const db = supabase as any;
 export const SITE_URL = 'https://keeptxred.com';
@@ -152,7 +153,7 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
     sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
   if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
       kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
-    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters), 60_000,
+    return cachedPublicBill('directory:substantive:latest:first24', () => observeDefaultBillDirectoryRead(() => loadBills(filters)), 60_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
@@ -177,6 +178,10 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     const safeSearch = search.replace(/[,%()]/g, ' ').trim().slice(0, 120);
     const safeSponsor = sponsor.replace(/[,%()]/g, ' ').trim().slice(0, 120);
     const statusCodes = status ? (STATUS_GROUPS[status] ?? [status]) : null;
+    // The search/sponsor RPC is also required page data: use the same bounded
+    // no-replay transport contract as ordinary listings. An abort may not
+    // interrupt an already-started database statement.
+    const searchSignal = AbortSignal.timeout(10_000);
     const { data: rows, error } = await db.rpc('ktr_bill_search_page', {
       p_query: safeSearch,
       p_sponsor: safeSponsor,
@@ -189,7 +194,8 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
       p_sort: sort,
       p_limit: limit,
       p_offset: offset,
-    });
+    }).retry(false).abortSignal(searchSignal);
+    searchSignal.throwIfAborted();
     if (error) throw error;
     return {
       bills: ((rows ?? []) as Array<{ bill: Bill; total_count: number }>).map((row) => row.bill),
@@ -213,7 +219,8 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
   const indexFirst = sort === 'latest' && !sessionCode && offset >= INDEX_FIRST_BILL_PAGE_OFFSET && !search &&
     (indexedDirectory || indexedLegislature || indexedChamberStatus || indexedStatusOnly || indexedSubstantive);
   // One deadline covers selection, the known 416 count recovery, and
-  // hydration for every public directory listing. Search RPCs stay unchanged.
+  // hydration for every ordinary public directory listing. Search RPCs use
+  // their own equivalent one-request deadline above.
   // There is no retry for a timeout or gateway/unknown error. Transport abort
   // does not guarantee cancellation of already-started database work.
   const directorySignal = AbortSignal.timeout(10_000);

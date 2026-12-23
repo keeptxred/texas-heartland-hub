@@ -67,10 +67,10 @@ const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide
 
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   ...INDEXED_RECOVERY_LASTMOD,
-  "/keep-texas-red": "2026-12-09",
+  "/keep-texas-red": "2026-12-22",
   "/privacy": "2026-12-09",
   "/editorial-standards": "2026-12-17",
-  "/register-to-vote": toIsoDate("2026-12-08T00:00:00-06:00"),
+  "/register-to-vote": "2026-12-21",
   "/county-elections": toIsoDate("2026-12-21T00:00:00-06:00"),
   "/authors": toIsoDate("2026-12-17"),
   "/contact-legislators": toIsoDate("2026-12-17"),
@@ -107,8 +107,8 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-government/municipal-elections-representation-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/texas-government/municipal-finance-tax-debt-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/districts": DISTRICT_REFRESH,
-  "/representatives": "2026-12-17",
-  "/laws": "2026-12-10",
+  "/representatives": "2026-12-22",
+  "/laws": "2026-12-22",
   "/laws/topics": LAW_DATA_REFRESH,
   "/laws/constitutional-amendments": toIsoDate("2026-12-17T00:00:00-06:00"),
   "/laws/effective-dates": CITATION_MAGNET_REFRESH,
@@ -128,7 +128,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/tools/texas-tax-structure-comparison": TAX_STRUCTURE_COMPARISON_REFRESH,
   "/tools/texas-rainy-day-fund": RAINY_DAY_FUND_REFRESH,
   "/tools/texas-budget-headroom": BUDGET_HEADROOM_REFRESH,
-  "/texas-politics": "2026-12-09",
+  "/texas-politics": "2026-12-21",
   "/texas-politics/texas-constitutional-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/texas-election-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/voting-rights-history": POLITICAL_HISTORY_REFRESH,
@@ -204,7 +204,7 @@ const STATIC_PATHS:string[]=[
   "/texas-politics/texas-democratic-dominance-1876-1952","/texas-politics/texas-populist-progressive-era","/texas-politics/ferguson-era-texas-politics","/texas-politics/texas-white-primary-history","/texas-politics/texas-new-deal-politics","/texas-politics/texas-civil-rights-era-politics",
   "/texas-political-reference","/policy","/texas-economy","/texas-border-security","/texas-energy",
   "/texas-agriculture","/texas-veterans","/texas-law-enforcement","/texas-case","/texas-case/facts",
-  "/authors","/shop",
+  "/authors",
   "/news/isd-tax-burdens",
 ];
 

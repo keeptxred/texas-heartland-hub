@@ -39,11 +39,16 @@ describe("December 8 exact indexed cohort editorial repair", () => {
     expect(entry.copy).not.toContain("car window");
   });
 
-  it("links the original UNT biography and research and avoids an unsupported hometown claim", () => {
+  it("links the original UNT biography and documented publications and avoids an unsupported hometown claim", () => {
     const body = ARTICLE_BODIES["2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost"];
     const text = JSON.stringify(body);
     expect(text).toContain("https://president.unt.edu/people/albert-bimper.html");
-    expect(text).toContain("https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/");
+    expect(text).toContain("https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf#page=9");
+    expect(text).toContain("2020 book Black Collegiate Athletes and the Neoliberal State: Dreaming from Bended Knee");
+    expect(text).toContain("do not establish the findings of the book or policies adopted by UNT");
+    expect(text).not.toContain("https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/");
+    expect(body.editorNote).toContain("Reviewed December 8, 2026");
+    expect(body.editorNote).toContain("publication titles, not the book’s findings");
     expect(text).toContain("graduated from Bowie High School in Arlington");
     expect(text).not.toContain("A native of Arlington");
   });

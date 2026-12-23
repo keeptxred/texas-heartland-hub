@@ -81,6 +81,23 @@ describe("row 25 verified Axiom historical financing and grant chronology", () =
     expect(formatArticleDate(visible.updatedIso!)).toBe("December 20, 2026");
     expect(historicalNewsReferenceUpdatedAt(slug,"news","2026-12-21T01:10:00Z")).toBe("2026-12-21T01:10:00Z");
     expect(historicalNewsReferenceUpdatedAt(slug,"evergreen",oldDate)).toBe(oldDate);
-    expect(historicalNewsReferenceUpdatedAt("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc","news",oldDate)).toBe(oldDate);
+    expect(historicalNewsReferenceUpdatedAt("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc","news",oldDate)).toBe("2026-12-22");
+  });
+});
+
+describe("row 28 July HHSC and attorney general chronology", () => {
+  const inquiry = "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc";
+  it("distinguishes the subsequent investigation announcement from adjudicated findings", () => {
+    const context = historicalNewsReferenceContext(inquiry)!;
+    const body = context.paragraphs.join(" ");
+    const required = ["July 29, 2026 announcement", "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-investigates-south-texas-hospitals-part-wide-sweeping-investigation", "Mission Regional Medical Center and Knapp Medical Center", "not independent confirmation of the alleged conduct", "agency referral", "receiving office", "Neither document is a final administrative order or a court judgment", "do not establish a later outcome"];
+    const accepts = (value: string) => required.every(marker => value.includes(marker)) && !/established guilt|both hospitals were convicted/i.test(value);
+    expect(accepts(body)).toBe(true);
+    for (const marker of required) expect(accepts(body.replace(marker,"removed"))).toBe(false);
+    expect(accepts(body+" both hospitals were convicted")).toBe(false);
+    expect(context.updated).toBe("2026-12-22");
+    expect(visibleArticleDates("2026-07-07T17:00:00.000Z", historicalNewsReferenceUpdatedAt(inquiry,"news","2026-10-14"))).toEqual({publishedIso:"2026-07-07T17:00:00.000Z",updatedIso:"2026-12-22"});
+    expect(historicalNewsReferenceUpdatedAt(inquiry,"news","2026-12-23")).toBe("2026-12-23");
+    expect(historicalNewsReferenceUpdatedAt(inquiry,"evergreen","2026-10-14")).toBe("2026-10-14");
   });
 });

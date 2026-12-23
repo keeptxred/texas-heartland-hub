@@ -38,6 +38,10 @@ describe("Google News pipeline contract", () => {
     expect(sitemap).toContain("headlines[a.slug] ?? a.title");
     expect(headlineLookup).toContain('.select("slug,seo_headline")');
     expect(headlineLookup).toContain("display-consistency lookup only");
+    expect(headlineLookup).toContain('import "@tanstack/react-start/server-only"');
+    expect(headlineLookup).not.toContain("createServerFn");
+    expect(sitemap).toContain("slugs: recentCloud.map((a) => a.slug)");
+    expect(sitemap).not.toContain("data: { slugs: recentCloud.map");
   });
 
   it("keeps visible and structured article dates logically ordered", () => {

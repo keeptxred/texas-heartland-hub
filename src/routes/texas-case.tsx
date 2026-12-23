@@ -84,6 +84,21 @@ function TexasCaseHub() {
         </div>
       </section>
 
+      <section aria-labelledby="check-a-case" className="mx-auto max-w-[1100px] px-6 py-14">
+        <div className="max-w-3xl space-y-5">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-primary">Worked fact check</p>
+          <h2 id="check-a-case" className="font-display text-3xl tracking-tight">How to check a policy claim against current law</h2>
+          <p className="leading-7 text-muted-foreground">For example, an editorial calling for the elimination of property taxes is a policy proposal, not a notice that your tax bill has been canceled. Here is how to separate the argument from the legal and financial facts.</p>
+          <ol className="list-decimal space-y-4 pl-6 leading-7">
+            <li><strong>Identify the claim.</strong> Read our <a href="/texas-case/eliminate-property-taxes" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">property-tax editorial</a> for the position, then open its <a href="/texas-case/facts/eliminate-property-taxes" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">separately labeled factual companion</a> for the tax system and funding questions.</li>
+            <li><strong>Find the binding rule.</strong> <a href="https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Texas Constitution, Article VIII, Section 1-e</a> bars state-level property taxes. Local school districts, cities, counties and certain special districts can still impose their own taxes within their authority. The <a href="https://comptroller.texas.gov/taxes/property-tax/basics.php" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Comptroller's property tax system guide</a> explains that local distinction. It is not evidence that local taxes have been abolished.</li>
+            <li><strong>Test the scope of a real exemption.</strong> <a href="https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Tax Code Section 11.13(b)</a> and the <a href="https://comptroller.texas.gov/taxes/property-tax/exemptions/" className="font-semibold text-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Comptroller's exemption guide</a> describe the general $140,000 school residence-homestead exemption, subject to applicable statutory qualifications. Suppose a residence qualifying for that full exemption has a $250,000 appraised value in a school district where it applies. With no other adjustments, subtracting $140,000 leaves $110,000 in school taxable value. That is a tax base, not a tax bill. Other units can have different exemptions and rates; this example does not determine anyone's eligibility or amount owed.</li>
+          </ol>
+          <p className="leading-7 text-muted-foreground">Use the same method for another case: identify the claim, read the actual source and its effective date, identify the government or institution affected, and check any proposed change against what is actually in force. A factual correction does not require agreement with an editorial conclusion.</p>
+          <p className="text-sm text-muted-foreground">Official sources for this example checked <time dateTime="2026-12-22">December 22, 2026</time>. This is general information, not individualized tax or legal advice.</p>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1100px] px-6 py-14">
         <div className="rounded-xl border bg-card p-7 md:flex md:items-center md:justify-between md:gap-10">
           <div>

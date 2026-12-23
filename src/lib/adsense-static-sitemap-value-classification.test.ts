@@ -11,7 +11,7 @@ const VALUE_CLASSES = {
     "/texas-government/agencies", "/districts", "/representatives",
     "/get-involved", "/laws", "/laws/topics", "/data", "/civic-tools", "/topics", "/issues", "/tools",
     "/texas-politics", "/texas-political-reference", "/policy", "/texas-economy", "/texas-border-security", "/texas-energy",
-    "/texas-agriculture", "/texas-veterans", "/texas-law-enforcement", "/texas-case", "/texas-case/facts", "/authors", "/shop",
+    "/texas-agriculture", "/texas-veterans", "/texas-law-enforcement", "/texas-case", "/texas-case/facts", "/authors",
   ],
   functionalTool: [
     "/civic-tools/government-authority-finder", "/civic-tools/texas-law-finder", "/civic-tools/bill-finder", "/civic-tools/compare-legislators",
@@ -69,6 +69,9 @@ describe("AdSense static sitemap value classification", () => {
     const governmentSitemap = readFileSync(new URL("../routes/sitemap-government[.]xml.ts", import.meta.url), "utf8");
     expect(governmentSitemap).toContain("`${BASE_URL}/texas-government`");
     expect(sitemapPaths).not.toContain("/texas-government");
+    const productSitemap = readFileSync(new URL("../routes/sitemap-products[.]xml.ts", import.meta.url), "utf8");
+    expect(productSitemap).toContain("`${BASE_URL}/shop`");
+    expect(sitemapPaths).not.toContain("/shop");
   });
 
   it("keeps functional tools separate from prose-depth gates", () => {

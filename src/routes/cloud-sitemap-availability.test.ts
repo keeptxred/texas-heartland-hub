@@ -37,6 +37,7 @@ vi.mock("@/lib/article-length", () => ({
 }));
 
 import { Route as news } from "./sitemap-news[.]xml";
+import { Route as products } from "./sitemap-products[.]xml";
 import { Route as images } from "./sitemap-images[.]xml";
 import { Route as evergreen } from "./sitemap-evergreen[.]xml";
 import { listSitemapArticles } from "@/lib/evergreen.functions";
@@ -53,6 +54,37 @@ beforeEach(() => {
   fixtures.getHeadlines.mockResolvedValue({ headlines: {} });
 });
 afterEach(() => vi.unstubAllEnvs());
+
+it("product sitemap distinguishes a confirmed empty storefront from an outage and automatically restores actual listings", async () => {
+  fixtures.getProducts.mockResolvedValueOnce({ products: [{ id: "demo", title: "Demo", image: "demo" }], isFallback: true, error: "source unavailable" })
+    .mockResolvedValueOnce({ products: [{ id: "demo", title: "Demo", image: "demo" }], isFallback: true, catalogEmpty: true })
+    .mockResolvedValueOnce({ products: [{ id: "actual", title: "Verified", image: "/actual.png", syncedAt: "2026-12-18" }], isFallback: false });
+  const failed = await GET(products)();
+  expect(failed.status).toBe(503);
+  expect(failed.headers.get("cache-control")).toBe("no-store");
+  expect(await failed.text()).not.toContain("<urlset");
+  const empty = await GET(products)();
+  expect(empty.status).toBe(200);
+  const emptyXml = await empty.text();
+  expect(emptyXml.match(/<url>/g)).toHaveLength(1);
+  expect(emptyXml).toContain("<loc>https://keeptxred.com/shop</loc>");
+  expect(emptyXml).not.toContain("/demo");
+  const recovered = await GET(products)();
+  expect(recovered.status).toBe(200);
+  const recoveredXml = await recovered.text();
+  expect(recoveredXml.match(/<url>/g)).toHaveLength(2);
+  expect(recoveredXml).toContain("<loc>https://keeptxred.com/shop/actual</loc>");
+  expect(recoveredXml).toContain("<lastmod>2026-12-18T00:00:00.000Z</lastmod>");
+});
+
+it("news sitemap returns no-store 503 if headline processing throws after a complete load", async () => {
+  fixtures.range.mockResolvedValueOnce({ data: [], error: null });
+  fixtures.getHeadlines.mockRejectedValueOnce(new Error("getServerFnById: generated headline resolver unavailable"));
+  const failed = await GET(news)();
+  expect(failed.status).toBe(503);
+  expect(failed.headers.get("cache-control")).toBe("no-store");
+  expect(await failed.text()).not.toContain("<urlset");
+});
 
 describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as const)(
   "real %s sitemap route",
@@ -133,7 +165,8 @@ describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as 
 
 it("projects the reviewed historical update consistently into eligible evergreen and image discovery, never recent news", async () => {
   const slug = "live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f";
-  const unchanged = "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc";
+  const inquiry = "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc";
+  const unchanged = "fixture-unreviewed-historical-article";
   const previous = "2026-10-14T22:27:55.323Z";
   const buildRow = (articleSlug: string, date: string, image: string) => ({
     slug: articleSlug, kind: "news", title: "Historical fixture", dek: "Verified fixture",
@@ -143,26 +176,30 @@ it("projects the reviewed historical update consistently into eligible evergreen
   });
   const rows = [
     buildRow(slug, "2026-07-02T17:00:00.000Z", "/images/editorial/fixture-row22.jpg"),
-    buildRow(unchanged, "2026-07-07T17:00:00.000Z", "/images/editorial/fixture-row23.jpg"),
+    buildRow(inquiry, "2026-07-07T17:00:00.000Z", "/images/editorial/fixture-row23.jpg"),
+    buildRow(unchanged, "2026-07-08T17:00:00.000Z", "/images/editorial/fixture-unreviewed.jpg"),
   ];
   fixtures.range.mockResolvedValue({ data: rows, error: null });
   const projected = await listSitemapArticles();
   expect(projected.complete).toBe(true);
   expect(projected.articles.map(a => [a.slug,a.published_at,a.updated_at])).toEqual([
     [slug, "2026-07-02T17:00:00.000Z", "2026-12-20"],
-    [unchanged, "2026-07-07T17:00:00.000Z", previous],
+    [inquiry, "2026-07-07T17:00:00.000Z", "2026-12-22"],
+    [unchanged, "2026-07-08T17:00:00.000Z", previous],
   ]);
-  expect(rows[0].updated_at).toBe(previous);
+  expect(rows.every(row => row.updated_at === previous)).toBe(true);
   for (const route of [evergreen, images]) {
     const response = await GET(route)();
     expect(response.status).toBe(200);
     const xml = await response.text();
     expect(xml).toContain(`<loc>https://keeptxred.com/news/${slug}</loc>\n    <lastmod>2026-12-20T00:00:00.000Z</lastmod>`);
+    expect(xml).toContain(`<loc>https://keeptxred.com/news/${inquiry}</loc>\n    <lastmod>2026-12-22T00:00:00.000Z</lastmod>`);
     expect(xml).toContain(`<loc>https://keeptxred.com/news/${unchanged}</loc>\n    <lastmod>${previous}</lastmod>`);
   }
   const response = await GET(news)();
   expect(response.status).toBe(200);
-  expect(await response.text()).not.toContain(slug);
+  const recentXml = await response.text();
+  for (const historicalSlug of [slug, inquiry, unchanged]) expect(recentXml).not.toContain(historicalSlug);
 });
 
 it("preserves the actual PostgREST projection, filters and ordered bounded page transport", async () => {

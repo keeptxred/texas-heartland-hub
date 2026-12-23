@@ -223,8 +223,11 @@ for (const path of [
   "src/routes/sitemap-evergreen[.]xml.ts",
 ]) {
   const route = contents.get(path) ?? "";
+  const completenessGuard = path.includes("sitemap-news")
+    ? "if (!cloud || cloud.complete !== true || !Array.isArray(cloud.articles)) return cloudSitemapUnavailableResponse();"
+    : "if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();";
   if (!route.includes("const cloud = await listSitemapArticles().catch(() => null);")
-      || !route.includes("if (!cloud || cloud.complete === false) return cloudSitemapUnavailableResponse();")) {
+      || !route.includes(completenessGuard)) {
     fail(path, "cloud sitemap routes must not cache incomplete inventories as successful XML");
   }
 }

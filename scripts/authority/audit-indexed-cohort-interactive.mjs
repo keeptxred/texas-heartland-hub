@@ -62,9 +62,42 @@ try {
       assert.equal(new Set(factPaths).size,18);
       assert.equal(new Set(opinionPaths).size,18);
       assert.deepEqual(factPaths.map(p=>p.replace("/texas-case/facts/","")).sort(),opinionPaths.map(p=>p.replace("/texas-case/","")).sort());
-      await facts.first().click();
-      await page.waitForURL(origin+"/texas-case/facts/*",{timeout:15000});
-      await page.getByRole("heading",{name:"Facts first",exact:true}).waitFor({state:"visible"});
+      const expectedLeaf = new URL(factPaths[0], origin);
+      assert.equal(expectedLeaf.origin, origin);
+      assert.match(expectedLeaf.pathname, /^\/texas-case\/facts\/[^/]+$/);
+      // Reader-ready navigation requires the exact clicked document and visible content,
+      // not the window load event for every unrelated external resource.
+      const pageErrors = [];
+      let leafStatus = null;
+      const onError = err => pageErrors.push(String(err).slice(0,300));
+      const onResponse = response => {
+        if (response.request().isNavigationRequest() && response.url() === expectedLeaf.href) {
+          leafStatus = response.status();
+        }
+      };
+      page.on("pageerror",onError);
+      page.on("response",onResponse);
+      try {
+        await Promise.all([
+          page.waitForURL(expectedLeaf.href,{waitUntil:"domcontentloaded",timeout:15000}),
+          facts.first().click(),
+        ]);
+        assert.equal(page.url(),expectedLeaf.href);
+        await page.getByRole("heading",{name:"Facts first",exact:true}).waitFor({state:"visible",timeout:15000});
+        assert.equal(await page.locator("main").count(),1);
+        assert.equal(leafStatus,200,"Factual leaf document must return HTTP 200");
+        assert.deepEqual(pageErrors,[],"No new page errors during factual navigation");
+      } catch (error) {
+        console.error("COHORT_FACTUAL_NAVIGATION_FAILURE "+JSON.stringify({
+          expected:expectedLeaf.href,actual:page.url().split(/[?#]/)[0],status:leafStatus,
+          headings:await page.locator("h1").allTextContents(),
+          pageErrors,error:String(error).slice(0,500),
+        }));
+        throw error;
+      } finally {
+        page.off("pageerror",onError);
+        page.off("response",onResponse);
+      }
       return "One main landmark; 18 unique one-to-one destinations; factual leaf navigation";
     });
     await context.close();

@@ -4,7 +4,7 @@ import { billSearchKey, parseBillSearchKey } from '@/lib/bill-public-path';
 import { BillDetailPanel } from '@/components/bills/BillDetailPanel';
 import { Search, Landmark, Scale, FileCheck2 } from 'lucide-react';
 import { listBills, getBillFilterOptions, SITE_URL } from '@/lib/bills';
-import { loadOptionalBillFilterOptions } from '@/lib/bills-filter-resilience';
+import { loadBillDirectoryData, loadOptionalBillFilterOptions } from '@/lib/bills-filter-resilience';
 
 type BillSearch = {
   q: string;
@@ -73,8 +73,14 @@ export const Route = createFileRoute('/bills/')({
   },
   loaderDeps: ({ search }) => search,
   loader: async ({ deps }) => {
-    const [results, options] = await Promise.all([
-      listBills({
+    // Deep default and latest substantive status-only pages share the
+    // index-first exact count/hydration path. Do mandatory work first;
+    // a failed or out-of-range page must not launch fresh optional facets.
+    // Other filters and shallow pages retain their existing concurrency.
+    const deepMandatoryFirst = Number.isSafeInteger(deps.page) && deps.page >= 21 &&
+      !hasBillFilters({ ...deps, status: '' });
+    const loadRequired = async () => {
+      const results = await listBills({
         search: deps.q,
         status: deps.status,
         legislature: deps.legislature || undefined,
@@ -86,11 +92,14 @@ export const Route = createFileRoute('/bills/')({
         kind: deps.kind,
         limit: 24,
         offset: (deps.page - 1) * 24,
-      }),
-      loadOptionalBillFilterOptions(getBillFilterOptions),
-    ]);
-    const maxPage = Math.max(1, Math.ceil(results.count / 24));
-    if (deps.page > maxPage) throw notFound();
+      });
+      const maxPage = Math.max(1, Math.ceil(results.count / 24));
+      if (deps.page > maxPage) throw notFound();
+      return results;
+    };
+    const [results, options] = await loadBillDirectoryData(
+      loadRequired, () => loadOptionalBillFilterOptions(getBillFilterOptions), deepMandatoryFirst,
+    );
     return { ...results, options, search: deps };
   },
   pendingComponent: () => (

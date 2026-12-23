@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routeEditorialPillar, scoreEditorialCluster, verifiedEditorialPublisherCounts } from "@/lib/newsroom-editorial-scoring";
 import { rankNewsroomStorySelection } from "@/lib/newsroom-story-selection";
-import { shouldPersistNewsroomScore } from "@/lib/newsroom-score-write-gate";
+import { preserveCandidateResearchRescue, shouldPersistNewsroomScore } from "@/lib/newsroom-score-write-gate";
 
 const LOOKBACK_HOURS = 48;
 const CLUSTER_LIMIT = 500;
@@ -193,7 +193,7 @@ async function handler() {
       cluster_id: cluster.id,
       editorial_score: selection.selectionScore,
       status: prior?.status ?? "PENDING",
-      score_breakdown: {
+      score_breakdown: preserveCandidateResearchRescue(prior?.score_breakdown, {
         ...score.breakdown,
         baseEditorialScore: score.score,
         verifiedPublisherFamilies: verifiedSourceCount,
@@ -204,7 +204,7 @@ async function handler() {
         redundancyOf: selection.redundancyOf,
         breakingOverride: selection.breakingOverride,
         selectionReasons: selection.reasons,
-      },
+      }),
     };
   });
   const candidatesToWrite = candidates.filter((candidate) => {

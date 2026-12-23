@@ -38,10 +38,14 @@ export function isRecoverableResearchFailure(candidate: Pick<RecoverableResearch
 }
 
 function retryCount(candidate: RecoverableResearchCandidate): number {
-  const value = candidate.score_breakdown?.research_rescue;
-  if (!value || typeof value !== "object" || Array.isArray(value)) return 0;
+  const prior = candidate.score_breakdown;
+  if (!prior || !Object.prototype.hasOwnProperty.call(prior, "research_rescue")) return 0;
+  const value = prior.research_rescue;
+  // The signed builder only ever writes attempts: 1. A present but malformed
+  // receipt is not proof that the one authorized retry is still available.
+  if (!value || typeof value !== "object" || Array.isArray(value)) return 1;
   const count = (value as Record<string, unknown>).attempts;
-  return typeof count === "number" && Number.isInteger(count) && count >= 0 ? count : 0;
+  return typeof count === "number" && Number.isInteger(count) && count >= 1 ? count : 1;
 }
 
 export function evaluateResearchRescue(input: {
