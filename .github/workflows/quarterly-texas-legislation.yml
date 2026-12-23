@@ -10,6 +10,11 @@ on:
       - 'scripts/legislature/sync-texas-legislation.mjs'
       - 'scripts/legislature/sync-bill-subjects.mjs'
       - 'scripts/legislature/status-normalization.mjs'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/quarterly-texas-legislation.yml'
+      - 'scripts/legislature/sync-bill-subjects.mjs'
   schedule:
     # January, April, July, October — in addition to daily regular-session sync.
     - cron: '35 15 1 1,4,7,10 *'
@@ -18,10 +23,113 @@ permissions:
   actions: read
   statuses: read
 concurrency:
-  group: texas-legislation-imports
+  group: ${{ github.event_name == 'pull_request' && format('texas-legislation-quarterly-gate-pr-{0}', github.event.pull_request.number) || 'texas-legislation-imports' }}
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run_reconcile: ${{ steps.gate.outputs.run_reconcile }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Classify exact importer change without recovery writes
+        id: gate
+        shell: bash
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          old_subject=52e21c68fe54330db85c78d27dff5c781508368e
+          diagnostic_subject=24a61330f610376f028f272b9017010db9f9ccc2
+          diagnostic_helper=95db6b57a39cf9f2df29d4d5fb3a18f7ba2f7ca1
+          diagnostic_test=e072b4b777e1028dcf2b1eee17aea69dde3187fd
+          diagnostic_workflow=a1a34f7db5b039a46b96a31dc419e0bb0b769bac
+          classify_push() {
+            local before_subject="$1" after_subject="$2" other_changed="$3" helper="$4" test_blob="$5" subject_workflow="$6"
+            if [[ "$before_subject" == "$old_subject" && "$after_subject" == "$diagnostic_subject" ]]; then
+              # Only the exact reviewed diagnostic-only change, with every
+              # companion blob intact, may defer this initial reconciliation.
+              if [[ "$helper" != "$diagnostic_helper" || "$test_blob" != "$diagnostic_test" || "$subject_workflow" != "$diagnostic_workflow" ]]; then
+                echo invalid-diagnostic
+              elif [[ "$other_changed" == true ]]; then
+                echo substantive
+              else
+                echo diagnosis-only
+              fi
+            elif [[ "$other_changed" == true || "$before_subject" != "$after_subject" ]]; then
+              echo substantive
+            else
+              echo unchanged
+            fi
+          }
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" false "$diagnostic_helper" "$diagnostic_test" "$diagnostic_workflow")" == diagnosis-only ]]
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" true "$diagnostic_helper" "$diagnostic_test" "$diagnostic_workflow")" == substantive ]]
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" false bad "$diagnostic_test" "$diagnostic_workflow")" == invalid-diagnostic ]]
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" false "$diagnostic_helper" bad "$diagnostic_workflow")" == invalid-diagnostic ]]
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" false "$diagnostic_helper" "$diagnostic_test" bad)" == invalid-diagnostic ]]
+          [[ "$(classify_push "$old_subject" "$diagnostic_subject" true bad "$diagnostic_test" "$diagnostic_workflow")" == invalid-diagnostic ]]
+          [[ "$(classify_push "$old_subject" changed false none none none)" == substantive ]]
+          [[ "$(classify_push "$diagnostic_subject" later false none none none)" == substantive ]]
+          [[ "$(classify_push "$old_subject" "$old_subject" true none none none)" == substantive ]]
+          [[ "$(classify_push "$old_subject" "$old_subject" false none none none)" == unchanged ]]
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            echo "run_reconcile=false" >> "$GITHUB_OUTPUT"
+            echo "Quarterly push gate self-tests passed; PR never runs recovery."
+            exit 0
+          fi
+          [[ "$GITHUB_REPOSITORY" == keeptxred/texas-heartland-hub && "$GITHUB_REF" == refs/heads/main ]]
+          case "$GITHUB_EVENT_NAME" in
+            schedule|workflow_dispatch)
+              echo "run_reconcile=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+            push) ;;
+            *) exit 1 ;;
+          esac
+          [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ && "$PUSH_BEFORE" != 0000000000000000000000000000000000000000 ]]
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          if ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            # Resolve only the existing push boundary; do not scan a repository
+            # history or use an unbounded comparison.
+            timeout 30s git fetch --no-tags --depth=1 origin "$PUSH_BEFORE"
+          fi
+          git cat-file -e "$PUSH_BEFORE^{commit}"
+          other_changed=false
+          for path in scripts/legislature/session-identity.mjs scripts/legislature/sync-texas-legislation.mjs scripts/legislature/status-normalization.mjs; do
+            before="$(git rev-parse "$PUSH_BEFORE:$path")"
+            after="$(git rev-parse "$GITHUB_SHA:$path")"
+            [[ "$before" =~ ^[0-9a-f]{40}$ && "$after" =~ ^[0-9a-f]{40}$ ]]
+            if [[ "$before" != "$after" ]]; then other_changed=true; fi
+          done
+          path=scripts/legislature/sync-bill-subjects.mjs
+          before="$(git rev-parse "$PUSH_BEFORE:$path")"
+          after="$(git rev-parse "$GITHUB_SHA:$path")"
+          [[ "$before" =~ ^[0-9a-f]{40}$ && "$after" =~ ^[0-9a-f]{40}$ ]]
+          read_optional_blob() { git rev-parse --verify "$GITHUB_SHA:$1" 2>/dev/null || true; }
+          category="$(classify_push "$before" "$after" "$other_changed" \
+            "$(read_optional_blob scripts/legislature/subject-first-read-diagnostic.mjs)" \
+            "$(read_optional_blob scripts/legislature/subject-first-read-diagnostic.check.mjs)" \
+            "$(read_optional_blob .github/workflows/recover-texas-bill-subjects.yml)")"
+          case "$category" in
+            diagnosis-only|unchanged)
+              echo "run_reconcile=false" >> "$GITHUB_OUTPUT"
+              echo "Quarterly push gate: $category; no initial reconciliation."
+              ;;
+            substantive)
+              echo "run_reconcile=true" >> "$GITHUB_OUTPUT"
+              echo "Quarterly push gate: substantive importer change."
+              ;;
+            *) echo "::error::Quarterly diagnostic-only source proof incomplete; no recovery." ; exit 1 ;;
+          esac
   plan:
+    needs: gate
+    if: needs.gate.outputs.run_reconcile == 'true'
     runs-on: ubuntu-latest
     outputs:
       sessions: ${{ steps.plan.outputs.sessions }}

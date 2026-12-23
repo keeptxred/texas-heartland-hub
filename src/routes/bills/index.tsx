@@ -73,9 +73,12 @@ export const Route = createFileRoute('/bills/')({
   },
   loaderDeps: ({ search }) => search,
   loader: async ({ deps }) => {
-    // Keep the exact deep default count/page work ahead of the optional
-    // dimensions scan. Invalid/failed pages must not launch fresh facets.
-    const deepDefault = Number.isSafeInteger(deps.page) && deps.page >= 21 && !hasBillFilters(deps);
+    // Deep default and latest substantive status-only pages share the
+    // index-first exact count/hydration path. Do mandatory work first;
+    // a failed or out-of-range page must not launch fresh optional facets.
+    // Other filters and shallow pages retain their existing concurrency.
+    const deepMandatoryFirst = Number.isSafeInteger(deps.page) && deps.page >= 21 &&
+      !hasBillFilters({ ...deps, status: '' });
     const loadRequired = async () => {
       const results = await listBills({
         search: deps.q,
@@ -95,7 +98,7 @@ export const Route = createFileRoute('/bills/')({
       return results;
     };
     const [results, options] = await loadBillDirectoryData(
-      loadRequired, () => loadOptionalBillFilterOptions(getBillFilterOptions), deepDefault,
+      loadRequired, () => loadOptionalBillFilterOptions(getBillFilterOptions), deepMandatoryFirst,
     );
     return { ...results, options, search: deps };
   },
