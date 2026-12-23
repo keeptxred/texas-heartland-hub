@@ -12,7 +12,7 @@ const scenario=()=>statusOnly()?mode.slice("status-".length):otherFilter()?"heal
 const deepOffset=()=>statusOnly()||otherFilter()?6912:10632;
 const total=()=>deepOffset()+24;
 const shallow=()=>defaultFirst()||scenario()==="page1";
-const bills=Array.from({length:24},(_,i)=>({id:"default-fixture-"+i,legislature_number:89,session_code:"R",bill_type:"hb",bill_number:i+1001,bill_identifier:"HB "+(i+1001),chamber:"house",caption:"Deep default fixture row "+i,current_status_code:"filed",current_status_label:"Filed",last_action_date:"2026-01-01",became_law:false}));
+const bills=Array.from({length:24},(_,i)=>({id:"default-fixture-"+i,legislature_number:89,session_code:"R",bill_type:"hb",bill_number:i+1001,bill_identifier:"HB "+(i+1001),chamber:"house",caption:"Deep default fixture row "+i,current_status_code:"filed",current_status_label:"Filed",last_action_date:"2026-01-01",last_synced_at:"2026-01-01T07:00:00Z",became_law:false}));
 const json=(body,options)=>Response.json(body,options);
 const fixture=Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,async fetch(req){
   const u=new URL(req.url), q=u.searchParams;
@@ -57,7 +57,7 @@ try{
   for(mode of ["required500","hydrate500","out-of-range","healthy","facet500","page1","page1-required500","page1-facet500","page1-null-count","page1-partial","page1-zero","status-required500","status-hydrate500","status-out-of-range","status-healthy","status-facet500","status-page1","other-healthy"]){
     seen=[];
     const proc=Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],{stdout:"inherit",stderr:"inherit"});
-    const ctx=await browser.newContext({serviceWorkers:"block"});
+    const ctx=await browser.newContext({serviceWorkers:"block",timezoneId:"America/Los_Angeles",locale:"fr-FR"});
     try{
       for(let i=0;i<45;i++){
         const ok=await fetch(worker+"/editorial-standards",{headers:edge,signal:AbortSignal.timeout(1100)}).then(r=>r.ok).catch(()=>false);
@@ -97,6 +97,24 @@ try{
           assert.deepEqual([...seen].sort(),["id-start","id-finish","hydrate-start","hydrate-finish","facet"].sort());
           assert.ok(seen.indexOf("facet")<seen.indexOf("hydrate-finish"),"other filtered deep retrieval retains overlap");
         }else assert.deepEqual(seen,["id-start","id-finish","hydrate-start","hydrate-finish","facet"],"deep selected cohort facets start only after exact hydration");
+      }
+      if(mode==="page1"){
+        const expectedSync="Synced 1/1/2026 (CT)";
+        const expectedAction="Last official action 1/1/2026";
+        const raw=await page.evaluate(markup=>{
+          const doc=new DOMParser().parseFromString(markup,"text/html");
+          return [...doc.querySelectorAll('main span[title="Last record synchronization"]')].map(x=>[x.textContent.trim(),x.nextElementSibling?.textContent.trim()]);
+        },html);
+        assert.equal(raw.length,24);assert.ok(raw.every(([sync,action])=>sync===expectedSync&&action===expectedAction),"SSR dates use explicit CT sync and civil official date");
+        const hydrationErrors=[];
+        page.on("pageerror",err=>hydrationErrors.push(err.message));
+        page.on("console",msg=>{if(msg.type()==="error"&&/hydration|Minified React error #418/i.test(msg.text()))hydrationErrors.push(msg.text());});
+        const browserResponse=await page.goto(worker+path,{waitUntil:"networkidle"});
+        assert.equal(browserResponse.status(),200);
+        const hydrated=await page.locator('main span[title="Last record synchronization"]').evaluateAll(rows=>rows.map(x=>[x.textContent.trim(),x.nextElementSibling?.textContent.trim()]));
+        assert.deepEqual(hydrated,raw,"SSR and hydrated dates must agree under different browser time zone/locale");
+        assert.deepEqual(hydrationErrors,[],"no actual browser hydration error");
+        console.log("PASS canonical first-page actual cross-time-zone hydration");
       }
       console.log("PASS compiled deep default order:",mode,seen.join(","));
     }finally{await ctx.close();proc.kill();await proc.exited;await Bun.sleep(500);}
