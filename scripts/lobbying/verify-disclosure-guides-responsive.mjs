@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright-core');
@@ -20,6 +22,11 @@ const widths=[390,1440];
 const selfTest=process.argv.length===3&&process.argv[2]==='--self-test';
 assert.ok(selfTest||process.argv.length===2,'Unknown argument');
 const out=resolve(process.env.KTR_DISCLOSURE_REPORT_DIR??'artifacts/ktr-disclosure-responsive');
+const sourceBytes=readFileSync(new URL('../../src/data/lobbying-2026-source-status.json',import.meta.url));
+const sourceStatus=JSON.parse(sourceBytes);
+const sourceStatusBlob=createHash('sha1').update('blob '+sourceBytes.length+'\0').update(sourceBytes).digest('hex');
+if(!selfTest)assert.equal(sourceStatusBlob,process.env.KTR_SIGNED_TEC_STATUS_BLOB,'browser source status is not the authenticated signed receipt');
+const sourceLabel=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(sourceStatus.checkedAt));
 const worker=process.env.KTR_EXPECTED_WORKER_VERSION;
 // Probe the official read-only Cloudflare deployment API before and after all
 // cases. The app may not expose a Worker header; if configured, require it too.
@@ -60,6 +67,18 @@ async function verifyDirectRedirect(slug){
  assert.equal(r.headers.get('location'),publicOrigin+urlFor(slug),'unmarked direct origin canonical redirect');
  await r.body?.cancel();
 }
+function verifyDec21VisibleReceipt(r,reportDate,metadataLabel){
+ assert.ok(r.mainText.includes(reportDate),'current signed expenditure report print date missing');
+ assert.ok(r.mainText.includes('Latest published TEC source fingerprint snapshot: '+metadataLabel),'current signed source fingerprint date missing');
+ assert.match(r.mainText,/Last verified:\s*December 3, 2026/,'historical whole-guide review date must be retained');
+ assert.match(r.mainText,/PDF printed December 21, 2026\./);
+ assert.match(r.mainText,/match the filer ID under the specific client name, then compare the displayed start and end dates, classification and code/);
+ assert.match(r.mainText,/59\.7% of the \$2,368,973\.44 reported in the partial 2026 row/);
+ assert.match(r.mainText,/lobbyist count of 1,621 for that row/);
+ for(const [label,amount] of [['Transportation','$232,887.65'],['Food and beverages','$1,413,219.22'],['Entertainment','$256,878.06'],['Gifts','$52,041.38'],['Awards','$11,693.68'],['Events','$58,000.00'],['Media','$344,253.45'],['Dated 2026 partial total','$2,368,973.44']]){
+  assert.ok(r.spendText.replace(/\s+/g,' ').includes(label+' '+amount),label+' current signed table amount missing or misplaced');
+ }
+}
 function verify(r,{slug,width}){
  initial(r,slug,width);
  const website=publicOrigin+urlFor(slug);
@@ -78,7 +97,7 @@ function verify(r,{slug,width}){
   assert.match(r.mainText,/even if you file, amend or look up the record in another year/);
   assert.deepEqual(r.exampleLinks,[band2026,band2027]);
   assert.ok(r.sourceLinks.includes(expenditure));
-  assert.match(r.mainText,/December 20, 2026 3:00:47 AM/);
+  verifyDec21VisibleReceipt(r,sourceStatus.expenditures.reportPrintedAt,sourceLabel);
   verifySpending(r);
   assert.match(r.mainText,/partial snapshot, not complete 2026 annual spending/);
   assert.equal(r.scopedTables,3);
@@ -128,6 +147,11 @@ function testScopedOracles(){
  assert.throws(()=>verifySpending({...r,spendText:r.spendText+' $19,032,037.39'}),/incorrectly placed/);
  assert.throws(()=>verifySpending({...r,spendComparisonText:''}),/same dated report/);
  assert.throws(()=>verifySpending({...r,spendText:'$1,413,219.22 $52,041.38'}),/not in correct partial snapshot/);
+ const receipt={mainText:'Last verified: December 3, 2026. Latest published TEC source fingerprint snapshot: Dec 22, 2026. December 22, 2026 3:00:32 AM. PDF printed December 21, 2026. match the filer ID under the specific client name, then compare the displayed start and end dates, classification and code. 59.7% of the $2,368,973.44 reported in the partial 2026 row. lobbyist count of 1,621 for that row',spendText:'Transportation $232,887.65 Food and beverages $1,413,219.22 Entertainment $256,878.06 Gifts $52,041.38 Awards $11,693.68 Events $58,000.00 Media $344,253.45 Dated 2026 partial total $2,368,973.44'};
+ const currentDate='December 22, 2026 3:00:32 AM',currentLabel='Dec 22, 2026';
+ verifyDec21VisibleReceipt(receipt,currentDate,currentLabel);
+ for(const [expected,wrong] of [[currentDate,'December 20, 2026 3:00:47 AM'],[currentLabel,'Dec 21, 2026'],['Last verified: December 3, 2026','Last verified: December 22, 2026'],['PDF printed December 21, 2026','PDF printed December 20, 2026'],['specific client name','lobbyist name alone'],['59.7%','60%'],['1,621','1,619']])assert.throws(()=>verifyDec21VisibleReceipt({...receipt,mainText:receipt.mainText.replace(expected,wrong)},currentDate,currentLabel));
+ assert.throws(()=>verifyDec21VisibleReceipt({...receipt,spendText:receipt.spendText.replace('$232,887.65','$1')},currentDate,currentLabel));
  assert.deepEqual(contextHeaders(publicOrigin),{});
  assert.deepEqual(contextHeaders(directOrigin),{'x-keeptxred-deployment-smoke':'canonical'});
 }
@@ -260,7 +284,7 @@ try{
   for(const slug of slugs)await verifyDirectRedirect(slug);
   const closingIdentity=await currentWorker('closing');
   assert.deepEqual(closingIdentity,openingIdentity,'Worker changed while acceptance ran');
-  await writeFile(resolve(out,'report.json'),JSON.stringify({worker,openingIdentity,closingIdentity,verificationOnly:true,googleIndexingClaimed:false,manualWcagClaimed:false,rows},null,2)+'\n');
+  await writeFile(resolve(out,'report.json'),JSON.stringify({worker,openingIdentity,closingIdentity,sourceStatusBlob,sourceCheckedAt:sourceStatus.checkedAt,reportPrintedAt:sourceStatus.expenditures.reportPrintedAt,verificationOnly:true,googleIndexingClaimed:false,manualWcagClaimed:false,rows},null,2)+'\n');
   assert.equal(rows.filter(x=>x.pass).length,8,JSON.stringify(rows.filter(x=>!x.pass)));
   console.log('KTR disclosure responsive PASS: exact signed Worker, eight live cases, primary sources/reciprocity/axe verified.');
  }
