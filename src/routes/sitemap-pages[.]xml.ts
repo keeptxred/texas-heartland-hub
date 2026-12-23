@@ -204,7 +204,7 @@ const STATIC_PATHS:string[]=[
   "/texas-politics/texas-democratic-dominance-1876-1952","/texas-politics/texas-populist-progressive-era","/texas-politics/ferguson-era-texas-politics","/texas-politics/texas-white-primary-history","/texas-politics/texas-new-deal-politics","/texas-politics/texas-civil-rights-era-politics",
   "/texas-political-reference","/policy","/texas-economy","/texas-border-security","/texas-energy",
   "/texas-agriculture","/texas-veterans","/texas-law-enforcement","/texas-case","/texas-case/facts",
-  "/authors","/shop",
+  "/authors",
   "/news/isd-tax-burdens",
 ];
 
