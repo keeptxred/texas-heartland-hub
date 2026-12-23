@@ -12,7 +12,7 @@ const PRIMARY_DATES = "https://www.sos.texas.gov/elections/candidates-guide-2026
 const REGISTRATION = "https://www.votetexas.gov/register-to-vote/";
 const REGISTRATION_UPDATE = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const VOTER_ID = "https://www.votetexas.gov/voting/need-id";
-const MAIL_ELIGIBILITY = "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html";
+const MAIL_ELIGIBILITY = "https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf#page=374";
 const COUNTYWIDE = "https://www.sos.texas.gov/elections/find-current-election-information";
 const RESULTS = "https://www.sos.texas.gov/elections/research-election-data";
 
@@ -66,16 +66,16 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {
         heading: "Mail Ballots: Eligibility and deadlines",
         paragraphs: [
-          "Texas mail voting is limited by statute. The eligibility categories below are distinct from ordinary in-person early voting. Check the current [VoteTexas mail-ballot rules](" + MAIL_ELIGIBILITY + ") and the deadline for the election being held."
+          "Texas mail voting is limited by statute. The eligibility categories below are distinct from ordinary in-person early voting. Read [Texas Election Code Chapter 82, §§82.001–82.008](" + MAIL_ELIGIBILITY + ") in the official code and confirm the deadline for the election being held."
         ],
         bullets: [
           "Age 65 or older on Election Day.",
-          "Sick or disabled under the Texas Election Code standard.",
+          "A sickness or physical condition that prevents an Election Day polling-place appearance without likely need for personal assistance or risk of injury to the voter’s health (§82.002); the disability statement is required.",
           "Expected to give birth within three weeks before or after Election Day.",
-          "Expect to be absent from the county on Election Day and during the regular hours of the remaining in-person early-voting period after the application is submitted; if applying after early voting starts, the voter must also be absent when applying (Election Code §82.001).",
-          "Civilly committed under Chapter 841 of the Texas Health and Safety Code.",
-          "Confined in jail, but otherwise eligible to vote.",
-          "Certified participants in the Attorney General’s Address Confidentiality Program who meet the special application requirements. Consult the [SOS confidentiality guidance](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01). Military and overseas voters have separate federal postcard application (FPCA) provisions."
+          "Expect to be absent from the county on Election Day and during the regular hours of the remaining in-person early-voting period after the application is submitted; if applying on or after the first day of in-person early voting, the voter must also be absent when applying (Election Code §82.001).",
+          "Civilly committed under Chapter 841 of the Texas Health and Safety Code and ordered to reside in a Texas Civil Commitment Office-operated or contracted facility when applying (§82.008).",
+          "Otherwise qualified and confined in jail when applying: serving a misdemeanor sentence ending on or after Election Day, awaiting trial after denial of bail, appealing a felony conviction without bail, or awaiting trial or appeal where release on bail before Election Day is unlikely (§82.004).",
+          "Certified participants in the Attorney General’s Address Confidentiality Program who submitted their voter registration application by personal delivery as required by §13.002(e) and are certified when submitting their mail-ballot application (§82.007). Consult the [SOS confidentiality guidance](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01). Military and overseas voters have separate federal postcard application (FPCA) provisions."
         ]
       },
       {
@@ -115,8 +115,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {label:"VoteTexas — registration",url:REGISTRATION},
       {label:"VoteTexas — update voter registration",url:REGISTRATION_UPDATE},
       {label:"VoteTexas — voter identification",url:VOTER_ID},
-      {label:"VoteTexas — mail ballot eligibility",url:MAIL_ELIGIBILITY},
-      {label:"Texas Election Code — Chapters 13, 82 and 101",url:"https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf"},
+      {label:"Texas Election Code — Chapters 13, 82 (mail eligibility) and 101",url:"https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf"},
       {label:"Secretary of State — voter confidentiality and mail ballot procedures",url:"https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01"},
       {label:"Secretary of State — current election information and countywide polling resources",url:COUNTYWIDE},
       {label:"Secretary of State — official election results archive",url:RESULTS},

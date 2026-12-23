@@ -925,7 +925,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         heading: "His scholarship and the public debate",
         paragraphs: [
-          "Bimper's academic work has addressed the intersection of race, identity, college athletics, and the economics and institutions surrounding higher education. His book, [Black Collegiate Athletes and the Neoliberal State](https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/), examines race, sport and neoliberalism; the publisher's description provides context for that research.",
+          "Bimper's [UNT-hosted curriculum vitae, page 9](https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf#page=9), lists his 2020 book Black Collegiate Athletes and the Neoliberal State: Dreaming from Bended Knee and journal articles on race, athletic identity, student-athlete education and academic performance. These publication titles identify fields of scholarship; they do not establish the findings of the book or policies adopted by UNT.",
           "Those subjects have become politically sensitive in Texas higher education. Describing the research accurately matters: an academic's field of study does not by itself establish what policies the university will adopt. The interim provost's decisions, budgets, and academic initiatives provide the more concrete basis on which to evaluate the appointment.",
         ],
       },
@@ -959,6 +959,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     ],
     sources: [
       { label: "UNT — Albert Bimper biography", url: "https://president.unt.edu/people/albert-bimper.html" },
+      { label: "UNT-hosted Albert Bimper curriculum vitae — published works, page 9", url: "https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf" },
       { label: "UNT — Provost McPherson transition announcement", url: "https://www.unt.edu/announcements/2026/provost-mcpherson-stepping-down-named-senior-advisor-to-the-president.html" },
       { label: "UNT — President’s executive leadership", url: "https://president.unt.edu/presidents-executive-leadership.html" },
       { label: "UNT — November 3, 2026 deans announcement", url: "https://vpaa.unt.edu/about/communications/deans-named-college-of-education-college-of-science.html" },

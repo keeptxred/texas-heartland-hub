@@ -7,6 +7,12 @@ const row = ARTICLE_BODIES[slug];
 const check = (record: typeof row) => {
   assert.equal(record.updated, "2026-12-22");
   assert.match(record.editorNote ?? "", /Reviewed December 8, 2026/);
+  const scholarship = record.sections.find(x => x.heading === "His scholarship and the public debate")?.paragraphs?.join(" ") ?? "";
+  assert.match(scholarship, /UNT-hosted curriculum vitae, page 9/);
+  assert.match(scholarship, /2020 book Black Collegiate Athletes and the Neoliberal State: Dreaming from Bended Knee/);
+  assert.match(scholarship, /do not establish the findings of the book or policies adopted by UNT/);
+  assert.ok(!scholarship.includes("bloomsbury.com"));
+  assert.equal(record.sources.filter(x=>x.url==="https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf").length,1);
   const section = record.sections.find(x => x.heading === "Reading the scheduling reports: what the numbers measure");
   assert.ok(section);
   const p = section.paragraphs?.join(" ") ?? "";
@@ -44,5 +50,7 @@ test("preserves existing 90-day review and enrolls direct UNT sources",()=>{
   assert.equal(rec.reviewDays,90);
   assert.equal(rec.group,"historical-institutional-news");
   assert.equal(rec.sources.length,9);
+  assert.equal(rec.sources.filter((x:string)=>x==="https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf").length,1);
+  assert.equal(rec.sources.filter((x:string)=>x.includes("bloomsbury.com")).length,0);
   for (const s of ["https://vpaa.unt.edu/about/meet-the-provost.html","https://vpaa.unt.edu/about/communications/eight-weeks-lasting-possibilities.html"]) assert.equal(rec.sources.filter((x:string)=>x===s).length,1);
 });

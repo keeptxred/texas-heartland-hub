@@ -20,7 +20,12 @@ describe("2026 voting guide reviewed corrections", () => {
 
   it("lists the current statutory vote-by-mail eligibility categories", () => {
     expect(mail?.bullets).toContain("Expected to give birth within three weeks before or after Election Day.");
-    expect(mail?.bullets).toContain("Civilly committed under Chapter 841 of the Texas Health and Safety Code.");
+    expect(mail?.bullets?.join(" ")).toContain("ordered to reside in a Texas Civil Commitment Office-operated or contracted facility when applying (§82.008)");
+    expect(mail?.bullets?.join(" ")).toContain("on or after the first day of in-person early voting");
+    expect(mail?.bullets?.join(" ")).toContain("misdemeanor sentence ending on or after Election Day");
+    expect(mail?.bullets?.join(" ")).toContain("submitted their voter registration application by personal delivery");
+    expect(mail?.paragraphs?.join(" ")).toContain("https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf#page=374");
+    expect(JSON.stringify(upgraded)).not.toContain("https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html");
     expect(mail?.paragraphs?.join(" ")).not.toContain("one of four conditions");
   });
 
