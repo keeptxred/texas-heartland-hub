@@ -18,7 +18,11 @@ const row = {
 };
 const fixture = Bun.serve({hostname:"127.0.0.1",port:4196,async fetch(req){
   const u=new URL(req.url);
-  if(req.method!=="GET"||u.pathname!=="/rest/v1/daily_articles"||req.headers.get("apikey")!==key||req.headers.has("authorization")) return Response.json({message:"Fixture denied"},{status:403});
+  const auth=req.headers.get("authorization");
+  if(req.method!=="GET"||u.pathname!=="/rest/v1/daily_articles"||req.headers.get("apikey")!==key||(auth!==null&&auth!=="Bearer "+key)){
+    console.error("News fixture auth/route denied",{method:req.method,path:u.pathname,keyMatches:req.headers.get("apikey")===key,fixtureBearer:auth==="Bearer "+key,hasAuth:auth!==null});
+    return Response.json({message:"Fixture denied"},{status:403});
+  }
   const q=u.searchParams;
   if(q.get("select")==="slug,seo_headline"){
     seen.push("headline");
@@ -31,6 +35,7 @@ const fixture = Bun.serve({hostname:"127.0.0.1",port:4196,async fetch(req){
     if(scenario==="archive-failure")return Response.json({message:"Fixture unavailable"},{status:503});
     return Response.json(scenario==="empty"?[]:[row]);
   }
+  console.error("News fixture unmodeled query",{select:q.get("select"),offset:q.get("offset"),limit:q.get("limit"),mode:scenario});
   return Response.json({message:"Unmodeled fixture"},{status:403});
 }});
 const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4195","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],{stdout:"inherit",stderr:"inherit"});
