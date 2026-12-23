@@ -5,6 +5,7 @@ import {
   STATE_DISTRICT_PLANS,
   electionDistrictSlug,
   districtCommitteePresentation,
+  districtMemberContext,
   has2026ElectionDistrict,
   partyLabel,
 } from "@/lib/state-districts";
@@ -81,7 +82,8 @@ export const Route = createFileRoute("/districts/$districtSlug")({
 function StateDistrictPage() {
   const { district } = Route.useLoaderData();
   const plan = STATE_DISTRICT_PLANS[district.chamber];
-  const { committees, biography } = districtCommitteePresentation(district);
+  const { committees } = districtCommitteePresentation(district);
+  const { service, coverage, biographyUrl } = districtMemberContext(district);
   const electionSlug = electionDistrictSlug(district.chamber, district.district);
   const hasElectionDistrict = has2026ElectionDistrict(district.chamber, district.district);
   const electionHref = `/elections/districts/${electionSlug}`;
@@ -127,15 +129,16 @@ function StateDistrictPage() {
             <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Quick answer</p>
             <h2 className="mt-2 text-2xl font-bold">Who represents {district.title}?</h2>
             {district.currentMember ? (
-              <div className="mt-5 flex gap-5">
-                {district.memberImageUrl ? <img src={district.memberImageUrl} alt={`${district.currentMember} official portrait`} className="h-36 w-28 rounded-lg border object-cover" loading="lazy" /> : null}
+              <div className="mt-5">
                 <div>
                   <h3 className="text-xl font-bold">{district.currentMember}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{plan.memberLabel} · {partyLabel(district.party)}</p>
-                  {biography ? <p className="mt-4 max-w-2xl text-sm leading-7">{biography}</p> : null}
+                  {service ? <p className="mt-4 max-w-2xl text-sm leading-7">{service}</p> : null}
+                  {coverage ? <p className="mt-2 max-w-2xl text-sm leading-7">{coverage}</p> : null}
                   <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
                     {district.currentMemberSlug ? <a href={`/representatives/${district.currentMemberSlug}`} className="text-primary hover:underline">Full authority profile →</a> : null}
-                    {district.memberWebsite ? <a href={district.memberWebsite} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Official member page →</a> : null}
+                    {district.memberWebsite ? <a href={district.memberWebsite} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{biographyUrl === district.memberWebsite ? "Official member page and biography →" : "Official member page →"}</a> : null}
+                    {biographyUrl && biographyUrl !== district.memberWebsite ? <a href={biographyUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Official biography →</a> : null}
                   </div>
                 </div>
               </div>

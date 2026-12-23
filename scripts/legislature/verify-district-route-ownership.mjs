@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { districtCommitteePresentation } from "../../src/lib/state-districts.ts";
+import { districtCommitteePresentation, districtMemberContext } from "../../src/lib/state-districts.ts";
 
 
 // Exercise actual presentation helper with all current known placeholders,
@@ -15,6 +15,18 @@ for(const list of [["Higher Education","Public Health"],["Committee on Finance �
 }
 for(const biography of ["First elected in 2007.","","No inference of current committee membership."]){
   assert.deepEqual(districtCommitteePresentation({committees:[],biography}),{committees:[],biography:biography.includes("committee")?"":biography});
+}
+
+
+const examples=[
+ {currentMember:"Joanne Shofner",currentMemberSlug:"joanne-shofner",chamber:"house",district:11,biography:"Nacogdoches, Newton, Panola, Rusk, Shelby, and Sabine Counties",electionHistory:[{year:"2025",result:"Began service in the Texas House."}],sources:[{label:"Official Texas House biography",url:"https://house.texas.gov/members/4755/biography"}]},
+ {currentMember:"Robert Nichols",currentMemberSlug:"robert-nichols",chamber:"senate",district:3,biography:"represents 18 counties including the greater part of East and Southeast Texas",electionHistory:[{year:"2007",result:"Began service in the Texas Senate."}],sources:[{label:"Official Texas Senate member page and biography",url:"https://senate.texas.gov/member.php?d=3"}]},
+];
+for(const good of examples){
+ assert.ok(districtMemberContext(good).coverage&&districtMemberContext(good).service&&districtMemberContext(good).biographyUrl);
+ for(const bad of [{...good,biography:"New source text"}, {...good,currentMemberSlug:"new-member"}, {...good,currentMember:"Different member"}, {...good,district:99}, {...good,sources:[]}, {...good,sources:[{...good.sources[0],url:"https://not-official.example/bio"}]}, {...good,sources:[{...good.sources[0],url:good.sources[0].url.replace("https:","http:")}]}])assert.equal(districtMemberContext(bad).coverage,null);
+ assert.equal(districtMemberContext({...good,electionHistory:[{year:"2025–2027",result:"Serving during the 89th Texas Legislature."}]}).service,null);
+ assert.equal(districtMemberContext({...good,sources:[{...good.sources[0],url:"https://house.texas.gov.evil.example"}]}).biographyUrl,null);
 }
 
 const upstream = "http://127.0.0.1:4186";
@@ -119,11 +131,19 @@ async function detail(page,c,fromDirectory=false) {
     for(const committee of ["Higher Education","Public Health"])assert.ok(f.text.includes(committee),c.path+" missing an actually published committee");
   }else{
     assert.ok(f.text.includes("Current committee assignments are not confirmed in this district record.")&&f.text.includes("This does not mean the officeholder has no assignments."),c.path+" must disclose source gap");
-    assert.ok(f.text.includes("First elected to the Texas Senate in 2007"),c.path+" must preserve verified non-committee biography");
+    assert.ok(f.text.includes("The current member's recorded Senate service began in 2007.")&&f.text.includes("18-county constituency in East and Southeast Texas"),c.path+" must preserve individually verified facts in original neutral wording");
     assert.ok(!f.text.includes("No committee assignments to display at this time.")&&!f.text.includes("currently serves as Chairman of the Senate Transportation Committee"),c.path+" must not imply absence or present old biography role as confirmed current");
     assert.equal(await page.getByRole("link",{name:"Check the official member page for the latest information.",exact:true}).getAttribute("href"),"https://senate.texas.gov/member.php?d=3");
   }
   assert.ok(f.links.includes("/districts") && f.links.includes("/representatives/"+c.sponsor) && f.links.includes("/county-elections"));
+  assert.equal(await page.locator("main img").count(),0,c.path+" must not embed an unverified official photograph");
+  if(c.slot==="house"){
+    assert.ok(f.text.includes("The current member's recorded House service began in 2025.")&&f.text.includes("six counties served: Nacogdoches, Newton, Panola, Rusk, Shelby and Sabine"),c.path+" original source-backed district context missing");
+    assert.ok(!f.text.includes("deeply held values of faith, family, freedom, and service"),c.path+" copied promotional biography leaked");
+    assert.equal(await page.getByRole("link",{name:"Official biography →",exact:true}).getAttribute("href"),"https://house.texas.gov/members/4755/biography");
+  }else{
+    assert.equal(await page.getByRole("link",{name:"Official member page and biography →",exact:true}).getAttribute("href"),"https://senate.texas.gov/member.php?d=3");
+  }
   assert.ok(!f.links.some(x=>{ const u=new URL(x,"https://keeptxred.com");return /^(?:www\.)?keeptxred\.com$/.test(u.hostname)&&/^\/elections(?:\/|$)/.test(u.pathname); }),"retired cycle link leaked");
   assert.equal(f.graphs.filter(x=>x["@type"]==="ItemList"||x["@type"]==="CollectionPage").length,0,"parent directory schema leaked");
   const nodes=f.graphs.flatMap(x=>x["@graph"]||[]);
