@@ -44,11 +44,13 @@ try{
   for(const mode of ["healthy","empty","headline-fallback","archive-failure","healthy"]){
     scenario=mode;seen=[];
     const res=await fetch(worker+"/sitemap-news.xml?fixture="+mode,{headers:edge,signal:AbortSignal.timeout(20_000)});const xml=await res.text();
-    if(mode==="archive-failure"){assert.equal(res.status,503);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("retry-after"),"60");assert.ok(!xml.includes("<urlset"));assert.deepEqual(seen,["archive"]);continue}
+    if(mode==="archive-failure"){assert.equal(res.status,503);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("retry-after"),"60");assert.ok(!xml.includes("<urlset"));assert.deepEqual(seen,["archive","archive","archive","archive"]);continue}
     assert.equal(res.status,200,mode+" compiled response: "+xml.slice(0,150));
     assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
     if(mode==="empty"){assert.deepEqual(seen,["archive"]);assert.ok(!xml.includes(row.slug));continue;}
-    assert.deepEqual(seen,["archive","headline"]);
+    // Supabase JS already retries a retryable HTTP 503 three times. The direct
+    // helper adds no retry. Keep healthy requests at exactly one per phase.
+    assert.deepEqual(seen,mode==="headline-fallback"?["archive","headline","headline","headline","headline"]:["archive","headline"]);
     assert.ok(xml.includes("<loc>https://keeptxred.com/news/"+row.slug+"</loc>"));
     assert.ok(xml.includes("<news:publication_date>"+now+"</news:publication_date>"));
     assert.ok(xml.includes(mode==="headline-fallback"?"<news:title>"+row.title+"</news:title>":"<news:title>Verified display headline &amp; budget</news:title>"));
