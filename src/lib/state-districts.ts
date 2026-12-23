@@ -83,3 +83,10 @@ export function partyLabel(party: "R" | "D" | null) {
   if (party === "D") return "Democratic";
   return "Not published";
 }
+
+/** Source placeholders are unavailable assignment evidence, not actual roles. */
+export function districtCommitteePresentation(district: Pick<StateDistrictDetail,"committees"|"biography">) {
+  const committees = district.committees.filter((entry) => !/^(?:No committee assignments to display at this time\.|No current committee assignment is published by the Texas (?:House|Senate)(?: as of [A-Za-z]+ \d{1,2}, \d{4})?\.)$/i.test(entry.trim()));
+  const biography = committees.length > 0 ? district.biography : district.biography?.split(/(?<=[.!?])\s+/).filter((sentence) => !/\bcommittees?\b/i.test(sentence)).join(" ");
+  return { committees, biography };
+}
