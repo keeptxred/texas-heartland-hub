@@ -101,6 +101,12 @@ jobs:
         id: build
         run: bun run build
 
+      - name: Verify News sitemap through compiled local Worker
+        env:
+          CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
+          WRANGLER_SEND_METRICS: "false"
+        run: bun scripts/seo/verify-news-sitemap-compiled.mjs
+
       - name: Shared platform validation
         id: shared_platform
         run: bun run shared:validate

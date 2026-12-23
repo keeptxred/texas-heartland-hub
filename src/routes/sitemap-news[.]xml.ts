@@ -85,7 +85,7 @@ export const Route = createFileRoute("/sitemap-news.xml")({
             );
           });
           const { headlines } = await getNewsSitemapHeadlines({
-            data: { slugs: recentCloud.map((a) => a.slug) },
+            slugs: recentCloud.map((a) => a.slug),
           });
 
           for (const a of recentCloud) {

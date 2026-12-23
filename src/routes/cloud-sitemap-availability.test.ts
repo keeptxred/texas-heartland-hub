@@ -79,7 +79,7 @@ it("product sitemap distinguishes a confirmed empty storefront from an outage an
 
 it("news sitemap returns no-store 503 if headline processing throws after a complete load", async () => {
   fixtures.range.mockResolvedValueOnce({ data: [], error: null });
-  fixtures.getHeadlines.mockRejectedValueOnce(new Error("headline processing failed"));
+  fixtures.getHeadlines.mockRejectedValueOnce(new Error("getServerFnById: generated headline resolver unavailable"));
   const failed = await GET(news)();
   expect(failed.status).toBe(503);
   expect(failed.headers.get("cache-control")).toBe("no-store");
