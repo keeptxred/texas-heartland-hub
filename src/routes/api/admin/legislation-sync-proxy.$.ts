@@ -70,43 +70,81 @@ async function verifyGithubRun(request: Request) {
   const prior = verifiedRunEtags.get(key);
   const stored = prior && prior.expiresAt > Date.now() ? prior : undefined;
   if (prior && !stored) verifiedRunEtags.delete(key);
-  const response = await fetch(`https://api.github.com/repos/${EXPECTED_REPOSITORY}/actions/runs/${credential.runId}`, {
-    cache: "no-store",
+  const endpoint = `https://api.github.com/repos/${EXPECTED_REPOSITORY}/actions/runs/${credential.runId}`;
+  // At most one extra read-only full validation on an unusable conditional response.
+  // Neither a 304 lacking exact proof nor a failed fallback authorizes any DB request.
+  const getRun = (etag?: string, fallback = false) => fetch(endpoint, {
+    method: "GET", cache: "no-store", redirect: "error",
+    ...(fallback ? { signal: AbortSignal.timeout(5000) } : {}),
     headers: {
       Authorization: `Bearer ${credential.token}`,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "KeepTXRed-legislation-sync",
-      ...(stored ? { "If-None-Match": stored.etag } : {}),
+      ...(etag ? { "If-None-Match": etag } : {}),
     },
   });
+  let response = await getRun(stored?.etag);
+  let conditionalFallback = false;
   if (response.status === 304) {
     const current = verifiedRunEtags.get(key);
-    const matched = Boolean(stored && current && response.headers.get("etag") === stored.etag &&
-      stored.expiresAt > Date.now() && current.expiresAt > Date.now() &&
-      current.etag === stored.etag && current.headSha === stored.headSha);
-    if (!matched) console.warn("legislation_proxy_github_conditional_denied");
-    return matched;
+    const responseEtag = response.headers.get("etag");
+    const now = Date.now();
+    const reason = !stored ? "no_conditional_sent" :
+      !responseEtag ? "missing_response_etag" :
+      responseEtag !== stored.etag ? "response_etag_mismatch" :
+      !current ? "current_proof_missing" :
+      stored.expiresAt <= now || current.expiresAt <= now ? "proof_expired" :
+      current.etag !== stored.etag || current.headSha !== stored.headSha ? "concurrent_proof_changed" : null;
+    if (reason === null) return true;
+    const rateLimited = response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after");
+    if (!stored || rateLimited) {
+      verifiedRunEtags.delete(key);
+      console.warn("legislation_proxy_github_conditional_denied", { reason, rateLimited });
+      return false;
+    }
+    // A conditional was actually sent, but its response cannot authenticate it.
+    // Discard this proof; validate the same exact run and credential from scratch.
+    verifiedRunEtags.delete(key);
+    conditionalFallback = true;
+    console.warn("legislation_proxy_github_conditional_revalidate", { reason });
+    try {
+      response = await getRun(undefined, true);
+    } catch {
+      verifiedRunEtags.delete(key);
+      console.warn("legislation_proxy_github_conditional_denied", { reason: "full_validation_transport" });
+      return false;
+    }
   }
-  if (!response.ok) {
+  if (response.status !== 200) {
     verifiedRunEtags.delete(key);
     const rateLimited = response.status === 429 ||
       (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" ||
         response.headers.has("retry-after")));
     console.warn("legislation_proxy_github_verification_denied", {
-      githubStatus: response.status, rateLimited,
+      githubStatus: response.status, rateLimited, conditionalFallback,
     });
     return false;
   }
-  const run = await response.json() as Record<string, any>;
-  if (!permittedLegislativeRun(run)) {
+  let run: Record<string, any>;
+  try { run = await response.json() as Record<string, any>; }
+  catch {
     verifiedRunEtags.delete(key);
-    console.warn("legislation_proxy_run_identity_denied");
+    console.warn("legislation_proxy_run_identity_denied", { reason: "invalid_run_response", conditionalFallback });
+    return false;
+  }
+  const headSha = String(run?.head_sha || "");
+  if (!permittedLegislativeRun(run) ||
+      String(run?.id ?? "") !== credential.runId ||
+      run?.head_repository?.full_name !== EXPECTED_REPOSITORY ||
+      !/^[0-9a-f]{40}$/.test(headSha) ||
+      (stored && headSha !== stored.headSha)) {
+    verifiedRunEtags.delete(key);
+    console.warn("legislation_proxy_run_identity_denied", { reason: "run_identity_mismatch", conditionalFallback });
     return false;
   }
   const etag = response.headers.get("etag");
-  const headSha = String(run.head_sha || "");
-  if (etag && etag.length <= 256 && /^[0-9a-f]{40}$/.test(headSha)) {
+  if (etag && etag.length <= 256) {
     verifiedRunEtags.delete(key);
     verifiedRunEtags.set(key, { etag, headSha, expiresAt: Date.now() + VERIFIED_RUN_ETAG_TTL_MS });
     while (verifiedRunEtags.size > VERIFIED_RUN_ETAG_MAX) {
