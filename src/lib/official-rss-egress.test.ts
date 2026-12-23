@@ -45,7 +45,8 @@ describe("KTR first-party RSS egress failover", () => {
     expect(ingest).toContain('const fixedRelayUrl = source.mode === "rss" ? trustedNewsroomRssRelayUrl(source.url) : null');
     expect(ingest).toContain("fixedRelayUrl && !direct.text && canFailoverTrustedRssStatus(direct.status)");
     expect(ingest).toContain("fetchText(fixedRelayUrl, accept, 1, 19000)");
-    expect(ingest).toContain("fixedRelayUrl ? 7000");
+    expect(ingest).toContain("if (fixedRelayUrl) return 7000");
+    expect(ingest).toContain("sourceOuterFetchTimeout(source.url, fixedRelayUrl, isGoogle, isHtmlLinks)");
     expect(ingest).toContain("const relayUsed = Boolean(relayed?.text || dpsRelay?.text)");
     expect(ingest).toContain('return { source: source.name, url: source.url');
     expect(ingest).toContain("trustedDirectRelayRecoveries:");

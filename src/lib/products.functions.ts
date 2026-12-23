@@ -95,6 +95,8 @@ type ProductsResult = {
   error?: string;
   /** True only when the local demo catalog was returned because live data was unavailable. */
   isFallback?: boolean;
+  /** Successful live zero-row result, not a source outage. */
+  catalogEmpty?: true;
 };
 
 function normalizeVariant(variant: ProductVariant): ProductVariant {
@@ -131,6 +133,7 @@ export const getProducts = createServerFn({ method: "GET" }).handler(async (): P
         products: MOCK_PRODUCTS,
         error: error?.message ?? "No active products were returned.",
         isFallback: true,
+        ...(!error && Array.isArray(data) && data.length === 0 ? { catalogEmpty: true as const } : {}),
       };
     }
     const products: Product[] = (data as Array<{

@@ -8,8 +8,9 @@ import { BASE_URL, xmlEscape, xmlResponse } from "@/lib/sitemap-shared";
  *
  * The root sitemap must remain available even when optional database, catalog,
  * or byline services are cold or unavailable. Child sitemap routes own their
- * data fetching and may return an empty but valid urlset when they have no
- * eligible entries. Bulk district and bill-detail sitemaps remain unadvertised. The
+ * data fetching. An intentionally empty 48-hour News sitemap is supported by
+ * Google; the product sitemap owns the genuine /shop collection and returns
+ * 503 when the catalog is unavailable. Bulk district and bill-detail sitemaps remain unadvertised. The
  * representatives sitemap advertises only specifically certified profiles.
  *
  * sitemap-priority.xml is a derivative discovery feed: every URL it advertises

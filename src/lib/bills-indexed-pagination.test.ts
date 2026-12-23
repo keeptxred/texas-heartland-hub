@@ -159,10 +159,11 @@ describe("bill directory pagination under the public API timeout", () => {
 
 
   it("queries sponsor and subject with an exact server-side total", async () => {
-    rpcMock.mockResolvedValueOnce({
+    const request = mockQuery({
       data: [{ bill: { id: "89-2-hb-4", bill_identifier: "HB 4", session_code: "2" }, total_count: 33 }],
       error: null,
     });
+    rpcMock.mockReturnValueOnce(request.builder);
     const result = await listBills({
       search: "property tax", sponsor: "Bettencourt", sessionCode: "2",
       legislature: 89, limit: 24, offset: 0,
@@ -173,6 +174,50 @@ describe("bill directory pagination under the public API timeout", () => {
     expect(rpcMock).toHaveBeenCalledWith("ktr_bill_search_page", expect.objectContaining({
       p_query: "property tax", p_sponsor: "Bettencourt", p_session: "2", p_legislature: 89,
     }));
+    expect(request.calls).toEqual([
+      { method: "retry", args: [false] },
+      { method: "abortSignal", args: [expect.any(AbortSignal)] },
+    ]);
+  });
+
+  it.each(["57014", "500", "503", "520"])("fails closed and never replays a failed required search RPC (%s)", async code => {
+    const request = mockQuery({
+      data: [{ bill: { id: "partial" }, total_count: 99 }],
+      error: Object.assign(new Error("required search RPC failed"), { code }),
+    });
+    rpcMock.mockReturnValueOnce(request.builder);
+    await expect(listBills({ search: "water" })).rejects.toThrow("required search RPC failed");
+    expect(rpcMock).toHaveBeenCalledTimes(1);
+    expect(fromMock).not.toHaveBeenCalled();
+    expect(request.calls).toEqual([
+      { method: "retry", args: [false] },
+      { method: "abortSignal", args: [expect.any(AbortSignal)] },
+    ]);
+  });
+
+  it("rejects a nominally successful search result delivered after the deadline", async () => {
+    const controller = new AbortController();
+    const clock = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    const request = mockQuery({ data: null });
+    request.builder.then = (resolve: (result: QueryResult) => unknown, reject: (error: unknown) => unknown) =>
+      Promise.resolve().then(() => {
+        controller.abort(new Error("search deadline"));
+        return { data: [{ bill: { id: "late" }, total_count: 99 }], error: null };
+      }).then(resolve, reject);
+    rpcMock.mockReturnValueOnce(request.builder);
+    try {
+      await expect(listBills({ search: "water" })).rejects.toThrow("search deadline");
+      expect(rpcMock).toHaveBeenCalledTimes(1);
+      expect(fromMock).not.toHaveBeenCalled();
+      expect(clock).toHaveBeenCalledTimes(1);
+      expect(clock).toHaveBeenCalledWith(10_000);
+      expect(request.calls).toEqual([
+        { method: "retry", args: [false] },
+        { method: "abortSignal", args: [controller.signal] },
+      ]);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it("keeps first-page requests as one query with exact totals", async () => {
@@ -325,15 +370,20 @@ describe("bill directory pagination under the public API timeout", () => {
   });
 
   it("preserves exact counts for deep filtered searches with a single RLS RPC", async () => {
-    rpcMock.mockResolvedValueOnce({
+    const request = mockQuery({
       data: [{ bill: { id: "match" }, total_count: 1 }],
       error: null,
     });
+    rpcMock.mockReturnValueOnce(request.builder);
     expect(await listBills({ offset: 800, search: "water" })).toEqual({ bills: [{ id: "match" }], count: 1 });
     expect(fromMock).not.toHaveBeenCalled();
     expect(rpcMock).toHaveBeenCalledWith("ktr_bill_search_page", expect.objectContaining({
       p_query: "water", p_offset: 800,
     }));
+    expect(request.calls).toEqual([
+      { method: "retry", args: [false] },
+      { method: "abortSignal", args: [expect.any(AbortSignal)] },
+    ]);
   });
 
   it("surfaces failures from either stage instead of inventing a partial bill list", async () => {

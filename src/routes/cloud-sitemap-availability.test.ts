@@ -37,6 +37,7 @@ vi.mock("@/lib/article-length", () => ({
 }));
 
 import { Route as news } from "./sitemap-news[.]xml";
+import { Route as products } from "./sitemap-products[.]xml";
 import { Route as images } from "./sitemap-images[.]xml";
 import { Route as evergreen } from "./sitemap-evergreen[.]xml";
 import { listSitemapArticles } from "@/lib/evergreen.functions";
@@ -53,6 +54,37 @@ beforeEach(() => {
   fixtures.getHeadlines.mockResolvedValue({ headlines: {} });
 });
 afterEach(() => vi.unstubAllEnvs());
+
+it("product sitemap distinguishes a confirmed empty storefront from an outage and automatically restores actual listings", async () => {
+  fixtures.getProducts.mockResolvedValueOnce({ products: [{ id: "demo", title: "Demo", image: "demo" }], isFallback: true, error: "source unavailable" })
+    .mockResolvedValueOnce({ products: [{ id: "demo", title: "Demo", image: "demo" }], isFallback: true, catalogEmpty: true })
+    .mockResolvedValueOnce({ products: [{ id: "actual", title: "Verified", image: "/actual.png", syncedAt: "2026-12-18" }], isFallback: false });
+  const failed = await GET(products)();
+  expect(failed.status).toBe(503);
+  expect(failed.headers.get("cache-control")).toBe("no-store");
+  expect(await failed.text()).not.toContain("<urlset");
+  const empty = await GET(products)();
+  expect(empty.status).toBe(200);
+  const emptyXml = await empty.text();
+  expect(emptyXml.match(/<url>/g)).toHaveLength(1);
+  expect(emptyXml).toContain("<loc>https://keeptxred.com/shop</loc>");
+  expect(emptyXml).not.toContain("/demo");
+  const recovered = await GET(products)();
+  expect(recovered.status).toBe(200);
+  const recoveredXml = await recovered.text();
+  expect(recoveredXml.match(/<url>/g)).toHaveLength(2);
+  expect(recoveredXml).toContain("<loc>https://keeptxred.com/shop/actual</loc>");
+  expect(recoveredXml).toContain("<lastmod>2026-12-18T00:00:00.000Z</lastmod>");
+});
+
+it("news sitemap returns no-store 503 if headline processing throws after a complete load", async () => {
+  fixtures.range.mockResolvedValueOnce({ data: [], error: null });
+  fixtures.getHeadlines.mockRejectedValueOnce(new Error("getServerFnById: generated headline resolver unavailable"));
+  const failed = await GET(news)();
+  expect(failed.status).toBe(503);
+  expect(failed.headers.get("cache-control")).toBe("no-store");
+  expect(await failed.text()).not.toContain("<urlset");
+});
 
 describe.each([["news", news], ["images", images], ["evergreen", evergreen]] as const)(
   "real %s sitemap route",
