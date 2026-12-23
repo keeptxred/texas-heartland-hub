@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "@playwright/test";
+
+const upstream = "http://127.0.0.1:4186";
+const worker = "http://127.0.0.1:4185";
+const key = "sb_publishable_bills_local_fixture";
+const edge = {"x-forwarded-host":"keeptxred.com","x-forwarded-proto":"https"};
+for (const name of ["SUPABASE_URL","VITE_SUPABASE_URL"]) assert.equal(process.env[name],upstream);
+for (const name of ["SUPABASE_PUBLISHABLE_KEY","VITE_SUPABASE_PUBLISHABLE_KEY"]) assert.equal(process.env[name],key);
+
+// Build's generated TanStack tree must have a separate index child and a
+// detail child under the Outlet-only parent. Never rely on source naming alone.
+const tree = readFileSync("src/routeTree.gen.ts","utf8");
+assert.ok(tree.includes("from './routes/districts.index'"));
+assert.ok(tree.includes("from './routes/districts.$districtSlug'"));
+for (const route of ["DistrictsIndexRoute","DistrictsDistrictSlugRoute"]) {
+  const definition = tree.match(new RegExp("const "+route+"\\s*=\\s*[\\s\\S]*?\\.update\\(\\{([\\s\\S]*?)\\} as any\\)"))?.[1] || "";
+  assert.ok(definition.includes("getParentRoute: () => DistrictsRoute"), route+" must be under districts layout");
+}
+
+const cases = [
+  { path:"/districts/texas-house-11", title:"Texas House District 11", slot:"house", sponsor:"joanne-shofner", member:"Joanne Shofner", type:"hb", number:1001, plan:"PLANH2316", election:"/elections/districts/texas-house-district-11" },
+  { path:"/districts/texas-senate-3", title:"Texas Senate District 3", slot:"senate", sponsor:"robert-nichols", member:"Robert Nichols", type:"sb", number:1002, plan:"PLANS2168", election:"/elections/districts/texas-senate-district-3" },
+];
+const seen = [];
+const fixture = Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,fetch(req){
+  const url = new URL(req.url), q = url.searchParams;
+  if(req.headers.get("apikey") !== key || req.headers.has("authorization")) return Response.json({message:"Fixture authentication refused"},{status:403});
+  if(req.method==="GET" && url.pathname==="/rest/v1/bill_sponsors" && q.get("order")==="date_added.desc" && q.get("limit")==="100"){
+    const seat = cases.find(c=>q.get("sponsor_slug")?.startsWith("in.(") && q.get("sponsor_slug").includes(c.sponsor));
+    if (seat) {
+      seen.push("sponsor-"+seat.slot);
+      return Response.json([{id:"fixture-sponsor-"+seat.slot,bill_id:"fixture-bill-"+seat.slot,sponsor_name:"District fixture",sponsor_slug:seat.sponsor,chamber:seat.slot}]);
+    }
+  }
+  if(req.method==="GET" && url.pathname==="/rest/v1/bills"){
+    const seat = cases.find(c=>q.get("id")==="in.(fixture-bill-"+c.slot+")");
+    if(seat){seen.push("bill-"+seat.slot);return Response.json([{
+      id:"fixture-bill-"+seat.slot,legislature_number:89,session_code:"R",bill_type:seat.type,bill_number:seat.number,
+      bill_identifier:seat.type.toUpperCase()+" "+seat.number,caption:"District fixture bill "+seat.slot,
+      current_status_label:"Filed",last_action_date:"2026-01-01",became_law:false,
+    }]);}
+  }
+  return Response.json({message:"Fixture denied unmodeled request"},{status:403});
+}});
+const browser = await chromium.launch();
+const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],{stdout:"inherit",stderr:"inherit"});
+async function newContext(javaScriptEnabled) {
+  const ctx=await browser.newContext({javaScriptEnabled,serviceWorkers:"block",viewport:{width:390,height:844}});
+  await ctx.route("**/*",r=>new URL(r.request().url()).origin===worker?r.continue({headers:{...r.request().headers(),...edge}}):r.abort());
+  return ctx;
+}
+async function facts(page) {
+  return page.evaluate(() => ({
+    title:document.title,
+    h1:[...document.querySelectorAll("main h1")].map(x=>x.textContent.trim()),
+    mainCount:document.querySelectorAll("main").length,
+    mainId:document.querySelector("main")?.id,
+    canonical:[...document.head.querySelectorAll('link[rel="canonical"]')].map(x=>x.href),
+    robots:[...document.head.querySelectorAll('meta[name="robots"]')].map(x=>x.content),
+    graphs:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent)),
+    text:document.querySelector("main")?.innerText,
+    links:[...document.querySelectorAll("main a[href]")].map(x=>x.getAttribute("href")),
+  }));
+}
+async function directory(page) {
+  assert.equal((await page.goto(worker+"/districts",{waitUntil:"domcontentloaded"})).status(),200);
+  assert.equal(page.url(),worker+"/districts","directory must retain its existing URL");
+  const f=await facts(page);
+  assert.deepEqual(f.h1,["Texas Legislative Districts"]);assert.match(f.title,/Texas Legislative Districts/);
+  assert.equal(f.mainCount,1);assert.equal(f.mainId,"main-content");
+  assert.deepEqual(f.canonical,["https://keeptxred.com/districts"]);
+  assert.equal(f.robots.length,1);assert.match(f.robots[0],/^index,follow/);
+  assert.equal(new Set(f.links.filter(x=>/^\/districts\/texas-(house|senate)-[0-9]+$/.test(x))).size,181);
+  for (const c of cases) assert.ok(f.links.includes(c.path));
+  assert.equal(f.graphs.filter(x=>x["@type"]==="ItemList"&&x.numberOfItems===181).length,1);
+  assert.equal(f.graphs.filter(x=>x["@type"]==="CollectionPage"&&x.url==="https://keeptxred.com/districts").length,1);
+  return f;
+}
+async function detail(page,c,fromDirectory=false) {
+  if(fromDirectory) {
+    await page.locator('main a[href="'+c.path+'"]').click();
+    await page.waitForURL(worker+c.path);
+  } else {
+    assert.equal((await page.goto(worker+c.path,{waitUntil:"domcontentloaded"})).status(),200);
+  }
+  await page.getByRole("heading",{level:1,name:c.title,exact:true}).waitFor();
+  assert.equal(page.url(),worker+c.path,"detail must retain its existing URL");
+  const f=await facts(page);
+  assert.deepEqual(f.h1,[c.title]);assert.ok(f.title.includes(c.title));assert.equal(f.mainCount,1);assert.equal(f.mainId,"main-content");
+  assert.deepEqual(f.canonical,["https://keeptxred.com"+c.path]);
+  assert.equal(f.robots.length,1);assert.match(f.robots[0],/^index,follow/);
+  for(const text of ["Permanent district authority page",c.member,c.plan,"District fixture bill "+c.slot,"Primary and authority sources","not currently published"])assert.ok(f.text.includes(text),c.path+" missing "+text);
+  assert.ok(!f.text.includes("Permanent district identities that stay put"),"detail cannot be the list body");
+  assert.ok(f.links.includes("/districts") && f.links.includes("/representatives/"+c.sponsor) && f.links.includes("/county-elections"));
+  assert.ok(!f.links.some(x=>{ const u=new URL(x,"https://keeptxred.com");return /^(?:www\.)?keeptxred\.com$/.test(u.hostname)&&/^\/elections(?:\/|$)/.test(u.pathname); }),"retired cycle link leaked");
+  assert.equal(f.graphs.filter(x=>x["@type"]==="ItemList"||x["@type"]==="CollectionPage").length,0,"parent directory schema leaked");
+  const nodes=f.graphs.flatMap(x=>x["@graph"]||[]);
+  assert.equal(nodes.filter(x=>x["@id"]==="https://keeptxred.com"+c.path+"#district"&&x["@type"]==="AdministrativeArea").length,1);
+  assert.equal(nodes.filter(x=>x["@id"]==="https://keeptxred.com"+c.path+"#webpage").length,1);
+  assert.equal(nodes.filter(x=>x["@type"]==="BreadcrumbList"&&x.itemListElement?.at(-1)?.item==="https://keeptxred.com"+c.path).length,1);
+  return f;
+}
+try{
+  for(let i=0;i<45;i++){
+    const ok=await fetch(worker+"/editorial-standards",{headers:edge,signal:AbortSignal.timeout(1100)}).then(r=>r.ok).catch(()=>false);
+    if(ok)break;
+    assert.ok(i<44&&proc.exitCode===null,"compiled local Worker did not start");await Bun.sleep(500);
+  }
+  const raw=await newContext(false), client=await newContext(true);
+  try {
+    const ssr=await raw.newPage(), hydrated=await client.newPage();
+    await directory(ssr);await directory(hydrated);
+    for(const c of cases){
+      const a=await detail(ssr,c);
+      const b=await detail(hydrated,c,true);
+      assert.deepEqual(b.canonical,a.canonical);assert.deepEqual(b.h1,a.h1);
+      assert.deepEqual(b.graphs,a.graphs,c.path+" stable schema after client load");
+      await hydrated.locator('nav[aria-label="Breadcrumb"] a[href="/districts"]').click();
+      await hydrated.waitForURL(worker+"/districts");
+      await hydrated.getByRole("heading",{level:1,name:"Texas Legislative Districts",exact:true}).waitFor();
+      assert.equal(new Set((await facts(hydrated)).links.filter(x=>/^\/districts\/texas-(house|senate)-[0-9]+$/.test(x))).size,181);
+      const retired=await fetch(worker+c.election,{headers:edge});
+      assert.equal(retired.status,404);assert.equal(retired.headers.get("x-robots-tag"),"noindex, nofollow");
+      assert.match(await retired.text(),/temporarily unavailable between election cycles/i);
+      assert.ok(seen.includes("sponsor-"+c.slot)&&seen.includes("bill-"+c.slot),"actual detail loader used fake data");
+    }
+    assert.equal((await ssr.goto(worker+"/districts/texas-house-999",{waitUntil:"domcontentloaded"})).status(),404);
+    assert.match((await facts(ssr)).text,/That page moved or no longer exists/i);
+    assert.ok(!(await facts(ssr)).text.includes("Permanent district identities that stay put"));
+    console.log("PASS actual compiled district directory, distinct House/Senate SSR and browser detail, reciprocal links, exact schema/canonicals, retired and unknown true 404");
+  }finally{await raw.close();await client.close();}
+}finally{await browser.close();proc.kill();await proc.exited;fixture.stop(true);}

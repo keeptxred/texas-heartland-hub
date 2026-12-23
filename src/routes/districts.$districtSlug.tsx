@@ -8,6 +8,7 @@ import {
   partyLabel,
 } from "@/lib/state-districts";
 import { buildSeo, SITE_URL } from "@/lib/seo";
+import { isAvailableElectionReference, publicElectionReference } from "@/lib/public-election-reference";
 
 export const Route = createFileRoute("/districts/$districtSlug")({
   loader: async ({ params }) => {
@@ -80,7 +81,10 @@ function StateDistrictPage() {
   const { district } = Route.useLoaderData();
   const plan = STATE_DISTRICT_PLANS[district.chamber];
   const electionSlug = electionDistrictSlug(district.chamber, district.district);
-  const hasElectionPage = has2026ElectionDistrict(district.chamber, district.district);
+  const hasElectionDistrict = has2026ElectionDistrict(district.chamber, district.district);
+  const electionHref = `/elections/districts/${electionSlug}`;
+  const hasElectionPage = hasElectionDistrict && isAvailableElectionReference(electionHref);
+  const electionDirectory = publicElectionReference();
   const reviewed = new Date(`${district.reviewedAt}T12:00:00-05:00`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -88,7 +92,7 @@ function StateDistrictPage() {
   });
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <a href="/">Home</a> / <a href="/districts">Districts</a> / {district.title}
       </nav>
@@ -104,7 +108,7 @@ function StateDistrictPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           {district.currentMemberSlug ? <a href={`/representatives/${district.currentMemberSlug}`} className="rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground">Current member profile</a> : null}
           <a href={STATE_DISTRICT_OFFICIAL_LINKS.whoRepresentsMe} target="_blank" rel="noopener noreferrer" className="rounded-md border px-4 py-2.5 text-sm font-bold">Verify your address</a>
-          {hasElectionPage ? <a href={`/elections/districts/${electionSlug}`} className="rounded-md border px-4 py-2.5 text-sm font-bold">2026 election district page</a> : null}
+          {hasElectionPage ? <a href={electionHref} className="rounded-md border px-4 py-2.5 text-sm font-bold">2026 election district page</a> : null}
         </div>
       </header>
 
@@ -163,7 +167,7 @@ function StateDistrictPage() {
           <section className="rounded-xl border bg-card p-6">
             <h2 className="text-2xl font-bold">Election history attached to the current officeholder</h2>
             {district.electionHistory.length ? <ol className="mt-5 space-y-4">{district.electionHistory.map((event) => <li key={`${event.year}-${event.result}`} className="grid gap-1 border-l-2 border-primary pl-4 sm:grid-cols-[6rem_1fr]"><strong>{event.year}</strong><span className="text-muted-foreground">{event.result}</span></li>)}</ol> : <p className="mt-4 text-muted-foreground">KTR has not attached a verified election-history summary to the current member record.</p>}
-            {hasElectionPage ? <a href={`/elections/districts/${electionSlug}`} className="mt-5 inline-block font-semibold text-primary hover:underline">Open the 2026 election-cycle district record →</a> : <p className="mt-5 text-sm text-muted-foreground">This Senate seat is not scheduled for a regular 2026 district election; the permanent page remains active between election cycles.</p>}
+            {hasElectionPage ? <a href={electionHref} className="mt-5 inline-block font-semibold text-primary hover:underline">Open the 2026 election-cycle district record →</a> : hasElectionDistrict ? <p className="mt-5 text-sm text-muted-foreground">The 2026 election-cycle district record is not currently published. The permanent district page remains available; see <a href={electionDirectory.href} className="font-semibold text-primary hover:underline">{electionDirectory.label}</a> for official election administration resources.</p> : <p className="mt-5 text-sm text-muted-foreground">This Senate seat was not scheduled for a regular 2026 district election; the permanent page remains active between election cycles.</p>}
           </section>
 
           <section className="rounded-xl border bg-card p-6">
@@ -171,7 +175,7 @@ function StateDistrictPage() {
             <ul className="mt-5 space-y-3 text-sm">
               <li><a href={STATE_DISTRICT_OFFICIAL_LINKS.currentDistricts} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">Texas Legislative Council — current redistricting plans →</a></li>
               <li><a href={STATE_DISTRICT_OFFICIAL_LINKS.whoRepresentsMe} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">Texas Legislature — Who Represents Me? →</a></li>
-              {district.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">{source.label} →</a></li>)}
+              {district.sources.filter((source) => isAvailableElectionReference(source.url)).map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">{source.label} →</a></li>)}
             </ul>
             <p className="mt-5 text-sm text-muted-foreground">Current member authority record reviewed {reviewed}. Address-level district membership should always be verified with the official Legislature lookup.</p>
           </section>
@@ -203,7 +207,7 @@ function StateDistrictPage() {
           </section>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }
 
