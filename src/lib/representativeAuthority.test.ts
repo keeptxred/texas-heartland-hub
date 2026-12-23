@@ -135,7 +135,9 @@ describe("representative authority pages", () => {
     );
     expect(new Set(districts).size).toBe(37);
     expect(districts).not.toContain(23);
-    expect(directory).toContain("U.S. House — Complete Texas Delegation");
+    expect(directory).toContain("U.S. House — Current Texas Delegation");
+    expect(directory).toContain("Current U.S. House vacancies");
+    expect(directory).not.toContain("U.S. House — Complete Texas Delegation");
     expect(directory).not.toContain("Texas Republican Delegation");
     const directoryRepresentatives = [...US_SENATORS, ...STATE_LEADERSHIP, ...US_HOUSE_DELEGATION];
     for (const representative of directoryRepresentatives) {

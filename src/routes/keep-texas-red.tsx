@@ -6,7 +6,7 @@ const URL = `${SITE_URL}/keep-texas-red`;
 const SEO_TITLE = "Keep Texas Red: Elections, Policy & Government";
 const ARTICLE_TITLE = "Keep Texas Red: Elections, Policy and Conservative Government";
 const DESC =
-  "What Keep Texas Red means in Texas politics: elections, legislation, border policy, energy, constitutional rights, education policy and government accountability.";
+  "What Keep Texas Red means: elections, legislation, Texas public policy, and how readers can check official records and hold government accountable.";
 const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
 
 const SUPPORTING_GUIDES = [
@@ -51,7 +51,7 @@ export function keepTexasRedHead() {
     image: heroFlag,
     imageAlt: "Texas state flag waving against a clear sky",
     publishedTime: "2026-06-27",
-    modifiedTime: "2026-12-09",
+    modifiedTime: "2026-12-22",
     section: "Texas Politics",
     author: "Keep TX Red Editorial Team",
   });
@@ -69,7 +69,7 @@ export function keepTexasRedHead() {
           description: DESC,
           image: [heroFlag],
           datePublished: "2026-06-27",
-          dateModified: "2026-12-09",
+          dateModified: "2026-12-22",
           author: { "@type": "Organization", name: "Keep TX Red Editorial Team" },
           publisher: {
             "@type": "NewsMediaOrganization",
@@ -147,7 +147,7 @@ function KeepTexasRedPage() {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-border py-3 text-xs text-muted-foreground">
         <span className="font-semibold text-foreground">By Keep TX Red Editorial Team</span>
         <span>•</span>
-        <span>Updated <time dateTime="2026-12-09">December 9, 2026</time></span>
+        <span>Updated <time dateTime="2026-12-22">December 22, 2026</time></span>
       </div>
 
       <div className="my-8 aspect-[16/9] overflow-hidden border-2 border-foreground/10 bg-muted">
@@ -176,6 +176,21 @@ function KeepTexasRedPage() {
         </p>
         <p>
           Readers can search legislation in the <Link to="/bills" search={EMPTY_BILLS_SEARCH} className="text-primary underline">Texas bills database</Link>, review the <Link to="/texas-legislature" className="text-primary underline">Texas Legislature guide</Link> and follow the committees that decide whether legislation advances.
+        </p>
+      </Section>
+
+      <Section id="verify-a-policy-record" title="How to Check a Policy Claim Against the Record">
+        <p>
+          Start with the exact session and bill number, not just a headline or a sponsor’s description. The legislative record answers three different questions: whether the proposal became law, when its authority took effect, and whether the agencies completed the required implementation. The answers need not share a date.
+        </p>
+        <p>
+          For example, <a href="https://capitol.texas.gov/billlookup/History.aspx?Bill=HB150&amp;LegSess=89R" className="text-primary underline">89th regular-session HB 150</a> established the Texas Cyber Command and directed a transfer of specified Department of Information Resources duties. The official action history records the governor’s signature on June 2, 2025. The <a href="https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB150&amp;LegSess=89R" className="text-primary underline">bill stages</a> give September 1, 2025 as the effective date.
+        </p>
+        <p>
+          The <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00150F.HTM" className="text-primary underline">enrolled law</a> gives a separate transition schedule. Section 50(e) required an interagency memorandum of understanding by January 1, 2026 to plan the transfer; Section 50(d) set December 31, 2026 as the deadline for transferring the specified functions and related resources. Those statutory deadlines are not proof of actual transfer completion. To establish completion, look for a dated agency implementation record rather than relying on the signature or the statutory dates alone.
+        </p>
+        <p>
+          When evaluating a news claim, record the exact provision, its implementation requirements, and any applicable later changes before drawing a conclusion. See our <Link to="/texas-government/reference/$slug" params={{ slug: "how-to-read-a-texas-bill" }} className="text-primary underline">guide to reading a Texas bill</Link> for a longer explanation. Our <Link to="/about" className="text-primary underline">publisher information</Link> explains how we separate documented facts from our editorial perspective.
         </p>
       </Section>
 
@@ -226,7 +241,7 @@ function KeepTexasRedPage() {
 
       <Section id="accountability" title="Keeping Red Government Accountable">
         <p>
-          Supporting conservative government does not require accepting every claim from a Republican officeholder. Accountability means checking bill text, votes, budgets, contracts, agency rules, court filings, campaign-finance records and official results. It also means distinguishing proposals from enacted laws and announcements from measurable implementation.
+          Supporting conservative government does not require accepting every claim from a Republican officeholder. In practice, government accountability means checking bill text, votes, budgets, contracts, agency rules, court filings, campaign-finance records and official results. It also means distinguishing proposals from enacted laws and announcements from measurable implementation.
         </p>
         <p>
           Keep TX Red exists to connect political news to the institutions and records behind it. The goal is to help Texans understand who made a decision, what authority they used, what the policy actually does and what voters can do next.

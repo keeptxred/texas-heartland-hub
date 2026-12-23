@@ -48,11 +48,31 @@ test("deployed Texas legal navigation and source links have 44px mobile touch ta
 
   await page.goto("/laws", { waitUntil: "domcontentloaded" });
   const headlineLinks = page.getByRole("navigation", { name: "Latest headlines" }).getByRole("link");
-  expect(await headlineLinks.count()).toBeGreaterThan(0);
-  for (let i = 0; i < await headlineLinks.count(); i++) {
-    const rect = await headlineLinks.nth(i).boundingBox();
-    expect(rect?.height, `latest-headline link ${i} target height`).toBeGreaterThanOrEqual(44);
-  }
+  const checkHeadlineTargets = async (phase: string) => {
+    // The server-rendered /news fallback can be replaced by the queried
+    // headlines between separate count(), ElementHandle and boundingBox()
+    // RPCs. Measure every accessible target in one synchronous DOM snapshot.
+    const targets = await headlineLinks.evaluateAll((links) => links.map((link) => {
+      const rect = link.getBoundingClientRect();
+      const style = getComputedStyle(link);
+      return { href: link.getAttribute("href"), connected: link.isConnected,
+        width: rect.width, height: rect.height, display: style.display, visibility: style.visibility, tabIndex: (link as HTMLElement).tabIndex };
+    }));
+    expect(targets.length, `${phase} latest-headline link count`).toBeGreaterThan(0);
+    for (const target of targets) {
+      expect(target.href, `${phase} latest-headline href`).toMatch(/^\/news(?:\/[^/?#]+)?$/);
+      expect(target.connected, `${phase} ${target.href} connected`).toBe(true);
+      expect(target.display, `${phase} ${target.href} display`).not.toBe("none");
+      expect(target.visibility, `${phase} ${target.href} visibility`).toBe("visible");
+      expect(target.tabIndex, `${phase} ${target.href} keyboard focusability`).toBeGreaterThanOrEqual(0);
+      expect(target.width, `${phase} ${target.href} width`).toBeGreaterThan(0);
+      expect(target.height, `${phase} ${target.href} target height`).toBeGreaterThanOrEqual(44);
+    }
+    console.log(`latest-headline targets ${phase}: ${JSON.stringify(targets)}`);
+  };
+  await checkHeadlineTargets("DOM ready");
+  await page.waitForLoadState("load");
+  await checkHeadlineTargets("loaded");
   for (const name of [
     /Browse full Texas law-topic library/i,
     /Texas property tax law/i,
@@ -63,6 +83,7 @@ test("deployed Texas legal navigation and source links have 44px mobile touch ta
     const rect = await link.boundingBox();
     expect(rect?.height, `law hub resource ${name} target height`).toBeGreaterThanOrEqual(44);
   }
+  await checkHeadlineTargets("after law resource checks");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow, "mobile law hub horizontal overflow").toBeLessThanOrEqual(1);
 });

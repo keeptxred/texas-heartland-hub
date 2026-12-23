@@ -901,9 +901,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
     cta: { label: "Calculate How Much Texas Home You Can Afford", href: "/tools/home-affordability-calculator" },
   },
   "2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost": {
-    updated: "2026-12-08",
+    updated: "2026-12-22",
     editorNote:
-      "Restored at its original address from the surviving source record. Reviewed December 8, 2026, against the official university biography, leadership directory, dated academic-affairs communications and publisher’s book description. Clarified the biographical description of Bimper’s hometown and cited the original research.",
+      "Restored at its original address from the surviving source record. Reviewed December 8, 2026, against the official university biography, leadership directory, dated academic-affairs communications and publisher’s book description. Clarified the biographical description of Bimper’s hometown and cited the original research. December 22 adds a narrower comparison of the provost’s own dated scheduling reports and their limits. A subsequent citation correction links the university-hosted curriculum vitae for publication titles, not the book’s findings.",
     keyTakeaways: [
       "Albert Bimper was selected to serve as the University of North Texas interim provost.",
       "The provost is UNT's chief academic officer and oversees the university's academic mission.",
@@ -925,7 +925,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         heading: "His scholarship and the public debate",
         paragraphs: [
-          "Bimper's academic work has addressed the intersection of race, identity, college athletics, and the economics and institutions surrounding higher education. His book, [Black Collegiate Athletes and the Neoliberal State](https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/), examines race, sport and neoliberalism; the publisher's description provides context for that research.",
+          "Bimper's [UNT-hosted curriculum vitae, page 9](https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf#page=9), lists his 2020 book Black Collegiate Athletes and the Neoliberal State: Dreaming from Bended Knee and journal articles on race, athletic identity, student-athlete education and academic performance. These publication titles identify fields of scholarship; they do not establish the findings of the book or policies adopted by UNT.",
           "Those subjects have become politically sensitive in Texas higher education. Describing the research accurately matters: an academic's field of study does not by itself establish what policies the university will adopt. The interim provost's decisions, budgets, and academic initiatives provide the more concrete basis on which to evaluate the appointment.",
         ],
       },
@@ -933,7 +933,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         heading: "What the provost controls",
         paragraphs: [
           "The provost serves as the university's chief academic officer. The office coordinates colleges and academic programs, faculty affairs, student success, accreditation, and academic planning. That makes the position consequential for curriculum, hiring priorities, and the university's broader academic strategy.",
-          "Because the appointment is interim, UNT can maintain continuity while determining its longer-term leadership plan. Students, faculty, and taxpayers can follow the provost office and Board of Regents agendas for specific decisions.",
+          "Because the appointment is interim, UNT can maintain continuity while determining its longer-term leadership plan. The [provost office’s role description](https://vpaa.unt.edu/about/meet-the-provost.html) identifies the academic units and support functions under this office. Students, faculty, and taxpayers can follow the provost office and Board of Regents agendas for specific decisions.",
         ],
       },
       {
@@ -943,18 +943,29 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
           "To assess a public university's decisions, distinguish a leadership biography, a published administrative announcement and the actual adopted policy or approved expenditure. The [Education Desk source guide](/authors/education-desk) explains how to trace educational claims to responsible institutions and primary records. For the distinct role of elected local school trustees, consult [Texas school board powers](/news/texas-school-board-powers).",
         ],
       },
+      {
+        heading: "Reading the scheduling reports: what the numbers measure",
+        paragraphs: [
+          "In the [October 16, 2026 report](https://vpaa.unt.edu/about/communications/eight-weeks-lasting-possibilities.html), the provost described second-half fall-term enrollment: 66 additional sections and more than 1,100 additional students enrolled in those courses. In the November 16 SMART Scheduling message linked above, he described a different operation: building spring 2027 schedules for approximately 5,000 first-year students and placing them in more than 17,000 course seats. The enrollment change and seat assignments cover different terms and populations, so do not add the figures or treat the seat count as a count of unique students.",
+          "The November message also acknowledged that about 500 sections were temporarily hidden from general registration to reserve capacity, which created difficulties for continuing students. It says remaining available places were subsequently made visible again and describes plans to adjust the fall 2027 process. This is the university’s account of its pilot, not independent verification that every affected student obtained a seat or that graduation rates improved. Compare later enrollment and completion records before evaluating outcomes.",
+        ],
+      },
     ],
     faq: [
       { q: "What does a university provost do?", a: "The provost is generally the chief academic officer, overseeing academic programs, faculty affairs, planning, and student-success work." },
       { q: "Is this a permanent appointment?", a: "No. Bimper was appointed interim provost while UNT manages its leadership transition." },
       { q: "Where did Bimper study?", a: "He earned degrees from Colorado State University, Purdue University, and the University of Texas at Austin." },
+      { q: "Did UNT report 17,000 individual students in the SMART Scheduling pilot?", a: "No. The November 16, 2026 report describes more than 17,000 course seats assigned across approximately 5,000 first-year students for spring 2027. A seat is not a unique student or a measured graduation outcome." },
     ],
     sources: [
       { label: "UNT — Albert Bimper biography", url: "https://president.unt.edu/people/albert-bimper.html" },
+      { label: "UNT-hosted Albert Bimper curriculum vitae — published works, page 9", url: "https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf" },
       { label: "UNT — Provost McPherson transition announcement", url: "https://www.unt.edu/announcements/2026/provost-mcpherson-stepping-down-named-senior-advisor-to-the-president.html" },
       { label: "UNT — President’s executive leadership", url: "https://president.unt.edu/presidents-executive-leadership.html" },
       { label: "UNT — November 3, 2026 deans announcement", url: "https://vpaa.unt.edu/about/communications/deans-named-college-of-education-college-of-science.html" },
       { label: "UNT — November 16, 2026 SMART Scheduling communication", url: "https://vpaa.unt.edu/about/communications/smart-scheduling-a-message-from-the-provost.html" },
+      { label: "UNT — Provost office role description", url: "https://vpaa.unt.edu/about/meet-the-provost.html" },
+      { label: "UNT — October 16, 2026 fall-term enrollment report", url: "https://vpaa.unt.edu/about/communications/eight-weeks-lasting-possibilities.html" },
       { label: "Texas Scorecard — Interim provost appointment coverage", url: "https://texasscorecard.com/state/unt-appoints-critical-race-theory-scholar-as-interim-provost/" },
     ],
     related: ["texas-education-laws-explained", "school-choice-esa-guide"],
@@ -4967,7 +4978,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-voting-guide-2026": {
-    updated: "2026-06-27",
+    updated: "2026-12-22",
     editorNote:
       "This is the Keep TX Red 2026 voting pillar guide — maintained year-round by our Elections Desk. We update it as deadlines, ID rules, and ballot dates change.",
     intro: [

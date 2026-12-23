@@ -50,6 +50,7 @@ const REPRESENTATIVE_DIRECTORY_SCHEMA = {
   },
 };
 const DIRECTORY_SOURCING_UPDATED = "2026-12-17";
+const CONGRESSIONAL_LOOKUP_REVIEWED = "2026-12-22";
 
 export const Route = createFileRoute("/representatives")({
   head: () => ({
@@ -58,7 +59,7 @@ export const Route = createFileRoute("/representatives")({
       {
         name: "description",
         content:
-          "Directory of Texas federal and statewide officials, with direct paths to all 150 Texas House districts and 31 Texas Senate districts.",
+          "Find current Texas representatives, senators and official district contacts. Search the directory or use the official address lookup to confirm your district.",
       },
       { property: "og:title", content: "Texas Representatives" },
       {
@@ -155,7 +156,7 @@ function RepresentativesPage() {
   const sections = [
     { key: "us-senate", title: "U.S. Senate", reps: US_SENATORS },
     { key: "statewide", title: "Statewide Leadership", reps: STATE_LEADERSHIP },
-    { key: "us-house", title: "U.S. House — Complete Texas Delegation", reps: US_HOUSE_DELEGATION },
+    { key: "us-house", title: "U.S. House — Current Texas Delegation", reps: US_HOUSE_DELEGATION },
     { key: "texas-senate", title: "Texas Senate — Current Members", reps: TEXAS_SENATE_MEMBERS },
     { key: "texas-house", title: "Texas House — Current Members", reps: TEXAS_HOUSE_MEMBERS },
   ];
@@ -199,6 +200,12 @@ function RepresentativesPage() {
         </Link>
       </PageHero>
       <div className="mx-auto max-w-6xl px-4 pb-16">
+        <section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-labelledby="directory-lookup-guide">
+          <h2 id="directory-lookup-guide" className="font-display text-2xl tracking-tight">Who represents my Texas address?</h2>
+          <p className="mt-3 text-sm leading-7">Use the <a href="/find-representative" className="underline text-primary">district lookup guide</a> or the <a href="https://wrm.capitol.texas.gov/home/" className="underline text-primary">Texas Legislature's official Who Represents Me service</a> first if you do not know your district. The directory below searches listed names and districts; it does not determine representation from a street address. A ZIP code can cover multiple congressional districts. Use your street address when the official lookup requests it.</p>
+          <p className="mt-2 text-sm leading-7">The <a href="https://www.house.gov/representatives/find-your-representative" className="underline text-primary">U.S. House district lookup and transition FAQ</a> explains that redrawn districts used in the 2026 elections do not change representation during the Congress ending January 2, 2027. An election winner is not automatically the serving member. After the new Congress begins, run the official lookup again; do not rely on a 2026 search result. Texas state legislative membership must be checked separately with the state chambers.</p>
+          <p className="mt-2 text-sm leading-7">Once you have confirmed the correct district, open the member's official office contact or verify the chamber and its current vacancies. The House's lookup webmaster does not forward constituent messages. Use the office website, the official House directory, or our <a href="/contact-legislators" className="underline text-primary">contact legislators guide</a>. <span className="text-muted-foreground">Lookup guidance checked <time dateTime={CONGRESSIONAL_LOOKUP_REVIEWED}>December 22, 2026</time>; this is not a new roster-wide review.</span></p>
+        </section>
         <section className="mt-12">
           <h2 className="font-display text-3xl tracking-tight border-b-2 border-foreground/20 pb-2 mb-6">
             Texas Legislature — All 181 Districts

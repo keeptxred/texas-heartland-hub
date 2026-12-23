@@ -91,7 +91,7 @@ describe("December 7 indexed-URL recovery", () => {
     }
     expect(accepts(body + " Huffines won the election.")).toBe(false);
     expect(historicalNewsReferenceContext("unrecognized-historical-article")).toBeUndefined();
-    expect(historicalNewsReferenceContext("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc")?.heading).toBe("Trace the regulatory process");
+    expect(historicalNewsReferenceContext("live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc")?.heading).toBe("Trace the regulatory process and the July 29 follow-up");
     expect(historicalNewsReferenceContext("live-2026-06-28-governor-abbott-announces-axiom-space-redomiciles-in-texas-gcfyg")?.heading).toBe("Distinguish corporate filings from economic outcomes");
     expect(read("src/data/statewide-office-records.ts")).toContain(`href: "/news/${slug}"`);
   });

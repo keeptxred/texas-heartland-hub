@@ -3,10 +3,13 @@ import { validArticleDate } from "./article-visible-dates";
 type ReferenceContext = { heading: string; paragraphs: string[]; updated?: string; keyTakeawayCorrection?: { from: string; to: string } };
 const CONTEXT: Record<string, ReferenceContext> = {
   "live-2026-07-07-governor-abbott-orders-prompt-investigation-into-birth-tourism-package-wf40tc": {
-    heading: "Trace the regulatory process",
+    heading: "Trace the regulatory process and the July 29 follow-up",
+    updated: "2026-12-22",
     paragraphs: [
       "The state's July announcements describe a directive, a referral and an executive order. To evaluate subsequent official action, identify which body has jurisdiction, and distinguish complaint intake, agency investigation, enforcement proceedings and final decisions. Our [HHSC authority and records guide](/texas-government/agencies/health-human-services-commission) and [attorney general powers guide](/news/texas-attorney-general-powers) explain the different responsibilities.",
-      "Where disclosable, request the particular records held by the relevant agency. The [Texas public information guide](/news/texas-open-meetings-public-info) explains the process. These reference links do not claim a subsequent finding or establish wrongdoing."
+      "Where disclosable, request the particular records held by the relevant agency. The [Texas public information guide](/news/texas-open-meetings-public-info) explains the process. These reference links do not claim a subsequent finding or establish wrongdoing.",
+      "In a [July 29, 2026 announcement](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-investigates-south-texas-hospitals-part-wide-sweeping-investigation), the attorney general said his office was investigating two South Texas hospitals, naming Mission Regional Medical Center and Knapp Medical Center. This is the attorney general’s own notice of an investigation, not independent confirmation of the alleged conduct. Compare the July 14 governor’s announcement, which reported an agency referral, with the July 29 notice, which reported investigative activity by the receiving office. Neither document is a final administrative order or a court judgment.",
+      "For a reliable status check, record the named institution, issuing office, document date and proceeding type separately. A referral and an investigation can concern the same underlying allegations; counting them as two findings would overstate the evidence. Look for a separately dated disposition, if one is publicly available, before reporting a penalty, charge or closure. The July records summarized here do not establish a later outcome."
     ]
   },
   "live-2026-07-02-governor-abbott-selects-don-huffines-to-serve-as-new-texas-comptroller-whlu3f": {
