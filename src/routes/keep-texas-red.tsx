@@ -190,7 +190,7 @@ function KeepTexasRedPage() {
           The <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00150F.HTM" className="text-primary underline">enrolled law</a> gives a separate transition schedule. Section 50(e) required an interagency memorandum of understanding by January 1, 2026 to plan the transfer; Section 50(d) set December 31, 2026 as the deadline for transferring the specified functions and related resources. Those statutory deadlines are not proof of actual transfer completion. To establish completion, look for a dated agency implementation record rather than relying on the signature or the statutory dates alone.
         </p>
         <p>
-          When evaluating a news claim, record the exact provision, its implementation requirements, and any applicable later changes before drawing a conclusion. See our <Link to="/texas-government/reference/how-to-read-a-texas-bill" className="text-primary underline">guide to reading a Texas bill</Link> for a longer explanation. Our <Link to="/about" className="text-primary underline">publisher information</Link> explains how we separate documented facts from our editorial perspective.
+          When evaluating a news claim, record the exact provision, its implementation requirements, and any applicable later changes before drawing a conclusion. See our <Link to="/texas-government/reference/$slug" params={{ slug: "how-to-read-a-texas-bill" }} className="text-primary underline">guide to reading a Texas bill</Link> for a longer explanation. Our <Link to="/about" className="text-primary underline">publisher information</Link> explains how we separate documented facts from our editorial perspective.
         </p>
       </Section>
 

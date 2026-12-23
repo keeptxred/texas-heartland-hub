@@ -15,7 +15,7 @@ function verify(s:string) {
  worked.includes("not proof of actual transfer completion") &&
  worked.includes("Section 50(e) required an interagency memorandum of understanding by January 1, 2026") &&
  sources.slice(0,3).every(u=>worked.includes(u.replaceAll("&","&amp;"))) &&
- worked.includes('to="/texas-government/reference/how-to-read-a-texas-bill"') &&
+ worked.includes('to="/texas-government/reference/$slug" params={{ slug: "how-to-read-a-texas-bill" }}') &&
  worked.includes('to="/about"') && !worked.includes("Vote for");
 }
 describe("Keep Texas Red reader record example",()=>{
@@ -28,7 +28,7 @@ describe("Keep Texas Red reader record example",()=>{
    ["not proof of actual transfer completion","proof of actual transfer completion"],["Section 50(e) required an interagency memorandum of understanding by January 1, 2026","Section 50(e) required an interagency memorandum of understanding by January 1, 2025"],
    [sources[0]!.replaceAll("&","&amp;"),"https://example.com/"],[sources[1]!.replaceAll("&","&amp;"),"https://example.com/"],
    [sources[2]!,"https://example.com/"],['to="/about"','to="/other"'],
-   ['to="/texas-government/reference/how-to-read-a-texas-bill"','to="/other"']
+   ['to="/texas-government/reference/$slug" params={{ slug: "how-to-read-a-texas-bill" }}','to="/other"']
   ]) { expect(page).toContain(from);expect(verify(page.replace(from,to))).toBe(false); }
  });
  it("keeps visible modification, structured data, and sitemap consistent",()=>{
