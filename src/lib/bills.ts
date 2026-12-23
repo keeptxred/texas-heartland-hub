@@ -8,6 +8,7 @@ import { billSearchPath } from '@/lib/bill-public-path';
 import { cachedPublicBill } from '@/lib/public-bill-cache';
 
 import { boundBillDirectoryRequest } from '@/lib/bill-directory-transport';
+import { observeDefaultBillDirectoryRead } from '@/lib/bill-directory-diagnostics';
 
 const db = supabase as any;
 export const SITE_URL = 'https://keeptxred.com';
@@ -152,7 +153,7 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
     sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
   if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
       kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
-    return cachedPublicBill('directory:substantive:latest:first24', () => loadBills(filters), 60_000,
+    return cachedPublicBill('directory:substantive:latest:first24', () => observeDefaultBillDirectoryRead(() => loadBills(filters)), 60_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
