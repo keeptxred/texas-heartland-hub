@@ -18,5 +18,6 @@ test('relayed Google discovery stays in the bounded Google rotation', () => {
   expect(ingest).toContain('const google = rotateGoogleSources(allGoogle)');
   expect(ingest).toContain('sourceOuterFetchAttempts(source.url, fixedRelayUrl, isGoogle, isHtmlLinks)');
   expect(ingest).toContain('return fixedRelayUrl || priorityRelay ? 1 : isGoogle ? 2 : isHtmlLinks ? 1 : 2;');
-  expect(ingest).toContain('fixedRelayUrl ? 7000 : isGoogle ? 10000 : isHtmlLinks ? 12000 : 14000');
+  expect(ingest).toContain('sourceOuterFetchTimeout(source.url, fixedRelayUrl, isGoogle, isHtmlLinks)');
+  expect(ingest).toContain('relay?.kind === "priority" ? 29000 : relay ? 18000 : 10000');
 });

@@ -196,3 +196,126 @@ describe("DPS same-agency partial recent-index transport", ()=>{
     assert.equal(g.calls.length,2);assert.equal(denied.status,429);assert.equal(denied.items.length,0);
   });
 });
+
+const deadlineWorker = [
+  worker.slice(worker.indexOf("async function fetchText("),worker.indexOf("async function mapWithConcurrency")),
+  worker.slice(worker.indexOf("function sourceOuterFetchAttempts("),worker.indexOf("async function fetchSource(")),
+].join("\n");
+const priorityEdge = readFileSync("supabase/functions/ktr-rss-relay-priority/index.ts","utf8").replace(/^import .+;\n/m,"");
+const relayBase="https://ftkznprjljkhymknvhye.supabase.co/functions/v1/ktr-rss-relay";
+const key="google-airports-travel";
+const baseUrl=relayBase+"?feed="+key;
+const priorityUrl=relayBase+"-priority?feed="+key;
+
+function deadlineFixture(replies,{priority=false}={}) {
+  let time=1000, innerCalls=[],outerCalls=[],handler;
+  const mockDate={now:()=>time};
+  const clock={timeout:ms=>({ms})};
+  const timer=(fn,ms)=>{time+=ms;fn();};
+  const mockedResponse=(row,url,ms)=>{
+    time += Math.min(ms,row.latency);
+    if(row.latency>ms)throw Object.assign(new Error("fixture deadline exceeded"),{name:"TimeoutError"});
+    const r=new Response("fixture",{status:row.status,headers:row.marker===false?{}:{"X-KTR-RSS-Source":key}});
+    Object.defineProperties(r,{url:{value:row.finalUrl??url},redirected:{value:row.redirected??false}});
+    return r;
+  };
+  if(priority) runInNewContext(stripTypeScriptTypes(priorityEdge),{
+    Deno:{serve:f=>handler=f},Response,URL,Error,Set,Date:mockDate,AbortSignal:clock,setTimeout:timer,
+    fetch:async(url,opts)=>{
+      innerCalls.push({url,timeout:opts.signal.ms});
+      const row=replies[innerCalls.length-1]; assert.ok(row,"unexpected additional inner request");
+      return mockedResponse(row,url,opts.signal.ms);
+    },
+  });
+  const api=runInNewContext(stripTypeScriptTypes(transient+"\n"+deadlineWorker)+"\n({fetchText,sourceOuterFetchAttempts,sourceOuterFetchTimeout})",{
+    Response,URL,Date:mockDate,Math:{random:()=>0,min:Math.min,max:Math.max,floor:Math.floor},Error,Set,AbortSignal:clock,
+    SOURCE_FETCH_TOTAL_BUDGET_MS:30000,sleep:async ms=>{time+=ms;},
+    fetch:async(url,opts)=>{
+      outerCalls.push({url,timeout:opts.signal.ms});
+      if(priority) {
+        const start=time;
+        const r=await handler({method:"GET",url});
+        if(time-start>opts.signal.ms)throw Object.assign(new Error("outer fixture deadline exceeded"),{name:"TimeoutError"});
+        Object.defineProperties(r,{url:{value:url},redirected:{value:false}});
+        return r;
+      }
+      const row=replies[outerCalls.length-1]; assert.ok(row,"unexpected additional outer request");
+      return mockedResponse(row,url,opts.signal.ms);
+    },
+  });
+  return {api,innerCalls,outerCalls,elapsed:()=>time-1000};
+}
+async function exactDiscovery(f,url) {
+  return f.api.fetchText(url,"application/rss+xml",f.api.sourceOuterFetchAttempts(url,null,true,false),f.api.sourceOuterFetchTimeout(url,null,true,false));
+}
+describe("bounded nested Google relay deadlines",()=>{
+  it("allows existing 15s relay deadlines, with exact URL variants only",()=>{
+    const {api}=deadlineFixture([]);
+    for(const url of [baseUrl,baseUrl+"&transport=relay",relayBase+"?transport=relay&feed="+key,relayBase+"-north?feed=dfw-cross-timbers",relayBase+"-sports?feed=basketball-expansion"]) {
+      assert.equal(api.sourceOuterFetchTimeout(url,null,true,false),18000);
+      assert.equal(api.sourceOuterFetchAttempts(url,null,true,false),2);
+    }
+    for(const url of [priorityUrl,priorityUrl+"&transport=relay",relayBase+"-priority?transport=relay&feed="+key]) {
+      assert.equal(api.sourceOuterFetchTimeout(url,null,true,false),29000);
+      assert.equal(api.sourceOuterFetchAttempts(url,null,true,false),1);
+    }
+    for(const url of [priorityUrl+"&feed=duplicate",priorityUrl+"&url=https://evil.invalid",priorityUrl.replace(".co/",".co.evil.invalid/"),priorityUrl.replace("/v1/","/v1/fake/"),"https://news.google.com/rss/search?q=Texas"]) {
+      assert.equal(api.sourceOuterFetchTimeout(url,null,true,false),10000);
+      assert.equal(api.sourceOuterFetchAttempts(url,null,true,false),2);
+    }
+    assert.equal(api.sourceOuterFetchTimeout("https://official.invalid",baseUrl,false,false),7000);
+    assert.equal(api.sourceOuterFetchTimeout("https://official.invalid",null,false,true),12000);
+    assert.equal(api.sourceOuterFetchTimeout("https://official.invalid",null,false,false),14000);
+  });
+  it("accepts a slow genuine upstream result but never starts a partial retry",async()=>{
+    const slow=deadlineFixture([{status:200,latency:15200}]);
+    const good=await exactDiscovery(slow,baseUrl);
+    assert.equal(good.status,200);assert.equal(slow.outerCalls.length,1);
+    const old=deadlineFixture([{status:200,latency:15200}]);
+    const prior=await old.api.fetchText(baseUrl,"rss",1,10000);
+    assert.equal(prior.status,0);
+    const failed=deadlineFixture([{status:503,latency:15000}]);
+    const actual=await exactDiscovery(failed,baseUrl+"&transport=relay");
+    assert.equal(actual.status,503);assert.equal(actual.attempts,1);assert.equal(failed.outerCalls.length,1);
+    assert.match(actual.error,/marked-upstream-http/);
+    const recover=deadlineFixture([{status:503,latency:1000},{status:200,latency:15000}]);
+    const recovered=await exactDiscovery(recover,baseUrl);
+    assert.equal(recovered.status,200);assert.equal(recovered.attempts,2);assert.ok(recover.elapsed()<30000);
+  });
+  it("bounds priority total across both layers and preserves real terminal responses",async()=>{
+    const recovered=deadlineFixture([{status:503,latency:1500},{status:200,latency:15000}],{priority:true});
+    const r=await exactDiscovery(recovered,priorityUrl+"&transport=relay");
+    assert.equal(r.status,200);assert.equal(recovered.outerCalls.length,1);assert.equal(recovered.innerCalls.length,2);
+    assert.equal(recovered.outerCalls[0].timeout,29000);assert.ok(recovered.elapsed()<=26000);
+    assert.ok(recovered.innerCalls.every(x=>x.timeout<=18000));
+    const limited=deadlineFixture([{status:503,latency:15000}],{priority:true});
+    const f=await exactDiscovery(limited,priorityUrl);
+    assert.equal(f.status,503);assert.equal(limited.innerCalls.length,1);assert.equal(limited.outerCalls.length,1);
+    assert.match(f.error,/relay=priority; provenance=marked-upstream-http/);
+    const timeout=deadlineFixture([{status:200,latency:40000}],{priority:true});
+    const failure=await exactDiscovery(timeout,priorityUrl);
+    assert.equal(failure.status,502);assert.equal(timeout.innerCalls.length,1);assert.ok(timeout.elapsed()<=26000);
+    assert.match(failure.error,/provenance=unconfirmed/);
+    for(const status of [401,403,429]) {
+      const denied=deadlineFixture([{status,latency:20}],{priority:true});
+      assert.equal((await exactDiscovery(denied,priorityUrl)).status,status);
+      assert.equal(denied.innerCalls.length,1);assert.equal(denied.outerCalls.length,1);
+    }
+  });
+  it("does not manufacture upstream provenance from relay-generated or redirected responses",async()=>{
+    for(const row of [{marker:false},{redirected:true},{finalUrl:"https://other.invalid/"}]) {
+      const f=deadlineFixture([{status:503,latency:15000,...row}],{priority:true});
+      const r=await exactDiscovery(f,priorityUrl);
+      assert.equal(r.status,503);assert.match(r.error,/provenance=unconfirmed/);assert.equal(f.innerCalls.length,1);
+    }
+  });
+  it("retains 11 / 48 actual-attempt transport failure as an outage",()=>{
+    const rows=[...[403,403,0,...Array(35).fill(200)].map((status,i)=>({source:"direct "+i,sourceKey:"rss:https://fixture.invalid/direct/"+i,transportClass:"direct",status,count:status===200?1:0,attempts:1})),
+      ...[503,503,0,0,0,0,0,503,200,200].map((status,i)=>({source:"google "+i,sourceKey:"rss:https://fixture.invalid/google/"+i,transportClass:"google",status,count:status===200?1:0,attempts:1}))];
+    const result=assessIngestionTransport({sourceCount:131,sourcesChecked:48,directSources:38,directSourcesConfigured:98,directSourcesChecked:38,directSourcesDeferred:60,
+      googleNewsSourcesConfigured:33,googleNewsSourcesChecked:10,healthySources:37,quietSources:0,failedSources:11,diag:rows});
+    assert.equal(result.failureRatio,11/48);
+    assert.equal(result.sourcesChecked,48);assert.equal(result.failedSources,11);
+    assert.ok(result.failureRatio>.10);
+  });
+});
