@@ -90,3 +90,35 @@ export function districtCommitteePresentation(district: Pick<StateDistrictDetail
   const biography = committees.length > 0 ? district.biography : district.biography?.split(/(?<=[.!?])\s+/).filter((sentence) => !/\bcommittees?\b/i.test(sentence)).join(" ");
   return { committees, biography };
 }
+
+
+/** District-first original factual context; do not republish source biographies or portraits.
+ * For the two independently checked geographic examples, require the same official
+ * evidence in the current refreshed record; a source change withdraws the claim.
+ */
+export function districtMemberContext(district: Pick<StateDistrictDetail, "currentMember"|"currentMemberSlug"|"chamber"|"district"|"biography"|"electionHistory"|"sources">) {
+  const chamber = district.chamber === "house" ? "House" : "Senate";
+  const firstService = district.electionHistory.find((event) => /^\d{4}$/.test(event.year) && event.result === "Began service in the Texas " + chamber + ".");
+  const service = firstService && district.currentMember ? "The current member's recorded " + chamber + " service began in " + firstService.year + "." : null;
+  const biographyUrl = district.sources.find((source) => {
+    try {
+      const url = new URL(source.url);
+      if (url.protocol !== "https:") return false;
+      if (source.label === "Official Texas House biography") return district.chamber === "house" && /^(?:www\.)?house\.texas\.gov$/.test(url.hostname);
+      if (source.label === "Official Texas Senate member page and biography") return district.chamber === "senate" && /^(?:www\.)?senate\.texas\.gov$/.test(url.hostname);
+      return false;
+    } catch { return false; }
+  })?.url ?? null;
+  let coverage: string | null = null;
+  if (district.chamber === "house" && district.district === 11 && district.currentMemberSlug === "joanne-shofner" && district.currentMember === "Joanne Shofner" &&
+      biographyUrl === "https://house.texas.gov/members/4755/biography" &&
+      district.biography?.includes("Nacogdoches, Newton, Panola, Rusk, Shelby, and Sabine Counties")) {
+    coverage = "The official House biography identifies six counties served: Nacogdoches, Newton, Panola, Rusk, Shelby and Sabine. Use the address search to confirm the applicable district.";
+  }
+  if (district.chamber === "senate" && district.district === 3 && district.currentMemberSlug === "robert-nichols" && district.currentMember === "Robert Nichols" &&
+      biographyUrl === "https://senate.texas.gov/member.php?d=3" &&
+      district.biography?.includes("represents 18 counties including the greater part of East and Southeast Texas")) {
+    coverage = "The official Senate biography describes an 18-county constituency in East and Southeast Texas. The district map and address lookup are the sources for individual boundaries.";
+  }
+  return { service, coverage, biographyUrl };
+}
