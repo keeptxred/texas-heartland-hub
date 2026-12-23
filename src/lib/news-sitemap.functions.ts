@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import "@tanstack/react-start/server-only";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
@@ -11,9 +11,10 @@ const InputSchema = z.object({
  * have already passed the central sitemap/public-readiness gate. This is a
  * display-consistency lookup only; it does not decide indexability.
  */
-export const getNewsSitemapHeadlines = createServerFn({ method: "GET" })
-  .validator((input: unknown) => InputSchema.parse(input))
-  .handler(async ({ data }): Promise<{ headlines: Record<string, string> }> => {
+// This helper is used only inside the sitemap server handler. A compiled
+// Worker route must not call a generated ServerFn resolver for this lookup.
+export async function getNewsSitemapHeadlines(input: unknown): Promise<{ headlines: Record<string, string> }> {
+    const data = InputSchema.parse(input);
     const slugs = [...new Set(data.slugs.map((slug) => slug.trim()).filter(Boolean))];
     if (slugs.length === 0) return { headlines: {} };
 
@@ -40,4 +41,4 @@ export const getNewsSitemapHeadlines = createServerFn({ method: "GET" })
       if (headline) headlines[row.slug] = headline;
     }
     return { headlines };
-  });
+}
