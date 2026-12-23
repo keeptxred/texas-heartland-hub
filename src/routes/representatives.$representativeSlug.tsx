@@ -1,6 +1,6 @@
 import { politicalBiographyForCurrentRepresentative } from "@/lib/political-figure-representative-links";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { findRepresentativeBySlug, representativeSlug, verifiedOfficialPortraitUrl } from "@/data/representatives";
+import { findRepresentativeBySlug, representativeSlug, representativePortraitForDisplay } from "@/data/representatives";
 import { ARTICLES, isPublished } from "@/data/articles";
 import { getRepresentativeAuthorityRouteData } from "@/lib/representative-authority-route.functions";
 import { canonicalBillPath, getRepresentativeLegislation, SITE_URL } from "@/lib/bills";
@@ -10,6 +10,7 @@ import { RelatedAuthorityContent } from "@/components/authority/RelatedAuthority
 import { RepresentativeLegislativeIntelligence } from "@/components/representative-legislative-intelligence";
 import { RepresentativePrimarySourceResearch } from "@/components/representative-primary-source-research";
 import { RepresentativeSpeakerActivity } from "@/components/representative-speaker-activity";
+import { presentRepresentativeAuthority } from "@/lib/representative-profile-presentation";
 
 export const Route = createFileRoute("/representatives/$representativeSlug")({
   loader: async ({ params }) => {
@@ -64,6 +65,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
     const description = former
       ? `Historical profile for former Texas legislator ${name}. This person does not currently hold the seat; verify its status with the Texas House.`
       : `Government record for ${name}: ${office}${district ? `, ${district}` : ""}, official sources, contact details and research coverage.`;
+    const { authority: visibleAuthority } = presentRepresentativeAuthority(params.representativeSlug, representative, loaderData.authority);
     const graph = [
       {
         "@type": "WebPage",
@@ -88,14 +90,14 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
               },
               sameAs: [
                 representative.website,
-                ...(loaderData.authority?.sources.map((source: any) => source.url) ?? []),
+                ...(visibleAuthority?.sources.map((source: any) => source.url) ?? []),
               ],
             }
           : {}),
-        ...(loaderData.authority
+        ...(visibleAuthority
           ? {
-              description: loaderData.authority.biography,
-              alumniOf: loaderData.authority.education.filter((name) =>
+              description: visibleAuthority.biography,
+              alumniOf: visibleAuthority.education.filter((name) =>
                 !/consult the linked official biography|no independent credential claim/i.test(name)
               ).map((name) => ({
                 "@type": "EducationalOrganization",
@@ -105,7 +107,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
                 "Texas government",
                 "Texas elections",
                 "Public policy",
-                ...loaderData.authority.committees,
+                ...visibleAuthority.committees,
               ],
             }
           : {}),
@@ -157,7 +159,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
 function RepresentativeProfile() {
   const { representativeSlug: slug } = Route.useParams();
   const { directoryRepresentative: rep, identity, authority, bills, news, relatedContent, certification, primarySourceResearch, speakerActivityResearch, legislationUnavailable } = Route.useLoaderData();
-  const portrait = verifiedOfficialPortraitUrl(rep?.imageUrl);
+  const portrait = representativePortraitForDisplay(rep);
   const former = rep?.status === "former";
   const federal = rep?.office.startsWith("U.S.") ?? false;
   const name = rep?.name ?? identity?.sponsor_name ?? "Texas Representative";
@@ -166,7 +168,7 @@ function RepresentativeProfile() {
   const districtReference = district ? stateDistrictReference(office, district) : null;
   const districtLink = district ? districtResearchPath(office, district, districtReference) : null;
   const party = rep?.party ?? identity?.party ?? null;
-  const profileAuthority = authority;
+  const { authority: profileAuthority, committeeUnconfirmed, biographyUrl } = presentRepresentativeAuthority(slug, rep, authority);
   const politicalBiography = politicalBiographyForCurrentRepresentative(rep);
   const hasPrimarySourceResearch = primarySourceResearch.length > 0;
   const hasSpeakerActivity = speakerActivityResearch.length > 0;
@@ -180,7 +182,7 @@ function RepresentativeProfile() {
     "Biography",
     ...(profileAuthority?.career.length ? ["Career"] : []),
     ...(profileEducation.length ? ["Education"] : []),
-    ...(profileAuthority?.committees.length ? ["Committees"] : []),
+    ...(profileAuthority?.committees.length || committeeUnconfirmed ? ["Committees"] : []),
     ...(profileElections.length ? ["Elections"] : []),
     ...(hasPrimarySourceResearch || hasSpeakerActivity || (!federal && bills.length) ? ["Activity"] : []),
     ...(!hasPrimarySourceResearch && !hasSpeakerActivity && (federal || bills.length) ? ["Legislation"] : []),
@@ -272,6 +274,7 @@ function RepresentativeProfile() {
             <>
               <AuthoritySection id="biography" title="Biography">
                 <p className="text-lg leading-8">{profileAuthority.biography}</p>
+                {biographyUrl ? <a href={biographyUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-primary underline">Read the official biography →</a> : null}
               </AuthoritySection>
               <AuthoritySection id="career" title="Career">
                 <AuthorityList items={profileAuthority.career} />
@@ -281,9 +284,9 @@ function RepresentativeProfile() {
                   <AuthorityList items={profileEducation} />
                 </AuthoritySection>
               ) : null}
-              {profileAuthority.committees.length ? (
+              {profileAuthority.committees.length || committeeUnconfirmed ? (
                 <AuthoritySection id="committees" title="Committee assignments and governing role">
-                  <AuthorityList items={profileAuthority.committees} />
+                  {profileAuthority.committees.length ? <AuthorityList items={profileAuthority.committees} /> : <p className="text-muted-foreground">Current committee assignments are not confirmed in this profile. This does not mean the officeholder has no assignments. {rep?.website ? <a href={rep.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Check the official member page.</a> : null}</p>}
                 </AuthoritySection>
               ) : null}
               {profileElections.length ? (
