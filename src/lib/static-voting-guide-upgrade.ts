@@ -6,7 +6,7 @@ type VotingGuideBody = {
 };
 
 const INTRO_FINGERPRINT = "This is the Keep TX Red voter guide for 2026";
-const REVIEWED = "2026-12-08";
+const SUBSTANTIVE_UPDATED = "2026-12-22";
 const CALENDAR = "https://www.sos.texas.gov/elections/important-election-dates";
 const PRIMARY_DATES = "https://www.sos.texas.gov/elections/candidates-guide-2026";
 const REGISTRATION = "https://www.votetexas.gov/register-to-vote/";
@@ -23,8 +23,8 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
   if (!isGuide) return body;
   return {
     ...body,
-    updated: REVIEWED,
-    editorNote: "Historical 2026 election calendar, reviewed December 8, 2026 against official Texas election records and statutory eligibility rules; clarified early voting for voters turning 18 by Election Day and mail-ballot eligibility. For future elections use the current registration and county election resources, not an elapsed deadline.",
+    updated: SUBSTANTIVE_UPDATED,
+    editorNote: "Historical 2026 election calendar, reviewed December 8, 2026 against official Texas election records and statutory eligibility rules; clarified early voting for voters turning 18 by Election Day and mail-ballot eligibility. December 22 adds a worked reading of the December 4 signed canvass and dated recount addendum. For future elections use the current registration and county election resources, not an elapsed deadline.",
     intro: [
       "Texas held its 2026 party primaries on March 3, primary runoffs on May 26 and general election for state and county officers on November 3. Those dates have passed. This guide preserves the 2026 timetable and explains how registration, identification, mail ballots and polling locations fit together.",
       "For an upcoming election, start with [Texas voter registration](/register-to-vote), [county election offices](/county-elections) and the [official election calendar](" + CALENDAR + "). For research about the completed 2026 contests, use the [state election results archive](" + RESULTS + "). Local runoff and special-election schedules can differ."
@@ -96,7 +96,9 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
         heading: "How to research the completed 2026 election",
         paragraphs: [
           "Use official results to distinguish nominations from election winners and unofficial election-night totals from certified canvasses. Record the exact jurisdiction, office, election date and reporting stage before calculating turnout or comparing results. A statewide aggregate does not establish the result in a particular district.",
-          "Start with the state results archive for statewide and legislative contests and the county or local administering authority for local contests. To identify current officeholders, use [find your representative](/find-representative) and official member directories rather than treating a candidate list or historical result as a current office roster."
+          "Start with the state results archive for statewide and legislative contests and the county or local administering authority for local contests. To identify current officeholders, use [find your representative](/find-representative) and official member directories rather than treating a candidate list or historical result as a current office roster.",
+          "Worked record check: the [Governor’s statement of canvass, PDF page 1](https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=1) is dated December 4, 2026 and identifies the November 3 general election for state and district officers. The [October 23 Secretary of State advisory](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28) distinguishes the local final canvass for county and precinct contests from the state final canvass for district, federal and statewide contests. It also explains why eligible ballots may be processed after election night before the canvass.",
+          "Read the [December 4 addendum, PDF page 2](https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=2) before relying on an individual race in the tabulation. That dated document records a recount petition for Texas House District 61 and states that the certificate of election would await completion of the recount. It is evidence of the status on December 4, not a statement of the latest recount outcome or who currently holds the office. Do not treat a result table alone as proof that a certificate has been issued. Check the appropriate election authority for any later official record."
         ]
       }
     ],
@@ -105,7 +107,7 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {q:"Can I register to vote online in Texas?",a:"A standalone new registration generally requires a printed signed application. Qualifying DPS online transactions may include registration; already registered Texans may update eligible information online."},
       {q:"Does voting in a primary require voting for its nominee in the general election?",a:"No. Party affiliation rules apply to primary participation, not to a voter's choice among qualified candidates in the general election."},
       {q:"Can I vote at any polling place in my county on Election Day?",a:"Check whether the county is approved to use countywide polling for that election and whether the location serves your ballot. The county election office has the applicable locations and rules."},
-      {q:"Where are official 2026 results?",a:"Use the Secretary of State's results archive for statewide elections and the local election authority's canvass for local contests. Distinguish preliminary results from certified results."}
+      {q:"Where are official 2026 results?",a:"Use the Secretary of State’s results archive and the linked December 4 signed canvass for the November statewide and district contests, and the local election authority’s canvass for county, precinct and other local contests. Read any later official amendments or recount records."}
     ],
     sources: [
       {label:"Secretary of State — important election dates",url:CALENDAR},
@@ -117,7 +119,9 @@ export function applyVotingGuide2026Upgrade<T extends VotingGuideBody>(body: T):
       {label:"Texas Election Code — Chapters 13, 82 and 101",url:"https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf"},
       {label:"Secretary of State — voter confidentiality and mail ballot procedures",url:"https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01"},
       {label:"Secretary of State — current election information and countywide polling resources",url:COUNTYWIDE},
-      {label:"Secretary of State — official election results archive",url:RESULTS}
+      {label:"Secretary of State — official election results archive",url:RESULTS},
+      {label:"Governor’s signed November 3 canvass and December 4 recount addendum",url:"https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"},
+      {label:"Secretary of State — November 3, 2026 canvass and recount advisory",url:"https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28"}
     ],
     related: ["texas-voter-registration-guide","primary-vs-general-election","beginners-guide-texas-elections"],
     cta: {label:"Find current county election resources",href:"/county-elections"}

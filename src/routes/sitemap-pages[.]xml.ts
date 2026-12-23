@@ -67,7 +67,7 @@ const ISSUE_GUIDE_LASTMOD = Object.fromEntries(INDEXABLE_ISSUE_GUIDES.map((guide
 
 const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   ...INDEXED_RECOVERY_LASTMOD,
-  "/keep-texas-red": "2026-12-09",
+  "/keep-texas-red": "2026-12-22",
   "/privacy": "2026-12-09",
   "/editorial-standards": "2026-12-17",
   "/register-to-vote": toIsoDate("2026-12-08T00:00:00-06:00"),
@@ -108,7 +108,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/texas-government/municipal-finance-tax-debt-history": MUNICIPAL_GOVERNMENT_AUTHORITY_REFRESH,
   "/districts": DISTRICT_REFRESH,
   "/representatives": "2026-12-17",
-  "/laws": "2026-12-10",
+  "/laws": "2026-12-22",
   "/laws/topics": LAW_DATA_REFRESH,
   "/laws/constitutional-amendments": toIsoDate("2026-12-17T00:00:00-06:00"),
   "/laws/effective-dates": CITATION_MAGNET_REFRESH,

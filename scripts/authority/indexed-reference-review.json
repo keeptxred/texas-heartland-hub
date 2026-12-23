@@ -169,7 +169,9 @@
         "https://www.sos.texas.gov/elections/research-election-data",
         "https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html",
         "https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf",
-        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01"
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-01",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+        "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28"
       ]
     },
     {
@@ -513,7 +515,9 @@
         "https://president.unt.edu/people/albert-bimper.html",
         "https://vpaa.unt.edu/about/communications/deans-named-college-of-education-college-of-science.html",
         "https://vpaa.unt.edu/about/communications/smart-scheduling-a-message-from-the-provost.html",
-        "https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/"
+        "https://www.bloomsbury.com/ca/black-collegiate-athletes-and-the-neoliberal-state-9781978754850/",
+        "https://vpaa.unt.edu/about/meet-the-provost.html",
+        "https://vpaa.unt.edu/about/communications/eight-weeks-lasting-possibilities.html"
       ]
     },
     {
@@ -559,7 +563,8 @@
       "sources": [
         "https://gov.texas.gov/news/post/governor-abbott-directs-hhsc-to-investigate-birth-tourism-packages-to-foreign-nationals",
         "https://gov.texas.gov/news/post/governor-abbott-announces-hhsc-referral-in-birth-tourism-investigation",
-        "https://gov.texas.gov/news/post/governor-abbott-issues-executive-order-cracking-down-on-birth-tourism-schemes"
+        "https://gov.texas.gov/news/post/governor-abbott-issues-executive-order-cracking-down-on-birth-tourism-schemes",
+        "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-investigates-south-texas-hospitals-part-wide-sweeping-investigation"
       ]
     },
     {
@@ -614,7 +619,12 @@
       "group": "editorial-position",
       "sources": [
         "https://keeptxred.com/editorial-standards",
-        "https://keeptxred.com/texas-legislature"
+        "https://keeptxred.com/texas-legislature",
+        "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB150&LegSess=89R",
+        "https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB150&LegSess=89R",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00150F.HTM",
+        "https://keeptxred.com/texas-government/reference/how-to-read-a-texas-bill",
+        "https://keeptxred.com/about"
       ]
     },
     {
@@ -668,7 +678,12 @@
         "https://tlc.texas.gov/glossary",
         "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
         "https://tcss.legis.texas.gov/resources/GV/htm/GV.2001.htm",
-        "https://comptroller.texas.gov/taxes/property-tax/basics.php"
+        "https://comptroller.texas.gov/taxes/property-tax/basics.php",
+        "https://www.sos.texas.gov/sites/default/files/register/issue-3b0315d4-2026-08-21/html/August212026/Proposed%20Rules/13.CULTURAL%20RESOURCES.html",
+        "https://www.sos.texas.gov/sites/default/files/register/issue-4801c81b-2026-11-27/html/November272026/Adopted%20Rules/13.CULTURAL%20RESOURCES.html",
+        "https://tcss.legis.texas.gov/resources/GV/htm/GV.2255.htm",
+        "https://www.sos.texas.gov/rules-and-meetings",
+        "https://keeptxred.com/laws/topic/administrative-rulemaking"
       ]
     },
     {
@@ -1051,7 +1066,11 @@
       "group": "editorial-disclosure",
       "sources": [
         "https://keeptxred.com/texas-case/facts",
-        "https://keeptxred.com/editorial-standards"
+        "https://keeptxred.com/editorial-standards",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+        "https://comptroller.texas.gov/taxes/property-tax/basics.php",
+        "https://tcss.legis.texas.gov/resources/TX/htm/TX.11.htm",
+        "https://comptroller.texas.gov/taxes/property-tax/exemptions/"
       ]
     }
   ]
