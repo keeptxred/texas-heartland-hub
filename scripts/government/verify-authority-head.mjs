@@ -8,6 +8,16 @@ const officialOrigin = "https://keeptxred.com";
 const officePaths = ["/texas-government/land-commissioner", "/texas-government/comptroller"];
 const legislatureHubPath = "/texas-legislature";
 const sentinelPath = "/editorial-standards";
+const fixtureOrigin = process.env.HEAD_TEST_FIXTURE_ORIGIN;
+if (fixtureOrigin) assert.equal(fixtureOrigin, "http://127.0.0.1:4176");
+const fixtureHealth = async () => {
+  const response = await fetch(fixtureOrigin + "/__fixture-health", { signal: AbortSignal.timeout(3000) });
+  assert.equal(response.status, 200, "authority fixture health");
+  const facts = await response.json();
+  assert.equal(facts.unexpected, 0, "no unexpected server-side PostgREST fixture traffic");
+  return facts.landCalls;
+};
+const startingLandCalls = fixtureOrigin ? await fixtureHealth() : 0;
 const browser = await chromium.launch({ headless: true });
 const newContext = async javascript => {
   const context = await browser.newContext({
@@ -116,6 +126,11 @@ try {
       "SSR must render the candidate's one explicit organization script");
     const ssrHead = await getHead(ssr);
     check(ssrHead, path, "SSR");
+    if (fixtureOrigin && path === officePaths[0]) {
+      assert.equal(await ssr.locator("main").getByRole("heading", { level: 1, name: "Texas General Land Office", exact: true }).isVisible(), true, "Land Commissioner SSR visible main");
+      assert.ok(await fixtureHealth() > startingLandCalls, "real compiled Land Commissioner SSR used the exact optional loopback RPC");
+      console.log("Verified Land Commissioner SSR main, metadata, and loopback RPC canary");
+    }
     assert.equal((await hydrated.goto(origin + path, { waitUntil: "load" })).status(), 200);
     assert.equal(hydrated.url(), origin + path, "Hydration must stay on the candidate's loopback server");
     const openMenu = hydrated.getByRole("button", { name: "Open menu", exact: true });
@@ -384,6 +399,7 @@ try {
   }
   await verifyPoliticalHistoryHeads({ ssr, hydrated, origin });
   console.log("Publisher entity, office and Legislature graphs, and unrelated head tags passed SSR, hydration and client navigation.");
+  if (fixtureOrigin) await fixtureHealth();
 } finally {
   await browser.close();
 }
