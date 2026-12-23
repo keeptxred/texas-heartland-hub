@@ -903,7 +903,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   "2026-07-11-unt-appoints-scholar-focused-on-race-and-neoliberalism-as-interim-provost": {
     updated: "2026-12-22",
     editorNote:
-      "Restored at its original address from the surviving source record. Reviewed December 8, 2026, against the official university biography, leadership directory, dated academic-affairs communications and publisher’s book description. Clarified the biographical description of Bimper’s hometown and cited the original research. December 22 adds a narrower comparison of the provost’s own dated scheduling reports and their limits.",
+      "Restored at its original address from the surviving source record. Reviewed December 8, 2026, against the official university biography, leadership directory, dated academic-affairs communications and publisher’s book description. Clarified the biographical description of Bimper’s hometown and cited the original research. December 22 adds a narrower comparison of the provost’s own dated scheduling reports and their limits. A subsequent citation correction links the university-hosted curriculum vitae for publication titles, not the book’s findings.",
     keyTakeaways: [
       "Albert Bimper was selected to serve as the University of North Texas interim provost.",
       "The provost is UNT's chief academic officer and oversees the university's academic mission.",
