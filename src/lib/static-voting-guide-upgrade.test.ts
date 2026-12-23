@@ -23,6 +23,7 @@ describe("2026 voting guide reviewed corrections", () => {
     expect(mail?.bullets?.join(" ")).toContain("ordered to reside in a Texas Civil Commitment Office-operated or contracted facility when applying (§82.008)");
     expect(mail?.bullets?.join(" ")).toContain("on or after the first day of in-person early voting");
     expect(mail?.bullets?.join(" ")).toContain("misdemeanor sentence ending on or after Election Day");
+    expect(mail?.bullets?.join(" ")).toContain("trial or appeal on a bailable offense");
     expect(mail?.bullets?.join(" ")).toContain("submitted their voter registration application by personal delivery");
     expect(mail?.paragraphs?.join(" ")).toContain("https://tcss.legis.texas.gov/resources/SDocs/ELECTIONCODE.pdf#page=374");
     expect(JSON.stringify(upgraded)).not.toContain("https://www.votetexas.gov/voting-by-mail/eligibility-requirements.html");
