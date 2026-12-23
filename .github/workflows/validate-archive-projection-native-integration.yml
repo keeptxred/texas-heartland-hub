@@ -1,0 +1,48 @@
+name: Disposable native full archive verifier projection race
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validate-archive-projection-native-integration.yml'
+      - 'scripts/ops/archive-projection-native-integration.node-test.mjs'
+      - 'scripts/ops/fixtures/archive-projection-native-integration.sql'
+      - 'scripts/ops/fixtures/archive-projection-exact-candidate.sql'
+      - 'scripts/ops/fixtures/archive-reference-exact-predecessors.sql'
+      - 'supabase/migrations/20261126143056_add_direct_private_cold_archive_without_staging.sql'
+      - 'supabase/migrations/20261220173052_preserve_direct_archive_integer_references.sql'
+      - 'supabase/migrations/20261027213152_throttle_unchanged_news_event_fact_refresh_and_sources_20261027.sql'
+      - 'supabase/migrations/20260816151000_add_news_event_fact_provenance.sql'
+permissions:
+  contents: read
+jobs:
+  full-native-verifier-race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17.5
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: projection_archive_ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -d projection_archive_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Exact PR head and isolated PG full verifier races
+        env:
+          PROJECTION_TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --check scripts/ops/archive-projection-native-integration.node-test.mjs
+          node scripts/ops/archive-projection-native-integration.node-test.mjs
+
+
