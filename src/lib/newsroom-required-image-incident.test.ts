@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newsroomAbstractPolicyVisualSubject } from "./featured-image.functions";
 import { hasHeroVisualReadinessProvenance } from "./article-hero-readiness";
-import type { SubjectExtract } from "./featured-image-core";
+import { buildImagePrompt, type SubjectExtract } from "./featured-image-core";
+import { buildFlux2ImagePrompt } from "./featured-image-cloudflare";
 
 const base: SubjectExtract = {
   title: "Newsroom title",
@@ -72,6 +73,26 @@ describe("newsroom exact image recovery for October failed visual topics", () =>
     expect(source).toContain("Do not substitute a laptop, generic office desk");
     expect(source).toContain("const usesGenerationOnlyPrompt = generationSubject !== subject");
     expect(source).toContain("buildGenerationOnlyImagePrompt(generationSubject");
+  });
+
+  it("keeps the three December image-rejection topics physically specific through the actual Flux prompt", () => {
+    for (const [slug, title, objects, caveat] of [
+      ["2026-12-16-tsmc-selects-brazos-county-for-22-6-billion-semiconductor-campus", "TSMC selects Brazos County for $22.6 billion semiconductor campus", ["silicon wafer", "wafer-inspection stage", "wafer carriers"], "NOT the actual planned Brazos County campus"],
+      ["2026-12-15-texas-secures-1-billion-settlement-with-meta-over-child-safety-reforms", "Texas secures $1 billion settlement with Meta over child safety reforms", ["smartphone", "time-control", "alarm clock"], "NOT an actual Meta app interface"],
+      ["2026-12-11-texas-senate-bill-503-proposes-new-requirements-for-medical-board-complaints", "Texas Senate Bill 503 proposes new requirements for medical board complaints", ["blank complaint form", "blank affidavit sheet", "redaction bar"], "NOT an actual Texas Medical Board filing"],
+    ] as const) {
+      const subject = newsroomAbstractPolicyVisualSubject({ slug, title }, base);
+      expect(subject.title).toBe(title);
+      expect(subject.domain).toBe("general");
+      expect(subject.imageGroundingMode).toBe("verified_symbolic");
+      const prompt = buildFlux2ImagePrompt(buildImagePrompt(subject, "Discard the prior composition entirely and start from a new physical-camera viewpoint centered on the concrete real-world subject."));
+      for (const marker of [...objects, caveat, "No fabricated"]) expect(prompt).toContain(marker);
+      expect(prompt).not.toContain("PRIMARY SUBJECT: a believable real Texas courthouse");
+      expect(newsroomAbstractPolicyVisualSubject({ slug: slug + "-other", title }, base)).toBe(base);
+    }
+    const publisher = readFileSync("src/lib/featured-image.functions.ts", "utf8");
+    expect(publisher).toContain("validateImageMatchesArticle(bytes, subject)");
+    expect(publisher).toContain("if (!verdict.matches) throw new Error");
   });
 
   it("does not alter unrelated newsroom image criteria", () => {
