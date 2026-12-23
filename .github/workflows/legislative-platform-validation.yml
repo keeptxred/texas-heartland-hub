@@ -7,6 +7,8 @@ on:
       - 'package.json'
       - 'src/start.ts'
       - 'src/routes/bills/**'
+      - 'src/routes/districts*.tsx'
+      - 'src/lib/state-districts*'
       - 'src/routes/admin/bills/**'
       - 'src/routes/news.$slug.tsx'
       - 'src/routes/api/admin/legislation-sync-proxy.$.ts'
@@ -87,3 +89,4 @@ jobs:
           bun run build
           bun scripts/legislature/verify-bill-directory-transport.mjs
           bun scripts/legislature/verify-bill-directory-deep-default.mjs
+          bun scripts/legislature/verify-district-route-ownership.mjs

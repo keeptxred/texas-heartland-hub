@@ -9,15 +9,47 @@ on:
     branches: [main]
     paths:
       - 'scripts/legislature/sync-bill-subjects.mjs'
+      - 'scripts/legislature/subject-first-read-diagnostic.mjs'
+      - 'scripts/legislature/subject-first-read-diagnostic.check.mjs'
+      - '.github/workflows/recover-texas-bill-subjects.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/legislature/sync-bill-subjects.mjs'
+      - 'scripts/legislature/subject-first-read-diagnostic.mjs'
+      - 'scripts/legislature/subject-first-read-diagnostic.check.mjs'
       - '.github/workflows/recover-texas-bill-subjects.yml'
 permissions:
   contents: read
-  actions: read
-concurrency:
-  group: texas-legislation-imports
-  cancel-in-progress: false
 jobs:
+  validate-subject-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22.15.0'
+      - name: Verify official session identity and subject diagnostics without recovery writes
+        run: node --test scripts/legislature/session-identity.check.mjs scripts/legislature/subject-first-read-diagnostic.check.mjs
+      - name: Verify validation scope
+        if: always()
+        run: echo "Contract validation is read-only. It does not run FTP import, DB upserts, checkpoints or subject recovery." >> "$GITHUB_STEP_SUMMARY"
   repair-subjects:
+    needs: validate-subject-contract
+    # Only the existing scheduled and explicit manual main recovery may write.
+    # Code pushes and PRs exercise the contract but never run recovery.
+    if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.repository == 'keeptxred/texas-heartland-hub' }}
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: texas-legislation-imports
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -31,8 +63,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22.15.0'
-      - name: Verify official session identity and subject attribution
-        run: node --test scripts/legislature/session-identity.check.mjs
       - name: Plan regular and known called sessions
         id: sessions
         run: |

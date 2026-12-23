@@ -8,6 +8,7 @@ import { parseTloSession, identityFromTloHistoryUrl } from './session-identity.m
 import { execFile } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { promisify } from 'node:util';
+import { subjectFirstReadFailure, subjectFirstReadTransportFailure } from './subject-first-read-diagnostic.mjs';
 
 // Version 3 repairs false attribution from parsing the FTP grouping folder instead of the XML basename.
 // All version-2 records are intentionally re-evaluated with the corrected identity parser.
@@ -53,16 +54,25 @@ const values = (xml, names) => names.flatMap((name) =>
 const slug = (text = '') => text.toLowerCase().replace(/&/g, ' and ')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-async function request(url, init = {}) {
-  const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
+async function request(url, init = {}, firstSubjectRead = false) {
+  let response;
+  try {
+    response = await fetch(url, init);
+  } catch (error) {
+    if (firstSubjectRead) throw subjectFirstReadTransportFailure(error);
+    throw error;
+  }
+  if (!response.ok) {
+    if (firstSubjectRead) throw await subjectFirstReadFailure(response);
+    throw new Error(`${response.status} ${response.statusText}: ${url}`);
+  }
   return response;
 }
-async function rest(path, init = {}) {
+async function rest(path, init = {}, firstSubjectRead = false) {
   return request(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers: { ...headers, ...(init.headers || {}) },
-  });
+  }, firstSubjectRead);
 }
 async function transferText(url) {
   if (!url.startsWith('ftp://')) return (await request(url)).text();
@@ -110,6 +120,7 @@ async function loadBills(session) {
     const response = await rest(
       `bills?legislature_number=eq.${parts.legislature_number}&session_code=eq.${parts.session_code}` +
       `&is_active=eq.true&select=id,legislature_number,session_code,bill_type,bill_number&order=id.asc&offset=${offset}&limit=1000`,
+      {}, offset === 0,
     );
     const page = await response.json();
     rows.push(...page);
