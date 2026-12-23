@@ -15,3 +15,12 @@ export async function loadOptionalBillFilterOptions<T extends BillDirectoryFilte
     return { legislatures: [], billTypes: [], chambers: [] };
   }
 }
+
+/** Deep default pages get their mandatory exact result before optional facets. */
+export async function loadBillDirectoryData<R, O>(
+  required: () => Promise<R>, optional: () => Promise<O>, deepDefault: boolean,
+): Promise<[R, O]> {
+  if (!deepDefault) return Promise.all([required(), optional()]);
+  const result = await required();
+  return [result, await optional()];
+}

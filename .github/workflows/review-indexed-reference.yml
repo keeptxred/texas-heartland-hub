@@ -50,7 +50,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          marker="indexed-reference-review:$(date -u +%Y-%m)"
+          # Changed actionable rows must not be suppressed by the first comment of the month.
+          # Stable summary digest excludes timestamps; existing identical unresolved work stays deduplicated.
+          digest="$(sha256sum artifacts/indexed-reference-review.md | cut -d" " -f1)"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          marker="indexed-reference-review:$digest"
           gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/3772/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > /tmp/ktr-reference-comments
           if ! grep -Fq "$marker" /tmp/ktr-reference-comments; then
             printf '\n<!-- %s -->\n' "$marker" >> artifacts/indexed-reference-review.md

@@ -10,6 +10,10 @@ const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-electio
 const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const REGISTRATION_FAQ = "https://www.votetexas.gov/faq/registration";
 const REGISTRATION_REVIEWED = "2026-12-08";
+const REGISTRATION_UPDATED = "2026-12-21";
+const MAY_2027_ELECTION = "https://www.sos.texas.gov/election-advisories/may-1-2027-election";
+const MOVED_WITHIN_COUNTY = "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16";
+const REGISTRATION_FUNDAMENTALS = "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf";
 
 export const Route = createFileRoute("/register-to-vote")({
   head: () => ({
@@ -28,8 +32,8 @@ export const Route = createFileRoute("/register-to-vote")({
         "@type": "WebPage",
         name: "Register to Vote in Texas",
         url: "https://keeptxred.com/register-to-vote",
-        dateModified: REGISTRATION_REVIEWED,
-        isBasedOn: [VOTE_TEXAS_REGISTER, VOTE_TEXAS_FAQ, SOS_ID_GUIDANCE, ELECTION_CALENDAR, UPDATE_REGISTRATION, REGISTRATION_FAQ],
+        dateModified: REGISTRATION_UPDATED,
+        isBasedOn: [VOTE_TEXAS_REGISTER, VOTE_TEXAS_FAQ, SOS_ID_GUIDANCE, ELECTION_CALENDAR, UPDATE_REGISTRATION, REGISTRATION_FAQ, MAY_2027_ELECTION, MOVED_WITHIN_COUNTY, REGISTRATION_FUNDAMENTALS],
         about: { "@type": "Thing", name: "Texas voter registration" },
       }),
     }],
@@ -45,9 +49,11 @@ function RegisterPage() {
         <section className="mb-8 rounded-2xl border bg-card p-6" aria-labelledby="current-deadline">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Registration deadline rule</p>
           <h2 id="current-deadline" className="mt-2 text-3xl font-bold">Register at least 30 days before the election</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">Texas generally requires registration by the 30th day before Election Day. The October 5, 2026 deadline for the November 3 general election is past. Check the official calendar for the next election applicable to your address, including any local runoff or special election. If mailing an application, allow enough time for a timely postmark.</p>
+          <p className="mt-3 leading-7 text-muted-foreground">Texas generally requires registration by the 30th day before Election Day. For local elections held on Saturday, May 1, 2027, the Secretary of State lists Thursday, April 1, 2027 as the registration and effective address-change deadline. If mailing the application, a postmark by that deadline is timely; allow enough time to obtain it. A local or special election can have a different date. Confirm which election applies to your address.</p>
           <a className="mt-4 inline-block font-semibold text-primary underline underline-offset-4" href={VOTE_TEXAS_REGISTER} target="_blank" rel="noopener noreferrer">Check the official registration page →</a>
-          <a className="mt-4 block font-semibold text-primary underline underline-offset-4" href={ELECTION_CALENDAR} target="_blank" rel="noopener noreferrer">Official election calendar →</a>
+          <a className="mt-4 block font-semibold text-primary underline underline-offset-4" href={MAY_2027_ELECTION} target="_blank" rel="noopener noreferrer">Official May 1, 2027 election law calendar →</a>
+          <a className="mt-4 block font-semibold text-primary underline underline-offset-4" href={ELECTION_CALENDAR} target="_blank" rel="noopener noreferrer">All official election dates →</a>
+          <p className="mt-3 text-xs text-muted-foreground">Filing, deadline and move-after-deadline guidance checked <time dateTime={REGISTRATION_UPDATED}>December 21, 2026</time>.</p>
         </section>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -66,7 +72,7 @@ function RegisterPage() {
             <ol className="list-decimal space-y-2 pl-5">
               <li>Start with the official Texas voter-registration application at <a className="text-primary underline" href={VOTE_TEXAS_REGISTER} target="_blank" rel="noopener noreferrer">VoteTexas.gov</a>.</li>
               <li>If you complete the standard online application form, print, sign and send the completed application to your county voter registrar. The online form by itself does not complete a new registration.</li>
-              <li>You can also obtain an application from your county voter registrar and other locations identified by the Secretary of State.</li>
+              <li>You can also obtain an application from your county voter registrar and other locations identified by the Secretary of State. If submitting by fax, the registrar must receive the copy with the original signature within four business days after the fax is received for the fax date to count as the filing date. Ordinary email is not a valid submission method. See <a className="text-primary underline" href={REGISTRATION_FUNDAMENTALS}>official registration fundamentals</a>.</li>
               <li>Eligible people may also register when renewing, replacing or updating a Texas driver license or state identification card through DPS. Check the official online options; filling out the standalone application is not the same as submitting it.</li>
               <li>An approved registration generally takes effect on the later of the 30th day after submission or your 18th birthday. For early voting, it is effective if it will be effective on Election Day. See <a className="text-primary underline" href="https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm">Election Code §13.143</a>; weekend and holiday exceptions may apply. Verify your record through the state portal.</li>
             </ol>
@@ -94,11 +100,23 @@ function RegisterPage() {
           </SectionCard>
         </div>
 
+        <section className="mt-8 rounded-2xl border bg-card p-6" aria-labelledby="moved-after-deadline">
+          <h2 id="moved-after-deadline" className="text-2xl font-bold">What if I moved after the registration deadline?</h2>
+          <p className="mt-3 leading-7">A late address change and a first-time registration are different situations. The options below apply to previously registered voters who otherwise qualify. They do not create same-day registration or guarantee an individual ballot.</p>
+          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7">
+            <li><strong>Same county:</strong> You may still qualify to vote based on your former registered precinct after completing a Statement of Residence. For a city, school district or other local election, you must still live in the jurisdiction or territory covered by that election. Ask the county elections office which polling place and ballot apply.</li>
+            <li><strong>Different county:</strong> If your new county registration is not effective for the election, ask whether you qualify for a limited ballot. This option is available only during early voting at the main early voting location in the new county, not on Election Day. It does not include every contest from either county.</li>
+          </ul>
+          <a href={MOVED_WITHIN_COUNTY} className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Secretary of State advisory on moves and limited ballots →</a>
+        </section>
+
         <section className="mt-8 rounded-2xl border bg-card p-6" aria-labelledby="registration-next-steps">
           <h2 id="registration-next-steps" className="text-2xl font-bold">Which office can resolve a registration problem?</h2>
           <p className="mt-3 leading-7">If your record is missing, your certificate has not arrived, or your address is wrong, contact the voter registrar in your county of residence. If you are already registered and moved, use the official update instructions; if an election is close, ask the registrar which options apply to your circumstances. For ballot and polling-place questions, consult the local election office.</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-primary">
             <a href="/county-elections" className="underline">Find county election offices</a>
+            <a href="/texas-politics" className="underline">Texas political history and civic resources</a>
+            <a href="/news/texas-voter-registration-guide" className="underline">Voter registration and ID explainer</a>
             <a href={UPDATE_REGISTRATION} className="underline">Official registration update options</a>
             <a href={REGISTRATION_FAQ} className="underline">Official registration FAQ</a>
           </div>
@@ -113,9 +131,12 @@ function RegisterPage() {
             { name: "Secretary of State — Important Election Dates", url: ELECTION_CALENDAR, note: "Check election-specific dates, including special and runoff elections." },
             { name: "VoteTexas — Update your voter registration", url: UPDATE_REGISTRATION, note: "Address and name changes and eligible DPS registration transactions." },
             { name: "VoteTexas — Registration FAQ", url: REGISTRATION_FAQ, note: "County registrar and registration status questions." },
+            { name: "Secretary of State — May 1, 2027 Election Law Calendar", url: MAY_2027_ELECTION, note: "April 1 registration and address-change deadline for that election." },
+            { name: "Secretary of State — Election Advisory 2025-16", url: MOVED_WITHIN_COUNTY, note: "Same-county fail-safe procedures and different-county limited ballots during early voting." },
+            { name: "Secretary of State — Voter Registration Fundamentals", url: REGISTRATION_FUNDAMENTALS, note: "Filing methods, original signature and fax delivery requirements." },
           ]}
           methodology="Keep TX Red treats the Texas Secretary of State and VoteTexas as the controlling public sources for statewide voter-registration and voter-identification guidance. Election deadlines are date-sensitive and should be rechecked against the official election calendar before each election."
-          lastVerified="December 8, 2026"
+          lastVerified={`${REGISTRATION_REVIEWED} (general guide; filing, deadline and move guidance separately updated December 21, 2026)`}
           title="Voter registration sources and verification"
         />
       </div>
