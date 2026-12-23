@@ -49,7 +49,7 @@ function verifyLawsExample(route: string, records: RecordRow[], sitemap: string,
   for (const url of links.slice(0,-1)) assert.ok(row[0].sources.includes(url),url);
   assert.ok(row[0].sources.includes("https://keeptxred.com/laws/topic/administrative-rulemaking"));
   assert.equal(new Set(row[0].sources).size,row[0].sources.length);
-  assert.equal([...sitemap.matchAll(/^  "\/laws": "([^"]+)",$/gm)].length,1);
+  assert.equal([...sitemap.matchAll(/^ {2}"\/laws": "([^"]+)",$/gm)].length,1);
   assert.ok(sitemap.includes('  "/laws": "2026-12-22",'));
 }
 
