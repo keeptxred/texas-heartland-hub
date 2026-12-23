@@ -99,12 +99,25 @@ jobs:
 
       - name: Production build
         id: build
+        # Vite substitutes the public API URL/key at compile time. This health
+        # build is fixture-only; protected deployment builds its own package.
+        env:
+          CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
+          WRANGLER_SEND_METRICS: "false"
+          SUPABASE_URL: "http://127.0.0.1:4196"
+          VITE_SUPABASE_URL: "http://127.0.0.1:4196"
+          SUPABASE_PUBLISHABLE_KEY: "sb_publishable_news_sitemap_fixture"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_news_sitemap_fixture"
         run: bun run build
 
       - name: Verify News sitemap through compiled local Worker
         env:
           CLOUDFLARE_VITE_REMOTE_BINDINGS: "false"
           WRANGLER_SEND_METRICS: "false"
+          SUPABASE_URL: "http://127.0.0.1:4196"
+          VITE_SUPABASE_URL: "http://127.0.0.1:4196"
+          SUPABASE_PUBLISHABLE_KEY: "sb_publishable_news_sitemap_fixture"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_news_sitemap_fixture"
         run: bun scripts/seo/verify-news-sitemap-compiled.mjs
 
       - name: Shared platform validation

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 const upstream = "http://127.0.0.1:4196", worker = "http://127.0.0.1:4195";
 const key = "sb_publishable_news_sitemap_fixture";
+assert.equal(process.env.SUPABASE_URL, upstream);
+assert.equal(process.env.VITE_SUPABASE_URL, upstream);
+assert.equal(process.env.SUPABASE_PUBLISHABLE_KEY, key);
+assert.equal(process.env.VITE_SUPABASE_PUBLISHABLE_KEY, key);
 const edge = {"x-forwarded-host":"keeptxred.com","x-forwarded-proto":"https","cache-control":"no-cache"};
 let scenario = "healthy", seen = [];
 const now = new Date(Date.now()-60_000).toISOString();
