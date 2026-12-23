@@ -4,6 +4,7 @@ import { isLowValueTitle } from "@/lib/low-value-titles";
 import { scoreFeedItem, TEXAS_RELEVANCE_MIN } from "@/lib/viral-score";
 import { isVerifiedTexasInstitutionalDiscovery } from "@/lib/newsroom-institution-source-relevance";
 import { selectRotatedSourceWindow } from "@/lib/ingest-source-window";
+import { ROTATED_OFFICIAL_RSS_SOURCES, rotatedOfficialRssDate, rotatedOfficialRssSource } from "@/lib/newsroom-rotated-official-rss";
 import { parseTexasAgPressReleaseIndex } from "@/lib/texas-ag-press-releases";
 import { datedTdemReleasePublishedAt } from "@/lib/texas-tdem-press-release-date";
 import { datedDpsReleaseFromIndexTail } from "@/lib/texas-dps-press-release-date";
@@ -184,9 +185,12 @@ function parseFeed(xml: string, fallbackSource: string): Item[] {
       const href = block.match(/<link[^>]+href=["']([^"']+)["']/i);
       link = href?.[1] ?? "";
     }
-    const rawDate = pick(block, "pubDate") || pick(block, "updated") || pick(block, "published");
+    const pubDate = pick(block, "pubDate");
+    const rawDate = pubDate || pick(block, "updated") || pick(block, "published");
     const description = pick(block, "description") || pick(block, "summary") || pick(block, "content");
     if (!title || !link || isLowValueTitle(title)) continue;
+    const guardedDate = rotatedOfficialRssDate(fallbackSource, link, pubDate);
+    if (guardedDate === null) continue;
     let source = fallbackSource;
     if (isGoogleNewsDiscoveryTransport(link) || /news\.google\.com/i.test(link)) {
       const parts = title.split(" - ");
@@ -195,11 +199,13 @@ function parseFeed(xml: string, fallbackSource: string): Item[] {
         title = parts.join(" - ").trim() || title;
       }
     }
-    const embeddedArticle = extractFirstPartyRssArticleBody(block, fallbackSource, link);
+    // The new university/library feeds mix editorial and contributed material.
+    // Admit dated discovery pointers only; never seed evidence from RSS excerpts/roundups.
+    const embeddedArticle = guardedDate === undefined ? extractFirstPartyRssArticleBody(block, fallbackSource, link) : null;
     items.push({
       title: title.slice(0, 500),
       link,
-      pub_date: resolvePublishTimestamp(rawDate || null),
+      pub_date: guardedDate ?? resolvePublishTimestamp(rawDate || null),
       source,
       description: description.slice(0, 1200),
       // Real article body supplied by this direct publisher. Never treat
@@ -408,12 +414,15 @@ function normalizeDbSource(row: { source_name: string; rss_url: string | null; c
     if (!verified) return null;
     url = verified;
   }
+  const rotated = rotatedOfficialRssSource(url);
+  if (rotated) return { ...rotated };
   return { name, url, category: row.category, mode: "rss" };
 }
 
 async function loadSources(): Promise<{ sources: Source[]; skippedLegacyYoutube: number }> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const list: Source[] = [...DIRECT_SOURCES];
+  // Existing supplemental direct window only; these are not every-run core feeds.
+  const list: Source[] = [...DIRECT_SOURCES, ...ROTATED_OFFICIAL_RSS_SOURCES];
   const seen = new Set(list.map((source) => `${source.mode}:${source.url.toLowerCase()}`));
   let skippedLegacyYoutube = 0;
   const { data, error } = await supabaseAdmin.from("content_sources").select("source_name,rss_url,category,enabled").eq("enabled", true).not("rss_url", "is", null);
