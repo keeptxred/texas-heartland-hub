@@ -73,12 +73,18 @@ export const Route = createFileRoute('/bills/')({
   },
   loaderDeps: ({ search }) => search,
   loader: async ({ deps }) => {
-    // Deep default and latest substantive status-only pages share the
-    // index-first exact count/hydration path. Do mandatory work first;
-    // a failed or out-of-range page must not launch fresh optional facets.
-    // Other filters and shallow pages retain their existing concurrency.
+    // Canonical first-page results must be valid before optional facets:
+    // a failed cold cache miss must not launch unnecessary optional work.
+    // The existing healthy cache hit resolves immediately, retaining its TTL.
+    // Deep default, status-only and house/senate-only latest substantive
+    // pages validate mandatory exact results before optional facets.
+    // Combined filters and other shallow filters retain concurrency.
+    const defaultFirstPage = deps.page === 1 && !hasBillFilters(deps);
     const deepMandatoryFirst = Number.isSafeInteger(deps.page) && deps.page >= 21 &&
-      !hasBillFilters({ ...deps, status: '' });
+      (!hasBillFilters({ ...deps, status: '' }) ||
+        (!deps.status && (deps.chamber === 'house' || deps.chamber === 'senate') &&
+          !hasBillFilters({ ...deps, chamber: '' })));
+    const mandatoryFirst = defaultFirstPage || deepMandatoryFirst;
     const loadRequired = async () => {
       const results = await listBills({
         search: deps.q,
@@ -98,7 +104,7 @@ export const Route = createFileRoute('/bills/')({
       return results;
     };
     const [results, options] = await loadBillDirectoryData(
-      loadRequired, () => loadOptionalBillFilterOptions(getBillFilterOptions), deepMandatoryFirst,
+      loadRequired, () => loadOptionalBillFilterOptions(getBillFilterOptions), mandatoryFirst,
     );
     return { ...results, options, search: deps };
   },
@@ -272,14 +278,14 @@ function BillsPage() {
 
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><h2 className="text-2xl font-bold">{hasFilters ? 'Matching Texas bills' : 'Recently updated Texas bills'}</h2><p className="text-sm text-muted-foreground">{count.toLocaleString()} bill{count === 1 ? '' : 's'}</p></div>
+          <div><h2 className="text-2xl font-bold">{hasFilters ? 'Matching Texas bills' : 'Recently updated Texas bills'}</h2><p className="text-sm text-muted-foreground">{count.toLocaleString('en-US')} bill{count === 1 ? '' : 's'}</p></div>
           <div className="flex flex-wrap gap-2">
             <Link to="/bills" search={{ ...preserved, status: '', page: 1 }} className={`rounded-full border px-3 py-1.5 text-sm ${!search.status ? 'bg-primary text-primary-foreground' : 'bg-background hover:border-primary'}`}>All statuses</Link>
             {statuses.map(([value,label]) => <Link key={value} to="/bills" search={{ ...preserved, kind: value === 'adopted' ? 'resolutions' : (value === 'signed' && search.kind === 'resolutions' ? 'substantive' : search.kind), status: value, page: 1 }} className={`rounded-full border px-3 py-1.5 text-sm ${search.status === value ? 'bg-primary text-primary-foreground' : 'bg-background hover:border-primary'}`}>{label}</Link>)}
             {hasFilters && <Link to="/bills" search={{ q: '', status: '', legislature: 0, chamber: '', billType: '', session: '', sponsor: '', sort: 'latest', kind: 'substantive', page: 1 }} className="rounded-full border border-dashed px-3 py-1.5 text-sm hover:border-primary">Clear filters</Link>}
           </div>
         </div>
-        {bills.length ? <div className="mt-6 grid gap-4 lg:grid-cols-2">{bills.map((bill: any) => <article key={bill.id} className="rounded-xl border bg-card p-5 transition hover:border-primary"><div className="flex items-start justify-between gap-4"><div><button type="button" onClick={() => openBill(bill)} aria-controls="bill-detail" aria-expanded={selectedBill === billSearchKey(bill)} className="text-left text-xl font-bold text-primary hover:underline">{bill.bill_identifier}</button><p className="mt-2 font-medium leading-snug">{bill.caption}</p></div><span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs font-semibold">{bill.current_status_label}</span></div><div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground"><span>{bill.chamber === 'house' ? 'Texas House' : bill.chamber === 'senate' ? 'Texas Senate' : 'Joint'}</span><span className="font-semibold text-foreground/80">{billSessionLabel(bill.legislature_number, bill.session_code)}</span><span>{bill.bill_type.toUpperCase()}</span>{bill.last_synced_at && <span title="Last record synchronization">Synced {new Date(bill.last_synced_at).toLocaleDateString()}</span>}{bill.last_action_date && <span>Last official action {new Date(`${bill.last_action_date}T12:00:00`).toLocaleDateString()}</span>}</div></article>)}</div> : <div className="mt-6 rounded-xl border border-dashed p-10 text-center"><h3 className="font-semibold">No matching bills</h3><p className="mt-2 text-sm text-muted-foreground">Clear one or more filters or try a broader bill number, caption or subject search.</p></div>}
+        {bills.length ? <div className="mt-6 grid gap-4 lg:grid-cols-2">{bills.map((bill: any) => <article key={bill.id} className="rounded-xl border bg-card p-5 transition hover:border-primary"><div className="flex items-start justify-between gap-4"><div><button type="button" onClick={() => openBill(bill)} aria-controls="bill-detail" aria-expanded={selectedBill === billSearchKey(bill)} className="text-left text-xl font-bold text-primary hover:underline">{bill.bill_identifier}</button><p className="mt-2 font-medium leading-snug">{bill.caption}</p></div><span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs font-semibold">{bill.current_status_label}</span></div><div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground"><span>{bill.chamber === 'house' ? 'Texas House' : bill.chamber === 'senate' ? 'Texas Senate' : 'Joint'}</span><span className="font-semibold text-foreground/80">{billSessionLabel(bill.legislature_number, bill.session_code)}</span><span>{bill.bill_type.toUpperCase()}</span>{bill.last_synced_at && <span title="Last record synchronization">Synced {new Date(bill.last_synced_at).toLocaleDateString('en-US', { timeZone: 'America/Chicago' })} (CT)</span>}{bill.last_action_date && <span>Last official action {new Date(`${bill.last_action_date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}</span>}</div></article>)}</div> : <div className="mt-6 rounded-xl border border-dashed p-10 text-center"><h3 className="font-semibold">No matching bills</h3><p className="mt-2 text-sm text-muted-foreground">Clear one or more filters or try a broader bill number, caption or subject search.</p></div>}
         {pages > 1 && (
           <nav className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Bill results pages">
             {search.page > 1 ? <Link to="/bills" search={{ ...search, page: search.page - 1 }} className="rounded-md border px-4 py-2">Previous</Link> : <span className="rounded-md border px-4 py-2 opacity-50">Previous</span>}

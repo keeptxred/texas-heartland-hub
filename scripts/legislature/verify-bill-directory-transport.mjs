@@ -253,7 +253,8 @@ try {
         const legislature = page.getByRole("option",{name:/89th Legislature/});
         assert.equal(await legislature.count(),scenario === "healthy" ? 1 : 0, "only optional facets may degrade");
       }
-      assert.deepEqual([...seen].sort(),["optional","required"], "only one request per phase");
+      assert.deepEqual(seen, scenario === "required-stall" ? ["required"] : ["required","optional"],
+        "canonical cold required read must finish before optional; no facets on failure and no replay");
       console.log("Local compiled Bills fixture passed:", scenario, status);
     } finally {
       await ctx.close();

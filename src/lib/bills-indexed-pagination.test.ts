@@ -101,17 +101,25 @@ describe("bill directory pagination under the public API timeout", () => {
     }
   });
 
-  it("does not cache incomplete results or replay canceled default listing statements", async () => {
+  it("rejects incomplete default results without caching or replaying canceled listing statements", async () => {
     const filters = { kind: "substantive" as const };
     const timeout = Object.assign(new Error("statement timeout"), { code: "57014" });
     fromMock.mockReturnValueOnce(mockQuery({ data: null, error: timeout }).builder);
     await expect(listBills(filters)).rejects.toThrow("statement timeout");
     expect(fromMock).toHaveBeenCalledTimes(1);
     fromMock.mockReturnValueOnce(mockQuery({ data: [], count: 10521 }).builder);
-    await listBills(filters);
+    await expect(listBills(filters)).rejects.toThrow("Default Bills exact result incomplete");
+    expect(fromMock).toHaveBeenCalledTimes(2);
+    fromMock.mockReturnValueOnce(mockQuery({ data: [{ id: "uncounted" }], count: null }).builder);
+    await expect(listBills(filters)).rejects.toThrow("Default Bills exact result incomplete");
+    expect(fromMock).toHaveBeenCalledTimes(3);
+    // A valid zero is honest and remains uncached, unlike a missing count.
+    fromMock.mockReturnValueOnce(mockQuery({ data: [], count: 0 }).builder);
+    expect(await listBills(filters)).toEqual({ bills: [], count: 0 });
+    expect(fromMock).toHaveBeenCalledTimes(4);
     fromMock.mockReturnValueOnce(mockQuery({ data: [{ id: "fresh" }], count: 1 }).builder);
     expect(await listBills(filters)).toEqual({ bills: [{ id: "fresh" }], count: 1 });
-    expect(fromMock).toHaveBeenCalledTimes(3);
+    expect(fromMock).toHaveBeenCalledTimes(5);
   });
 
   it("does not amplify a timed-out bill listing request", async () => {

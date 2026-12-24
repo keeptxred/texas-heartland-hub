@@ -153,7 +153,7 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
     sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 } = filters;
   if (!search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
       kind === 'substantive' && sort === 'latest' && limit === 24 && offset === 0) {
-    return cachedPublicBill('directory:substantive:latest:first24', () => observeDefaultBillDirectoryRead(() => loadBills(filters)), 60_000,
+    return cachedPublicBill('directory:substantive:latest:first24', () => observeDefaultBillDirectoryRead(() => loadBills(filters, true)), 60_000,
       value => Number.isSafeInteger(value.count) && value.count > 0 &&
         value.bills.length === Math.min(value.count, 24));
   }
@@ -171,7 +171,7 @@ export async function listBills(filters: BillListFilters = {}): Promise<{ bills:
   return loadBills(filters);
 }
 
-async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}): Promise<{ bills: Bill[]; count: number }> {
+async function loadBills({ search = '', status = '', legislature, chamber = '', billType = '', kind = 'all', sessionCode = '', sponsor = '', sort = 'latest', limit = 24, offset = 0 }: BillListFilters = {}, requireExactDefaultFirst = false): Promise<{ bills: Bill[]; count: number }> {
   // Official subjects and sponsors are matched in the database, under RLS.
   // An exact windowed count accompanies the paginated result set.
   if (search.trim() || sponsor.trim()) {
@@ -266,7 +266,15 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     }
     throw error;
   }
-  if (!indexFirst) return { bills: (data ?? []) as Bill[], count: count ?? 0 };
+  if (!indexFirst) {
+    // A canonical default cache miss must not render a fabricated empty or
+    // partial page when the exact count/rows are missing or inconsistent.
+    // A legitimate zero is valid and remains uncached by the existing policy.
+    if (requireExactDefaultFirst && (!validCount(count) || !Array.isArray(data) || data.length !== Math.min(count, limit))) {
+      throw new Error("Default Bills exact result incomplete");
+    }
+    return { bills: (data ?? []) as Bill[], count: count ?? 0 };
+  }
 
   const ids = (data ?? []).map((row: { id: string }) => row.id);
   if (!ids.length) return { bills: [] as Bill[], count: count ?? 0 };
