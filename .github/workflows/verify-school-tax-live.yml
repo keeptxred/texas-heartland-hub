@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/verify-school-tax-live.yml
       - scripts/authority/verify-school-tax-production.py
+      - scripts/authority/school-tax-live-revision.sh
+      - scripts/authority/test-school-tax-live-revision.py
       - src/routes/news.isd-tax-burdens.tsx
       - src/lib/school-tax-estimate.ts
       - src/lib/school-tax-estimate.test.ts
@@ -14,7 +16,7 @@ on:
     workflows:
       - Deploy verified KeepTXRed to Cloudflare
       - Ensure Cloudflare Production Matches Main
-      - Deploy KeepTXRed to Cloudflare
+      # Fallback deploy receipt is published by Ensure, not the fallback job.
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -34,6 +36,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      - name: Test exact revision acceptance and deferral controls
+        run: python3 scripts/authority/test-school-tax-live-revision.py
       - name: Identify checked commit and deployed source
         id: revision
         shell: bash
@@ -41,31 +45,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
+          UPSTREAM_NAME: ${{ github.event.workflow_run.name }}
+          UPSTREAM_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          UPSTREAM_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          set -euo pipefail
-          checked_sha="$(git rev-parse HEAD)"
-          echo "Checked out commit: $checked_sha; trigger: $EVENT; upstream: $DEPLOY_SHA"
-          if [[ "$EVENT" == "pull_request" ]]; then
-            echo "run_live=true" >> "$GITHUB_OUTPUT"
-            echo "certify=false" >> "$GITHUB_OUTPUT"
-            echo "PR checks observe the existing public baseline; no release certification."
-            exit 0
-          fi
-          current_main="$(gh api "repos/$REPOSITORY/commits/main" --jq '.sha')"
-          if [[ "$checked_sha" != "$current_main" || ( -n "$DEPLOY_SHA" && "$checked_sha" != "$DEPLOY_SHA" ) ]]; then
-            echo "run_live=false" >> "$GITHUB_OUTPUT"
-            echo "certify=false" >> "$GITHUB_OUTPUT"
-            echo "Superseded deployment: no live acceptance or status will be published."
-            exit 0
-          fi
-          production_status="$(gh api "repos/$REPOSITORY/commits/$checked_sha/status" --jq '[.statuses[] | select(.context == "keeptxred-production-current")] | first | .state // "missing"')"
-          if [[ "$production_status" != "success" ]]; then
-            echo "::error title=Production revision not verified::Exact current SHA has production status $production_status; no live certification."
-            exit 1
-          fi
-          echo "run_live=true" >> "$GITHUB_OUTPUT"
-          echo "certify=true" >> "$GITHUB_OUTPUT"
+        run: bash scripts/authority/school-tax-live-revision.sh
 
       - name: Verify production Worker renders complete TEA district directory
         if: steps.revision.outputs.run_live == 'true'
@@ -162,11 +147,12 @@ jobs:
           JOB_RESULT: ${{ job.status }}
           RUN_LIVE: ${{ steps.revision.outputs.run_live }}
           CERTIFY: ${{ steps.revision.outputs.certify }}
+          DISPOSITION: ${{ steps.revision.outputs.disposition }}
         run: |
           {
             echo "## School-tax live acceptance"
             echo ""
-            echo "- Job result: **$JOB_RESULT**; live checks executed: $RUN_LIVE; certification eligible: $CERTIFY"
+            echo "- Job result: **$JOB_RESULT**; live checks executed: $RUN_LIVE; certification eligible: $CERTIFY; revision disposition: ${DISPOSITION:-not-evaluated}"
             echo "- Checked commit: \`$(git rev-parse HEAD)\`"
             echo "- Trigger: \`${{ github.event_name }}\`"
             echo "- Triggering deployment SHA: \`${{ github.event.workflow_run.head_sha }}\`"
