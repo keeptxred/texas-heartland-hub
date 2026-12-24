@@ -942,7 +942,10 @@
         "Statement of Residence",
         "only during early voting",
         "not on Election Day",
-        "four business days"
+        "four business days",
+        "no later than the 10th day after the written notice was delivered",
+        "This deadline is for receipt, not merely a postmark.",
+        "or a statement that none of those numbers has been issued to you."
       ],
       "requiredLinks": [
         "/county-elections",
@@ -950,7 +953,9 @@
         "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
         "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf",
-        "/texas-politics"
+        "/texas-politics",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf"
       ]
     },
     {

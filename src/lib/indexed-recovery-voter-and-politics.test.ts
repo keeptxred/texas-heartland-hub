@@ -15,7 +15,8 @@ const watch = read("scripts/authority/review-indexed-reference.mjs");
 function assertContract(voter: string, politics: string, sitemap: string, registry: { records: { path: string; reviewDays: number; sources: string[] }[] }, evidence: { checks: { id: number; requiredText: string[]; requiredLinks: string[] }[] }, metadata: string, watch: string) {
   const v = [
     'const REGISTRATION_REVIEWED = "2026-12-08";',
-    'const REGISTRATION_UPDATED = "2026-12-21";',
+    'const REGISTRATION_UPDATED = "2026-12-24";',
+    'const FILING_REVIEWED = "2026-12-21";',
     'dateModified: REGISTRATION_UPDATED',
     'Register at least 30 days before the election',
     'Saturday, May 1, 2027',
@@ -65,7 +66,7 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
   const description = politics.match(/const POLITICS_DESCRIPTION = "([^"]+)";/)?.[1];
   assert.ok(description && description.length <= 160 && metadata.includes(JSON.stringify(description)), "Hub SEO description must align with metadata override and source graph");
   for (const path of ["/texas-politics", "/register-to-vote"]) {
-    assert.ok(sitemap.includes(JSON.stringify(path) + (path === "/texas-politics" ? ': "2026-12-24"' : ': "2026-12-21"')), "Missing substantive date");
+    assert.ok(sitemap.includes(JSON.stringify(path) + ': "2026-12-24"'), "Missing substantive date");
     const rows = registry.records.filter((record) => record.path === path);
     assert.equal(rows.length, 1);
     assert.equal(rows[0].reviewDays, 30);
@@ -81,6 +82,7 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
       "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
       "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
       "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf",
+      "https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf",
       "https://keeptxred.com/texas-politics",
     ];
     for (const url of expected) {
@@ -109,7 +111,7 @@ describe("indexed Recovery 3 Texas political and voter resource corrections", ()
     expect(() => verify(voter, politics.replace("not evidence that every separate redistricting dispute has been resolved", "proof that all disputes ended"))).toThrow();
   });
   it("rejects an indexable filtered hub", () => expect(() => verify(voter, politics.replace("noindex: Boolean(topic.trim())", "noindex: false"))).toThrow());
-  it("rejects a stale sitemap date", () => expect(() => verify(voter, politics, sitemap.replace('"/register-to-vote": "2026-12-21"', '"/register-to-vote": "2026-12-08"'))).toThrow());
+  it("rejects a stale sitemap date", () => expect(() => verify(voter, politics, sitemap.replace('"/register-to-vote": "2026-12-24"', '"/register-to-vote": "2026-12-08"'))).toThrow());
   it("rejects an absent reviewed source", () => {
     const copy = structuredClone(registry);
     copy.records.find((row: { path: string }) => row.path === "/register-to-vote").sources = copy.records.find((row: { path: string }) => row.path === "/register-to-vote").sources.filter((source: string) => !source.includes("/may-1-2027-election"));

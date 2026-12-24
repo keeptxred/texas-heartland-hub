@@ -7,7 +7,7 @@ const categoryFeed = fs.readFileSync(new URL("../lib/category-feed.functions.ts"
 
 describe("Happening Now rolling newsroom", () => {
   it("server renders only the shared current public-readiness-gated reports", () => {
-    expect(source).toContain("loader: async () => currentReports((await getDailyArticles()).articles)");
+    expect(source).toContain("loader: async () => loadCurrentNewsSnapshot(() => getDailyArticles(), currentReports)");
     expect(source).toContain("Route.useLoaderData()");
     expect(source).toContain("articles.filter(isNewsroomReport)");
     expect(daily).toContain('.from("daily_articles")');
@@ -15,7 +15,12 @@ describe("Happening Now rolling newsroom", () => {
     expect(daily).toContain("isKeepTxRedSearchOwnedStory({");
     expect(daily).toContain("meetsArticleMainWordCount(article.kind, article.body_json as never)");
     expect(daily).toContain("isCurrentNewsCandidate(article)");
-    expect(daily).toContain("loadPublishedDailyArticles(80, true)");
+    expect(daily).toContain("loadPublishedDailyArticles(80, true,");
+    expect(daily).toContain("onUnavailable?.();");
+    expect(daily).toContain("dailyUnavailable && breakingUnavailable");
+    expect(source).toContain("if (active) setSnapshot(latest)");
+    expect(source).toContain("if (inFlight) return");
+    expect(source).toContain("currentNewsStatusMessage(readStatus, items.length)");
   });
 
   it("is newest-first and bounded so new stories automatically displace older stories", () => {
