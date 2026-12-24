@@ -67,7 +67,7 @@ function CountyElectionsPage() {
           <dl className="mt-5 grid gap-4 md:grid-cols-2">
             <div><dt className="font-semibold">Registration or address problem</dt><dd className="mt-1 text-sm leading-6">Check the <a className="text-primary underline" href={VOTER_PORTAL}>state voter portal</a>, then contact your county registrar.</dd></div>
             <div><dt className="font-semibold">Polling place or sample ballot</dt><dd className="mt-1 text-sm leading-6">Use the county website listed in the official directory. Confirm your specific election and address.</dd></div>
-            <div><dt className="font-semibold">Early voting</dt><dd className="mt-1 text-sm leading-6">Check the <a className="text-primary underline" href={EARLY_VOTING}>state early-voting guidance</a> and local locations and hours.</dd></div>
+            <div><dt className="font-semibold">Early voting</dt><dd className="mt-1 text-sm leading-6">Use the <a className="text-primary underline" href={EARLY_VOTING}>state early-voting FAQ</a> for general voting procedures. The FAQ may still display dates for a prior election, not an upcoming election. Check the <a className="text-primary underline" href={ELECTION_CALENDAR}>official election calendar</a> and the administering election office for the dates, locations and hours that apply to your election.</dd></div>
             <div><dt className="font-semibold">Next election</dt><dd className="mt-1 text-sm leading-6">Check the <a className="text-primary underline" href={ELECTION_CALENDAR}>official election calendar</a>. A statewide calendar date does not mean every county or voter has a contest on that date.</dd></div>
           </dl>
         </section>
@@ -141,7 +141,7 @@ function CountyElectionsPage() {
           { name: "Texas Secretary of State — Election roles and responsibilities", url: ELECTION_ROLES, note: "Which offices administer different elections and registration." },
           { name: "Texas Secretary of State — Important election dates", url: ELECTION_CALENDAR, note: "Statewide election calendar." },
           { name: "Texas Secretary of State — My Voter Portal", url: VOTER_PORTAL, note: "Registration and election information." },
-          { name: "Texas Secretary of State — Early voting FAQ", url: EARLY_VOTING, note: "State guidance for early voting." },
+          { name: "Texas Secretary of State — Early voting FAQ", url: EARLY_VOTING, note: "General voting procedures. Dates displayed may be from a prior election; confirm election-specific dates and local details separately." },
           { name: "Texas Secretary of State — May 1, 2027 election law calendar", url: MAY_2027_CALENDAR, note: "Election-specific county authority, dates and notice/order fields; focused review December 21, 2026." },
         ]} methodology="County names are drawn from the site’s county inventory. County names match the official SOS directory options; each link uses its official county filter. Contact details remain with the official state directory rather than being duplicated and allowed to become outdated. Election-specific information must be confirmed with the administering office." />
       </div>

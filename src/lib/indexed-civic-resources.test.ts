@@ -35,6 +35,16 @@ describe("year-round civic resource accuracy", () => {
     expect(county).not.toContain("every county will hold an election");
     expect(county).not.toContain("every voter has a ballot on May 1");
   });
+  it("uses the state early-voting FAQ for procedures rather than stale election dates", () => {
+    const earlyCard = county.slice(county.indexOf('<div><dt className="font-semibold">Early voting'), county.indexOf('<div><dt className="font-semibold">Next election'));
+    expect(earlyCard).toContain('href={EARLY_VOTING}>state early-voting FAQ</a> for general voting procedures');
+    expect(earlyCard).toContain("The FAQ may still display dates for a prior election, not an upcoming election.");
+    expect(earlyCard).toContain('href={ELECTION_CALENDAR}>official election calendar</a> and the administering election office');
+    expect(earlyCard).toContain("dates, locations and hours that apply to your election");
+    expect(county).toContain("General voting procedures. Dates displayed may be from a prior election; confirm election-specific dates and local details separately.");
+    expect(county).toContain('const MODIFIED = "2026-12-21";');
+    expect(review.records.find((record: {path:string}) => record.path === "/county-elections")).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
+  });
   it("assigns meaningful sitemap dates and recurring review intervals to the revised resources", () => {
     for (const path of ["/register-to-vote", "/county-elections"]) {
       const exactModified = path === "/county-elections"
