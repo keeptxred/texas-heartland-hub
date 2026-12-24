@@ -161,6 +161,19 @@ try{
   const raw=await newContext(false), client=await newContext(true);
   try {
     const ssr=await raw.newPage(), hydrated=await client.newPage();
+    // GSC reports these two deliberately retired lifestyle topics as 404s.
+    // Retain real 404, helpful error page and noindex; remove root index conflict.
+    for (const path of ["/texas-business/real-estate","/texas-business/relocations"]) {
+      for (const page of [ssr, hydrated]) {
+        const response = await page.goto(worker+path, {waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),404,path+" must remain a genuine 404");
+        assert.equal((await response.allHeaders())["x-robots-tag"],"noindex, follow");
+        await page.getByRole("heading",{level:1,name:"That page moved or no longer exists.",exact:true}).waitFor();
+        const f=await facts(page);
+        assert.deepEqual(f.robots,["noindex,follow"],path+" must not emit conflicting index directive");
+        assert.deepEqual(f.canonical,[],path+" must not claim a canonical for a retired route");
+      }
+    }
     await directory(ssr);await directory(hydrated);
     for(const c of cases){
       const a=await detail(ssr,c);
