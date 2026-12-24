@@ -4683,8 +4683,8 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
 
   "texas-border-policy-full-guide": {
-    "updated": "2026-12-09",
-    "editorNote": "December 9 review adds the December 4 reimbursement status letter. December 3 revision adds the direct appellate opinion and stay order, and distinguishes later docket events from merits rulings. Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged.",
+    "updated": "2026-12-24",
+    "editorNote": "December 9 review adds the December 4 reimbursement status letter. December 3 revision adds the direct appellate opinion and stay order, and distinguishes later docket events from merits rulings. Revised against dated federal and state records. Corrected the legislative session, litigation chronology, reimbursement status and geographic description. Historical reporting dates remain unchanged. Focused December 24 revision adds the enacted federal reimbursement provisions, the signed December 4 letter, the September 21 Comptroller statement and a state appropriation/reporting example; the broader December 3 source review is not advanced.",
     "intro": [
       "Texas border policy combines federal immigration and customs authority, state public-safety operations, local government responsibilities, appropriations and judicial review. Those responsibilities overlap geographically but do not constitute a single legal authority.",
       "Operation Lone Star began in March 2021. Since then, state appropriations, federal reimbursement decisions and litigation have changed. This guide identifies the underlying official records rather than treating an undated cumulative statistic or political claim as a current measurement."
@@ -4708,7 +4708,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "Federal reimbursement: September approval and December follow-up",
         "paragraphs": [
           "On June 24, 2026, the governor's office announced a request for reimbursement of state border-security costs. On September 18, the governor announced that the Department of Homeland Security had approved $7.5 billion in reimbursement. On December 4, the current and incoming Texas senators and governors published a joint letter stating Texas was still awaiting the approved DHS funds and that DOJ had not decided its separate application. These are dated official records, not a current bank-account statement. An approval should not be represented as cash already received or recorded in a particular state fund unless the corresponding accounting records establish that fact.",
-          "Distinguish legislative appropriations, actual eligible expenditures, a reimbursement request, an approved reimbursement and receipts posted to the state accounts. They measure different stages. Do not add an approved reimbursement to historical appropriations and call the sum current spending. Review official accounting reports and the underlying award documentation before calculating a net state cost."
+          "The [September 21 Comptroller statement](https://comptroller.texas.gov/about/media-center/news/20260921-texas-comptroller-huffines-announces-75-billion-border-reimbursement-calls-it-step-one-in-repaying-texas-1789754054460) separately reported that no transfer had been made at that point and described the intended treasury treatment once funds were received. The [original signed December 4 letter](https://www.cornyn.senate.gov/wp-content/uploads/2026/12/Border-Reimbursement-Letter-Final.pdf#page=1) cites $11.1 billion in costs Texas officials attributed to actions since March 2021; it says the $7.5 billion DHS approval was still unpaid at the date of that letter and a separate DOJ application remained undecided. The $11.1 billion is the officials' stated cumulative cost, not an independently audited expenditure balance. These dated statements do not establish a current treasury receipt or a final award.",
+          "Distinguish legislative appropriations, actual eligible expenditures, a reimbursement request, an approved reimbursement and receipts posted to the state accounts. They measure different stages. Do not add an approved reimbursement to historical appropriations and call the sum current spending. Review official accounting reports and the underlying award documentation before calculating a net state cost.",
+          "The federal law itself distinguishes the funding pools. [Public Law 119-21](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm), enacted July 4, 2025, §90005(b), establishes a nationwide DHS program with $10 billion available through September 30, 2034 for eligible activities. Section 100055 authorizes a separate DOJ fund of up to $3.5 billion through September 30, 2028, for qualified documented expenses, distributed to more than one state. Both programs contemplate qualifying expenditures for activities dating from January 20, 2021 onward. The national ceilings are not Texas-specific awards. Section 90005(b)(6) also preserves federal-exclusive immigration and border authority; grant funding does not expand state legal jurisdiction."
         ]
       },
       {
@@ -4730,7 +4732,9 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "heading": "How lawmakers authorize and track costs",
         "paragraphs": [
           "The Legislature authorizes spending through the General Appropriations Act and related measures. The Legislative Budget Board provides official budget and fiscal materials. Agency procurement, grants and accounting records establish additional stages of implementation. The governor's fiscal year 2027 Operation Lone Star grant opportunity describes a specific grant program; it does not show that every potential award has been paid.",
-          "A fiscal note estimates a measure's fiscal impact under stated assumptions. A budget sets spending authority, while accounting records show actual transactions. Consult our [fiscal note guide](/texas-government/reference/texas-bill-fiscal-notes) before comparing forecasts with actual costs."
+          "A fiscal note estimates a measure's fiscal impact under stated assumptions. A budget sets spending authority, while accounting records show actual transactions. Consult our [fiscal note guide](/texas-government/reference/texas-bill-fiscal-notes) before comparing forecasts with actual costs.",
+          "Worked example: Article IX §7.10 of the [2026–27 General Appropriations Act](https://www.lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf#page=972), printed page IX-42, lists $3,351.7 million in border-security appropriations across 13 agencies. The Texas Military Department ($1,765.5 million) and DPS ($1,194.6 million) together account for $2,960.1 million, about 88.3% of that budget authority. This is an enacted two-year agency funding measure, not the amount spent or the narrower Operation Lone Star program alone. It cannot be subtracted from the $7.5 billion reimbursement approval, which concerns a different period and eligibility basis, to calculate a profit or net cost.",
+          "Section 7.10(c) also specifies agency expenditure and performance reports as of February 28 and August 31, due March 31 and September 30. A reader examining actual cost should match the agency, expense category, funding method and reporting period to the enacted table and the agency's expenditure report. Use our [border spending and accountability tracker](/data/border-security) for the comparable agency table and source links, and the [current policy tracker](/policy/border-security) for the separate policy chronology. Neither a report due date nor a published appropriation proves that an expenditure report has been received."
         ]
       },
       {
@@ -4758,6 +4762,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
         "a": "The governor announced DHS approval of $7.5 billion on September 18, 2026. The December 4 joint letter states Texas was still awaiting receipt of the funds; approval and recorded receipts are different accounting events."
       },
       {
+        "q": "Is the $13.5 billion federal funding total an award to Texas?",
+        "a": "No. Public Law 119-21 provides distinct nationwide DHS and DOJ funding pools of $10 billion and up to $3.5 billion, respectively. An individual Texas approval or receipt is a different measure."
+      },
+      {
         "q": "Which SB 4 concerns state border enforcement?",
         "a": "SB 4 of the 88th Legislature's fourth called session (88(4)); use the exact session and bill history."
       },
@@ -4771,7 +4779,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       },
       {
         "q": "Where can I verify border-related state spending?",
-        "a": "Use enacted appropriations, Legislative Budget Board records, agency expenditure and grant records, and official state accounting reports."
+        "a": "Start with Article IX §7.10 of the 2026–27 General Appropriations Act and the actual agency reports covering February 28 and August 31, due March 31 and September 30. Appropriations, expenditure reports and reimbursement receipts are different stages."
       }
     ],
     "sources": [
@@ -4830,6 +4838,22 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas FY 2027 Operation Lone Star grant program",
         "url": "https://egrants.gov.texas.gov/fundingopp/page/operation-lone-star-grant-program-ols-fy2027"
+      },
+      {
+        "label": "Enacted Public Law 119-21 — §§90005(b), 100055",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+      },
+      {
+        "label": "Signed December 4 joint reimbursement letter — original Senate PDF",
+        "url": "https://www.cornyn.senate.gov/wp-content/uploads/2026/12/Border-Reimbursement-Letter-Final.pdf#page=1"
+      },
+      {
+        "label": "Texas Comptroller — September 21 reimbursement statement",
+        "url": "https://comptroller.texas.gov/about/media-center/news/20260921-texas-comptroller-huffines-announces-75-billion-border-reimbursement-calls-it-step-one-in-repaying-texas-1789754054460"
+      },
+      {
+        "label": "Enacted 2026–27 General Appropriations Act — Article IX §7.10, printed IX-42",
+        "url": "https://www.lbb.texas.gov/Documents/Appropriations_Bills/89/Final/General_Appropriations_Act_2026_2027.pdf#page=972"
       }
     ],
     "related": [
