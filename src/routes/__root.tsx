@@ -93,13 +93,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      // The explicitly retired lifestyle topics emit their own noindex head.
-      // Do not emit the contradictory site-default index directive there.
-      ...((matches.at(-1)?.pathname === "/texas-business/real-estate" ||
-        matches.at(-1)?.pathname === "/texas-business/relocations") ? [] : [{
+      // beforeLoad notFound can suppress the topic head during SSR. Own the
+      // robots policy here for these two intentionally retired lifestyle topics.
+      {
         name: "robots",
-        content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
-      }]),
+        content: matches.at(-1)?.pathname === "/texas-business/real-estate" ||
+          matches.at(-1)?.pathname === "/texas-business/relocations"
+          ? "noindex,follow"
+          : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      },
       { name: "msvalidate.01", content: "74E5E79AEC351CF6D2577A6FC6A125DF" },
       { name: "google-site-verification", content: "58wEXUcyQN-Wcn4LaY6yS_mUwAWVh99ni3Z2SqJ_Bkk" },
     ],
