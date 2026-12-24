@@ -74,7 +74,7 @@ export function happeningNowHead() {
 
 export const Route = createFileRoute("/happening-now")({
   head: happeningNowHead,
-  loader: async () => loadCurrentNewsSnapshot(getDailyArticles, currentReports),
+  loader: async () => loadCurrentNewsSnapshot(() => getDailyArticles(), currentReports),
   component: HappeningNowPage,
 });
 
@@ -135,7 +135,7 @@ function HappeningNowPage() {
       if (inFlight) return;
       inFlight = true;
       try {
-        const latest = await loadCurrentNewsSnapshot(getDailyArticles, currentReports);
+        const latest = await loadCurrentNewsSnapshot(() => getDailyArticles(), currentReports);
         // Do not retain a previous successful response after a failed read.
         // A formerly public article may have been withdrawn in the meantime.
         if (active) setSnapshot(latest);

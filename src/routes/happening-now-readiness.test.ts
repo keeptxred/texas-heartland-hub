@@ -7,7 +7,7 @@ const categoryFeed = fs.readFileSync(new URL("../lib/category-feed.functions.ts"
 
 describe("Happening Now rolling newsroom", () => {
   it("server renders only the shared current public-readiness-gated reports", () => {
-    expect(source).toContain("loader: async () => loadCurrentNewsSnapshot(getDailyArticles, currentReports)");
+    expect(source).toContain("loader: async () => loadCurrentNewsSnapshot(() => getDailyArticles(), currentReports)");
     expect(source).toContain("Route.useLoaderData()");
     expect(source).toContain("articles.filter(isNewsroomReport)");
     expect(daily).toContain('.from("daily_articles")');
