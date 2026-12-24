@@ -67,14 +67,22 @@
         "Verify a Texas political claim",
         "When did Texas become a state?",
         "December 29, 1845",
-        "February 19, 1846"
+        "February 19, 1846",
+        "Not by district number alone",
+        "Plan C2193",
+        "Plan C2333",
+        "April 27, 2026",
+        "May 29, 2026"
       ],
       "requiredLinks": [
         "https://www.sos.texas.gov/elections/research-election-data",
         "/glossary",
         "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html",
         "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html",
-        "/register-to-vote"
+        "/register-to-vote",
+        "https://redistricting.capitol.texas.gov/current-districts",
+        "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html",
+        "/texas-politics/texas-redistricting-history"
       ]
     },
     {

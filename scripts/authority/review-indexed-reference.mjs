@@ -18,10 +18,12 @@ for (const host of ["hcus.harriscountytx.gov","www.austintexas.gov","services.au
 // Exact public PDF issued by Leander ISD on its BoardBook meeting portal.
 const approvedBoardPacket = "https://meetings.boardbook.org/Public/DownloadAgenda/795?meeting=772668";
 // Public UNT-hosted CV, exact document only; the public citations refer to its published-works section.
+const approvedDistrictMap = "https://redistricting.capitol.texas.gov/current-districts";
+const approvedDistrictCourt = "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html";
 const approvedUntCv = "https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf";
 function isApprovedSource(url) {
   return url.protocol === "https:" && (allowed.has(url.hostname) ||
-    (!url.username && !url.password && [approvedBoardPacket, approvedUntCv].includes(`${url.origin}${url.pathname}${url.search}`)));
+    (!url.username && !url.password && [approvedBoardPacket, approvedUntCv, approvedDistrictMap, approvedDistrictCourt].includes(`${url.origin}${url.pathname}${url.search}`)));
 }
 const urls = new Set();
 const paths = new Set();

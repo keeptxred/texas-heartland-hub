@@ -128,7 +128,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/tools/texas-tax-structure-comparison": TAX_STRUCTURE_COMPARISON_REFRESH,
   "/tools/texas-rainy-day-fund": RAINY_DAY_FUND_REFRESH,
   "/tools/texas-budget-headroom": BUDGET_HEADROOM_REFRESH,
-  "/texas-politics": "2026-12-21",
+  "/texas-politics": "2026-12-24",
   "/texas-politics/texas-constitutional-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/texas-election-history": POLITICAL_HISTORY_REFRESH,
   "/texas-politics/voting-rights-history": POLITICAL_HISTORY_REFRESH,
