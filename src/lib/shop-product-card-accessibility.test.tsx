@@ -53,8 +53,8 @@ function render() {
   return { element, html: renderToStaticMarkup(element), nodes: descendants(element) };
 }
 function nestedControl(html: string) {
-  return [...html.matchAll(/<a(?:\\s[^>]*)?>([\\s\\S]*?)<\\/a>/gi)].some((match) =>
-    /<(?:button|input|select|textarea|a)(?:\\s|>)/i.test(match[1]),
+  return [...html.matchAll(/<a(?:\s[^>]*)?>([\s\S]*?)<\/a>/gi)].some((match) =>
+    /<(?:button|input|select|textarea|a)(?:\s|>)/i.test(match[1]),
   );
 }
 describe("Shop catalog product card accessibility and preview-only behavior", () => {
@@ -63,7 +63,7 @@ describe("Shop catalog product card accessibility and preview-only behavior", ()
     const { html, nodes } = render();
     expect(nestedControl(html)).toBe(false);
     expect(nestedControl('<a href="/shop/fixture"><button type="button">Red</button></a>')).toBe(true);
-    expect(html.match(/<a href="\\/shop\\/fixture"/g)).toHaveLength(1);
+    expect(html.match(/<a href="\/shop\/fixture"/g)).toHaveLength(1);
     expect(html.indexOf("</a>")).toBeLessThan(html.indexOf("<button"));
     expect(html).toContain("Color previews for Texas test tee");
     const buttons = nodes.filter((node) => node.type === "button");
