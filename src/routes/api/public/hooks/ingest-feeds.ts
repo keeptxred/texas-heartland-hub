@@ -4,7 +4,7 @@ import { isLowValueTitle } from "@/lib/low-value-titles";
 import { scoreFeedItem, TEXAS_RELEVANCE_MIN } from "@/lib/viral-score";
 import { isVerifiedTexasInstitutionalDiscovery } from "@/lib/newsroom-institution-source-relevance";
 import { selectRotatedSourceWindow } from "@/lib/ingest-source-window";
-import { parseTexasAgPressReleaseIndex } from "@/lib/texas-ag-press-releases";
+import { parseTexasAgPressReleaseIndex, TEXAS_AG_PRESS_RELEASE_INDEX_URL } from "@/lib/texas-ag-press-releases";
 import { datedTdemReleasePublishedAt } from "@/lib/texas-tdem-press-release-date";
 import { datedDpsReleaseFromIndexTail } from "@/lib/texas-dps-press-release-date";
 import { partitionFeedLinkLookups } from "@/lib/ingest-link-lookup";
@@ -60,7 +60,7 @@ const DIRECT_SOURCES: Source[] = [
   { name: "Texas Division of Emergency Management — Direct Releases", url: "https://www.tdem.texas.gov/press-release", category: "Politics", mode: "html-links", include: "^/press-release/[0-9]{1,2}-[0-9]{1,2}-[0-9]{2}/?$" },
   { name: "Texas Secretary of State", url: "https://www.sos.state.tx.us/rss/press.xml", mode: "rss" },
   // The Attorney General legacy RSS returns HTTP 404; use the verified, dated official release index.
-  { name: "Texas Attorney General — Direct News Releases", url: "https://www.texasattorneygeneral.gov/news/press_releases", category: "Politics", mode: "html-links", include: "^/news/releases/" },
+  { name: "Texas Attorney General — Direct News Releases", url: TEXAS_AG_PRESS_RELEASE_INDEX_URL, category: "Politics", mode: "html-links", include: "^/news/releases/" },
   { name: "Texas DPS — Direct Most Wanted RSS", url: "https://www.dps.texas.gov/rss/most-wanted.xml", category: "Local", mode: "rss" },
   // DPS publishes dated original state police records under non-dated /news/<slug> links.
   // The index date must be verified; old releases are NEVER dated by crawl time.
@@ -398,7 +398,7 @@ function normalizeDbSource(row: { source_name: string; rss_url: string | null; c
   // Normalize the formerly published AG RSS URL to its live first-party index.
   // The exact source is already in DIRECT_SOURCES and is deduplicated by URL.
   if (name === "Texas Attorney General — Direct News Releases") {
-    return { name, url: "https://www.texasattorneygeneral.gov/news/press_releases", category: row.category, mode: "html-links", include: "^/news/releases/" };
+    return { name, url: TEXAS_AG_PRESS_RELEASE_INDEX_URL, category: row.category, mode: "html-links", include: "^/news/releases/" };
   }
   if (/tpwd\.texas\.gov\/newsmedia\/releases\/rss\/?/i.test(url)) {
     return { name: "Texas Parks & Wildlife", url: "https://tpwd.texas.gov/newsmedia/releases/", category: row.category, mode: "tpwd-html" };
