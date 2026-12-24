@@ -92,17 +92,41 @@ function plainText(value: string): string {
     .trim();
 }
 
+
+/** Exact Dec18 synchronized record lost its reviewed limitation due to the
+ * known 800-character catalog truncation. Do not reinstate old specifications
+ * or assert a different backing. Leave every other source record unchanged. */
+const TRUNCATED_STICKER_ID = "6a45389b4a06e00a2f00683c";
+const TRUNCATED_STICKER_SOURCE = "A bold, patriotic vinyl sticker with attitude—this glossy kiss-cut design layers rough brush strokes, the Lone Star silhouette, and striking red-white-blue colors to shout allegiance without being loud. Stick it on a laptop, water-resistant journal, car window, or toolbox to add a rugged, lived-in vibe. The textured brushwork and high-contrast typography read from a distance and hold their color over time, so the statement stays sharp through daily wear. Adults who want to express state pride with a bit of edge will find this sticker sits naturally among work rigs, field gear, and everyday carry. Choose a transparent or white-backed option and pick a size that fits your setup—application is quick and smooth for a clean finish. Product features - Glossy paper finish with scratch-resistant s";
+const TRUNCATED_STICKER_COPY =
+  "Glossy kiss-cut vinyl sticker with a distressed red, white and blue Texas outline. The current listing does not establish outdoor suitability, water resistance or adhesive removability. Choose from the enabled options shown on this page.";
+const TRUNCATED_STICKER_GUIDE = {
+  choice: "Choose this sticker for the state-outline graphic. The current source does not verify outdoor or waterproof performance; do not assume it is suitable for a car window, outdoor cooler or dishwasher.",
+  check: "Measure the intended flat display area before choosing a size. Check the actual enabled backing, dimensions and price in the options below. Ask customer support before ordering if moisture exposure or removability matters.",
+  comparison: {
+    id: "6a466888b706a0bfc50e0a2e",
+    label: "Texas flag outline tee — a wearable alternative to a sticker",
+  },
+};
+function matchesTruncatedSticker(product: ShopSeoProduct, sourceDescription: string) {
+  return product.id === TRUNCATED_STICKER_ID && Boolean(reviewedProduct(product)) &&
+    sourceDescription === TRUNCATED_STICKER_SOURCE;
+}
+
 export function reviewedBuyingGuide(product: ShopSeoProduct) {
   const reviewed = reviewedProduct(product);
-  return reviewed && product.id && plainText(product.description || "").toLowerCase().includes(reviewed.anchor.toLowerCase())
-    ? INDEXED_PRODUCT_BUYING_GUIDES[product.id]
-    : undefined;
+  const sourceDescription = plainText(product.description || "");
+  if (reviewed && product.id && sourceDescription.toLowerCase().includes(reviewed.anchor.toLowerCase())) {
+    return INDEXED_PRODUCT_BUYING_GUIDES[product.id];
+  }
+  return matchesTruncatedSticker(product, sourceDescription) ? TRUNCATED_STICKER_GUIDE : undefined;
 }
 
 export function seoDescription(product: ShopSeoProduct): string {
   const sourceDescription = plainText(product.description || "");
   const reviewed = reviewedProduct(product);
   if (reviewed && sourceDescription.toLowerCase().includes(reviewed.anchor.toLowerCase())) return reviewed.copy;
+  if (matchesTruncatedSticker(product, sourceDescription)) return TRUNCATED_STICKER_COPY;
   if (sourceDescription.length >= 80) return sourceDescription;
 
   const title = seoTitle(product);
