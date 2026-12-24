@@ -25,11 +25,22 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
 });
 
-function PrivacyPage() {
+export function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated="December 9, 2026" description="This policy explains the information Keep TX Red handles when you read the site, use our tools, contact us, or place a shop order.">
+      <nav aria-label="Privacy policy sections" className="rounded-xl border border-border bg-card p-4 font-sans">
+        <p className="font-semibold text-foreground">Jump to a privacy topic</p>
+        <ul className="mt-2">
+          <li><a href="#privacy-choices" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Privacy choices and requests</a></li>
+          <li><a href="#privacy-cookies" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Cookies and advertising</a></li>
+          <li><a href="#privacy-address-lookup" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Address lookup and browser storage</a></li>
+          <li><a href="#privacy-google-reviews" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Google Customer Reviews</a></li>
+          <li><a href="#privacy-contact" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">Contact us</a></li>
+        </ul>
+      </nav>
+
       <section>
-        <h2>Google Customer Reviews</h2>
+        <h2 id="privacy-google-reviews" tabIndex={-1} className="scroll-mt-32 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground">Google Customer Reviews</h2>
         <p>On a verified paid order confirmation page, we share your email address, order reference, delivery country, and estimated delivery date with Google to display the Google Customer Reviews survey choice. Google sends a review survey only if you agree in its opt-in prompt. Declining does not affect your order or customer support.</p>
         <p>Google may place or read cookies, or use similar technologies, for this program and processes transaction information under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. You can manage or block cookies using your browser settings; blocking Google scripts may prevent the review prompt from appearing.</p>
       </section>
@@ -79,8 +90,8 @@ function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Representative Lookup and Browser Storage</h2>
-        <p>If you use the representative lookup, the street address you submit is sent through our lookup endpoint to the U.S. Census Bureau geocoder. The resulting geographic coordinates are used with Census TIGERweb district map services to identify legislative districts. The lookup does not create a stored address record in our application database. The Census services and network infrastructure may retain their own technical records; see the <a href="https://www.census.gov/about/policies/privacy.html" target="_blank" rel="noopener noreferrer">Census Bureau privacy information</a>. You can instead use the official legislature lookup linked on our representative page.</p>
+        <h2 id="privacy-address-lookup" tabIndex={-1} className="scroll-mt-32 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground">Representative Lookup and Browser Storage</h2>
+        <p>If you use the representative lookup, the street address you submit is sent through our lookup endpoint to the U.S. Census Bureau geocoder. The resulting geographic coordinates are used with Census TIGERweb district map services to identify legislative districts. The lookup does not create a stored address record in our application database. The Census services and network infrastructure may retain their own technical records; see the <a href="https://www.census.gov/about/policies/privacy.html" target="_blank" rel="noopener noreferrer">Census Bureau privacy information</a>. You can instead use the official legislature lookup linked on our <Link to="/find-representative">representative page</Link>.</p>
         <p className="mt-3">The shop stores cart selections in your browser to remember your items between visits. You can remove the stored cart by clearing site data in your browser. Clearing it does not cancel an order already placed.</p>
       </section>
 
@@ -92,7 +103,7 @@ function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Cookies, Analytics, and Advertising</h2>
+        <h2 id="privacy-cookies" tabIndex={-1} className="scroll-mt-32 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground">Cookies, Analytics, and Advertising</h2>
         <p>
           We and our service providers may use cookies and similar technologies to remember preferences, measure traffic, secure checkout, understand site performance, and display advertising. Google and its partners may use cookies or device identifiers to provide and measure ads. Browser controls and available consent controls can be used to limit cookies, though some features may not work correctly when they are disabled.
         </p>
@@ -116,7 +127,7 @@ function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Your Choices</h2>
+        <h2 id="privacy-choices" tabIndex={-1} className="scroll-mt-32 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground">Your Choices</h2>
         <p>
           You may ask to confirm our processing of your personal information, access it in a portable format, correct it, or delete it, subject to applicable legal and operational exceptions. Where applicable law provides opt-out rights for targeted advertising, sale of personal data, or certain profiling, you may submit those requests through our contact page as well. If a request is denied, you may use the same contact route to request review. You may also disable cookies in your browser and unsubscribe from optional email communications using the instructions in those messages. Submit privacy requests through our <Link to="/contact">contact page</Link> and include enough information for us to verify and respond to the request. Texas residents can find more information about applicable rights and filing a complaint on the <a href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act" target="_blank" rel="noopener noreferrer">Texas Attorney General’s privacy rights page</a>.
         </p>
@@ -133,7 +144,7 @@ function PrivacyPage() {
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="privacy-contact" tabIndex={-1} className="scroll-mt-32 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-foreground">Contact</h2>
         <p>Questions or privacy requests may be submitted through our <Link to="/contact">contact page</Link>.</p>
       </section>
     </LegalPage>
