@@ -70,7 +70,7 @@ const STATIC_PAGE_LASTMOD_OVERRIDES: Record<string, string> = {
   "/keep-texas-red": "2026-12-22",
   "/privacy": "2026-12-09",
   "/editorial-standards": "2026-12-17",
-  "/register-to-vote": "2026-12-21",
+  "/register-to-vote": "2026-12-24",
   "/county-elections": toIsoDate("2026-12-21T00:00:00-06:00"),
   "/authors": toIsoDate("2026-12-17"),
   "/contact-legislators": toIsoDate("2026-12-17"),
