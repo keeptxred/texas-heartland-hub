@@ -76,10 +76,14 @@ export const Route = createFileRoute('/bills/')({
     // Canonical first-page results must be valid before optional facets:
     // a failed cold cache miss must not launch unnecessary optional work.
     // The existing healthy cache hit resolves immediately, retaining its TTL.
-    // Deep default/status-only rules and all other shallow filters are unchanged.
+    // Deep default, status-only and house/senate-only latest substantive
+    // pages validate mandatory exact results before optional facets.
+    // Combined filters and other shallow filters retain concurrency.
     const defaultFirstPage = deps.page === 1 && !hasBillFilters(deps);
     const deepMandatoryFirst = Number.isSafeInteger(deps.page) && deps.page >= 21 &&
-      !hasBillFilters({ ...deps, status: '' });
+      (!hasBillFilters({ ...deps, status: '' }) ||
+        (!deps.status && (deps.chamber === 'house' || deps.chamber === 'senate') &&
+          !hasBillFilters({ ...deps, chamber: '' })));
     const mandatoryFirst = defaultFirstPage || deepMandatoryFirst;
     const loadRequired = async () => {
       const results = await listBills({

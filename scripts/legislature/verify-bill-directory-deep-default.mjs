@@ -8,8 +8,9 @@ let mode="",seen=[];
 const statusOnly=()=>mode.startsWith("status-");
 const otherFilter=()=>mode==="other-healthy";
 const defaultFirst=()=>mode==="page1"||mode.startsWith("page1-");
-const scenario=()=>statusOnly()?mode.slice("status-".length):otherFilter()?"healthy":mode.startsWith("page1-")?mode.slice("page1-".length):mode;
-const deepOffset=()=>statusOnly()||otherFilter()?6912:10632;
+const chamberOnly=()=>mode.startsWith("chamber-");
+const scenario=()=>statusOnly()?mode.slice("status-".length):chamberOnly()?mode.slice("chamber-".length):otherFilter()?"healthy":mode.startsWith("page1-")?mode.slice("page1-".length):mode;
+const deepOffset=()=>chamberOnly()?7056:statusOnly()||otherFilter()?6912:10632;
 const total=()=>deepOffset()+24;
 const shallow=()=>defaultFirst()||scenario()==="page1";
 const bills=Array.from({length:24},(_,i)=>({id:"default-fixture-"+i,legislature_number:89,session_code:"R",bill_type:"hb",bill_number:i+1001,bill_identifier:"HB "+(i+1001),chamber:"house",caption:"Deep default fixture row "+i,current_status_code:"filed",current_status_label:"Filed",last_action_date:"2026-01-01",last_synced_at:"2026-01-01T07:00:00Z",became_law:false}));
@@ -24,7 +25,7 @@ const fixture=Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,async fet
     return json([{legislature_number:89,session_code:"R",bill_type:"hb",chamber:"house"}]);
   }
   if(req.method==="GET"&&u.pathname==="/rest/v1/bills"){
-    const exact=q.get("is_active")==="eq.true"&&q.get("bill_type")==="in.(hb,sb)"&&q.get("current_status_code")===(statusOnly()||otherFilter()?"in.(filed,introduced,received-by-secretary-of-senate)":null)&&q.get("chamber")===(otherFilter()?"eq.house":null)&&q.get("order")==="last_action_date.desc.nullslast,id.asc"&&req.headers.get("prefer")?.includes("count=exact");
+    const exact=q.get("is_active")==="eq.true"&&q.get("bill_type")==="in.(hb,sb)"&&q.get("current_status_code")===(statusOnly()||otherFilter()?"in.(filed,introduced,received-by-secretary-of-senate)":null)&&q.get("chamber")===(otherFilter()||chamberOnly()?"eq.house":null)&&q.get("order")==="last_action_date.desc.nullslast,id.asc"&&req.headers.get("prefer")?.includes("count=exact");
     if(exact&&q.get("offset")===String(deepOffset())&&q.get("limit")==="24"&&q.get("select")==="id"){
       seen.push("id-start");
       await Bun.sleep(150);
@@ -54,7 +55,7 @@ const fixture=Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,async fet
 }});
 const browser=await chromium.launch();
 try{
-  for(mode of ["required500","hydrate500","out-of-range","healthy","facet500","page1","page1-required500","page1-facet500","page1-null-count","page1-partial","page1-zero","status-required500","status-hydrate500","status-out-of-range","status-healthy","status-facet500","status-page1","other-healthy"]){
+  for(mode of ["required500","hydrate500","out-of-range","healthy","facet500","page1","page1-required500","page1-facet500","page1-null-count","page1-partial","page1-zero","status-required500","status-hydrate500","status-out-of-range","status-healthy","status-facet500","status-page1","other-healthy","chamber-required500","chamber-hydrate500","chamber-out-of-range","chamber-healthy","chamber-facet500","chamber-page1"]){
     seen=[];
     const proc=Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],{stdout:"inherit",stderr:"inherit"});
     const ctx=await browser.newContext({serviceWorkers:"block",timezoneId:"America/Los_Angeles",locale:"fr-FR"});
@@ -66,7 +67,7 @@ try{
       }
       await ctx.route("**/*",r=>new URL(r.request().url()).origin===worker?r.continue({headers:{...r.request().headers(),...edge}}):r.abort());
       const page=await ctx.newPage();
-      const path=otherFilter()?"/bills?page=289&status=filed&chamber=house":statusOnly()?(shallow()?"/bills?status=filed":"/bills?page=289&status=filed"):(shallow()?"/bills":"/bills?page=444");
+      const path=otherFilter()?"/bills?page=289&status=filed&chamber=house":chamberOnly()?(shallow()?"/bills?chamber=house":"/bills?page=295&chamber=house"):statusOnly()?(shallow()?"/bills?status=filed":"/bills?page=289&status=filed"):(shallow()?"/bills":"/bills?page=444");
       const res=await fetch(worker+path,{headers:{...edge,"cache-control":"no-cache"},signal:AbortSignal.timeout(17_000)});
       const html=await res.text();
       if(["required500","hydrate500","null-count","partial"].includes(scenario())){
@@ -85,7 +86,7 @@ try{
           const headings=[...doc.querySelectorAll("main h2")].filter(n=>n.textContent.trim()===(filtered?"Matching Texas bills":"Recently updated Texas bills"));
           const rows=[...doc.querySelectorAll("main p,main h3,main h4")].map(n=>n.textContent.trim()).filter(x=>/^Deep default fixture row [0-9]+$/.test(x));
           return {count:headings.length===1?headings[0].nextElementSibling?.textContent.trim():null,rows};
-        },{markup:html,filtered:statusOnly()||otherFilter()});
+        },{markup:html,filtered:statusOnly()||otherFilter()||chamberOnly()});
         assert.equal(results.count,shallow()?"27 bills":total().toLocaleString("en-US")+" bills");
         assert.deepEqual(results.rows,bills.map(row=>row.caption));
         if(defaultFirst()){
