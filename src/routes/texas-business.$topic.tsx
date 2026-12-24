@@ -18,7 +18,11 @@ export const Route = createFileRoute("/texas-business/$topic")({
       return {
         meta: [
           { title: "Topic not found — Texas Business" },
-          { name: "robots", content: "noindex,follow" },
+          // The root owns the single directive for these exact retired paths,
+          // including the SSR notFound path where this head may not execute.
+          ...(params.topic === "real-estate" || params.topic === "relocations" ? [] : [
+            { name: "robots", content: "noindex,follow" },
+          ]),
         ],
       };
     }
