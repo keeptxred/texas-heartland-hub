@@ -41,7 +41,7 @@ const fixture = Bun.serve({
       const query = url.searchParams;
       const committee = "in.(in-committee,referred-to-committee,scheduled-for-hearing,reported-from-committee)";
       const rangeQuery = query.get("select") === "id" && query.get("is_active") === "eq.true" &&
-        query.get("bill_type") === "in.(hb,sb)" && query.get("current_status_code") === committee &&
+        query.get("bill_type") === null && query.get("current_status_code") === committee &&
         query.get("chamber") === "eq.house" && query.get("order") === "last_action_date.desc.nullslast,id.asc" &&
         req.headers.get("prefer")?.includes("count=exact");
       if (rangeQuery && query.get("offset") === "3552" && query.get("limit") === "24") {
@@ -62,6 +62,18 @@ const fixture = Bun.serve({
         if (deepCase === "hydrate-slow") await Bun.sleep(8_000);
         return response([...bills].reverse().map((row)=>({...row,caption:"Deep exact fixture row " + row.id})));
       }
+    }
+    if (scenario === "committee-deep-rpc" && req.method === "POST" &&
+        url.pathname === "/rest/v1/rpc/ktr_bill_deep_committee_page" && !url.search) {
+      const args = await req.json();
+      assert.deepEqual(args,{p_chamber:"house",p_offset:3552},"exact scoped RPC parameters");
+      seen.push("deep-rpc");
+      if (deepCase === "rpc-stall") await Bun.sleep(11_500);
+      if (deepCase === "rpc-503") return response({message:"Synthetic upstream failure"},{status:503});
+      if (deepCase === "rpc-57014") return response({code:"57014",message:"canceling statement due to statement timeout",details:null,hint:null},{status:500});
+      if (deepCase === "rpc-malformed") return response({count:3600,bills:[]});
+      if (deepCase === "rpc-exhausted") return response({count:3550,bills:[]});
+      return response({count:3600,bills:bills.map(row=>({...row,caption:"Deep RPC exact row "+row.id}))});
     }
     if (scenario === "committee-overlap" && req.method === "GET" &&
         url.pathname === "/rest/v1/bills" && url.searchParams.get("is_active") === "eq.true" &&
@@ -91,7 +103,10 @@ const fixture = Bun.serve({
     }
     if (req.method === "POST" && url.pathname === "/rest/v1/rpc/list_active_bill_filter_options" && !url.search)
       phase = "optional";
-    if (!phase) return response({message:"Fixture denied unmodeled request"}, {status:403});
+    if (!phase) {
+      if (scenario === "committee-deep-rpc") seen.push("unexpected:"+req.method+":"+url.pathname);
+      return response({message:"Fixture denied unmodeled request"}, {status:403});
+    }
     seen.push(phase);
     // Locally stalled fetch. Explicitly do not infer real Postgres cancellation.
     if ((phase === "required" && scenario === "required-stall") ||
@@ -105,7 +120,7 @@ const fixture = Bun.serve({
 
 const browser = await chromium.launch();
 try {
-  for (scenario of ["required-stall", "optional-stall", "healthy", "committee-overlap", "committee-deep-budget"]) {
+  for (scenario of ["required-stall", "optional-stall", "healthy", "committee-overlap", "committee-deep-budget", "committee-deep-rpc"]) {
     seen = [];
     // Restart Workerd for each case; don't allow healthy caches to mask a fault.
     const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],
@@ -124,7 +139,7 @@ try {
         return route.continue({headers:{...route.request().headers(),...edge}});
       });
       if (scenario === "committee-deep-budget") {
-        const deepUrl = worker + "/bills?" + new URLSearchParams({status:"in-committee",chamber:"house",page:"149"});
+        const deepUrl = worker + "/bills?" + new URLSearchParams({status:"in-committee",chamber:"house",kind:"all",page:"149"});
         const read = () => fetch(deepUrl,{headers:{...edge,"cache-control":"no-cache"},signal:AbortSignal.timeout(17_000)});
         const transport = () => seen.filter(x=>x.startsWith("deep-"));
         const markup = await ctx.newPage();
@@ -161,6 +176,45 @@ try {
           "exact 24 records, preserving ID order despite reversed hydration");
         assert.deepEqual(transport(),["deep-id-3552","deep-hydrate"]);
         console.log("Local compiled Bills fixture passed: one deep budget, count error, exact page and recovery");
+        continue;
+      }
+      if (scenario === "committee-deep-rpc") {
+        const deepUrl = worker + "/bills?" + new URLSearchParams({status:"in-committee",chamber:"house",page:"149"});
+        const read = () => fetch(deepUrl,{headers:{...edge,"cache-control":"no-cache"},signal:AbortSignal.timeout(17_000)});
+        const transport = () => seen.filter(x=>x !== "optional");
+        const markup = await ctx.newPage();
+        for (const mode of ["rpc-stall","rpc-503","rpc-57014","rpc-malformed"]) {
+          deepCase = mode;
+          seen = [];
+          const started = performance.now();
+          const res = await read();
+          const body = await res.text();
+          const ms = performance.now()-started;
+          assert.ok(res.status>=500&&res.status<600,mode+" must fail honestly");
+          assert.ok(body.includes("Texas bills are temporarily unavailable"),mode);
+          assert.ok(!body.includes("Deep RPC exact row"),mode+" cannot return stale or partial results");
+          if (mode === "rpc-stall") assert.ok(ms>=8_500&&ms<13_500,mode+" must spend one 10s budget: "+ms);
+          assert.deepEqual(transport(),["deep-rpc"],mode+" must not replay or fall back to table reads");
+        }
+        deepCase = "rpc-exhausted";
+        seen = [];
+        assert.equal((await read()).status,404,"RPC exact count must preserve true out-of-range");
+        assert.deepEqual(transport(),["deep-rpc"]);
+        deepCase = "rpc-healthy";
+        seen = [];
+        const healthy = await read();
+        assert.equal(healthy.status,200);
+        const observed = await markup.evaluate(html=>{
+          const doc=new DOMParser().parseFromString(html,"text/html");
+          const headers=[...doc.querySelectorAll("main h2")].filter(node=>node.textContent.trim()==="Matching Texas bills");
+          const titles=[...doc.querySelectorAll("main p, main h3, main h4")].map(node=>node.textContent.trim())
+            .filter(value=>/^Deep RPC exact row fixture-[0-9]+$/.test(value));
+          return {count:headers.length===1 ? headers[0].nextElementSibling?.textContent?.trim() : null,titles};
+        },await healthy.text());
+        assert.equal(observed.count,"3,600 bills");
+        assert.deepEqual(observed.titles,bills.map(row=>"Deep RPC exact row "+row.id));
+        assert.deepEqual(transport(),["deep-rpc"]);
+        console.log("Local compiled Bills fixture passed: one deep RPC budget, 503/57014, malformed/exhausted, exact page and recovery");
         continue;
       }
       if (scenario === "committee-overlap") {

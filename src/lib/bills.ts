@@ -203,6 +203,28 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
     };
   }
 
+  // One snapshot for the observed deep substantive committee cohort.
+  // A successful empty page retains the exact total; never replay failures.
+  if (!search && !sponsor && !legislature && !billType && !sessionCode &&
+      status === 'in-committee' && (chamber === 'house' || chamber === 'senate') &&
+      kind === 'substantive' && sort === 'latest' && limit === 24 &&
+      Number.isSafeInteger(offset) && offset >= INDEX_FIRST_BILL_PAGE_OFFSET && offset % limit === 0) {
+    const signal = AbortSignal.timeout(10_000);
+    const { data, error } = await db.rpc('ktr_bill_deep_committee_page', {
+      p_chamber: chamber,
+      p_offset: offset,
+    }).retry(false).abortSignal(signal);
+    signal.throwIfAborted();
+    if (error) throw error;
+    if (!data || !Number.isSafeInteger(data.count) || data.count < 0 ||
+        !Array.isArray(data.bills) || data.bills.length !== Math.max(0, Math.min(limit, data.count - offset)) ||
+        data.bills.some((bill: Bill) => !bill?.id) ||
+        new Set(data.bills.map((bill: Bill) => bill.id)).size !== data.bills.length) {
+      throw new Error('Invalid exact deep committee page response');
+    }
+    return { bills: data.bills as Bill[], count: data.count };
+  }
+
   // Use indexed IDs for deep directory, legislature, chamber/status and
   // status-only pages where measured index scans avoid thousands of wide
   // row fetches. Preserve exact counts for correct final-page navigation.
