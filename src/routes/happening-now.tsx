@@ -4,6 +4,7 @@ import { getDailyArticles, type DailyArticle } from "@/lib/daily-news.functions"
 import { isNewsroomReport, verifiedNewsroomImage, newsroomPublicationDate } from "@/lib/newsroom-presentation";
 import { buildSeo, PUBLISHER_LOGO } from "@/lib/seo";
 import { shouldContainArticleImage } from "@/lib/article-image-attribution";
+import { loadCurrentNewsSnapshot, currentNewsStatusMessage } from "@/lib/current-news-snapshot";
 
 const MAX_VISIBLE_STORIES = 24;
 const REFRESH_MS = 60_000;
@@ -73,7 +74,7 @@ export function happeningNowHead() {
 
 export const Route = createFileRoute("/happening-now")({
   head: happeningNowHead,
-  loader: async () => currentReports((await getDailyArticles()).articles),
+  loader: async () => loadCurrentNewsSnapshot(getDailyArticles, currentReports),
   component: HappeningNowPage,
 });
 
@@ -123,20 +124,23 @@ function StoryCard({ article }: { article: ArticleRow }) {
 
 function HappeningNowPage() {
   const initial = Route.useLoaderData();
-  const [items, setItems] = useState<ArticleRow[]>(initial);
-  const [loadError, setLoadError] = useState(false);
+  const [snapshot, setSnapshot] = useState(initial);
+  const { articles: items, readStatus, checkedAt } = snapshot;
+  const statusMessage = currentNewsStatusMessage(readStatus, items.length);
 
   useEffect(() => {
     let active = true;
+    let inFlight = false;
     async function load() {
+      if (inFlight) return;
+      inFlight = true;
       try {
-        const latest = currentReports((await getDailyArticles()).articles);
-        if (active) {
-          setItems(latest);
-          setLoadError(false);
-        }
-      } catch {
-        if (active) setLoadError(true);
+        const latest = await loadCurrentNewsSnapshot(getDailyArticles, currentReports);
+        // Do not retain a previous successful response after a failed read.
+        // A formerly public article may have been withdrawn in the meantime.
+        if (active) setSnapshot(latest);
+      } finally {
+        inFlight = false;
       }
     }
     const timer = window.setInterval(() => void load(), REFRESH_MS);
@@ -172,13 +176,15 @@ function HappeningNowPage() {
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2 className="font-display text-2xl tracking-tight md:text-3xl">Newest Stories</h2>
           <span className="whitespace-nowrap text-xs text-muted-foreground">
-            {items.length} current stories
+            {readStatus === "complete" ? `${items.length} current stories` : `${items.length} retrieved stories`}
           </span>
         </div>
 
+        {statusMessage && lead ? <p role="status" className="mb-4 rounded-md border p-3 text-sm text-muted-foreground">{statusMessage}</p> : null}
+        {checkedAt ? <p className="mb-4 text-xs text-muted-foreground">Feed read completed at <time dateTime={checkedAt}>{checkedAt.slice(0, 16).replace("T", " ")} UTC</time>. This is the response time, not a new report’s publication time.</p> : null}
         {!lead ? (
-          <div className="border-2 border-dashed border-border p-10 text-center text-muted-foreground">
-            {loadError ? "The latest-news feed is temporarily unavailable." : "No newly verified reports are available in the past seven days."}
+          <div role="status" className="border-2 border-dashed border-border p-10 text-center text-muted-foreground">
+            {statusMessage}
             <p className="mt-3"><a href="/news" className="font-semibold text-primary underline">Browse previous verified reporting and permanent guides</a></p>
           </div>
         ) : (
