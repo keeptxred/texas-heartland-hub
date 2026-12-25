@@ -1,0 +1,65 @@
+{
+  "purpose": "Request one automatic protected signed verification of previously repaired but unaccepted exact Recovery 3 rows; no grade, runtime change or repeat of accepted scopes.",
+  "priorSourceRepairs": [
+    {
+      "pr": 4375,
+      "merge": "c883bb34decda7b14bbb53240248271349092303",
+      "ordinaryDeployRun": 50825695595,
+      "conclusion": "failure in original upstream source smoke; no certification"
+    },
+    {
+      "pr": 4412,
+      "merge": "5c42f50a2dfef7f2554af247dd674ae70820a33c",
+      "change": "County early-voting FAQ prior-date warning; no certified count"
+    }
+  ],
+  "sourceCheckpoint": "5d2c70985e5598cbb99aa753ca9d623c59a90041",
+  "rows": [
+    11,
+    18,
+    27
+  ],
+  "existingVerifierScopes": [
+    "row11-shop",
+    "rows18-27"
+  ],
+  "currentSourcePins": [
+    {
+      "path": "src/routes/shop.$productId.tsx",
+      "sha": "85a7a8ce66c8ad6bdec11355e052f12fd9b41cd3"
+    },
+    {
+      "path": "src/lib/shop-seo.ts",
+      "sha": "df3cf8fcc92563adfcc7e6141d4af1a2ea7aad49"
+    },
+    {
+      "path": "src/components/cart-drawer.tsx",
+      "sha": "a22f7c93318401a1970d18148859f6c278dc2781"
+    },
+    {
+      "path": "src/lib/cart-context.tsx",
+      "sha": "5d87a9c613a6a89091f12da5be6d7d666aed300b"
+    },
+    {
+      "path": "src/routes/about.tsx",
+      "sha": "ef4ec2cf3c8809a2728b14e455c4d5eb0b1ac263"
+    },
+    {
+      "path": "src/routes/county-elections.tsx",
+      "sha": "db7af049f6b2b8d83b3930f0c1597151be08f391"
+    },
+    {
+      "path": "src/data/counties.ts",
+      "sha": "092614616b27a4fda4711de5ffba501de283bd84"
+    },
+    {
+      "path": "scripts/newsroom/verify-row11-shop-responsive.mjs",
+      "sha": "8de1394ffd7adf51326529f97b71b1a535b15553"
+    },
+    {
+      "path": "scripts/newsroom/verify-reference-18-27-responsive.mjs",
+      "sha": "9bd0383e1b702d6541c9a225c290bc22832308fc"
+    }
+  ],
+  "acceptance": "Existing exact protected signed source and Worker receipt, original source/links, 320/390/1440 both origins, actual strict axe and keyboard, independently audit original immutable archives. No duplicate runtime repairs, no current grade or cohort count."
+}
