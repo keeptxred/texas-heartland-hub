@@ -1,0 +1,7 @@
+# Bills filter-options index seek candidate
+
+Documentation only. This is not a migration. Do not install until separately authorized and the exact production catalog, ACL, role parity and deployment path are verified. No additional index is proposed.
+
+Native disposable PostgreSQL 17.5/PGlite in-memory PASS (no production or external DB). 42,004 rows, 38,773 active, three exact ordered JSON role parity checks invoker RLS anon/auth/service, empty-anon control, four guard negatives (source drift, missing index, nullable dimension, repeat), metadata preserved. JS model 4,000 visibility/order parity controls separately. Synthetic EXPLAIN after VACUUM ANALYZE: anon original84.95ms 2371 combined buffers -> candidate12.05ms1544; authenticated65.994ms2371->17.397ms1548; service_role66.542ms2371->7.7ms1101. Candidate uses recursive index scans; original bitmap+ aggregate (not production plan). No production metadata/index verification attempted. Guard source/metadata, NOT NULL dimensions and exact covering index are checked before any write; separately authorized protected application required. Actual observed offset600 ID request is already index-first, exact count and hydration; don't substitute deep House #4379 or attribute both to this RPC.
+
+Exact checked-in source c19ee71ff76facb0a7da62a4f078dd5892da15a9; existing index 75823c6185783e03f864b21e11e030cfd99e68d2; base c883bb34decda7b14bbb53240248271349092303. Keep distinct from #4379 and the search RPC. Reported timings are fixture results, not production estimates.
