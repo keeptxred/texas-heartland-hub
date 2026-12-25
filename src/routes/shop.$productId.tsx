@@ -178,7 +178,7 @@ function ProductDetails({ product }: { product: Product }) {
             />
           </div>
           {galleryImages.length > 1 && (
-            <div className="grid grid-cols-5 gap-2" aria-label="Product image gallery">
+            <div className="grid grid-cols-5 gap-2" role="group" aria-label="Product image gallery">
               {galleryImages.map((image, index) => (
                 <button
                   key={image}
