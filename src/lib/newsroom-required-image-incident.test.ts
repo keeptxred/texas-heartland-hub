@@ -148,7 +148,7 @@ describe("December legislative image recovery uses verified physical policy targ
           expect(subject.concreteSubject).toContain(phrase);
           expect(modelPrompt).toContain(phrase);
         }
-        for (const phrase of required.slice(0, 4)) expect(standardModelPrompt).toContain(phrase);
+        for (const phrase of required) expect(standardModelPrompt).toContain(phrase);
         expect(modelPrompt).not.toContain("PRIMARY SUBJECT: the real-world Texas location and traffic aftermath");
       }
       expect(newsroomAbstractPolicyVisualSubject({ slug: slug + "-unrelated", title }, base)).toBe(base);
