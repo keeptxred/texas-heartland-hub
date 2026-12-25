@@ -4,6 +4,19 @@ import re
 import sys
 
 SCOPE = "rows5-13-15-20-29-78"
+NEWS_SCOPE = "rows1-12"
+COMBINED = "rows1-12-and-5-13-15-20-29-78"
+NEWS_PATHS = frozenset({
+    "src/routes/index.tsx",
+    "src/routes/news.index.tsx",
+    "src/components/current-news-read-notice.tsx",
+    "scripts/newsroom/verify-1-12-news-receipts.mjs",
+    "src/lib/current-news-snapshot.ts",
+    "src/lib/daily-news.functions.ts",
+    "scripts/lobbying/responsive-deps/package.json",
+    "scripts/lobbying/responsive-deps/package-lock.json",
+})
+SHARED = frozenset({".github/workflows/verify-live-civic-guide-14-19.yml", "scripts/newsroom/verify-4426-natural-scope.py"})
 PATHS = frozenset({
     ".github/workflows/verify-live-civic-guide-14-19.yml",
     "scripts/newsroom/verify-4426-natural-scope.py",
@@ -58,7 +71,13 @@ def selected(pages, sha):
                 touched.add(old)
     if len(seen) >= 3000:
         raise ValueError("GitHub commit changed-file limit reached")
-    return SCOPE if PATHS.intersection(touched) else ""
+    news = bool(NEWS_PATHS.intersection(touched))
+    six = bool((PATHS - SHARED).intersection(touched))
+    if news and six:
+        return COMBINED
+    if news:
+        return NEWS_SCOPE
+    return SCOPE if six or SHARED.intersection(touched) else ""
 
 
 def self_test():
@@ -67,7 +86,7 @@ def self_test():
         return dict(filename=path, status=status, **kw)
     def page(rows, **kw):
         return dict(sha=sha, parents=[{"sha": parent}], files=rows) | kw
-    assert all(selected([page([row(x)])], sha) == SCOPE for x in PATHS)
+    assert all(selected([page([row(x)])], sha) == (COMBINED if x in NEWS_PATHS else SCOPE) for x in PATHS)
     assert selected([page([row("src/routes/bills.tsx")])], sha) == ""
     assert selected([page([row("x/src/routes/shop.index.tsx")])], sha) == ""
     assert selected([page([row("src/routes/shop.index.tsx", "unchanged")])], sha) == ""
@@ -76,6 +95,9 @@ def self_test():
     full = [row("unrelated/" + str(i)) for i in range(100)]
     assert selected([page(full), page([row("src/routes/privacy.tsx")])], sha) == SCOPE
     assert selected([page(full), page([row("unrelated/last")])], sha) == ""
+    assert all(selected([page([row(x)])], sha) == (COMBINED if x in PATHS else NEWS_SCOPE) for x in NEWS_PATHS)
+    assert selected([page([row("src/routes/index.tsx"), row(".github/workflows/verify-live-civic-guide-14-19.yml")])], sha) == NEWS_SCOPE
+    assert selected([page([row("src/routes/index.tsx"), row("src/routes/shop.index.tsx")])], sha) == COMBINED
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -99,7 +121,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(PATHS) + 7} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(PATHS) + len(NEWS_PATHS) + 9} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
@@ -111,6 +133,6 @@ if __name__ == "__main__":
         except (ValueError, TypeError):
             sys.exit("Automatic scope refused: exact changed-path proof unavailable; no browser run")
         print("selected=" + scope)
-        print("Selected six-page audit" if scope else "Unrelated exact protected change; browser audit not launched", file=sys.stderr)
+        print("Selected scoped audit: " + scope if scope else "Unrelated exact protected change; browser audit not launched", file=sys.stderr)
     else:
         sys.exit("Expected exact commit SHA or --self-test")
