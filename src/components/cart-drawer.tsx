@@ -30,11 +30,14 @@ function attachCartDialogBoundary(dialog: HTMLElement) {
 }
 
 export function CartButton() {
-  const { count, open } = useCart();
+  const { count, open, isReady } = useCart();
   return (
     <button
+      type="button"
+      disabled={!isReady}
+      data-cart-ready={isReady}
       onClick={open}
-      className="fixed bottom-6 right-6 z-[100] inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 shadow-xl shadow-primary/30 hover:bg-primary/90 transition-colors font-semibold"
+      className="fixed bottom-6 right-6 z-[100] inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 shadow-xl shadow-primary/30 hover:bg-primary/90 transition-colors font-semibold disabled:cursor-wait"
       aria-label={`Open bag, ${count} items`}
     >
       <span>🛍 Bag</span>
