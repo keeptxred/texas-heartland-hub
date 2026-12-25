@@ -113,7 +113,7 @@ function formatPrice(product: Product) {
   return range.min === range.max ? money.format(range.min) : `${money.format(range.min)}–${money.format(range.max)}`;
 }
 
-function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: Product }) {
   const displayTitle = seoTitle(product);
   const colorToImage = new Map<string, string>();
   for (const variant of availableProductVariants(product)) {
@@ -125,60 +125,61 @@ function ProductCard({ product }: { product: Product }) {
   const displayImage = (selectedColor && colorToImage.get(selectedColor)) || product.image;
 
   return (
-    <Link
-      to="/shop/$productId"
-      params={{ productId: product.id }}
+    <article
       className="group overflow-hidden rounded-xl border border-border bg-card text-left transition-all hover:-translate-y-0.5 hover:shadow-lg"
     >
-      <div className="aspect-square overflow-hidden bg-muted">
-        <img
-          key={displayImage}
-          src={displayImage}
-          alt={seoAlt(product, selectedColor)}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className="p-4">
-        <div className="mb-2 flex flex-wrap gap-1">
-          {product.isNew ? <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase">New</span> : null}
-          {product.isOnSale ? <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase text-primary-foreground">Sale</span> : null}
+      <Link
+        to="/shop/$productId"
+        params={{ productId: product.id }}
+        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+      >
+        <div className="aspect-square overflow-hidden bg-muted">
+          <img
+            key={displayImage}
+            src={displayImage}
+            alt={seoAlt(product, selectedColor)}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         </div>
-        <h3 className="line-clamp-2 font-display text-base leading-tight transition-colors group-hover:text-primary">
-          {displayTitle}
-        </h3>
-        <div className="mt-2 flex items-center justify-between">
-          <span className="font-semibold">{formatPrice(product)}</span>
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">View</span>
-        </div>
-        {colorChips.length > 0 ? (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {colorChips.map((color) => {
-              const selected = color === selectedColor;
-              return (
-                <button
-                  key={color}
-                  type="button"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    setSelectedColor(selected ? null : color);
-                  }}
-                  aria-pressed={selected}
-                  className={`rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                    selected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-secondary text-secondary-foreground hover:border-primary/60"
-                  }`}
-                >
-                  {color}
-                </button>
-              );
-            })}
+        <div className="p-4">
+          <div className="mb-2 flex flex-wrap gap-1">
+            {product.isNew ? <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase">New</span> : null}
+            {product.isOnSale ? <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase text-primary-foreground">Sale</span> : null}
           </div>
-        ) : null}
-      </div>
-    </Link>
+          <h3 className="line-clamp-2 font-display text-base leading-tight transition-colors group-hover:text-primary">
+            {displayTitle}
+          </h3>
+          <div className="mt-2 flex items-center justify-between">
+            <span className="font-semibold">{formatPrice(product)}</span>
+            <span className="text-[11px] uppercase tracking-wider text-muted-foreground">View</span>
+          </div>
+        </div>
+      </Link>
+      {colorChips.length > 0 ? (
+        <div role="group" aria-label={`Color previews for ${displayTitle}`} className="flex flex-wrap gap-1 px-4 pb-4">
+          {colorChips.map((color) => {
+            const selected = color === selectedColor;
+            return (
+              <button
+                key={color}
+                type="button"
+                onClick={() => setSelectedColor(current => current === color ? null : color)}
+                aria-label={`Preview ${color} color for ${displayTitle}`}
+                aria-pressed={selected}
+                className={`min-h-7 min-w-7 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  selected
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-secondary text-secondary-foreground hover:border-primary/60"
+                }`}
+              >
+                {color}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </article>
   );
 }
 
@@ -371,9 +372,12 @@ function ShopPage() {
         ) : null}
 
         {products.length > 0 && filteredProducts.length > 0 ? (
+          <>
+          <p className="mb-4 text-sm text-muted-foreground">Color buttons preview available product images only. Open a product to choose the exact color and size before checkout.</p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}
           </div>
+          </>
         ) : null}
 
         {products.length > 0 && filteredProducts.length === 0 ? (

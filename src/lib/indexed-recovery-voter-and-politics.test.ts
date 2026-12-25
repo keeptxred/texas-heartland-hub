@@ -15,7 +15,8 @@ const watch = read("scripts/authority/review-indexed-reference.mjs");
 function assertContract(voter: string, politics: string, sitemap: string, registry: { records: { path: string; reviewDays: number; sources: string[] }[] }, evidence: { checks: { id: number; requiredText: string[]; requiredLinks: string[] }[] }, metadata: string, watch: string) {
   const v = [
     'const REGISTRATION_REVIEWED = "2026-12-08";',
-    'const REGISTRATION_UPDATED = "2026-12-21";',
+    'const REGISTRATION_UPDATED = "2026-12-24";',
+    'const FILING_REVIEWED = "2026-12-21";',
     'dateModified: REGISTRATION_UPDATED',
     'Register at least 30 days before the election',
     'Saturday, May 1, 2027',
@@ -41,8 +42,14 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
   for (const item of v) assert.ok(voter.includes(item), "Missing voter witness: " + item);
   assert.ok(!voter.includes("November 3 general election is past"), "Old deadline-only copy");
   const p = [
-    'const POLITICS_UPDATED = "2026-12-21";',
+    'const POLITICS_UPDATED = "2026-12-24";',
+    'const POLITICS_HISTORICAL_CHECKED = "2026-12-21";',
     'When did Texas become a state?',
+    'Not by district number alone',
+    'Plan C2193; the Council identifies Plan C2333',
+    'April 27, 2026 and issuance of judgment on May 29, 2026',
+    'not evidence that every separate redistricting dispute has been resolved',
+    'not an election forecast or new result',
     'admitted to the United States on <strong>December 29, 1845</strong>',
     'formal transfer of government took place later, on <strong>February 19, 1846</strong>',
     'not a second admission to the Union.',
@@ -59,7 +66,7 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
   const description = politics.match(/const POLITICS_DESCRIPTION = "([^"]+)";/)?.[1];
   assert.ok(description && description.length <= 160 && metadata.includes(JSON.stringify(description)), "Hub SEO description must align with metadata override and source graph");
   for (const path of ["/texas-politics", "/register-to-vote"]) {
-    assert.ok(sitemap.includes(JSON.stringify(path) + ': "2026-12-21"'), "Missing substantive date");
+    assert.ok(sitemap.includes(JSON.stringify(path) + ': "2026-12-24"'), "Missing substantive date");
     const rows = registry.records.filter((record) => record.path === path);
     assert.equal(rows.length, 1);
     assert.equal(rows[0].reviewDays, 30);
@@ -69,10 +76,13 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
       "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html",
       "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html",
       "https://keeptxred.com/register-to-vote",
+      "https://redistricting.capitol.texas.gov/current-districts",
+      "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html",
     ] : [
       "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
       "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
       "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf",
+      "https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf",
       "https://keeptxred.com/texas-politics",
     ];
     for (const url of expected) {
@@ -84,6 +94,9 @@ function assertContract(voter: string, politics: string, sitemap: string, regist
     }
   }
   assert.ok(watch.includes('allowed.add("www.tsl.texas.gov")'), "TSLAC archival sources must be permitted by the existing review runner");
+  assert.ok(watch.includes('const approvedDistrictMap = "https://redistricting.capitol.texas.gov/current-districts";'), "Exact official map source must be allowed");
+  assert.ok(watch.includes('const approvedDistrictCourt = "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html";'), "Exact official court source must be allowed");
+  assert.ok(watch.includes("[approvedBoardPacket, approvedUntCv, approvedDistrictMap, approvedDistrictCourt].includes"), "Use the exact-source allowance rather than a broad new host");
 }
 
 describe("indexed Recovery 3 Texas political and voter resource corrections", () => {
@@ -93,8 +106,12 @@ describe("indexed Recovery 3 Texas political and voter resource corrections", ()
   it("rejects expanded limited-ballot availability", () => expect(() => verify(voter.replace("not on Election Day.", "including on Election Day."))).toThrow());
   it("rejects a wrong original-signature deadline", () => expect(() => verify(voter.replace("within four business days", "within five business days"))).toThrow());
   it("rejects a false Texas admission date", () => expect(() => verify(voter, politics.replace("admitted to the United States on <strong>December 29, 1845</strong>", "admitted to the United States on <strong>February 19, 1846</strong>"))).toThrow());
+  it("rejects a swapped map-plan identity or unsupported court conclusion", () => {
+    expect(() => verify(voter, politics.replace("Plan C2193; the Council identifies Plan C2333", "Plan C2333; the Council identifies Plan C2193"))).toThrow();
+    expect(() => verify(voter, politics.replace("not evidence that every separate redistricting dispute has been resolved", "proof that all disputes ended"))).toThrow();
+  });
   it("rejects an indexable filtered hub", () => expect(() => verify(voter, politics.replace("noindex: Boolean(topic.trim())", "noindex: false"))).toThrow());
-  it("rejects a stale sitemap date", () => expect(() => verify(voter, politics, sitemap.replace('"/register-to-vote": "2026-12-21"', '"/register-to-vote": "2026-12-08"'))).toThrow());
+  it("rejects a stale sitemap date", () => expect(() => verify(voter, politics, sitemap.replace('"/register-to-vote": "2026-12-24"', '"/register-to-vote": "2026-12-08"'))).toThrow());
   it("rejects an absent reviewed source", () => {
     const copy = structuredClone(registry);
     copy.records.find((row: { path: string }) => row.path === "/register-to-vote").sources = copy.records.find((row: { path: string }) => row.path === "/register-to-vote").sources.filter((source: string) => !source.includes("/may-1-2027-election"));

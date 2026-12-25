@@ -8,7 +8,7 @@ import { billSearchPath } from '@/lib/bill-public-path';
 import { cachedPublicBill } from '@/lib/public-bill-cache';
 
 import { boundBillDirectoryRequest } from '@/lib/bill-directory-transport';
-import { observeDefaultBillDirectoryRead } from '@/lib/bill-directory-diagnostics';
+import { billDirectoryOffsetBucket, observeDefaultBillDirectoryRead, recordOtherBillDirectoryFailure } from '@/lib/bill-directory-diagnostics';
 
 const db = supabase as any;
 export const SITE_URL = 'https://keeptxred.com';
@@ -223,75 +223,97 @@ async function loadBills({ search = '', status = '', legislature, chamber = '', 
   // their own equivalent one-request deadline above.
   // There is no retry for a timeout or gateway/unknown error. Transport abort
   // does not guarantee cancellation of already-started database work.
-  const directorySignal = AbortSignal.timeout(10_000);
-  let query = db
-    .from('bills')
-    .select(indexFirst ? 'id' : BILL_LIST_COLUMNS, { count: 'exact' })
-    .eq('is_active', true)
-    .order(sort === 'bill-number' ? 'bill_number' : 'last_action_date', { ascending: sort !== 'latest', nullsFirst: false })
-    .order('id', { ascending: true })
-    .range(offset, offset + limit - 1);
-  if (status) {
-    const codes = STATUS_GROUPS[status];
-    query = codes?.length ? query.in('current_status_code', codes) : query.eq('current_status_code', status);
-  }
-  // A direct HCR/SJR/SR identifier must work even when the home directory defaults to statutes.
-  const directResolutionLookup = /^(?:hcr|scr|hjr|sjr|hr|sr)\s*\d+\b/i.test(search.trim());
-  if (kind === 'substantive' && !directResolutionLookup) query = query.in('bill_type', ['hb', 'sb']);
-  if (kind === 'resolutions') query = query.in('bill_type', ['hcr', 'scr', 'hr', 'sr', 'hjr', 'sjr']);
-  if (legislature) query = query.eq('legislature_number', legislature);
-  if (sessionCode) query = query.eq('session_code', sessionCode.toUpperCase());
-  if (chamber) query = query.eq('chamber', chamber);
-  if (billType) query = query.eq('bill_type', normalizeBillType(billType));
-  if (search) {
-    const safe = search.replace(/[,%()]/g, ' ').trim();
-    query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
-  }
-  const { data, error, count } = await query.retry(false).abortSignal(directorySignal);
-  // A response that arrives after the budget cannot become a healthy page.
-  directorySignal.throwIfAborted();
-  const validCount = (value: unknown): value is number =>
-    typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
-  if (error) {
-    // PGRST103 alone denotes a potentially out-of-range page. Use the same
-    // deadline and exact count; an in-range or incomplete probe is not a 404.
-    if (offset > 0 && error.code === 'PGRST103') {
-      const probe = await query.range(0, 0).retry(false).abortSignal(directorySignal);
-      directorySignal.throwIfAborted();
-      if (probe.error) throw probe.error;
-      if (!validCount(probe.count) || offset < probe.count) {
-        throw error;
+  const started = Date.now();
+  let stage: Parameters<typeof recordOtherBillDirectoryFailure>[2] =
+    indexFirst ? 'index_exact_count' : 'wide_exact_count';
+  try {
+    const directorySignal = AbortSignal.timeout(10_000);
+    let query = db
+      .from('bills')
+      .select(indexFirst ? 'id' : BILL_LIST_COLUMNS, { count: 'exact' })
+      .eq('is_active', true)
+      .order(sort === 'bill-number' ? 'bill_number' : 'last_action_date', { ascending: sort !== 'latest', nullsFirst: false })
+      .order('id', { ascending: true })
+      .range(offset, offset + limit - 1);
+    if (status) {
+      const codes = STATUS_GROUPS[status];
+      query = codes?.length ? query.in('current_status_code', codes) : query.eq('current_status_code', status);
+    }
+    // A direct HCR/SJR/SR identifier must work even when the home directory defaults to statutes.
+    const directResolutionLookup = /^(?:hcr|scr|hjr|sjr|hr|sr)\s*\d+\b/i.test(search.trim());
+    if (kind === 'substantive' && !directResolutionLookup) query = query.in('bill_type', ['hb', 'sb']);
+    if (kind === 'resolutions') query = query.in('bill_type', ['hcr', 'scr', 'hr', 'sr', 'hjr', 'sjr']);
+    if (legislature) query = query.eq('legislature_number', legislature);
+    if (sessionCode) query = query.eq('session_code', sessionCode.toUpperCase());
+    if (chamber) query = query.eq('chamber', chamber);
+    if (billType) query = query.eq('bill_type', normalizeBillType(billType));
+    if (search) {
+      const safe = search.replace(/[,%()]/g, ' ').trim();
+      query = query.or(`bill_identifier.ilike.%${safe}%,caption.ilike.%${safe}%`);
+    }
+    const { data, error, count } = await query.retry(false).abortSignal(directorySignal);
+    // A response that arrives after the budget cannot become a healthy page.
+    directorySignal.throwIfAborted();
+    const validCount = (value: unknown): value is number =>
+      typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+    if (error) {
+      // PGRST103 alone denotes a potentially out-of-range page. Use the same
+      // deadline and exact count; an in-range or incomplete probe is not a 404.
+      if (offset > 0 && error.code === 'PGRST103') {
+        stage = 'range_exact_count_recovery';
+        const probe = await query.range(0, 0).retry(false).abortSignal(directorySignal);
+        directorySignal.throwIfAborted();
+        if (probe.error) throw probe.error;
+        if (!validCount(probe.count) || offset < probe.count) {
+          throw error;
+        }
+        return { bills: [], count: probe.count };
       }
-      return { bills: [], count: probe.count };
+      throw error;
+    }
+    if (!indexFirst) {
+      // A canonical default cache miss must not render a fabricated empty or
+      // partial page when the exact count/rows are missing or inconsistent.
+      // A legitimate zero is valid and remains uncached by the existing policy.
+      if (requireExactDefaultFirst && (!validCount(count) || !Array.isArray(data) || data.length !== Math.min(count, limit))) {
+        throw new Error("Default Bills exact result incomplete");
+      }
+      return { bills: (data ?? []) as Bill[], count: count ?? 0 };
+    }
+
+    const ids = (data ?? []).map((row: { id: string }) => row.id);
+    if (!ids.length) return { bills: [] as Bill[], count: count ?? 0 };
+
+    stage = 'identity_hydration';
+    const hydration = db
+      .from('bills')
+      .select(BILL_LIST_COLUMNS)
+      .in('id', ids);
+    const { data: fullRows, error: hydrationError } = await hydration.retry(false).abortSignal(directorySignal);
+    directorySignal.throwIfAborted();
+    if (hydrationError) throw hydrationError;
+
+    // PostgREST .in() does not promise ID order. Keep the original stable
+    // last_action_date DESC NULLS LAST, id ASC order from the indexed page.
+    const byId = new Map<string, Bill>(((fullRows ?? []) as Bill[]).map((row) => [row.id, row]));
+    const bills = ids.map((id: string) => byId.get(id)).filter((row: Bill | undefined): row is Bill => Boolean(row));
+    return { bills, count: count ?? 0 };
+  } catch (error) {
+    // The exact first24 cache loader already has its original fixed observer.
+    // All other direct reads emit one terminal stage per actual failing load,
+    // not per coalesced caller. Search and optional facets remain unchanged.
+    if (!requireExactDefaultFirst) {
+      try {
+        const cohort = !search && !status && !legislature && !chamber && !billType && !sessionCode && !sponsor &&
+          kind === 'substantive' && sort === 'latest' && limit === 24
+          ? 'default_eligible' : 'other_directory';
+        recordOtherBillDirectoryFailure(error, started, stage, cohort, billDirectoryOffsetBucket(offset));
+      } catch {
+        // Diagnostic failures never change the mandatory read outcome.
+      }
     }
     throw error;
   }
-  if (!indexFirst) {
-    // A canonical default cache miss must not render a fabricated empty or
-    // partial page when the exact count/rows are missing or inconsistent.
-    // A legitimate zero is valid and remains uncached by the existing policy.
-    if (requireExactDefaultFirst && (!validCount(count) || !Array.isArray(data) || data.length !== Math.min(count, limit))) {
-      throw new Error("Default Bills exact result incomplete");
-    }
-    return { bills: (data ?? []) as Bill[], count: count ?? 0 };
-  }
-
-  const ids = (data ?? []).map((row: { id: string }) => row.id);
-  if (!ids.length) return { bills: [] as Bill[], count: count ?? 0 };
-
-  const hydration = db
-    .from('bills')
-    .select(BILL_LIST_COLUMNS)
-    .in('id', ids);
-  const { data: fullRows, error: hydrationError } = await hydration.retry(false).abortSignal(directorySignal);
-  directorySignal.throwIfAborted();
-  if (hydrationError) throw hydrationError;
-
-  // PostgREST .in() does not promise ID order. Keep the original stable
-  // last_action_date DESC NULLS LAST, id ASC order from the indexed page.
-  const byId = new Map<string, Bill>(((fullRows ?? []) as Bill[]).map((row) => [row.id, row]));
-  const bills = ids.map((id: string) => byId.get(id)).filter((row: Bill | undefined): row is Bill => Boolean(row));
-  return { bills, count: count ?? 0 };
 }
 
 let filterOptionsPromise: Promise<any> | null = null;

@@ -74,9 +74,10 @@ function stripPrivateFields(rows: DailyArticleRow[], currentNewsOnly = false, in
     }));
 }
 
-async function loadPublishedDailyArticles(limit: number, currentNewsOnly = false): Promise<DailyArticle[]> {
+async function loadPublishedDailyArticles(limit: number, currentNewsOnly = false, onUnavailable?: () => void): Promise<DailyArticle[]> {
   const supabase = getSupabaseClient();
-  if (!supabase || limit <= 0) return [];
+  if (limit <= 0) return [];
+  if (!supabase) { onUnavailable?.(); return []; }
 
   const rows: DailyArticleRow[] = [];
   const cutoff = currentNewsOnly
@@ -93,6 +94,7 @@ async function loadPublishedDailyArticles(limit: number, currentNewsOnly = false
 
     if (error) {
       console.error("loadPublishedDailyArticles failed", error);
+      onUnavailable?.();
       return [];
     }
 
@@ -104,9 +106,10 @@ async function loadPublishedDailyArticles(limit: number, currentNewsOnly = false
   return stripPrivateFields(rows, currentNewsOnly);
 }
 
-async function loadFreshBreakingArticles(limit = 12): Promise<DailyArticle[]> {
+async function loadFreshBreakingArticles(limit = 12, onUnavailable?: () => void): Promise<DailyArticle[]> {
   const supabase = getSupabaseClient();
-  if (!supabase || limit <= 0) return [];
+  if (limit <= 0) return [];
+  if (!supabase) { onUnavailable?.(); return []; }
 
   const cutoff = new Date(Date.now() - PUBLIC_BREAKING_WINDOW_MS).toISOString();
   const { data, error } = await supabase
@@ -120,6 +123,7 @@ async function loadFreshBreakingArticles(limit = 12): Promise<DailyArticle[]> {
 
   if (error) {
     console.error("loadFreshBreakingArticles failed", error);
+    onUnavailable?.();
     return [];
   }
 
@@ -127,9 +131,11 @@ async function loadFreshBreakingArticles(limit = 12): Promise<DailyArticle[]> {
 }
 
 export const getDailyArticles = createServerFn({ method: "GET" }).handler(async () => {
+  let dailyUnavailable = false;
+  let breakingUnavailable = false;
   const [rawDaily, freshBreaking] = await Promise.all([
-    loadPublishedDailyArticles(80, true),
-    loadFreshBreakingArticles(),
+    loadPublishedDailyArticles(80, true, () => { dailyUnavailable = true; }),
+    loadFreshBreakingArticles(12, () => { breakingUnavailable = true; }),
   ]);
 
   const dailyRotated = rawDaily.map((article) => ({
@@ -138,7 +144,12 @@ export const getDailyArticles = createServerFn({ method: "GET" }).handler(async 
   }));
 
   const merged = dedupeByTitle([...freshBreaking, ...dailyRotated]).slice(0, 30);
-  return { articles: merged };
+  return {
+    articles: merged,
+    readStatus: dailyUnavailable && breakingUnavailable ? "unavailable" as const
+      : dailyUnavailable || breakingUnavailable ? "partial" as const : "complete" as const,
+    checkedAt: new Date().toISOString(),
+  };
 });
 
 

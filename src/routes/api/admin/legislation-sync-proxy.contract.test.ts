@@ -87,6 +87,7 @@ describe("legislation proxy runtime conditional verification", () => {
         expect(init.cache).toBe("no-store");
         expect(init.method).toBe("GET");
         expect(init.redirect).toBe("error");
+        expect(init.signal).toBeInstanceOf(AbortSignal);
         const next=planned.shift();
         if(!next)throw new Error("unexpected fallback or retry");
         return next(headers,url);
@@ -153,6 +154,37 @@ describe("legislation proxy runtime conditional verification", () => {
     await check([h=>{known(h);return notModified(null);},h=>{none(h);throw new Error("synthetic full validation transport");}],401);
     expect(db).toBe(beforeBroken+1);
     await check(h=>{none(h);return complete();},200);
+
+    // The observed initial GitHub run lookup transport exception must never
+    // become authorization or retry a database request. Only one fresh read.
+    const beforeTransport=db;
+    await check([h=>{known(h);throw new TypeError("synthetic private transport");},
+      h=>{none(h);expect(db).toBe(beforeTransport);return complete();}],200);
+    expect(db).toBe(beforeTransport+1);
+    for(const invalid of [{id:702},{status:"completed"},{head_sha:"b".repeat(40)},{head_branch:"feature"},{path:".github/workflows/untrusted.yml"}]){
+      const before=db;
+      await check([h=>{known(h);throw new TypeError("synthetic private transport");},h=>{none(h);return complete(invalid);}],401);
+      expect(db).toBe(before);
+      await check(h=>{none(h);return complete();},200);
+    }
+    for(const unavailable of [
+      (h:Headers)=>{none(h);throw new TypeError("synthetic private transport");},
+      (h:Headers)=>{none(h);return notModified();},
+      (h:Headers)=>{none(h);return new Response(null,{status:429});},
+      (h:Headers)=>{none(h);return new Response(null,{status:403,headers:{"x-ratelimit-remaining":"0"}});},
+      (h:Headers)=>{none(h);return new Response(null,{status:500});},
+    ]){
+      const before=db;
+      await check([h=>{known(h);throw new TypeError("synthetic private transport");},unavailable],401);
+      expect(db).toBe(before);
+      await check(h=>{none(h);return complete();},200);
+    }
+    const beforeColdTransport=db;
+    await check([h=>{none(h);throw new TypeError("synthetic private transport");},h=>{none(h);expect(db).toBe(beforeColdTransport);return complete({id:880});}],200,"synthetic-cold","880");
+    expect(db).toBe(beforeColdTransport+1);
+    expect(logs.mock.calls.some(x=>x[0]==="legislation_proxy_github_transport_revalidate")).toBe(true);
+    expect(logs.mock.calls.some(x=>x[0]==="legislation_proxy_github_transport_denied")).toBe(true);
+    expect(JSON.stringify(logs.mock.calls)).not.toContain("synthetic private transport");
     // An expired proof while the conditional is in flight cannot authenticate.
     const beforeExpired=db;
     await check([h=>{known(h);clock+=30_001;return notModified();},h=>{none(h);expect(db).toBe(beforeExpired);return complete();}],200);

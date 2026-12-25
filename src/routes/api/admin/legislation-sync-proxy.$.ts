@@ -71,11 +71,12 @@ async function verifyGithubRun(request: Request) {
   const stored = prior && prior.expiresAt > Date.now() ? prior : undefined;
   if (prior && !stored) verifiedRunEtags.delete(key);
   const endpoint = `https://api.github.com/repos/${EXPECTED_REPOSITORY}/actions/runs/${credential.runId}`;
-  // At most one extra read-only full validation on an unusable conditional response.
+  // At most one extra read-only full validation on initial transport failure
+  // or an unusable conditional response (not both).
   // Neither a 304 lacking exact proof nor a failed fallback authorizes any DB request.
-  const getRun = (etag?: string, fallback = false) => fetch(endpoint, {
+  const getRun = (etag?: string) => fetch(endpoint, {
     method: "GET", cache: "no-store", redirect: "error",
-    ...(fallback ? { signal: AbortSignal.timeout(5000) } : {}),
+    signal: AbortSignal.timeout(5000),
     headers: {
       Authorization: `Bearer ${credential.token}`,
       Accept: "application/vnd.github+json",
@@ -84,9 +85,35 @@ async function verifyGithubRun(request: Request) {
       ...(etag ? { "If-None-Match": etag } : {}),
     },
   });
-  let response = await getRun(stored?.etag);
+  let response: Response;
+  let transportFallback = false;
   let conditionalFallback = false;
+  try {
+    response = await getRun(stored?.etag);
+  } catch {
+    // A fetch exception before an HTTP response is not a verified identity.
+    // Revoke conditional proof and use one fresh read-only validation, sharing
+    // the existing one-extra-read budget. Never retry any database request.
+    verifiedRunEtags.delete(key);
+    transportFallback = true;
+    console.warn("legislation_proxy_github_transport_revalidate");
+    try {
+      response = await getRun();
+    } catch {
+      verifiedRunEtags.delete(key);
+      console.warn("legislation_proxy_github_transport_denied");
+      return false;
+    }
+  }
   if (response.status === 304) {
+    if (transportFallback) {
+      verifiedRunEtags.delete(key);
+      console.warn("legislation_proxy_github_transport_denied", {
+        reason: "unexpected_unconditional_304",
+        rateLimited: response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after"),
+      });
+      return false;
+    }
     const current = verifiedRunEtags.get(key);
     const responseEtag = response.headers.get("etag");
     const now = Date.now();
@@ -109,7 +136,7 @@ async function verifyGithubRun(request: Request) {
     conditionalFallback = true;
     console.warn("legislation_proxy_github_conditional_revalidate", { reason });
     try {
-      response = await getRun(undefined, true);
+      response = await getRun();
     } catch {
       verifiedRunEtags.delete(key);
       console.warn("legislation_proxy_github_conditional_denied", { reason: "full_validation_transport" });
@@ -122,7 +149,7 @@ async function verifyGithubRun(request: Request) {
       (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" ||
         response.headers.has("retry-after")));
     console.warn("legislation_proxy_github_verification_denied", {
-      githubStatus: response.status, rateLimited, conditionalFallback,
+      githubStatus: response.status, rateLimited, conditionalFallback, transportFallback,
     });
     return false;
   }

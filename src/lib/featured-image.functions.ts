@@ -212,7 +212,7 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
 }
 
 /**
- * Four October newsroom image failures came from a mismatch between abstract
+ * Repeated newsroom image failures came from a mismatch between abstract
  * legal/policy headlines and generic photo prompts. Use story-specific visible
  * subjects without reenacting a lawsuit, creating fake government documents, or
  * claiming the photograph depicts the actual venue or event.
@@ -223,6 +223,19 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
  */
 export function newsroomAbstractPolicyVisualSubject(row: Pick<ArticleRow, "slug" | "title">, subject: SubjectExtract): SubjectExtract {
   const visualAssignments: Record<string, { domain: Domain; scene: string }> = {
+    // December 24 strict vision rejections: exact introduced bill subjects, not generic same-domain scenes.
+    "2026-12-23-proposed-texas-legislation-would-require-bleeding-control-stations-in-public-sch": {
+      domain: "politics",
+      scene: "Proposed policy only: not proof of any school installation or emergency. Photorealistic representative view in an empty anonymous public-school hallway. Foreground open wall-mounted bleeding-control supply station with packaged compression bandages, tourniquets, gloves and an emergency alerting device; nearby training table with sealed supplies and blank instruction booklet. Station and supplies dominate; doors and lockers are school context only. No students, people, blood, injuries, actual campus name, readable text, logos or reenactment.",
+    },
+    "2026-12-20-texas-senate-joint-resolution-proposes-new-texas-strong-defense-fund-for-oil-and": {
+      domain: "politics",
+      scene: "Proposed severance-tax revenue allocation only, NOT a photograph of an official hearing, enacted fund or grant award. Photorealistic representative public-budget workspace in an anonymous oil-and-gas-producing Texas community. Foreground open budget binder, unreadable revenue-allocation worksheets, calculator and grant-planning folders; through office window distant recognizable oilfield service equipment and storage tanks. Paperwork dominates, not a lone pump. No actual amounts, readable documents, people, logos or seals.",
+    },
+    "2026-12-19-hb-1558-proposed-legislation-would-establish-online-voter-registration-in-texas": {
+      domain: "politics",
+      scene: "Proposed registration process only, NOT an actual state website or evidence of program operation. Photorealistic anonymous workspace: foreground laptop with deliberately nonfunctional generic blank application layout, empty form fields and consent checkbox; electronic signature pad and stylus, blank unbranded sample ID card back-side up, blank paper voter-registration form nearby. These objects dominate, not an unrelated computer user or ballot box. No person, actual personal information, readable words, official portal branding, agency seals or invented ID details.",
+    },
     "2026-10-15-texas-appeals-order-requiring-prison-air-conditioning": {
       domain: "general",
       scene: "Interior ventilation and cooling infrastructure in an anonymous institutional correctional building: large visible wall-mounted air-conditioning supply vents, clearly recognizable metal cooling ducts, a thermostatic control box with no readable numbers, concrete-block walls and a secured metal doorway. The air-conditioning equipment must fill the composition. This is an illustrative prison-temperature-control setting, NOT a depiction of a specific Texas prison, the reported appeal hearing, or a claimed installed improvement. No inmates, officers, nameplates, fake court scene or readable text.",
@@ -481,7 +494,7 @@ async function generateAndStore(row: ArticleRow, opts: { overwrite?: boolean; be
 
   const sourceSubject = extractImageSubject(row, grounding);
   const subject = newsroomAbstractPolicyVisualSubject(row, sourceSubject);
-  // The four hand-scoped physical briefs already remove identifiable people,
+  // The hand-scoped physical briefs already remove identifiable people,
   // fabricated text, and exact-event reenactments. Do not overwrite the specific
   // subject with the generic sensitive-news courthouse fallback.
   const safeSubject = subject !== sourceSubject ? subject : buildGenerationSafeSubject(subject);

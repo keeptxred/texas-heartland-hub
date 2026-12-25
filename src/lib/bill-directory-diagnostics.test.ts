@@ -50,12 +50,16 @@ describe('mandatory default bills identity read observations', () => {
     expect(fromMock).toHaveBeenCalledTimes(2);
     expect(log).toHaveBeenCalledTimes(1);
   });
-  it('unprofiled query path is unchanged and not misclassified as the exact default', async () => {
+  it('unprofiled query path is unchanged and classified without claiming exact default', async () => {
     const error = {code:'57014'};
     fromMock.mockReturnValueOnce(query({data:null,error}));
     const log = vi.spyOn(console,'error').mockImplementation(()=>{});
     await expect(listBills({kind:'all'})).rejects.toBe(error);
-    expect(log).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log).toHaveBeenCalledWith('bill_directory_mandatory_read_failed', {
+      stage:'wide_exact_count', cohort:'other_directory', offsetBucket:'shallow',
+      category:'provider-code', code:'57014', durationMs:expect.any(Number),
+    });
     expect(fromMock).toHaveBeenCalledTimes(1);
   });
   it('recognizes actual timeout and abort types without leaking names or details', async () => {
@@ -78,5 +82,70 @@ describe('mandatory default bills identity read observations', () => {
     expect(log).toHaveBeenCalledTimes(1);
     expect(await observeDefaultBillDirectoryRead(async()=>({ok:true}))).toEqual({ok:true});
     expect(log).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+describe('additional direct mandatory stages preserve existing read behavior', () => {
+  beforeEach(() => { fromMock.mockReset(); rpcMock.mockReset(); clearPublicBillCache(); });
+  afterEach(() => vi.restoreAllMocks());
+  const error = {code:'57014',message:'private URL or query',details:'Bearer secret'};
+  const expectRecord = (log: any, stage: string, cohort: string, offsetBucket: string) => {
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log).toHaveBeenCalledWith('bill_directory_mandatory_read_failed', {
+      stage, cohort, offsetBucket, category:'provider-code', code:'57014', durationMs:expect.any(Number),
+    });
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/private|Bearer|secret/);
+  };
+  it.each([
+    [24, 'wide_exact_count', 'shallow'],
+    [480, 'index_exact_count', 'mid'],
+    [10008, 'index_exact_count', 'deep'],
+  ] as const)('classifies default-shaped offset cohort without exposing offset (%s)', async (offset, stage, bucket) => {
+    const q = query({data:null,error});
+    fromMock.mockReturnValueOnce(q);
+    const log = vi.spyOn(console,'error').mockImplementation(()=>{});
+    await expect(listBills({...defaultPage,offset})).rejects.toBe(error);
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(q.retry).toHaveBeenCalledTimes(1); expect(q.retry).toHaveBeenCalledWith(false);
+    expectRecord(log,stage,'default_eligible',bucket);
+    expect(Object.keys(log.mock.calls[0][1]).sort()).toEqual(['category','code','durationMs','cohort','offsetBucket','stage'].sort());
+  });
+  it('one actual shared committee cache failure emits one other-directory record', async () => {
+    const q=query({data:null,error}); fromMock.mockReturnValueOnce(q);
+    const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+    const filters={...defaultPage,status:'in-committee',chamber:'house',offset:24};
+    const outcomes=await Promise.allSettled([listBills(filters),listBills(filters)]);
+    expect(outcomes).toEqual([{status:'rejected',reason:error},{status:'rejected',reason:error}]);
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    expectRecord(log,'wide_exact_count','other_directory','shallow');
+  });
+  it('range recovery failure identifies the second stage under the same existing signal', async () => {
+    const q=query({data:null,error});
+    let calls=0;
+    q.then=(resolve:(value:unknown)=>unknown,reject:(error:unknown)=>unknown)=>
+      Promise.resolve(calls++===0?{data:null,error:{code:'PGRST103'}}:{data:null,error}).then(resolve,reject);
+    fromMock.mockReturnValueOnce(q);
+    const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+    await expect(listBills({...defaultPage,offset:10008})).rejects.toBe(error);
+    expect(calls).toBe(2); expect(fromMock).toHaveBeenCalledTimes(1);
+    expect(q.abortSignal.mock.calls[0][0]).toBe(q.abortSignal.mock.calls[1][0]);
+    expectRecord(log,'range_exact_count_recovery','default_eligible','deep');
+  });
+  it('hydration failure identifies the terminal stage without a duplicate selection record', async () => {
+    const a=query({data:[{id:'x'}],count:10010,error:null}),b=query({data:null,error});
+    fromMock.mockReturnValueOnce(a).mockReturnValueOnce(b);
+    const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+    await expect(listBills({...defaultPage,offset:10008})).rejects.toBe(error);
+    expect(fromMock).toHaveBeenCalledTimes(2);
+    expect(a.abortSignal.mock.calls[0][0]).toBe(b.abortSignal.mock.calls[0][0]);
+    expectRecord(log,'identity_hydration','default_eligible','deep');
+  });
+  it('successful deep hydration emits no record and retains exact count and selection order', async () => {
+    const a=query({data:[{id:'b'},{id:'a'}],count:10010,error:null}),b=query({data:[{id:'a'},{id:'b'}],error:null});
+    fromMock.mockReturnValueOnce(a).mockReturnValueOnce(b);
+    const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+    expect(await listBills({...defaultPage,offset:10008})).toEqual({bills:[{id:'b'},{id:'a'}],count:10010});
+    expect(log).not.toHaveBeenCalled();
   });
 });
