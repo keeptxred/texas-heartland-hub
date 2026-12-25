@@ -67,14 +67,22 @@
         "Verify a Texas political claim",
         "When did Texas become a state?",
         "December 29, 1845",
-        "February 19, 1846"
+        "February 19, 1846",
+        "Not by district number alone",
+        "Plan C2193",
+        "Plan C2333",
+        "April 27, 2026",
+        "May 29, 2026"
       ],
       "requiredLinks": [
         "https://www.sos.texas.gov/elections/research-election-data",
         "/glossary",
         "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html",
         "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html",
-        "/register-to-vote"
+        "/register-to-vote",
+        "https://redistricting.capitol.texas.gov/current-districts",
+        "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html",
+        "/texas-politics/texas-redistricting-history"
       ]
     },
     {
@@ -934,7 +942,10 @@
         "Statement of Residence",
         "only during early voting",
         "not on Election Day",
-        "four business days"
+        "four business days",
+        "no later than the 10th day after the written notice was delivered",
+        "This deadline is for receipt, not merely a postmark.",
+        "or a statement that none of those numbers has been issued to you."
       ],
       "requiredLinks": [
         "/county-elections",
@@ -942,7 +953,9 @@
         "https://www.sos.texas.gov/election-advisories/may-1-2027-election",
         "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16",
         "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf",
-        "/texas-politics"
+        "/texas-politics",
+        "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf"
       ]
     },
     {

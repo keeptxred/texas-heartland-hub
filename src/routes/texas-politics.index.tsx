@@ -53,7 +53,10 @@ const POLITICS_TOPICS = [
 ];
 const POLITICS_TITLE = "Texas Politics, Elections & Political History";
 const POLITICS_DESCRIPTION = "Explore Texas politics from statehood and redistricting to present-day elections, political geography, voting rights and government accountability.";
-const POLITICS_UPDATED = "2026-12-21";
+const POLITICS_UPDATED = "2026-12-24";
+const POLITICS_HISTORICAL_CHECKED = "2026-12-21";
+const DISTRICT_MAP_RECORD = "https://redistricting.capitol.texas.gov/current-districts";
+const DISTRICT_COURT_RECORD = "https://www.supremecourt.gov/docket/docketfiles/html/public/25-845.html";
 const TEXAS_ADMISSION_RECORD = "https://www.tsl.texas.gov/ref/abouttx/annexation/dec1845.html";
 const REPUBLIC_HANDOVER_RECORD = "https://www.tsl.texas.gov/treasures/earlystate/nomore-1.html";
 
@@ -66,7 +69,7 @@ export function texasPoliticsHead(topic = "") {
     imageAlt: "Keep TX Red Texas politics, elections, and political history coverage",
     noindex: Boolean(topic.trim()),
   });
-  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, modifiedAt: POLITICS_UPDATED, sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/", TEXAS_ADMISSION_RECORD, REPUBLIC_HANDOVER_RECORD] }) };
+  return { ...seo, scripts: topic.trim() ? [] : collectionPageScripts({ url: seo.url, title: POLITICS_TITLE, description: POLITICS_DESCRIPTION, modifiedAt: POLITICS_UPDATED, sources: ["https://www.sos.texas.gov/elections/research-election-data", "https://wrm.capitol.texas.gov/", "https://capitol.texas.gov/", TEXAS_ADMISSION_RECORD, REPUBLIC_HANDOVER_RECORD, DISTRICT_MAP_RECORD, DISTRICT_COURT_RECORD] }) };
 }
 
 export const Route = createFileRoute("/texas-politics/")({
@@ -141,7 +144,19 @@ function TexasPoliticsPage() {
             <li>Compare the <a href={REPUBLIC_HANDOVER_RECORD} className="font-semibold text-primary underline underline-offset-4">February 19, 1846 Anson Jones valedictory address and ceremony record</a>. It documents the transfer of governing institutions, not a second admission to the Union.</li>
           </ol>
           <p className="mt-3 text-sm leading-6">The same record-reading distinction matters today: distinguish the legal event that creates authority from the date a person actually assumes office. For the historical sequence, see the <a href="/texas-politics/republic-of-texas-government-history" className="font-semibold text-primary underline underline-offset-4">Republic government guide</a>.</p>
-          <p className="mt-3 text-xs text-muted-foreground">Historical example checked <time dateTime={POLITICS_UPDATED}>December 21, 2026</time>; other records retain their own dates.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Historical example checked <time dateTime={POLITICS_HISTORICAL_CHECKED}>December 21, 2026</time>; other records retain their own dates.</p>
+        </section>
+
+        <section className="mt-8 rounded-xl border bg-card p-5 md:p-7" aria-labelledby="district-map-vintage">
+          <h2 id="district-map-vintage" className="font-display text-2xl tracking-tight">Can you compare Texas district election returns across different maps?</h2>
+          <p className="mt-3 leading-7">Not by district number alone. The same numbered seat can cover different communities after redistricting. A change in its reported vote total or turnout can reflect a change in boundaries as well as a change among voters.</p>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6">
+            <li>Start with the election year and office in the <a href="https://www.sos.texas.gov/elections/research-election-data" className="font-semibold text-primary underline underline-offset-4">Secretary of State election-data archive</a>. Its 2019–2024 results archive and 2025–present results archive are separate; distinguish the canvassed return from an election-night update.</li>
+            <li>Match the map identifier on the <a href={DISTRICT_MAP_RECORD} className="font-semibold text-primary underline underline-offset-4">Texas Legislative Council's official district-plan page</a>. The 2022 and 2024 congressional elections used Plan C2193; the Council identifies Plan C2333 for the 2026 congressional elections. The state House (H2316), state Senate (S2168) and State Board of Education (E2106) have separate plans in effect since the 2022 elections. Congressional and state legislative district numbers are not interchangeable.</li>
+            <li>Read the relevant court record rather than treating an old headline as the present map status. The <a href={DISTRICT_COURT_RECORD} className="font-semibold text-primary underline underline-offset-4">Supreme Court docket, No. 25-845</a>, records reversal of the challenged lower-court judgment on April 27, 2026 and issuance of judgment on May 29, 2026. That appeal concerned the injunction; it is not evidence that every separate redistricting dispute has been resolved.</li>
+          </ol>
+          <p className="mt-3 text-sm leading-6">For example, the district number on a 2024 congressional return alone does not establish that the 2026 return describes the same geographic electorate. Keep the year and plan identifier with each figure; for a geographically comparable measure use a documented common-boundary reconstruction, not an unqualified subtraction of totals. See our <a href="/texas-politics/texas-redistricting-history" className="font-semibold text-primary underline underline-offset-4">Texas redistricting history</a> for context. This is a record-reading example, not an election forecast or new result.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Focused map-record example checked <time dateTime={POLITICS_UPDATED}>December 24, 2026</time>; the historical statehood example retains its own review date.</p>
         </section>
 
         <section className="mt-10 max-w-3xl">

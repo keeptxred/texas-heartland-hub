@@ -10,7 +10,10 @@ const ELECTION_CALENDAR = "https://www.sos.texas.gov/elections/important-electio
 const UPDATE_REGISTRATION = "https://www.votetexas.gov/register-to-vote/update-voter-registration";
 const REGISTRATION_FAQ = "https://www.votetexas.gov/faq/registration";
 const REGISTRATION_REVIEWED = "2026-12-08";
-const REGISTRATION_UPDATED = "2026-12-21";
+const REGISTRATION_UPDATED = "2026-12-24";
+const FILING_REVIEWED = "2026-12-21";
+const REGISTRATION_CODE = "https://tcss.legis.texas.gov/resources/EL/htm/EL.13.htm";
+const INCOMPLETE_NOTICE = "https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf";
 const MAY_2027_ELECTION = "https://www.sos.texas.gov/election-advisories/may-1-2027-election";
 const MOVED_WITHIN_COUNTY = "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2025-16";
 const REGISTRATION_FUNDAMENTALS = "https://www.sos.texas.gov/sites/default/files/form-library/documents/voter-reg-fundamental.pdf";
@@ -33,7 +36,7 @@ export const Route = createFileRoute("/register-to-vote")({
         name: "Register to Vote in Texas",
         url: "https://keeptxred.com/register-to-vote",
         dateModified: REGISTRATION_UPDATED,
-        isBasedOn: [VOTE_TEXAS_REGISTER, VOTE_TEXAS_FAQ, SOS_ID_GUIDANCE, ELECTION_CALENDAR, UPDATE_REGISTRATION, REGISTRATION_FAQ, MAY_2027_ELECTION, MOVED_WITHIN_COUNTY, REGISTRATION_FUNDAMENTALS],
+        isBasedOn: [VOTE_TEXAS_REGISTER, VOTE_TEXAS_FAQ, SOS_ID_GUIDANCE, ELECTION_CALENDAR, UPDATE_REGISTRATION, REGISTRATION_FAQ, MAY_2027_ELECTION, MOVED_WITHIN_COUNTY, REGISTRATION_FUNDAMENTALS, REGISTRATION_CODE, INCOMPLETE_NOTICE],
         about: { "@type": "Thing", name: "Texas voter registration" },
       }),
     }],
@@ -53,7 +56,7 @@ function RegisterPage() {
           <a className="mt-4 inline-block font-semibold text-primary underline underline-offset-4" href={VOTE_TEXAS_REGISTER} target="_blank" rel="noopener noreferrer">Check the official registration page →</a>
           <a className="mt-4 block font-semibold text-primary underline underline-offset-4" href={MAY_2027_ELECTION} target="_blank" rel="noopener noreferrer">Official May 1, 2027 election law calendar →</a>
           <a className="mt-4 block font-semibold text-primary underline underline-offset-4" href={ELECTION_CALENDAR} target="_blank" rel="noopener noreferrer">All official election dates →</a>
-          <p className="mt-3 text-xs text-muted-foreground">Filing, deadline and move-after-deadline guidance checked <time dateTime={REGISTRATION_UPDATED}>December 21, 2026</time>.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Filing, deadline and move-after-deadline guidance checked <time dateTime={FILING_REVIEWED}>December 21, 2026</time>.</p>
         </section>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -110,6 +113,18 @@ function RegisterPage() {
           <a href={MOVED_WITHIN_COUNTY} className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Secretary of State advisory on moves and limited ballots →</a>
         </section>
 
+        <section className="mt-8 rounded-2xl border bg-card p-6" aria-labelledby="registration-incomplete">
+          <h2 id="registration-incomplete" className="text-2xl font-bold">What if your voter registration application is incomplete?</h2>
+          <p className="mt-3 leading-7">An application returned for missing information is not the same as a completed, approved registration. The county voter registrar’s notice should explain the reason. Under Election Code §13.002(c)(8), the application asks for a Texas driver license or personal identification card number; if neither was issued, it asks for the last four digits of your Social Security number, or a statement that none of those numbers has been issued to you. Follow the official form instructions rather than inventing a number.</p>
+          <p className="mt-3 leading-7">For a rejection solely because the application is incomplete, §13.073(c) preserves the original submission date for calculating registration effectiveness if the registrar receives the completed application no later than the 10th day after the written notice was delivered or the incomplete application was returned in person, as applicable. This deadline is for receipt, not merely a postmark. A challenge to eligibility or another rejection reason may have a different procedure.</p>
+          <p className="mt-3 leading-7">For example, an applicant who originally submitted before the 30-day cutoff but receives an incomplete-application notice should promptly ask the registrar how to correct the missing item and confirm the resulting effective date. The ten-day rule does not guarantee approval, establish eligibility, or create a new general registration deadline. Do not send identification numbers to this website.</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+            <a href={REGISTRATION_CODE} className="underline">Official Election Code, Chapter 13 (§§13.002 and 13.073)</a>
+            <a href={INCOMPLETE_NOTICE} className="underline">Secretary of State’s standard notice of incomplete registration (PDF)</a>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">Focused incomplete-application guidance checked <time dateTime={REGISTRATION_UPDATED}>December 24, 2026</time>.</p>
+        </section>
+
         <section className="mt-8 rounded-2xl border bg-card p-6" aria-labelledby="registration-next-steps">
           <h2 id="registration-next-steps" className="text-2xl font-bold">Which office can resolve a registration problem?</h2>
           <p className="mt-3 leading-7">If your record is missing, your certificate has not arrived, or your address is wrong, contact the voter registrar in your county of residence. If you are already registered and moved, use the official update instructions; if an election is close, ask the registrar which options apply to your circumstances. For ballot and polling-place questions, consult the local election office.</p>
@@ -134,9 +149,11 @@ function RegisterPage() {
             { name: "Secretary of State — May 1, 2027 Election Law Calendar", url: MAY_2027_ELECTION, note: "April 1 registration and address-change deadline for that election." },
             { name: "Secretary of State — Election Advisory 2025-16", url: MOVED_WITHIN_COUNTY, note: "Same-county fail-safe procedures and different-county limited ballots during early voting." },
             { name: "Secretary of State — Voter Registration Fundamentals", url: REGISTRATION_FUNDAMENTALS, note: "Filing methods, original signature and fax delivery requirements." },
+            { name: "Texas Election Code, Chapter 13", url: REGISTRATION_CODE, note: "Required application information and incomplete-application filing-date protection." },
+            { name: "Secretary of State — Notice of Incomplete Information", url: INCOMPLETE_NOTICE, note: "Prescribed registrar notice explaining how to correct missing registration information." },
           ]}
           methodology="Keep TX Red treats the Texas Secretary of State and VoteTexas as the controlling public sources for statewide voter-registration and voter-identification guidance. Election deadlines are date-sensitive and should be rechecked against the official election calendar before each election."
-          lastVerified={`${REGISTRATION_REVIEWED} (general guide; filing, deadline and move guidance separately updated December 21, 2026)`}
+          lastVerified={`${REGISTRATION_REVIEWED} (general guide; filing, deadline and move guidance separately checked December 21, 2026; incomplete-application guidance checked December 24, 2026)`}
           title="Voter registration sources and verification"
         />
       </div>

@@ -45,11 +45,17 @@ describe("year-round civic resource accuracy", () => {
     expect(county).toContain('const MODIFIED = "2026-12-21";');
     expect(review.records.find((record: {path:string}) => record.path === "/county-elections")).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
   });
+  it("requires receipt of a completed incomplete application and preserves original review scope", () => {
+    for (const phrase of ["Election Code §13.002(c)(8)", "a statement that none of those numbers has been issued to you", "no later than the 10th day after the written notice was delivered", "or the incomplete application was returned in person", "This deadline is for receipt, not merely a postmark.", "does not guarantee approval", "Do not send identification numbers to this website."]) expect(register).toContain(phrase);
+    expect(register).toContain('href={INCOMPLETE_NOTICE}');
+    expect(register).toContain('const FILING_REVIEWED = "2026-12-21";');
+    expect(review.records.find((r:{path:string})=>r.path==="/register-to-vote").sources).toContain("https://www.sos.texas.gov/sites/default/files/form-library/documents/21-27f.pdf");
+  });
   it("assigns meaningful sitemap dates and recurring review intervals to the revised resources", () => {
     for (const path of ["/register-to-vote", "/county-elections"]) {
       const exactModified = path === "/county-elections"
         ? '"/county-elections": toIsoDate("2026-12-21T00:00:00-06:00")'
-        : '"/register-to-vote": "2026-12-21"';
+        : '"/register-to-vote": "2026-12-24"';
       expect(sitemap).toContain(exactModified);
       expect(review.records.find((record: {path:string}) => record.path === path)).toMatchObject({reviewed:"2026-12-08",reviewDays:30});
     }
