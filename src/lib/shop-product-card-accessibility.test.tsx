@@ -80,6 +80,12 @@ describe("Shop catalog product card accessibility and preview-only behavior", ()
     expect(html).toContain("$28.00–$34.00");
     expect(html).toContain('src="/default.jpg"');
   });
+  it("renders explicit paired foregrounds for the two actual product badges", () => {
+    const html = renderToStaticMarkup(ProductCard({ product: { ...product, isNew: true, isOnSale: true } }));
+    expect(html).toMatch(/<span class="[^"]*bg-secondary[^"]*text-secondary-foreground[^"]*">New<\/span>/);
+    expect(html).toMatch(/<span class="[^"]*bg-primary[^"]*text-primary-foreground[^"]*">Sale<\/span>/);
+    expect(nestedControl(html)).toBe(false);
+  });
   it("invokes the exact preview handler and updates only the mockup, not detail ID or price", () => {
     const activate = (color: string) => {
       const button = render().nodes.find((node) => node.type === "button" && node.props["aria-label"] === "Preview " + color + " color for Texas test tee");

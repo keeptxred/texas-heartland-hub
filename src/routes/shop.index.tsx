@@ -144,7 +144,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <div className="p-4">
           <div className="mb-2 flex flex-wrap gap-1">
-            {product.isNew ? <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase">New</span> : null}
+            {product.isNew ? <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase text-secondary-foreground">New</span> : null}
             {product.isOnSale ? <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase text-primary-foreground">Sale</span> : null}
           </div>
           <h3 className="line-clamp-2 font-display text-base leading-tight transition-colors group-hover:text-primary">
@@ -285,7 +285,7 @@ function ShopPage() {
       <section className="mx-auto max-w-[1200px] px-6 py-12">
         {products.length > 0 ? (
           <div className="mb-8 border-b border-border pb-6">
-            <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter products by category">
+            <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter products by category">
               <div className="flex w-max min-w-full gap-2">
                 {SHOP_CATEGORIES.map((category) => {
                   const selected = category.slug === selectedCategory;
@@ -310,7 +310,7 @@ function ShopPage() {
 
             <div className="mt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Shop by collection</p>
-              <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter products by collection">
+              <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter products by collection">
                 <div className="flex w-max min-w-full gap-2">
                   {SHOP_COLLECTIONS.map((collection) => {
                     const selected = collection.slug === selectedCollection;
