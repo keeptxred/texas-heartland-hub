@@ -1,5 +1,6 @@
 import type { Product } from "@/lib/products.functions";
 import { INDEXED_PRODUCT_COPY, INDEXED_PRODUCT_BUYING_GUIDES } from "@/lib/indexed-product-copy";
+import { TRUNCATED_INDEXED_PRODUCTS } from "@/lib/truncated-indexed-product-copy";
 
 type ShopSeoProduct = Pick<Product, "title"> & Partial<Pick<Product, "id" | "description">>;
 function reviewedProduct(product: ShopSeoProduct) {
@@ -72,6 +73,8 @@ function inferProductType(title: string): string {
 export function seoTitle(product: ShopSeoProduct): string {
   const reviewed = reviewedProduct(product);
   if (reviewed) return reviewed.title;
+  const truncated = matchedTruncatedIndexedProduct(product, plainText(product.description || ""));
+  if (truncated) return truncated.title;
   const raw = (product.title || "").trim();
   if (!raw) return `${BRAND} Texas Patriotic Apparel`;
   if (/(keep\s*texas\s*red|texas\s*flag|texas|patriotic)/i.test(raw)) return raw;
@@ -113,13 +116,20 @@ function matchesTruncatedSticker(product: ShopSeoProduct, sourceDescription: str
     sourceDescription === TRUNCATED_STICKER_SOURCE;
 }
 
+function matchedTruncatedIndexedProduct(product: ShopSeoProduct, sourceDescription: string) {
+  if (!product.id || !Object.prototype.hasOwnProperty.call(TRUNCATED_INDEXED_PRODUCTS, product.id)) return undefined;
+  const entry = TRUNCATED_INDEXED_PRODUCTS[product.id as keyof typeof TRUNCATED_INDEXED_PRODUCTS];
+  return sourceDescription === entry.source && (entry.sourceTitles as readonly string[]).includes(product.title.trim()) ? entry : undefined;
+}
+
 export function reviewedBuyingGuide(product: ShopSeoProduct) {
   const reviewed = reviewedProduct(product);
   const sourceDescription = plainText(product.description || "");
   if (reviewed && product.id && sourceDescription.toLowerCase().includes(reviewed.anchor.toLowerCase())) {
     return INDEXED_PRODUCT_BUYING_GUIDES[product.id];
   }
-  return matchesTruncatedSticker(product, sourceDescription) ? TRUNCATED_STICKER_GUIDE : undefined;
+  if (matchesTruncatedSticker(product, sourceDescription)) return TRUNCATED_STICKER_GUIDE;
+  return matchedTruncatedIndexedProduct(product, sourceDescription)?.guide;
 }
 
 export function seoDescription(product: ShopSeoProduct): string {
@@ -127,6 +137,8 @@ export function seoDescription(product: ShopSeoProduct): string {
   const reviewed = reviewedProduct(product);
   if (reviewed && sourceDescription.toLowerCase().includes(reviewed.anchor.toLowerCase())) return reviewed.copy;
   if (matchesTruncatedSticker(product, sourceDescription)) return TRUNCATED_STICKER_COPY;
+  const truncated = matchedTruncatedIndexedProduct(product, sourceDescription);
+  if (truncated) return truncated.copy;
   if (sourceDescription.length >= 80) return sourceDescription;
 
   const title = seoTitle(product);
