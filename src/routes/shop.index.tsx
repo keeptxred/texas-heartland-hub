@@ -187,7 +187,7 @@ function ShopPage() {
   const { data } = useSuspenseQuery(productsQuery);
   const products = data?.isFallback ? [] : (data?.products ?? []).filter(product => availableProductVariants(product).length > 0);
   const loadError = data?.isFallback || data?.error;
-  const { count, open } = useCart();
+  const { count, open, isReady } = useCart();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
 
@@ -253,7 +253,7 @@ function ShopPage() {
   };
 
   return (
-    <div className="bg-background">
+    <div className="bg-background" data-shop-interactive={isReady}>
       <nav aria-label="Breadcrumb" className="mx-auto max-w-[1200px] px-6 pt-4 text-xs text-muted-foreground">
         <ol className="flex items-center gap-1">
           <li><Link to="/" className="hover:text-primary">Home</Link></li>
