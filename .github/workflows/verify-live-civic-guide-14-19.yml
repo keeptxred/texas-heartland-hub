@@ -19,6 +19,7 @@ on:
       - 'scripts/newsroom/verify-4426-responsive.mjs'
       - 'scripts/newsroom/verify-4426-natural-scope.py'
       - 'scripts/newsroom/verify-1-12-news-receipts.mjs'
+      - 'scripts/newsroom/pending-signed-recovery-11-18-27.json'
       - 'src/routes/about.tsx'
       - 'src/routes/county-elections.tsx'
       - 'src/routes/sitemap-pages*.xml.ts'
@@ -114,7 +115,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Select exact scope and limit automatic work to changed six-page surfaces
+      - name: Select exact scope and limit automatic work to changed reader surfaces
         id: scope
         shell: bash
         env:
@@ -127,6 +128,7 @@ jobs:
           set -euo pipefail
           if [[ "$EVENT" == workflow_dispatch ]]; then
             case "$MANUAL_SCOPE" in rows14-19|row22|row25|editor-note-labels|row53|row11-shop|rows18-27|rows5-13-15-20-29-78|rows1-12|rows1-12-and-5-13-15-20-29-78) ;; *) exit 2 ;; esac
+            if [[ "$MANUAL_SCOPE" == rows1-12-and-5-13-15-20-29-78 ]]; then MANUAL_SCOPE=rows1-12,rows5-13-15-20-29-78; fi
             printf 'selected=%s\n' "$MANUAL_SCOPE" >> "$GITHUB_OUTPUT"
           elif [[ "$EVENT" == workflow_run ]]; then
             [[ "$GITHUB_REF" == refs/heads/main && "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -298,13 +300,16 @@ jobs:
           npm ci --ignore-scripts
           node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Run required browser fixture and negative controls for selected scope
+        id: selected_fixtures
         if: steps.scope.outputs.selected != ''
         env:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
           VERIFY_SCOPE: ${{ steps.scope.outputs.selected }}
         shell: bash
         run: |
-          case "$VERIFY_SCOPE" in
+          IFS=',' read -r -a scopes <<< "$VERIFY_SCOPE"
+          for scope in "${scopes[@]}"; do
+          case "$scope" in
             rows14-19) node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs --self-test ;;
             row22) node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test ;;
             row25) KTR_HISTORICAL_ROW=25 node scripts/newsroom/verify-civic-guide-22-responsive.mjs --self-test ;;
@@ -314,11 +319,12 @@ jobs:
             rows18-27) node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test ;;
             rows5-13-15-20-29-78) node scripts/newsroom/verify-4426-responsive.mjs --self-test ;;
             rows1-12) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test ;;
-            rows1-12-and-5-13-15-20-29-78) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test && node scripts/newsroom/verify-4426-responsive.mjs --self-test ;;
+
             *) exit 2 ;;
           esac
+          done
       - name: Verify two civic guide routes at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'rows14-19'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',rows14-19,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -326,7 +332,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-civic-guide-14-19-responsive.mjs
       - name: Verify historical appointment row 22 at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'row22'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',row22,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -334,7 +340,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-civic-guide-22-responsive.mjs
       - name: Verify historical Axiom row 25 at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'row25'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',row25,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -343,7 +349,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-civic-guide-22-responsive.mjs
       - name: Verify additional static editorial note labels at 390 pixels
-        if: steps.scope.outputs.selected == 'editor-note-labels'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',editor-note-labels,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -351,7 +357,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-editor-note-labels-responsive.mjs
       - name: Verify shop row 11 at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'row11-shop'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',row11-shop,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -359,7 +365,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-row11-shop-responsive.mjs
       - name: Upload scoped row 11 shop report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'row11-shop' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-row11-shop-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',row11-shop,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-row11-shop-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-row11-shop-responsive-${{ steps.identity.outputs.sha }}
@@ -367,7 +373,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify contact row 53 at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'row53'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',row53,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -375,7 +381,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-contact-responsive.mjs
       - name: Upload scoped contact report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'row53' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-contact-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',row53,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-contact-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-contact-responsive-${{ steps.identity.outputs.sha }}
@@ -383,7 +389,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify exact About and county elections reference routes at 320, 390 and 1440 pixels
-        if: steps.scope.outputs.selected == 'rows18-27'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',rows18-27,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -391,7 +397,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-reference-18-27-responsive.mjs
       - name: Upload exact About and county elections report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'rows18-27' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-reference-18-27-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',rows18-27,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-reference-18-27-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-reference-18-27-responsive-${{ steps.identity.outputs.sha }}
@@ -399,7 +405,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify exact homepage and news current-feed receipts
-        if: steps.scope.outputs.selected == 'rows1-12' || steps.scope.outputs.selected == 'rows1-12-and-5-13-15-20-29-78'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',rows1-12,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -407,7 +413,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-1-12-news-receipts.mjs
       - name: Upload exact two-page report and screenshots
-        if: ${{ always() && (steps.scope.outputs.selected == 'rows1-12' || steps.scope.outputs.selected == 'rows1-12-and-5-13-15-20-29-78') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-news-rows1-12-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',rows1-12,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-news-rows1-12-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-news-rows1-12-${{ steps.identity.outputs.sha }}
@@ -415,7 +421,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify exact #4426 six reader surfaces at 390 pixels
-        if: steps.scope.outputs.selected == 'rows5-13-15-20-29-78' || steps.scope.outputs.selected == 'rows1-12-and-5-13-15-20-29-78'
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',rows5-13-15-20-29-78,') }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -423,7 +429,7 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
         run: node scripts/newsroom/verify-4426-responsive.mjs
       - name: Upload exact six-page mobile and axe report and screenshots
-        if: ${{ always() && (steps.scope.outputs.selected == 'rows5-13-15-20-29-78' || steps.scope.outputs.selected == 'rows1-12-and-5-13-15-20-29-78') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-4426-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',rows5-13-15-20-29-78,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-4426-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-4426-responsive-${{ steps.identity.outputs.sha }}
@@ -431,7 +437,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload additional static editorial note label report
-        if: ${{ always() && steps.scope.outputs.selected == 'editor-note-labels' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-editor-note-labels-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',editor-note-labels,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-editor-note-labels-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-editor-note-labels-responsive-${{ steps.identity.outputs.sha }}
@@ -439,7 +445,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload scoped report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'rows14-19' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-14-19-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',rows14-19,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-14-19-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-civic-14-19-responsive-${{ steps.identity.outputs.sha }}
@@ -448,7 +454,7 @@ jobs:
           retention-days: 14
 
       - name: Upload historical row 22 report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'row22' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-22-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',row22,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-22-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-civic-22-responsive-${{ steps.identity.outputs.sha }}
@@ -456,7 +462,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload historical row 25 report and screenshots
-        if: ${{ always() && steps.scope.outputs.selected == 'row25' && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-25-responsive/report.json') != '' }}
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',row25,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-civic-25-responsive/report.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: exact-civic-25-responsive-${{ steps.identity.outputs.sha }}
