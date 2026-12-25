@@ -5,6 +5,8 @@ import { AUTHORS, authorSlug } from "@/data/authors";
 import {
   getDailyArticles, getRecentNewsArchive, type DailyArticle,
 } from "@/lib/daily-news.functions";
+import { loadCurrentNewsSnapshot } from "@/lib/current-news-snapshot";
+import { CurrentNewsReadNotice } from "@/components/current-news-read-notice";
 import { getDiscoverableStaticArticleSlugs } from "@/lib/static-article-discovery.functions";
 import { filterByCategorySlug, CATEGORY_NAME_TO_SLUG, type CategoryName } from "@/lib/articles-by-category";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
@@ -31,7 +33,7 @@ export const Route = createFileRoute("/news/")({
   head: newsHead,
   loader: async () => {
     const [daily, previous, discoverableStaticSlugs] = await Promise.all([
-      getDailyArticles(),
+      loadCurrentNewsSnapshot(() => getDailyArticles(), (articles) => articles),
       getRecentNewsArchive(),
       getDiscoverableStaticArticleSlugs(),
     ]);
@@ -83,7 +85,7 @@ function DailyNewsCard({ article }: { article: DailyArticle }) {
 }
 
 function NewsPage() {
-  const { articles, previousArticles, discoverableStaticSlugs } = Route.useLoaderData();
+  const { articles, readStatus, checkedAt, previousArticles, discoverableStaticSlugs } = Route.useLoaderData();
   const [activeCat, setActiveCat] = useState<(typeof CATS)[number]>("All");
   const [visiblePrevious, setVisiblePrevious] = useState(12);
   const [visibleGuides, setVisibleGuides] = useState(12);
@@ -195,7 +197,7 @@ function NewsPage() {
 
       {!hasResults ? (
         <div className="mb-10 rounded-lg border-2 border-dashed border-border px-6 py-10 text-center">
-          <h2 className="font-display text-2xl">No eligible coverage in this topic</h2>
+          <h2 className="font-display text-2xl">No matching coverage shown in this topic</h2>
           <p className="mt-2 text-sm text-muted-foreground">Try a different topic to find current reporting or permanent guides.</p>
           <button type="button" onClick={() => changeCategory("All")}
             className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
@@ -210,18 +212,19 @@ function NewsPage() {
             <p className="text-xs font-bold uppercase tracking-widest text-primary">Past seven days</p>
             <h2 id="latest-news-heading" className="font-display text-3xl">Latest verified news reporting</h2>
           </div>
-          <p className="text-xs text-muted-foreground">{reports.length} {reports.length === 1 ? "report" : "reports"}</p>
+          <p className="text-xs text-muted-foreground" data-news-current-count>{reports.length} {readStatus === "complete" ? "" : "retrieved "}{reports.length === 1 ? "report" : "reports"}</p>
         </div>
+        <CurrentNewsReadNotice readStatus={readStatus} checkedAt={checkedAt} count={reports.length} />
         {reports.length ? (
           <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {reports.map((article) => <DailyNewsCard key={article.slug} article={article} />)}
           </div>
         ) : (
           <div className="rounded-lg border bg-muted/20 p-5">
-            <p className="font-semibold">No newly verified news report in this selection during the past seven days.</p>
+            <p className="font-semibold">{readStatus === "complete" ? "No newly verified news report in this selection during the past seven days." : "No current news report was retrieved in this selection."}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               We do not re-date older stories or classify evergreen explainers as breaking news.
-              Previous verified reporting and reference material remain available below.
+              Use any previous verified reporting and reference material shown below.
             </p>
           </div>
         )}
