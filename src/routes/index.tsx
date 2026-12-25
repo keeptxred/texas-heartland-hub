@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { getAuthor } from "@/data/authors";
 import { GooglePreferredSourceCta } from "@/components/google-preferred-source-cta";
 import { getDailyArticles, type DailyArticle } from "@/lib/daily-news.functions";
+import { loadCurrentNewsSnapshot, type CurrentNewsSnapshot } from "@/lib/current-news-snapshot";
+import { CurrentNewsReadNotice } from "@/components/current-news-read-notice";
 import { homepageNewsReports, newsroomPublicationDate } from "@/lib/newsroom-presentation";
 import { homepageStoryTopic, legislativeRecordContext, selectHomepageStories, homepageDisplayHeadline, homepageBeatStories, HOMEPAGE_BEATS, type HomepageVisual } from "@/lib/homepage-editorial";
 import { AdSlot } from "@/components/ad-slot";
@@ -91,7 +93,7 @@ function homepageHead() {
   };
 }
 
-export const Route = createFileRoute("/")({ head: homepageHead, loader: async () => ({ ...await getDailyArticles(), editorialAsOf: new Date().toISOString() }), component: Index });
+export const Route = createFileRoute("/")({ head: homepageHead, loader: async () => ({ ...await loadCurrentNewsSnapshot(() => getDailyArticles(), (articles) => articles), editorialAsOf: new Date().toISOString() }), component: Index });
 
 function BreakingStrip({ articles }: { articles: DailyArticle[] }) {
   const breaking = articles.filter((article) => article.slug && article.title && article.is_breaking).slice(0, 3);
@@ -373,7 +375,7 @@ function HomepageBriefing({ articles }: { articles: DailyArticle[] }) {
 }
 
 function PoliticalHomepage() {
-  const { articles, editorialAsOf } = Route.useLoaderData() as { articles: DailyArticle[]; editorialAsOf: string };
+  const { articles, readStatus, checkedAt, editorialAsOf } = Route.useLoaderData() as CurrentNewsSnapshot<DailyArticle> & { editorialAsOf: string };
   const reports = homepageNewsReports(articles, 30);
   const { lead, supporting, latest } = selectHomepageStories(reports, editorialAsOf);
   const featuredSlugs = new Set([lead?.article.slug, ...supporting.map(item => item.article.slug), ...latest.map(item => item.slug)].filter((slug): slug is string => Boolean(slug)));
@@ -393,6 +395,9 @@ function PoliticalHomepage() {
           </div>
         </div>
       </section>
+      <div className="mx-auto max-w-[1320px] px-4 pt-3 sm:px-6 lg:px-8">
+        <CurrentNewsReadNotice readStatus={readStatus} checkedAt={checkedAt} count={reports.length} completeEmptyMessage="No verified reports were retrieved for the current-news view in the past seven days." />
+      </div>
       <BreakingStrip articles={reports} />
 
       {!hasNews && <ResearchSpotlight />}
@@ -411,7 +416,7 @@ function PoliticalHomepage() {
             <aside data-homepage-latest aria-labelledby="homepage-more-headlines" className="min-w-0 border-t pt-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
               <h3 id="homepage-more-headlines" className="border-b pb-2 font-display text-xl tracking-tight">Latest news</h3>
               <p className="mt-2 text-xs text-muted-foreground">More recent reports, newest first; featured stories shown separately</p>
-              {latest.length === 0 && <p className="mt-3 text-sm text-muted-foreground">All recent reports are featured. For previous coverage, visit the news archive.</p>}
+              {latest.length === 0 && <p className="mt-3 text-sm text-muted-foreground">{readStatus === "complete" ? "All recent reports shown here are featured. For previous coverage, visit the news archive." : "All retrieved reports shown here are featured; the current-news feed is incomplete."}</p>}
               <div className="divide-y [&>article]:py-3">
                 {latest.map((article) => <HeadlineStory key={article.slug} article={article} />)}
               </div>
