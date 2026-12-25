@@ -43,6 +43,7 @@ function snapshot(raw){
  price:a("main div[aria-live=polite]").map(txt).find(x=>x.startsWith("$"))??"",
  option:a("main p").map(txt).find(x=>x.startsWith("Selected option:"))??"",
  madeToOrder:/made to order/i.test(main.textContent),
+ cartOpener:a('button[aria-label^="Open bag,"]').map(e=>({ready:e.getAttribute('data-cart-ready'),disabled:e.hasAttribute('disabled'),type:e.getAttribute('type')})),
  links:[...new Set([...main.querySelectorAll("a[href]")].flatMap(x=>{
   try{const u=new URL(x.getAttribute("href"),"https://keeptxred.com");return u.origin==="https://keeptxred.com"?[u.pathname]:[];}catch{return [];}
  }))]};
@@ -52,12 +53,24 @@ if(self){
  const drawer=read("src/components/cart-drawer.tsx"), product=read("src/routes/shop.$productId.tsx");
  const implemented=s=>s.includes("inert={!isOpen}")&&s.includes('event.key === "Escape"')&&s.includes("(closeButton.current ?? dialog).focus()")&&s.includes("releaseBoundary()")&&s.includes("previous.focus()");
  assert.ok(implemented(drawer));assert.ok(!implemented(drawer.replace("inert={!isOpen}","")));
+ const openerReady=s=>s.includes('const { count, open, isReady } = useCart();')&&s.includes('disabled={!isReady}')&&s.includes('data-cart-ready={isReady}');
+ assert.ok(openerReady(drawer));assert.ok(!openerReady(drawer.replace('disabled={!isReady}','')));
  assert.match(product,/!buyingGuide && product.id === "6a52e202fd678250810a14fd"/);
  assert.match(product,/productId: "6a500b2ff2038250b80cad63"/);
  const require=createRequire(import.meta.url),{chromium}=require("playwright-core"),axePath=require.resolve("axe-core/axe.min.js");
  const browser=await chromium.launch({headless:true});
  try {
   const page=await browser.newPage();
+  // Real native keyboard pre-client regression. The old enabled SSR button receives a trusted click before application activation exists.
+  const bagMarkup=fixed=>'<html lang="en"><head><title>Bag readiness</title></head><body><main><h1>Bag fixture</h1><button id="bag" type="button" data-cart-ready="false" '+(fixed?'disabled':'')+'>Open bag</button><button id="other">Other control</button><p id="result">closed</p></main></body></html>';
+  for(const fixed of [false,true]){
+   await page.setContent(bagMarkup(fixed));
+   await page.evaluate(()=>{window.bagEvents=[];document.addEventListener('click',e=>{if(e.target.id==='bag')window.bagEvents.push(e.isTrusted);});});
+   await page.locator('#bag').focus();await page.keyboard.press('Enter');
+   assert.deepEqual(await page.evaluate(()=>window.bagEvents),fixed?[]:[true]);
+   assert.equal(await page.locator('#result').innerText(),'closed');
+   if(fixed){assert.equal(await page.locator('#bag').isDisabled(),true);await page.evaluate(()=>{const b=document.getElementById('bag');b.addEventListener('click',()=>document.getElementById('result').textContent='opened');b.dataset.cartReady='true';b.disabled=false;});await page.locator('#bag').focus();await page.keyboard.press('Enter');assert.deepEqual(await page.evaluate(()=>window.bagEvents),[true]);assert.equal(await page.locator('#result').innerText(),'opened');}
+  }
   async function audit(open,fixed){
    // Match the mounted closed overlay: a visually on-screen dialog makes
    // axe 4.10.3 treat the page as modal-open and skip this hidden-focus check.
@@ -136,6 +149,7 @@ if(self){
    const url=origin+route+"?protected-verification="+worker, res=await page.goto(url,{waitUntil:"domcontentloaded",timeout:20000});
    assert.equal(res?.status(),200);assert.equal(page.url(),url);
    const raw=await page.evaluate(snapshot,await res.text());verify(raw);
+   if(route===path){assert.deepEqual(raw.cartOpener,[{ready:'false',disabled:true,type:'button'}],'SSR bag opener cannot claim readiness before client commit');row.preClientOpener=raw.cartOpener[0];}
    if(route===path)await page.getByText(/^Selected option:/).waitFor({timeout:5000});
    const hydrated=await page.evaluate(snapshot,null);verify(hydrated);
    if(route===path)checkParity(raw,hydrated);
@@ -152,10 +166,15 @@ if(self){
     row.axe={passes:audit.passes.length,violations:audit.violations.map(x=>x.id),incomplete:audit.incomplete.map(x=>x.id)};
    if(route===path){
     const opener=page.getByRole("button",{name:/^open bag,/i});
+    // Require actual CartProvider readiness before testing true native reader interaction.
+    await page.locator('button[data-cart-ready="true"]:not([disabled])').waitFor({state:'visible',timeout:20000});
+    assert.equal(await opener.count(),1);assert.equal(await opener.getAttribute('data-cart-ready'),'true');assert.ok(await opener.isEnabled());row.actualClientReady=true;
+    await opener.evaluate(el=>{el.dataset.ktrCartProbe='';for(const type of ['keydown','keyup','click'])el.addEventListener(type,e=>{if(e.isTrusted)el.dataset.ktrCartProbe+=type+';';});});
     const dialog=page.locator('[role="dialog"][aria-label="Shopping bag"]');
     assert.ok(await dialog.evaluate(el=>Boolean(el.closest('[aria-hidden="true"][inert]'))));
     // Only local display state is toggled: no product, cart or checkout action.
     await opener.focus();await page.keyboard.press("Enter");
+    row.actualKeyboardEvents=await opener.getAttribute('data-ktr-cart-probe');assert.ok(row.actualKeyboardEvents?.includes('keydown;')&&row.actualKeyboardEvents.includes('click;'),'native trusted opener keyboard and click');
     const close=page.getByRole("button",{name:"Close bag"});
     await close.waitFor({timeout:5000});await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Close bag");
     assert.ok(await dialog.evaluate(el=>!el.closest("[inert]")));
