@@ -212,7 +212,7 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
 }
 
 /**
- * Four October newsroom image failures came from a mismatch between abstract
+ * Repeated newsroom image failures came from a mismatch between abstract
  * legal/policy headlines and generic photo prompts. Use story-specific visible
  * subjects without reenacting a lawsuit, creating fake government documents, or
  * claiming the photograph depicts the actual venue or event.
@@ -223,6 +223,19 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
  */
 export function newsroomAbstractPolicyVisualSubject(row: Pick<ArticleRow, "slug" | "title">, subject: SubjectExtract): SubjectExtract {
   const visualAssignments: Record<string, { domain: Domain; scene: string }> = {
+    // December 24 strict vision rejections: exact introduced bill subjects, not generic same-domain scenes.
+    "2026-12-23-proposed-texas-legislation-would-require-bleeding-control-stations-in-public-sch": {
+      domain: "politics",
+      scene: "Photorealistic representative editorial photograph in an empty anonymous public-school hallway. DOMINANT FOREGROUND: an open wall-mounted bleeding-control supply station, visibly containing packaged compression bandages, tourniquets, gloves and an emergency alerting device. Nearby on a simple training table, sealed spare supplies and a blank instruction booklet indicate preparedness instruction. The wall station and distinct trauma supplies must fill most of the frame; lockers and classroom doors provide only school context. Natural daylight and realistic materials. This illustrates the proposed campus supply and training requirements, not proof that any school has installed or used the station. No people, students, blood, injuries, training reenactment, actual campus name, readable text, logos or signs.",
+    },
+    "2026-12-20-texas-senate-joint-resolution-proposes-new-texas-strong-defense-fund-for-oil-and": {
+      domain: "politics",
+      scene: "Photorealistic representative editorial photograph of a neutral public-budget planning workspace in an anonymous Texas oil-and-gas-producing community. DOMINANT FOREGROUND: an open budget binder, several blank or deliberately unreadable revenue-allocation worksheets, a calculator, and organized paper grant-planning folders. Through a real office window in the background, recognizable oilfield service equipment and storage tanks establish the producing region. The funding and allocation paperwork must dominate; a lone oil pump or generic government facade is not the subject. This illustrates the proposal to direct severance-tax revenue to regional public needs, NOT a photograph of an official hearing, enacted fund, allocation, award or expenditure. No people, fake official documents, readable figures, dollar amounts, agency logos or seals.",
+    },
+    "2026-12-19-hb-1558-proposed-legislation-would-establish-online-voter-registration-in-texas": {
+      domain: "politics",
+      scene: "Photorealistic representative editorial photograph of an anonymous voter-registration application workspace. DOMINANT FOREGROUND: a laptop screen showing a deliberately nonfunctional, generic blank application layout with empty form fields and a consent checkbox; a separate electronic signature pad with stylus and a blank unbranded sample ID card shown back-side up beside the keyboard. A blank paper voter-registration form with all wording out of focus provides unmistakable registration context. Make the application, signature and identity-verification objects dominant; not an unrelated computer user, ballot box or voting machine. This represents the proposed electronic registration and signature-verification process, NOT an actual state website, approved registration, submitted application, or proof that the program exists. No person, actual personal information, readable text, real or fake government portal branding, official seal, invented ID details, political campaign materials or marks.",
+    },
     "2026-10-15-texas-appeals-order-requiring-prison-air-conditioning": {
       domain: "general",
       scene: "Interior ventilation and cooling infrastructure in an anonymous institutional correctional building: large visible wall-mounted air-conditioning supply vents, clearly recognizable metal cooling ducts, a thermostatic control box with no readable numbers, concrete-block walls and a secured metal doorway. The air-conditioning equipment must fill the composition. This is an illustrative prison-temperature-control setting, NOT a depiction of a specific Texas prison, the reported appeal hearing, or a claimed installed improvement. No inmates, officers, nameplates, fake court scene or readable text.",
@@ -481,7 +494,7 @@ async function generateAndStore(row: ArticleRow, opts: { overwrite?: boolean; be
 
   const sourceSubject = extractImageSubject(row, grounding);
   const subject = newsroomAbstractPolicyVisualSubject(row, sourceSubject);
-  // The four hand-scoped physical briefs already remove identifiable people,
+  // The hand-scoped physical briefs already remove identifiable people,
   // fabricated text, and exact-event reenactments. Do not overwrite the specific
   // subject with the generic sensitive-news courthouse fallback.
   const safeSubject = subject !== sourceSubject ? subject : buildGenerationSafeSubject(subject);

@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newsroomAbstractPolicyVisualSubject } from "./featured-image.functions";
 import { hasHeroVisualReadinessProvenance } from "./article-hero-readiness";
-import type { SubjectExtract } from "./featured-image-core";
+import { buildImagePrompt, buildNegativeImagePrompt, type SubjectExtract } from "./featured-image-core";
+import { buildFlux2ImagePrompt, buildFluxImagePrompt } from "./featured-image-cloudflare";
 
 const base: SubjectExtract = {
   title: "Newsroom title",
@@ -84,6 +85,75 @@ describe("newsroom exact image recovery for October failed visual topics", () =>
     expect(hasHeroVisualReadinessProvenance("stored-cloudflare-vision-v4 ok: verified named subject in image", url, slug)).toBe(true);
     expect(hasHeroVisualReadinessProvenance("authoritative-image-exempt: photo", "https://example.com/other.jpg", slug)).toBe(false);
   });
+});
+
+
+// All three exact candidates returned HTTP 422 after same-domain but unrelated visuals.
+// Test the actual subject and final FLUX2 prompt without calling a generation endpoint.
+describe("December legislative image recovery uses verified physical policy targets", () => {
+  const decemberCases = [
+    {
+      "slug": "2026-12-23-proposed-texas-legislation-would-require-bleeding-control-stations-in-public-sch",
+      "title": "Proposed Texas legislation would require bleeding control stations in public schools",
+      "required": [
+        "bleeding-control supply station",
+        "compression bandages",
+        "tourniquets",
+        "emergency alerting device",
+        "training table",
+        "not proof"
+      ]
+    },
+    {
+      "slug": "2026-12-20-texas-senate-joint-resolution-proposes-new-texas-strong-defense-fund-for-oil-and",
+      "title": "Texas Senate Joint Resolution proposes new 'Texas STRONG' defense fund for oil and gas regions",
+      "required": [
+        "budget binder",
+        "revenue-allocation worksheets",
+        "grant-planning folders",
+        "oilfield service equipment",
+        "severance-tax revenue",
+        "NOT a photograph"
+      ]
+    },
+    {
+      "slug": "2026-12-19-hb-1558-proposed-legislation-would-establish-online-voter-registration-in-texas",
+      "title": "HB 1558: Proposed legislation would establish online voter registration in Texas",
+      "required": [
+        "generic blank application layout",
+        "consent checkbox",
+        "electronic signature pad",
+        "sample ID card",
+        "voter-registration form",
+        "NOT an actual state website"
+      ]
+    }
+  ] as const;
+  for (const { slug, title, required } of decemberCases) {
+    it(`keeps the exact physical policy subject in the model and vision inputs for ${slug}`, () => {
+      const subject = newsroomAbstractPolicyVisualSubject({ slug, title }, base);
+      expect(subject).not.toBe(base);
+      expect(subject.title).toBe(title);
+      expect(subject.firstParagraph).toBe("");
+      expect(subject.imageGroundingMode).toBe("verified_symbolic");
+      expect(subject.evidenceGuidance).toContain("No fabricated");
+      for (const guidance of [
+        "Discard the prior composition entirely and start from a new physical-camera viewpoint centered on the concrete real-world subject.",
+        "Retry 3. Discard the prior composition completely. Create a new physical-camera news photograph from a different camera position, with the concrete physical subject filling the frame in a believable real-world setting.",
+      ]) {
+        const prompt = buildImagePrompt(subject, guidance);
+        const modelPrompt = buildFlux2ImagePrompt(prompt);
+        const standardModelPrompt = buildFluxImagePrompt(prompt, buildNegativeImagePrompt(subject));
+        for (const phrase of required) {
+          expect(subject.concreteSubject).toContain(phrase);
+          expect(modelPrompt).toContain(phrase);
+        }
+        for (const phrase of required.slice(0, 4)) expect(standardModelPrompt).toContain(phrase);
+        expect(modelPrompt).not.toContain("PRIMARY SUBJECT: the real-world Texas location and traffic aftermath");
+      }
+      expect(newsroomAbstractPolicyVisualSubject({ slug: slug + "-unrelated", title }, base)).toBe(base);
+    });
+  }
 });
 
 describe("image is required before a newsroom article can become public", () => {
