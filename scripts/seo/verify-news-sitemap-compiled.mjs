@@ -102,7 +102,8 @@ try{
     assert.equal(res.status,200,mode);
     assert.ok(/<link[^>]*rel="canonical"[^>]*href="https:\/\/keeptxred\.com\/news\//.test(html));
     assert.ok(html.includes('href="https://keeptxred.com'+path+'"'));
-    assert.ok(/<meta[^>]*name="robots"[^>]*content="noindex,\s*follow"/.test(html));
+    const robots=[...html.matchAll(/<meta\b[^>]*name="robots"[^>]*>/gi)].map(m=>/\bcontent="([^"]+)"/.exec(m[0])?.[1]);
+    assert.deepEqual(robots,["noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"]);
     const article=html.match(/<article[^>]*data-legacy-soccer-archive="true"[\s\S]*?<\/article>/)?.[0];
     assert.ok(article,mode+" explicit archive article");
     assert.ok(article.includes('data-adsense-ineligible="true"'));
