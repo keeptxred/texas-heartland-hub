@@ -6,7 +6,7 @@ import {resolve} from "node:path";
 const pub="https://keeptxred.com",direct="https://keeptxred-site.freddy-coppola.workers.dev";
 const ledger=JSON.parse(await readFile(new URL("./representative-house-portrait-ledger.json",import.meta.url),"utf8"));
 const house=ledger.cohort;
-assert.equal(house.length,146);assert.equal(new Set(house.map(r=>r.url)).size,146);assert.equal(house.filter(r=>r.baselineSitemap).length,117);
+assert.equal(house.length,146);assert.equal(new Set(house.map(r=>r.url)).size,146);assert.equal(house.filter(r=>r.baselineSitemap).length,118);
 const directoryOnly=process.argv.includes("--directory-only");
 const cases=[{path:"/representatives",kind:"directory",name:"TEXAS REPRESENTATIVES"},...["brent-money","mano-deayala"].map(slug=>{const row=house.find(r=>r.slug===slug);assert.ok(row);return {...row,path:"/representatives/"+slug,kind:"profile"};})];
 const forbidden=value=>{try{const u=new URL(value);return u.protocol==="https:"&&["house.texas.gov","www.house.texas.gov"].includes(u.hostname)&&new RegExp("^/images/members/[0-9]+[.]jpg$").test(u.pathname);}catch{return false;}};

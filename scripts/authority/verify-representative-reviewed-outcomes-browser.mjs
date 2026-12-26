@@ -5,7 +5,12 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 const pub="https://keeptxred.com",direct="https://keeptxred-site.freddy-coppola.workers.dev";
 const ledger=JSON.parse(await readFile(new URL("./representative-reviewed-outcomes-ledger.json",import.meta.url),"utf8"));
-const cases=ledger.routes;
+// Current-only HD133 editorial promotion after signed stage: preserve immutable historical ledger.
+const hd133Stage=JSON.parse(await readFile(new URL("./pending-hd133-staged-authority.json",import.meta.url),"utf8"));
+const hd133Promotion=JSON.parse(await readFile(new URL("../newsroom/pending-hd133-promotion.json",import.meta.url),"utf8"));
+assert.equal(hd133Promotion.slug,"mano-deayala");assert.equal(hd133Promotion.currentState,"AUTHORITY_READY");
+const prior=ledger.routes.find(c=>c.slug==="mano-deayala");assert.equal(prior.baselineSitemap,false);assert.equal(prior.baselineCertification,"NOT_READY");
+const cases=ledger.routes.map(c=>c.slug==="mano-deayala"?{...c,baselineExpectedRobots:"index,follow",baselineSitemap:true}:c);
 const capriglioneOnly=process.argv.includes("--capriglione-only");
 const scopeCases=capriglioneOnly?cases.filter(x=>x.slug==="giovanni-capriglione"):cases;
 assert.equal(scopeCases.length,capriglioneOnly?1:111);
@@ -46,8 +51,15 @@ function validate(d,c){
   assert.equal(d.rows.length,c.recordCount);
   assert.deepEqual(hist(d.rows.map(x=>x.role)),c.roles);
   const roleText={author:"Author",coauthor:"Coauthor",sponsor:"Sponsor in receiving chamber",cosponsor:"Cosponsor"};
-  for(const r of d.rows)assert.equal(r.roleText,roleText[r.role]);
-  assert.deepEqual(hist(d.rows.map(x=>x.status)),c.afterOutcome);
+  if(c.slug==="mano-deayala"){
+    assert.deepEqual(d.rows,hd133Stage.rows);
+    const resolved=new Set(["HR 114","HR 115","HR 116","HR 117","HR 118","HR 119","HR 128"]);
+    assert.deepEqual(hist(d.rows.map(x=>resolved.has(x.bill)&&x.status==="Adopted (House resolution; not a law)"?"Adopted":x.status)),c.afterOutcome);
+    assert.equal(d.rows.filter(x=>x.roleText.startsWith("Joint ")).length,7);
+  }else{
+    for(const r of d.rows)assert.equal(r.roleText,roleText[r.role]);
+    assert.deepEqual(hist(d.rows.map(x=>x.status)),c.afterOutcome);
+  }
   assert.equal(d.rows.filter(x=>x.law).length,c.becameLawCount);
   for(const e of c.affected){
     const matched=d.rows.filter(x=>x.bill===e.bill&&x.key===e.bill&&x.session===e.session&&x.role===e.role&&x.date===e.lastActionDate&&x.legislature===e.legislature&&x.law===e.becameLaw&&x.links.length===1&&x.links[0]===e.source);
@@ -59,6 +71,10 @@ if(process.argv.includes("--self-test")){
   const tiny={...c,recordCount:1,becameLawCount:0,roles:{[row.role]:1},afterOutcome:{[row.status]:1},affected:[first]};
   const d={schema:["WebPage","Person","BreadcrumbList"],main:1,h1:[c.name],canonical:[c.canonical],robots:[c.baselineExpectedRobots],title:[c.name],description:[c.name],links:[c.officialMember,"/districts/texas-house-30"],rows:[row]};
   validate(d,tiny);
+  const hd=cases.find(x=>x.slug==="mano-deayala");
+  const hdDoc={...d,h1:[hd.name],canonical:[hd.canonical],robots:["index,follow"],title:[hd.name],description:[hd.name],links:[hd.officialMember,"/districts/texas-house-133"],rows:hd133Stage.rows};
+  validate(hdDoc,hd);
+  for(const bad of [{robots:["noindex,follow"]},{rows:hd133Stage.rows.slice(1)},{rows:[{...hd133Stage.rows[0],roleText:"Author"},...hd133Stage.rows.slice(1)]},{rows:[...hd133Stage.rows.slice(0,2),{...hd133Stage.rows[2],status:"Adopted"},...hd133Stage.rows.slice(3)]}])assert.throws(()=>validate({...hdDoc,...bad},hd));
   for(const bad of [{bill:"HB 999"},{key:"HB 999"},{session:"R"},{role:"other"},{roleText:"Misleading role"},{date:"2026-01-01"},{legislature:88},{law:true},{status:"Passed"},{links:["https://invalid.example"]}])assert.throws(()=>validate({...d,rows:[{...row,...bad}]},tiny));
   for(const bad of [{robots:["index,follow"]},{canonical:[pub]},{rows:[]},{h1:[]},{schema:["ProfilePage"]},{links:[]}])assert.throws(()=>validate({...d,...bad},tiny));
   assert.equal(expectedRelated.size,10);

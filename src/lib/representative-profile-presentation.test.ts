@@ -80,7 +80,7 @@ it("certifies exact shared HD130 original authority only after signed staged acc
   for(const changed of [{...rep,district:"House District 131"},{...rep,website:"https://house.texas.gov/members/1234"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
 });
 
-it("stages only the exact HD133 reviewed identity with no readiness or roster mutation", ()=>{
+it("certifies the exact HD133 reviewed identity only after independently signed staged acceptance", ()=>{
   const slug="mano-deayala", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
   expect(authority).toBe(HD133_REVIEWED_AUTHORITY);
   expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
@@ -102,5 +102,9 @@ it("stages only the exact HD133 reviewed identity with no readiness or roster mu
   expect(authority.electionHistory.map(x=>x.year)).toEqual(["2022","2023","2024","2025–2027"]);
   expect(authority.districtOverview).toContain("different room numbers");
   expect(presentRepresentativeAuthority(slug,rep,authority).authority).toBe(authority);
-  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");
+  const certified=certifyRepresentative({slug,representative:rep,authority});
+  expect(certified.state).toBe("AUTHORITY_READY");
+  expect(Object.values(certified.gates).every(Boolean)).toBe(true);
+  for(const changed of [{...authority,biography:authority.biography+" Drift"},{...authority,reviewedAt:"2027-01-01"},{...authority,sources:authority.sources.slice(1)},{...authority,sources:[...authority.sources].reverse()},{...authority,education:["Wrong"]},{...authority,committees:[]},{...authority,districtOverview:"Changed location"}]) expect(certifyRepresentative({slug,representative:rep,authority:applyPilotEditorial(slug,changed)}).state).not.toBe("AUTHORITY_READY");
+  for(const changed of [{...rep,district:"House District 134"},{...rep,website:"https://house.texas.gov/members/4136"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
 });

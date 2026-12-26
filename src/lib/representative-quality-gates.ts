@@ -30,6 +30,12 @@ type EditorialReview = {
  * A synchronized roster change that disagrees with a review FAILS CLOSED.
  */
 export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
+  "mano-deayala": {
+    name: "Mano DeAyala", office: "Texas House", district: "House District 133", party: "R",
+    officialUrl: "https://house.texas.gov/members/4135",
+    biography: "Mano DeAyala is the Republican member of Texas House District 133, covering part of Harris County in west Houston. The Legislative Reference Library dates his first House term to January 10, 2023. His current 89th Legislature term began January 14, 2025. The official committee record lists three assignments, including the vice chairmanship of the appropriations subcommittee responsible for general government, the judiciary, and criminal justice and public safety. In the second called session, he was a joint author of HB 1 on youth camp emergency preparedness, effective September 5, 2025. His regular-session sponsorship of SB 827 concerned electronic voting system audits; the official report records an effective date of September 1, 2025. These historical bill roles do not by themselves establish how he voted.",
+    identityChecked: "2026-12-26", source: "https://lrl.texas.gov/legeleaders/members/memberDisplay.cfm?memberID=5901",
+  },
   "tom-oliverson": {
     name: "Tom Oliverson", office: "Texas House", district: "House District 130", party: "R",
     officialUrl: "https://house.texas.gov/members/3535",
@@ -956,7 +962,7 @@ export const SCRIPT2_REVIEWED_SLUGS = [
   "chris-turner", "ana-maria-rodriguez-ramos", "rafael-anchia", "jessica-gonzalez", "terry-meza", "jared-patterson", "linda-garcia", "morgan-meyer", "aicha-davis", "toni-rose", "yvonne-davis", "angie-button",
   "rhetta-bowers", "john-bryant", "cas-garcia-hernandez", "trey-martinez-fischer", "philip-cortez", "john-lujan", "liz-campos", "barbara-gervin-hawkins",
   "marc-lahood", "mark-dorazio", "diego-bernal", "josey-garcia", "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain", "dennis-paul",
-  "tom-oliverson",
+  "tom-oliverson", "mano-deayala",
 ] as const;
 
 export const CERTIFICATION_CANDIDATE_SLUGS = [
@@ -972,7 +978,7 @@ export function applyPilotEditorial(
   if (!authority || !review) return authority;
   // HD130 already has the exact individually reviewed shared authority. Do not
   // overwrite a divergent biography before gate D can reject it.
-  if (slug === "tom-oliverson") return authority;
+  if (slug === "tom-oliverson" || slug === "mano-deayala") return authority;
   const official89RCommittees = "https://www.house.texas.gov/pdfs/committees/89R-Assignments-by-Member.pdf";
   const cohort = ["david-lowe","salman-bhojani","tony-tinderholt","nicole-collier","david-cook","john-mcqueeney","giovanni-capriglione","charlie-geren","venton-jones","chris-turner","ana-maria-rodriguez-ramos","rafael-anchia","jessica-gonzalez","terry-meza","jared-patterson","linda-garcia","morgan-meyer","aicha-davis","toni-rose","yvonne-davis","angie-button","rhetta-bowers","john-bryant","cas-garcia-hernandez","trey-martinez-fischer","philip-cortez","john-lujan","liz-campos","barbara-gervin-hawkins","marc-lahood","mark-dorazio","diego-bernal","josey-garcia","ray-lopez","sam-harless","charles-cunningham","briscoe-cain","dennis-paul"] as readonly string[];
   const authoredBillHighlights: Record<string, string> = {
@@ -1109,6 +1115,10 @@ export function certifyRepresentative(input: {
     gates.B = gates.B && projected.review?.status === "matched" && records.length === 32 &&
       records.filter((row) => row.became_law).length === 23;
   }
+  if (slug === "mano-deayala") {
+    const projected = projectReviewedRepresentativeResearch(slug, representative ?? undefined, records);
+    gates.B = gates.B && projected.review?.scope === "hd133" && projected.review?.status === "matched" && records.length === 32 && records.filter(row=>row.became_law).length === 17 && Object.values(projected.review?.rowRoleLabels??{}).filter(label=>label.startsWith("Joint ")).length === 7;
+  }
   if (!gates.B) reasons.push("B: distinctive, profile-specific official legislative role/outcome research not certified");
 
   gates.C = Boolean(review && authority?.reviewedAt && /^\d{4}-\d{2}-\d{2}$/.test(authority.reviewedAt) &&
@@ -1126,6 +1136,13 @@ export function certifyRepresentative(input: {
     gates.C = gates.C && authority?.reviewedAt === review?.identityChecked &&
       authority?.sources.length === 18 &&
       ["https://house.texas.gov/members/3535","https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A3535&Leg=89","https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535","https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/m1.pdf","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/r6.pdf","https://elections.sos.state.tx.us/elchist319_state.htm","https://elections.sos.state.tx.us/elchist331_state.htm","https://files.harrisvotes.com/harrisvotes/prd/SampleBallot/Yellow%20Sample%20Ballot%20EN%20SP.pdf#page=8","https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1124/cumulative.pdf#page=11","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=author&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=coauthor&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=sponsor&LegSess=89R","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=89R","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=892","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2595","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2703","https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78"].every((url, index) => authority?.sources[index]?.url === url);
+  }
+  if (slug === "mano-deayala") {
+    // Exact reviewed primary-source sequence and substantive fields; future drift must be independently re-reviewed.
+    gates.C = gates.C && authority?.reviewedAt === review?.identityChecked &&
+      authority?.sources.length === 24 &&
+      ["https://house.texas.gov/members/4135","https://house.texas.gov/members/4135/biography","https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A4135&Leg=89","https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A4135","https://lrl.texas.gov/legeleaders/members/memberDisplay.cfm?memberID=5901","https://capitol.texas.gov/Committees/MembershipMbr.aspx?LegCode=A4135&LegSess=89R","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist133/m1.pdf","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist133/r6.pdf","https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1122/cumulative.pdf#page=15","https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1124/cumulative.pdf#page=12","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=author&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=coauthor&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=sponsor&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=cosponsor&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=sponsor&LegSess=89R","https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=cosponsor&LegSess=89R","https://journals.house.texas.gov/HJRNL/892/HTML/89C2DAY10CFINAL.HTM","https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB1","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB827","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB265","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB3","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB2","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR1"].every((url,index)=>authority?.sources[index]?.url===url) &&
+      JSON.stringify([authority?.career,authority?.education,authority?.committees,authority?.electionHistory,authority?.districtOverview,authority?.financeUrl]) === "[[\"The official Legislative Directory identifies his occupation as attorney.\",\"His House biography documents a 2017 appointment to the Texas Board of Criminal Justice for a six-year term, with finance oversight and responsibilities as a Windham School District trustee.\",\"The House biography records a 2020 appointment for three years to adjudicate USMCA trade disputes.\",\"Earlier community service included finance and long-range planning work with Spring Branch ISD.\",\"During the 88th Legislature, LRL lists his service on Appropriations, its Articles I, IV and V subcommittee, Elections, and the select study committee on sustainable property tax relief.\"],[\"University of Texas at Austin, 1988 (his House biography identifies finance studies).\",\"Southern Methodist University, law degree, 1992.\"],[\"89th Legislature — Appropriations\",\"89th Legislature — Appropriations, Subcommittee on Articles I, IV and V (vice chair)\",\"89th Legislature — Culture, Recreation and Tourism\"],[{\"year\":\"2022\",\"result\":\"Harris County's November 8 official general-election totals record 36,849 votes for DeAyala.\"},{\"year\":\"2023\",\"result\":\"First House District 133 term began January 10, according to the Legislative Reference Library.\"},{\"year\":\"2024\",\"result\":\"Harris County's November 5 official general-election totals list DeAyala alone in the District 133 race, receiving 54,283 votes.\"},{\"year\":\"2025–2027\",\"result\":\"The Legislative Reference Library records the 89th Legislature term from January 14, 2025 to January 12, 2027.\"}],\"House District 133 covers part of Harris County. The official PLANH2316 city report, based on the 2020 Census, identifies Bunker Hill Village, Hedwig Village and parts of Houston, Hunters Creek Village and Piney Point Village. These are census-based district figures, not a current address-level determination. Use the official map and address lookup for specific representation. The official member page and Legislative Directory both list the Capitol office telephone as (512) 463-0514, but report different room numbers. Confirm current office directions with the House member page before visiting.\",\"https://www.ethics.texas.gov/data-reports/campaign-finance/search/\"]";
   }
   if (!gates.C) reasons.push("C: official bill histories, timestamps, or member source traceability incomplete");
 

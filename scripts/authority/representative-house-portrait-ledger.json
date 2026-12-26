@@ -1159,9 +1159,9 @@
       "slug": "mano-deayala",
       "district": 133,
       "url": "https://house.texas.gov/images/members/4135.jpg?v=1",
-      "cert": "NOT_READY",
+      "cert": "AUTHORITY_READY",
       "official": "https://house.texas.gov/members/4135",
-      "baselineSitemap": false
+      "baselineSitemap": true
     },
     {
       "name": "Ann Johnson",
@@ -1319,11 +1319,11 @@
   ],
   "sourcePins": {
     "roster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
-    "inventory": "cb8f8ee2b9a46321789bab41ee4433a08b975762"
+    "inventory": "9bfffe59a05d5eef6b3fa4ae732da5012b93ea1b"
   },
   "counts": {
     "house": 146,
-    "ready": 117,
-    "held": 29
+    "ready": 118,
+    "held": 28
   }
 }

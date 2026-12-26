@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-hd133-promoted",
+  "slug": "mano-deayala",
+  "parent": "fdd181258ba589380cbd4fb6d6a0546b51895681",
+  "currentState": "AUTHORITY_READY",
+  "previousState": "NOT_READY",
+  "stagedSource": "fdd181258ba589380cbd4fb6d6a0546b51895681",
+  "stagedWorker": "ce3dbe64-ed06-4401-bb55-d54b4cbd76fe",
+  "stagedDeployment": "dc3e98db-ae57-4c37-83dd-4555db7c5225",
+  "stagedOrdinary": 51948273672,
+  "stagedBrowser": 51948944289,
+  "stagedBrowserJob": 160616247585,
+  "stagedArtifact": 17911563974,
+  "stagedBytes": 508653,
+  "stagedDigest": "6050a49b6ba8c6e65757f70694c2b8279ea529200090d8f6afec8aa09e6e8d5c",
+  "stageMarkerGitBlob": "034da893f86ad9cd538e0d3b6295eceed32896be",
+  "stageMarkerSha256": "d7d8654eae62fb112244dd6ac5ac71783cb68f69c8375ef41439024b26a7d2a3",
+  "stagedOriginalPngs": 6,
+  "sourceReceipt": "76ff1215cf8fa261bd637d7fa5318d77654094bdb7dda135a7e97b069e0947f2",
+  "sourceCounts": {
+    "configured": 131,
+    "checked": 57,
+    "healthy": 47,
+    "quiet": 6,
+    "failed": 4
+  },
+  "priorInventory": "cb8f8ee2b9a46321789bab41ee4433a08b975762",
+  "promotedInventory": "9bfffe59a05d5eef6b3fa4ae732da5012b93ea1b",
+  "unchangedCentralLedger": "823ec9d0485d73f8ae8d84312a4b63c23d2dbb69",
+  "unchangedRoster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+  "scopeCounts": {
+    "total": 222,
+    "ready": 147,
+    "notReady": 75,
+    "historical": 3,
+    "priorReady": 146,
+    "priorNotReady": 76
+  },
+  "internalGrades": {
+    "authority": 97,
+    "aeo": 97,
+    "seo": 98,
+    "crossLinks": 96,
+    "googlePolicy": 97
+  },
+  "limits": "Current-only one exact profile promotion; no actual Google indexing/ranking or manual WCAG claim. 32 historical 89th role records, seven explicit joint roles and seven resolution labels, 17 law flags; no votes inferred, no 90th term/forecast claim. Strict ordinary source and own promoted original both-origin six-view independent archive required."
+}

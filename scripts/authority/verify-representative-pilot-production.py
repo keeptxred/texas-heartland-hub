@@ -66,7 +66,7 @@ READY = (
     "liz-campos", "barbara-gervin-hawkins",
     "marc-lahood", "mark-dorazio", "diego-bernal", "josey-garcia",
     "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain",
-    "dennis-paul", "tom-oliverson",
+    "dennis-paul", "tom-oliverson", "mano-deayala",
 )
 NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry")
 # LRL member 5750 records resignation effective 2026-11-19. The
@@ -179,7 +179,7 @@ def house_rights_ledger():
     by_slug = {r["slug"]: r for r in rows}
     assert len(rows) == len(by_slug) == 146
     assert len({r["url"] for r in rows}) == 146
-    assert sum(r["baselineSitemap"] for r in rows) == 117
+    assert sum(r["baselineSitemap"] for r in rows) == 118
     assert all(prohibited_house_portrait(r["url"]) for r in rows)
     return by_slug
 
@@ -364,7 +364,10 @@ def main() -> None:
     reviewed = reviewed_ledger()
     for cohort in (rights, reviewed):
         assert set(slug for slug, r in cohort.items() if r["baselineSitemap"]).issubset(READY)
-    held = tuple(dict.fromkeys((*[slug for slug, r in rights.items() if not r["baselineSitemap"]], *[slug for slug, r in reviewed.items() if not r["baselineSitemap"]])))
+    # Current-only exact HD133 promotion; do not modify the historical central ledger.
+    assert "mano-deayala" in READY and rights["mano-deayala"]["baselineSitemap"] is True
+    assert reviewed["mano-deayala"]["baselineSitemap"] is False and reviewed["mano-deayala"]["baselineCertification"] == "NOT_READY"
+    held = tuple(dict.fromkeys((*[slug for slug, r in rights.items() if not r["baselineSitemap"]], *[slug for slug, r in reviewed.items() if not r["baselineSitemap"] and slug != "mano-deayala"])))
     assert not set(held).intersection(READY)
     for slug in READY:
         check_profile(slug, True, rights.get(slug), reviewed.get(slug))
