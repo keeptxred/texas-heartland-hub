@@ -288,7 +288,7 @@ function BillsPage() {
         {bills.length ? <div className="mt-6 grid gap-4 lg:grid-cols-2">{bills.map((bill: any) => <article key={bill.id} className="rounded-xl border bg-card p-5 transition hover:border-primary"><div className="flex items-start justify-between gap-4"><div><button type="button" onClick={() => openBill(bill)} aria-controls="bill-detail" aria-expanded={selectedBill === billSearchKey(bill)} className="text-left text-xl font-bold text-primary hover:underline">{bill.bill_identifier}</button><p className="mt-2 font-medium leading-snug">{bill.caption}</p></div><span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs font-semibold">{bill.current_status_label}</span></div><div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground"><span>{bill.chamber === 'house' ? 'Texas House' : bill.chamber === 'senate' ? 'Texas Senate' : 'Joint'}</span><span className="font-semibold text-foreground/80">{billSessionLabel(bill.legislature_number, bill.session_code)}</span><span>{bill.bill_type.toUpperCase()}</span>{bill.last_synced_at && <span title="Last record synchronization">Synced {new Date(bill.last_synced_at).toLocaleDateString('en-US', { timeZone: 'America/Chicago' })} (CT)</span>}{bill.last_action_date && <span>Last official action {new Date(`${bill.last_action_date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC' })}</span>}</div></article>)}</div> : <div className="mt-6 rounded-xl border border-dashed p-10 text-center"><h3 className="font-semibold">No matching bills</h3><p className="mt-2 text-sm text-muted-foreground">Clear one or more filters or try a broader bill number, caption or subject search.</p></div>}
         {pages > 1 && (
           <nav className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Bill results pages">
-            {search.page > 1 ? <Link to="/bills" search={{ ...search, page: search.page - 1 }} className="rounded-md border px-4 py-2">Previous</Link> : <span className="rounded-md border px-4 py-2 opacity-50">Previous</span>}
+            {search.page > 1 ? <Link to="/bills" search={{ ...search, page: search.page - 1 }} className="rounded-md border px-4 py-2">Previous</Link> : <span aria-disabled="true" className="rounded-md border bg-muted px-4 py-2 text-foreground cursor-not-allowed">Previous</span>}
             {visiblePages.map((target, index) => {
               const previousTarget = visiblePages[index - 1];
               return (
@@ -302,7 +302,7 @@ function BillsPage() {
                 </span>
               );
             })}
-            {search.page < pages ? <Link to="/bills" search={{ ...search, page: search.page + 1 }} className="rounded-md border px-4 py-2">Next</Link> : <span className="rounded-md border px-4 py-2 opacity-50">Next</span>}
+            {search.page < pages ? <Link to="/bills" search={{ ...search, page: search.page + 1 }} className="rounded-md border px-4 py-2">Next</Link> : <span aria-disabled="true" className="rounded-md border bg-muted px-4 py-2 text-foreground cursor-not-allowed">Next</span>}
           </nav>
         )}
       </section>
