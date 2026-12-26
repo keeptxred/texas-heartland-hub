@@ -7,12 +7,19 @@ const pub="https://keeptxred.com",direct="https://keeptxred-site.freddy-coppola.
 const ledger=JSON.parse(await readFile(new URL("./representative-reviewed-outcomes-ledger.json",import.meta.url),"utf8"));
 const cases=ledger.routes;
 assert.equal(cases.length,111);assert.equal(new Set(cases.map(x=>x.slug)).size,111);assert.equal(cases.reduce((n,r)=>n+r.affected.length,0),255);
+const expectedRelated=new Map(ledger.exactStatusMap.map(e=>["/bills#bill="+e.legislature+"-"+e.session.toLowerCase()+"-"+e.number.toLowerCase().replace(/ +/g,"-"),e.number]));
+function relatedEvidence(d){
+  const {relatedCandidates,...rest}=d;
+  const relatedCards=(relatedCandidates??[]).filter(c=>typeof c.status==="string"&&c.status.length>0&&expectedRelated.has(c.href)&&c.title.startsWith(expectedRelated.get(c.href)+":")).map(c=>({title:c.title,status:c.status,href:c.href}));
+  return {...rest,relatedCards};
+}
 const hist=values=>Object.fromEntries([...new Set(values)].sort().map(v=>[v,values.filter(x=>x===v).length]));
 function snapshot(raw){
   const d=raw?new DOMParser().parseFromString(raw,"text/html"):document, a=s=>[...d.querySelectorAll(s)],txt=x=>x?.textContent?.trim().replace(/\s+/g," ")??"";
   const rows=a("#activity ol li[data-research-bill]").map(x=>({bill:txt(x.querySelector("strong")),key:x.dataset.researchBill,session:x.dataset.researchSession,role:x.dataset.researchRole,date:x.dataset.researchLastAction,legislature:Number(x.dataset.researchLegislature),law:x.dataset.researchLaw==="true",roleText:txt(x.querySelector("[data-research-role-label]")),status:txt(x.querySelector("[data-research-status]")),links:[...x.querySelectorAll("a[href]")].map(n=>n.getAttribute("href"))}));
+  const relatedCandidates=a('section[aria-labelledby="related-authority-heading"] a[href]').filter(n=>raw||n.getClientRects().length>0).map(n=>{const p=[...n.querySelectorAll("p")];return {title:txt(n.querySelector("h3")),status:p.length===2?txt(p[0]):null,href:n.getAttribute("href")};});
   const schema=a('script[type="application/ld+json"]').flatMap(x=>{const j=JSON.parse(x.textContent);return j["@graph"]??(Array.isArray(j)?j:[j]);});
-  return {schema:schema.map(x=>x["@type"]),main:a("main").length,h1:a("main h1").map(txt),canonical:a("link[rel=canonical]").map(x=>x.getAttribute("href")),robots:a("meta[name=robots]").map(x=>x.content),title:a("title").map(txt),description:a("meta[name=description]").map(x=>x.content),links:a("main a[href]").map(x=>x.getAttribute("href")),rows,width:raw?null:innerWidth,scroll:raw?null:d.documentElement.scrollWidth,body:raw?null:d.body.scrollWidth};
+  return {relatedCandidates,schema:schema.map(x=>x["@type"]),main:a("main").length,h1:a("main h1").map(txt),canonical:a("link[rel=canonical]").map(x=>x.getAttribute("href")),robots:a("meta[name=robots]").map(x=>x.content),title:a("title").map(txt),description:a("meta[name=description]").map(x=>x.content),links:a("main a[href]").map(x=>x.getAttribute("href")),rows,width:raw?null:innerWidth,scroll:raw?null:d.documentElement.scrollWidth,body:raw?null:d.body.scrollWidth};
 }
 function validate(d,c){
   assert.equal(d.main,1);assert.deepEqual(d.h1,[c.name]);assert.deepEqual(d.canonical,[c.canonical]);
@@ -42,7 +49,15 @@ if(process.argv.includes("--self-test")){
   validate(d,tiny);
   for(const bad of [{bill:"HB 999"},{key:"HB 999"},{session:"R"},{role:"other"},{roleText:"Misleading role"},{date:"2026-01-01"},{legislature:88},{law:true},{status:"Passed"},{links:["https://invalid.example"]}])assert.throws(()=>validate({...d,rows:[{...row,...bad}]},tiny));
   for(const bad of [{robots:["index,follow"]},{canonical:[pub]},{rows:[]},{h1:[]},{schema:["ProfilePage"]},{links:[]}])assert.throws(()=>validate({...d,...bad},tiny));
-  console.log("Exact 111 ledger, one strict positive and 16 negative reader controls passed");
+  assert.equal(expectedRelated.size,10);
+  for(const [href,bill] of expectedRelated){
+    const correct={title:bill+": Official-source caption",status:"Passed",href};
+    assert.deepEqual(relatedEvidence({relatedCandidates:[correct]}).relatedCards,[correct]);
+    for(const wrong of [{...correct,title:"HB 999: Different"},{...correct,href:href.replace("-89","-90").replace("89-","90-")},{...correct,href:"https://example.com"+href},{...correct,status:null},{...correct,status:""}]){
+      assert.deepEqual(relatedEvidence({relatedCandidates:[wrong]}).relatedCards,[]);
+    }
+  }
+  console.log("Exact 111 ledger, one strict positive and 16 negative reader controls passed; ten related evidence matches and 50 unconfirmed candidates excluded");
 }else{
   const worker=process.env.KTR_EXPECTED_WORKER_VERSION,account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN,sha=process.env.KTR_EXPECTED_SHA,gh=process.env.GH_TOKEN;
   assert.match(worker??"",/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);assert.match(account??"",/^[0-9a-f]{32}$/);assert.match(sha??"",/^[0-9a-f]{40}$/);assert.ok(token&&gh);
@@ -88,9 +103,9 @@ if(process.argv.includes("--self-test")){
               assert.equal(page.url(),url);
               row.http=res.status();row.robotsHeader=res.headers()["x-robots-tag"]??null;
               if(row.robotsHeader){const tokens=row.robotsHeader.toLowerCase().split(/[\s,;:]+/);assert.equal(tokens.includes("noindex"),!c.baselineSitemap);}
-              row.raw=await page.evaluate(snapshot,await res.text());validate(row.raw,c);
+              row.raw=relatedEvidence(await page.evaluate(snapshot,await res.text()));validate(row.raw,c);
               await page.locator('#activity[data-research-hydrated="true"]').waitFor({state:"visible",timeout:20000});
-              const rendered=await page.evaluate(snapshot,null);validate(rendered,c);
+              const rendered=relatedEvidence(await page.evaluate(snapshot,null));validate(rendered,c);
               assert.deepEqual(rendered.rows,row.raw.rows);
               const input=page.locator('#activity input[type="search"]');
               await input.focus();assert.ok(await input.evaluate(e=>e===document.activeElement));
@@ -103,7 +118,7 @@ if(process.argv.includes("--self-test")){
               await page.addScriptTag({path:axePath});
               for(const width of [1366,390,320]){
                 await page.setViewportSize({width,height:900});
-                const d=await page.evaluate(snapshot,null);validate(d,c);assert.equal(d.width,width);assert.ok(d.scroll<=width&&d.body<=width);
+                const d=relatedEvidence(await page.evaluate(snapshot,null));validate(d,c);assert.equal(d.width,width);assert.ok(d.scroll<=width&&d.body<=width);
                 const axe=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
                 const exactRow=page.locator("#activity ol li").filter({has:page.getByText(c.affected[0].bill,{exact:true})}).filter({has:page.getByText(c.affected[0].expected,{exact:true})});
                 assert.equal(await exactRow.count(),1);assert.ok(await exactRow.isVisible());
@@ -123,7 +138,7 @@ if(process.argv.includes("--self-test")){
           if(stop)break;
         }
         closing=await current();assert.deepEqual(closing,opening);
-      }finally{await writeFile(resolve(out,"report.json"),JSON.stringify({group:index,sha,worker,opening,closing,rows,sitemap,stop,rosterHash,inventoryHash,ledgerHash,run,verificationOnly:true},null,2)+"\n");}
+      }finally{await writeFile(resolve(out,"report.json"),JSON.stringify({group:index,sha,worker,opening,closing,rows,sitemap,stop,relatedCardsEvidenceOnly:true,rosterHash,inventoryHash,ledgerHash,run,verificationOnly:true},null,2)+"\n");}
       if(stop)break;
     }
   }finally{await browser.close();}
