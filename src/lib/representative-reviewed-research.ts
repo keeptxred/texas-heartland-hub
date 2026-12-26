@@ -1,8 +1,9 @@
 import type { Rep } from "@/data/representatives";
 import { displayReviewedBillOutcome } from "./representative-reviewed-outcomes";
+import { projectHD133ReviewedResearch } from "./representative-hd133-research";
 import type { PilotResearchRecord } from "@/lib/representative-quality-gates";
 
-export type ReviewedRepresentativeResearchPresentation = { checkedAt: string; status: "matched" | "recheck" };
+export type ReviewedRepresentativeResearchPresentation = { checkedAt: string; status: "matched" | "recheck"; scope?: "hd133"; rowRoleLabels?: Readonly<Record<string,string>> };
 type Preimage = readonly (string | number | boolean | null)[];
 const fingerprint = (r: PilotResearchRecord): Preimage => [r.bill_id,r.sponsor_slug,r.legislature_number,r.session_code,r.bill_identifier,r.sponsor_role,r.source_url,r.last_action_date,r.current_status_label,r.became_law,r.caption,r.last_synced_at];
 const same = (r: PilotResearchRecord, exact: Preimage) => JSON.stringify(fingerprint(r)) === JSON.stringify(exact);
@@ -18,6 +19,7 @@ export function applyExactReviewedOutcome(record: PilotResearchRecord, exact: Pr
   return same(record, exact) ? {...record,current_status_label:label} : record;
 }
 export function projectReviewedRepresentativeResearch(slug: string, rep: Rep | undefined, records: PilotResearchRecord[]) {
+  if (slug === "mano-deayala" && rep?.name === "Mano DeAyala" && rep.office === "Texas House" && rep.district === "House District 133" && rep.party === "R" && rep.website === "https://house.texas.gov/members/4135" && rep.status !== "former") return projectHD133ReviewedResearch(records);
   if (slug !== "tom-oliverson" || rep?.name !== "Tom Oliverson" || rep.office !== "Texas House" || rep.district !== "House District 130" || rep.website !== "https://house.texas.gov/members/3535" || rep.status === "former") {
     const mapped=records.map(r=>r.sponsor_slug===slug?displayReviewedBillOutcome(r):r);
     return {records:mapped.some((r,i)=>r!==records[i])?mapped:records,review:null};

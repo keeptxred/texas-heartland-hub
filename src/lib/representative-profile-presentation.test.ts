@@ -1,8 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { getRepresentativeAuthority, ALL_REPRESENTATIVE_AUTHORITY } from "@/data/representative-authority";
 import { HD130_REVIEWED_AUTHORITY } from "@/data/representative-hd130-reviewed";
+import { HD133_REVIEWED_AUTHORITY } from "@/data/representative-hd133-reviewed";
 import { TEXAS_LEGISLATOR_AUTHORITY } from "@/data/texas-legislators.generated";
-import { findRepresentativeBySlug } from "@/data/representatives";
+import { findRepresentativeBySlug, representativePortraitForDisplay } from "@/data/representatives";
 import { applyPilotEditorial, certifyRepresentative } from "@/lib/representative-quality-gates";
 import { presentRepresentativeAuthority } from "./representative-profile-presentation";
 
@@ -58,7 +59,7 @@ it("certifies exact shared HD130 original authority only after signed staged acc
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
   expect(raw.reviewedAt).toBe("2026-12-21");
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug)) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="mano-deayala")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   const editorial=applyPilotEditorial(slug,authority);
   const p=presentRepresentativeAuthority(slug,rep,editorial);
   expect(editorial).toBe(authority);
@@ -77,4 +78,29 @@ it("certifies exact shared HD130 original authority only after signed staged acc
   expect(Object.values(certified.gates).every(Boolean)).toBe(true);
   for(const changed of [{...authority,biography:authority.biography+" Drift"},{...authority,reviewedAt:"2027-01-01"},{...authority,sources:authority.sources.slice(1)},{...authority,sources:[...authority.sources].reverse()}]) expect(certifyRepresentative({slug,representative:rep,authority:applyPilotEditorial(slug,changed)}).state).not.toBe("AUTHORITY_READY");
   for(const changed of [{...rep,district:"House District 131"},{...rep,website:"https://house.texas.gov/members/1234"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
+});
+
+it("stages only the exact HD133 reviewed identity with no readiness or roster mutation", ()=>{
+  const slug="mano-deayala", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
+  expect(authority).toBe(HD133_REVIEWED_AUTHORITY);
+  expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
+  const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
+  expect(raw.reviewedAt).toBe("2026-12-21");
+  expect(raw.biography).not.toBe(authority.biography);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  expect(getRepresentativeAuthority("tom-oliverson")).toBe(HD130_REVIEWED_AUTHORITY);
+  expect(rep.district).toBe("House District 133");
+  expect(rep.phoneTX).toBeFalsy();
+  expect(representativePortraitForDisplay(rep)).toBeUndefined();
+  expect(representativePortraitForDisplay({name:"Mano DeAyala",imageUrl:"https://house.texas.gov/images/members/4135.jpg?v=1"})).toBeUndefined();
+  expect(applyPilotEditorial(slug,authority)).toBe(authority);
+  expect(authority.biography).not.toContain("global headquarters");
+  expect(authority.biography).toContain("January 10, 2023");
+  expect(authority.education).toEqual(["University of Texas at Austin, 1988 (his House biography identifies finance studies).","Southern Methodist University, law degree, 1992."]);
+  expect(authority.committees).toHaveLength(3);
+  expect(authority.sources).toHaveLength(24);
+  expect(authority.electionHistory.map(x=>x.year)).toEqual(["2022","2023","2024","2025–2027"]);
+  expect(authority.districtOverview).toContain("different room numbers");
+  expect(presentRepresentativeAuthority(slug,rep,authority).authority).toBe(authority);
+  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");
 });

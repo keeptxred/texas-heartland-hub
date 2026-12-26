@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-hd133-staged",
+  "parent": "eb15a2f6f2a904e2e03690056251ad56faeb9f21",
+  "slug": "mano-deayala",
+  "name": "Mano DeAyala",
+  "district": "House District 133",
+  "canonical": "https://keeptxred.com/representatives/mano-deayala",
+  "meta": "Mano DeAyala represents Texas House District 133 in Harris County. Find official service, election, committee and 89th Legislature bill records.",
+  "sourceReviewed": "December 26, 2026",
+  "noindex": true,
+  "sourceUrls": [
+    "https://house.texas.gov/members/4135",
+    "https://house.texas.gov/members/4135/biography",
+    "https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A4135&Leg=89",
+    "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A4135",
+    "https://lrl.texas.gov/legeleaders/members/memberDisplay.cfm?memberID=5901",
+    "https://capitol.texas.gov/Committees/MembershipMbr.aspx?LegCode=A4135&LegSess=89R",
+    "https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist133/m1.pdf",
+    "https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist133/r6.pdf",
+    "https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1122/cumulative.pdf#page=15",
+    "https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1124/cumulative.pdf#page=12",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=author&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=coauthor&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=sponsor&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=cosponsor&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=sponsor&LegSess=89R",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A4135&ID=cosponsor&LegSess=89R",
+    "https://journals.house.texas.gov/HJRNL/892/HTML/89C2DAY10CFINAL.HTM",
+    "https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB1",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB827",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB265",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB3",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB2",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR1"
+  ],
+  "identityUrls": [
+    "https://house.texas.gov/members/4135",
+    "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A4135",
+    "https://lrl.texas.gov/legeleaders/members/memberDisplay.cfm?memberID=5901"
+  ],
+  "textMarkers": [
+    "Mano DeAyala is the Republican member of Texas House District 133, covering part of Harris County in west Houston. The Legislative Reference Library dates his first House term to January 10, 2023. His current 89th Legislature term began January 14, 2025. The official committee record lists three assignments, including the vice chairmanship of the appropriations subcommittee responsible for general government, the judiciary, and criminal justice and public safety. In the second called session, he was a joint author of HB 1 on youth camp emergency preparedness, effective September 5, 2025. His regular-session sponsorship of SB 827 concerned electronic voting system audits; the official report records an effective date of September 1, 2025. These historical bill roles do not by themselves establish how he voted.",
+    "The official Legislative Directory identifies his occupation as attorney.",
+    "His House biography documents a 2017 appointment to the Texas Board of Criminal Justice for a six-year term, with finance oversight and responsibilities as a Windham School District trustee.",
+    "The House biography records a 2020 appointment for three years to adjudicate USMCA trade disputes.",
+    "Earlier community service included finance and long-range planning work with Spring Branch ISD.",
+    "During the 88th Legislature, LRL lists his service on Appropriations, its Articles I, IV and V subcommittee, Elections, and the select study committee on sustainable property tax relief.",
+    "University of Texas at Austin, 1988 (his House biography identifies finance studies).",
+    "Southern Methodist University, law degree, 1992.",
+    "89th Legislature — Appropriations",
+    "89th Legislature — Appropriations, Subcommittee on Articles I, IV and V (vice chair)",
+    "89th Legislature — Culture, Recreation and Tourism",
+    "Harris County's November 8 official general-election totals record 36,849 votes for DeAyala.",
+    "First House District 133 term began January 10, according to the Legislative Reference Library.",
+    "Harris County's November 5 official general-election totals list DeAyala alone in the District 133 race, receiving 54,283 votes.",
+    "The Legislative Reference Library records the 89th Legislature term from January 14, 2025 to January 12, 2027.",
+    "House District 133 covers part of Harris County. The official PLANH2316 city report, based on the 2020 Census, identifies Bunker Hill Village, Hedwig Village and parts of Houston, Hunters Creek Village and Piney Point Village. These are census-based district figures, not a current address-level determination. Use the official map and address lookup for specific representation. The official member page and Legislative Directory both list the Capitol office telephone as (512) 463-0514, but report different room numbers. Confirm current office directions with the House member page before visiting.",
+    "This page is being reviewed for completeness and source verification.",
+    "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026. Four already verified non-enactment or failed-adoption labels, seven House-resolution clarifications and seven exact joint-role distinctions are reflected in this sample; the original stored records are unchanged."
+  ],
+  "financeUrl": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
+  "rows": [
+    {
+      "bill": "HB 1",
+      "key": "HB 1",
+      "session": "2",
+      "role": "author",
+      "roleText": "Joint author",
+      "date": "2025-09-05",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB1"
+      ]
+    },
+    {
+      "bill": "HB 26",
+      "key": "HB 26",
+      "session": "2",
+      "role": "author",
+      "roleText": "Joint author",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB26"
+      ]
+    },
+    {
+      "bill": "HR 114",
+      "key": "HR 114",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR114"
+      ]
+    },
+    {
+      "bill": "HR 115",
+      "key": "HR 115",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR115"
+      ]
+    },
+    {
+      "bill": "HR 116",
+      "key": "HR 116",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR116"
+      ]
+    },
+    {
+      "bill": "HR 117",
+      "key": "HR 117",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR117"
+      ]
+    },
+    {
+      "bill": "HR 118",
+      "key": "HR 118",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR118"
+      ]
+    },
+    {
+      "bill": "HR 119",
+      "key": "HR 119",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR119"
+      ]
+    },
+    {
+      "bill": "HB 20",
+      "key": "HB 20",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB20"
+      ]
+    },
+    {
+      "bill": "HB 25",
+      "key": "HB 25",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB25"
+      ]
+    },
+    {
+      "bill": "HB 265",
+      "key": "HB 265",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Received by Senate; not enacted",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB265"
+      ]
+    },
+    {
+      "bill": "HB 295",
+      "key": "HB 295",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-08-28",
+      "legislature": 89,
+      "law": false,
+      "status": "In committee",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB295"
+      ]
+    },
+    {
+      "bill": "HB 298",
+      "key": "HB 298",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-08-26",
+      "legislature": 89,
+      "law": false,
+      "status": "In committee",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB298"
+      ]
+    },
+    {
+      "bill": "HB 3",
+      "key": "HB 3",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-08-27",
+      "legislature": 89,
+      "law": false,
+      "status": "Senate meeting canceled; not enacted",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB3"
+      ]
+    },
+    {
+      "bill": "HCR 13",
+      "key": "HCR 13",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": false,
+      "status": "Signed by governor (resolution)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HCR13"
+      ]
+    },
+    {
+      "bill": "HR 128",
+      "key": "HR 128",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-04",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR128"
+      ]
+    },
+    {
+      "bill": "SB 10",
+      "key": "SB 10",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB10"
+      ]
+    },
+    {
+      "bill": "SB 1233",
+      "key": "SB 1233",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1233"
+      ]
+    },
+    {
+      "bill": "SB 1596",
+      "key": "SB 1596",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1596"
+      ]
+    },
+    {
+      "bill": "SB 17",
+      "key": "SB 17",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB17"
+      ]
+    },
+    {
+      "bill": "SB 2",
+      "key": "SB 2",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-08-27",
+      "legislature": 89,
+      "law": false,
+      "status": "Conference committee stage; not enacted",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB2"
+      ]
+    },
+    {
+      "bill": "SB 21",
+      "key": "SB 21",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21"
+      ]
+    },
+    {
+      "bill": "SB 5",
+      "key": "SB 5",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-09-18",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB5"
+      ]
+    },
+    {
+      "bill": "SB 8",
+      "key": "SB 8",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-09-22",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB8"
+      ]
+    },
+    {
+      "bill": "SB 1",
+      "key": "SB 1",
+      "session": "2",
+      "role": "sponsor",
+      "roleText": "Joint sponsor in receiving chamber",
+      "date": "2025-09-05",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB1"
+      ]
+    },
+    {
+      "bill": "SB 1321",
+      "key": "SB 1321",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor in receiving chamber",
+      "date": "2025-05-30",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1321"
+      ]
+    },
+    {
+      "bill": "SB 16",
+      "key": "SB 16",
+      "session": "2",
+      "role": "sponsor",
+      "roleText": "Joint sponsor in receiving chamber",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB16"
+      ]
+    },
+    {
+      "bill": "SB 663",
+      "key": "SB 663",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB663"
+      ]
+    },
+    {
+      "bill": "SB 8",
+      "key": "SB 8",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB8"
+      ]
+    },
+    {
+      "bill": "SB 827",
+      "key": "SB 827",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB827"
+      ]
+    },
+    {
+      "bill": "SJR 1",
+      "key": "SJR 1",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Joint sponsor in receiving chamber",
+      "date": "2025-05-28",
+      "legislature": 89,
+      "law": false,
+      "status": "Failed adoption in House",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR1"
+      ]
+    },
+    {
+      "bill": "SJR 5",
+      "key": "SJR 5",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Joint sponsor in receiving chamber",
+      "date": "2025-06-02",
+      "legislature": 89,
+      "law": false,
+      "status": "Proposed constitutional amendment",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR5"
+      ]
+    }
+  ],
+  "lawCount": 17,
+  "reciprocal": [
+    "/representatives",
+    "/districts/texas-house-133"
+  ]
+}

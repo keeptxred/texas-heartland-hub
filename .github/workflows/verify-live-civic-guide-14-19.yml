@@ -10,6 +10,8 @@ on:
       - 'src/routes/representatives.tsx'
       - 'scripts/authority/verify-representative-reviewed-outcomes-browser.mjs'
       - 'scripts/authority/pending-capriglione-historical-context.json'
+      - 'scripts/authority/pending-hd133-staged-authority.json'
+      - 'scripts/authority/verify-hd133-staged-browser.mjs'
       - 'scripts/authority/pending-hd130-staged-authority.json'
       - 'scripts/newsroom/pending-hd130-staged-recovery.json'
       - 'scripts/newsroom/pending-hd130-promotion.json'
@@ -379,6 +381,7 @@ jobs:
             rows1-12) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test ;;
             representative-house-rights|representative-directory-rights) node scripts/authority/verify-representative-house-portrait-browser.mjs --self-test ;;
             representative-hd130-promoted) node scripts/authority/verify-hd130-promoted-browser.mjs --self-test ;;
+            representative-hd133-staged) node scripts/authority/verify-hd133-staged-browser.mjs --self-test ;;
             representative-hd130-staged) node scripts/authority/verify-hd130-staged-browser.mjs --self-test ;;
             representative-ten-outcomes|representative-capriglione-historical) node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs --self-test ;;
 
@@ -459,6 +462,25 @@ jobs:
         with:
           name: exact-hd130-staged-${{ steps.identity.outputs.sha }}
           path: artifacts/ktr-hd130-staged/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify exact staged HD133 reader on both origins
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',representative-hd133-staged,') }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ steps.identity.outputs.sha }}
+          KTR_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-hd133-staged-browser.mjs
+      - name: Upload exact staged HD133 reader report
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',representative-hd133-staged,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-hd133-staged/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-hd133-staged-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-hd133-staged/
           if-no-files-found: error
           retention-days: 14
       - name: Verify exact historical Capriglione reader on both origins

@@ -292,6 +292,41 @@ try{
         assert.match(await page.locator("#activity ol li").innerText(),/House failed to pass to third reading; not enacted/);
       }
     }
+    // HD133 stays staged; independent curated source, role, rights and status evidence.
+    const hd133=JSON.parse(readFileSync("scripts/authority/pending-hd133-staged-authority.json","utf8"));
+    for(const page of [ssr,hydrated]){
+      const profile="/representatives/mano-deayala";
+      assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);
+      await page.getByRole("heading",{level:1,name:"Mano DeAyala",exact:true}).waitFor();
+      const m=await facts(page);
+      assert.deepEqual(m.h1,["Mano DeAyala"]);
+      assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(await page.locator("main img").count(),0);
+      assert.ok(m.links.includes("/districts/texas-house-133"));
+      for(const marker of hd133.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+      assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
+      for(const url of [...hd133.sourceUrls,hd133.financeUrl])assert.ok(m.links.includes(url),url);
+      const person=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const j=JSON.parse(n.textContent);return j["@graph"]??[j]}).filter(n=>n["@type"]==="Person"));
+      assert.equal(person.length,1);assert.deepEqual(person[0].sameAs,hd133.identityUrls);
+      assert.deepEqual(person[0].alumniOf,[{"@type":"EducationalOrganization",name:"University of Texas at Austin"},{"@type":"EducationalOrganization",name:"Southern Methodist University"}]);
+      assert.equal(await page.locator('meta[name="description"]').getAttribute("content"),hd133.meta);
+      const exact=await page.locator("#activity ol li[data-research-bill]").evaluateAll(nodes=>nodes.map(x=>({bill:x.querySelector("strong").textContent.trim(),key:x.dataset.researchBill,session:x.dataset.researchSession,role:x.dataset.researchRole,roleText:x.querySelector("[data-research-role-label]").textContent.trim(),date:x.dataset.researchLastAction,legislature:Number(x.dataset.researchLegislature),law:x.dataset.researchLaw==="true",status:x.querySelector("[data-research-status]").textContent.trim(),links:[...x.querySelectorAll("a[href]")].map(n=>n.getAttribute("href"))})));
+      assert.deepEqual(exact,hd133.rows);
+      assert.equal(await page.locator('#activity [data-research-review="matched"]').count(),1);
+      assert.equal(await page.locator("#activity ol li").count(),32);
+      for(const [bill,label] of [["HB 265","Received by Senate; not enacted"],["HB 3","Senate meeting canceled; not enacted"],["SB 2","Conference committee stage; not enacted"],["SJR 1","Failed adoption in House"],["HR 114","Adopted (House resolution; not a law)"],["HR 128","Adopted (House resolution; not a law)"]]){
+        const row=page.locator("#activity ol li").filter({has:page.getByText(bill,{exact:true})});
+        assert.equal(await row.count(),1);assert.ok((await row.innerText()).includes(label));
+      }
+      assert.ok(m.text.includes("Joint author")&&m.text.includes("Joint sponsor in receiving chamber")&&m.text.includes("Second Called Session"));
+      if(page===hydrated) {
+        await page.locator('#activity[data-research-hydrated="true"]').waitFor();
+        await page.locator('#activity input[type="search"]').fill("SJR 1");
+        assert.equal(await page.locator("#activity ol li").count(),1);
+        assert.match(await page.locator("#activity ol li").innerText(),/Failed adoption in House/);
+      }
+    }
     // Exact held HD131/132 complement inherited READY profiles; every one
     // of the ten reviewed bill/session keys is exercised in the compiled Worker.
     for(const page of [ssr,hydrated])for(const slug of ["alma-allen","mike-schofield"]){
