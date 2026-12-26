@@ -328,7 +328,7 @@ try{
         assert.match(await page.locator("#activity ol li").innerText(),/Failed adoption in House/);
       }
     }
-    // Exact held HD131/132 complement inherited READY profiles; every one
+    // Exact current HD131 and held HD132 complement inherited READY profiles; every one
     // of the ten reviewed bill/session keys is exercised in the compiled Worker.
     for(const page of [ssr,hydrated])for(const slug of ["alma-allen","mike-schofield"]){
       const expected=outcomeLedger.find(r=>r.slug===slug),path="/representatives/"+slug;
@@ -336,12 +336,12 @@ try{
       await page.getByRole("heading",{level:1,name:expected.name,exact:true}).waitFor();
       const m=await facts(page);
       assert.deepEqual(m.h1,[expected.name]);assert.deepEqual(m.canonical,["https://keeptxred.com"+path]);
-      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],slug==="alma-allen"?/^index,follow/:/^noindex,follow/);
       assert.equal(await page.locator("main img").count(),0);
       await exactOutcomeRows(page,slug);
       if(slug==="alma-allen"){
         const pin=JSON.parse(readFileSync("scripts/authority/pending-hd131-staged-authority.json","utf8"));
-        for(const marker of pin.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+        for(const marker of pin.textMarkers.map(x=>x==="This page is being reviewed for completeness and source verification."?"Source-backed historical Texas legislative research is available below.":x))assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
         assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
         assert.ok(m.links.includes("/districts/texas-house-131"));
         for(const url of [...pin.sourceUrls,pin.financeUrl])assert.ok(m.links.includes(url),url);

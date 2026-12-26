@@ -10,7 +10,11 @@ const hd133Stage=JSON.parse(await readFile(new URL("./pending-hd133-staged-autho
 const hd133Promotion=JSON.parse(await readFile(new URL("../newsroom/pending-hd133-promotion.json",import.meta.url),"utf8"));
 assert.equal(hd133Promotion.slug,"mano-deayala");assert.equal(hd133Promotion.currentState,"AUTHORITY_READY");
 const prior=ledger.routes.find(c=>c.slug==="mano-deayala");assert.equal(prior.baselineSitemap,false);assert.equal(prior.baselineCertification,"NOT_READY");
-const cases=ledger.routes.map(c=>c.slug==="mano-deayala"?{...c,baselineExpectedRobots:"index,follow",baselineSitemap:true}:c);
+const hd131Stage=JSON.parse(await readFile(new URL("./pending-hd131-staged-authority.json",import.meta.url),"utf8"));
+const hd131Promotion=JSON.parse(await readFile(new URL("../newsroom/pending-hd131-promotion.json",import.meta.url),"utf8"));
+assert.equal(hd131Promotion.slug,"alma-allen");assert.equal(hd131Promotion.currentState,"AUTHORITY_READY");
+const prior131=ledger.routes.find(c=>c.slug==="alma-allen");assert.equal(prior131.baselineSitemap,false);assert.equal(prior131.baselineCertification,"NOT_READY");
+const cases=ledger.routes.map(c=>["mano-deayala","alma-allen"].includes(c.slug)?{...c,baselineExpectedRobots:"index,follow",baselineSitemap:true}:c);
 const capriglioneOnly=process.argv.includes("--capriglione-only");
 const scopeCases=capriglioneOnly?cases.filter(x=>x.slug==="giovanni-capriglione"):cases;
 assert.equal(scopeCases.length,capriglioneOnly?1:111);
@@ -56,6 +60,11 @@ function validate(d,c){
     const resolved=new Set(["HR 114","HR 115","HR 116","HR 117","HR 118","HR 119","HR 128"]);
     assert.deepEqual(hist(d.rows.map(x=>resolved.has(x.bill)&&x.status==="Adopted (House resolution; not a law)"?"Adopted":x.status)),c.afterOutcome);
     assert.equal(d.rows.filter(x=>x.roleText.startsWith("Joint ")).length,7);
+  }else if(c.slug==="alma-allen"){
+    assert.deepEqual(d.rows,hd131Stage.rows);
+    const original={"HR 1322":"Reported enrolled: Jun 1 2025 8:55PM","HR 1323":"Reported enrolled: Jun 1 2025 6:34PM","HR 1347":"Reported enrolled: Jun 1 2025 6:33PM","HR 1488":"Reported enrolled: Jun 3 2025 10:00AM"};
+    assert.deepEqual(hist(d.rows.map(x=>Object.hasOwn(original,x.bill)&&x.status==="Adopted (House resolution; not a law)"?original[x.bill]:x.status)),c.afterOutcome);
+    assert.equal(d.rows.filter(x=>x.roleText.startsWith("Joint ")).length,4);
   }else{
     for(const r of d.rows)assert.equal(r.roleText,roleText[r.role]);
     assert.deepEqual(hist(d.rows.map(x=>x.status)),c.afterOutcome);
@@ -75,6 +84,10 @@ if(process.argv.includes("--self-test")){
   const hdDoc={...d,h1:[hd.name],canonical:[hd.canonical],robots:["index,follow"],title:[hd.name],description:[hd.name],links:[hd.officialMember,"/districts/texas-house-133"],rows:hd133Stage.rows};
   validate(hdDoc,hd);
   for(const bad of [{robots:["noindex,follow"]},{rows:hd133Stage.rows.slice(1)},{rows:[{...hd133Stage.rows[0],roleText:"Author"},...hd133Stage.rows.slice(1)]},{rows:[...hd133Stage.rows.slice(0,2),{...hd133Stage.rows[2],status:"Adopted"},...hd133Stage.rows.slice(3)]}])assert.throws(()=>validate({...hdDoc,...bad},hd));
+  const hd131=cases.find(x=>x.slug==="alma-allen");
+  const hd131Doc={...d,h1:[hd131.name],canonical:[hd131.canonical],robots:["index,follow"],title:[hd131.name],description:[hd131.name],links:[hd131.officialMember,"/districts/texas-house-131"],rows:hd131Stage.rows};
+  validate(hd131Doc,hd131);
+  for(const bad of [{robots:["noindex,follow"]},{rows:hd131Stage.rows.slice(1)},{rows:[{...hd131Stage.rows[0],roleText:"Author"},...hd131Stage.rows.slice(1)]},{rows:[...hd131Stage.rows.slice(0,4),{...hd131Stage.rows[4],status:"Reported enrolled: Jun 1 2025 8:55PM"},...hd131Stage.rows.slice(5)]}])assert.throws(()=>validate({...hd131Doc,...bad},hd131));
   for(const bad of [{bill:"HB 999"},{key:"HB 999"},{session:"R"},{role:"other"},{roleText:"Misleading role"},{date:"2026-01-01"},{legislature:88},{law:true},{status:"Passed"},{links:["https://invalid.example"]}])assert.throws(()=>validate({...d,rows:[{...row,...bad}]},tiny));
   for(const bad of [{robots:["index,follow"]},{canonical:[pub]},{rows:[]},{h1:[]},{schema:["ProfilePage"]},{links:[]}])assert.throws(()=>validate({...d,...bad},tiny));
   assert.equal(expectedRelated.size,10);

@@ -111,9 +111,12 @@ it("certifies the exact HD133 reviewed identity only after independently signed 
   for(const changed of [{...rep,district:"House District 134"},{...rep,website:"https://house.texas.gov/members/4136"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
 });
 
-it("keeps exact reviewed HD131 staged until independently signed promotion",()=>{
+it("certifies exact reviewed HD131 only after independently signed staged proof",()=>{
   const slug="alma-allen", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
   expect(authority).toBe(HD131_REVIEWED_AUTHORITY);
-  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");
+  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("AUTHORITY_READY");
+  expect(Object.values(certifyRepresentative({slug,representative:rep,authority}).gates).every(Boolean)).toBe(true);
   expect(representativePortraitForDisplay(rep)).toBeUndefined();
+  for(const changed of [{...authority,biography:authority.biography+" Drift"},{...authority,reviewedAt:"2027-01-01"},{...authority,sources:authority.sources.slice(1)},{...authority,sources:[...authority.sources].reverse()},{...authority,education:["Wrong"]},{...authority,committees:[]},{...authority,districtOverview:"Changed location"}]) expect(certifyRepresentative({slug,representative:rep,authority:applyPilotEditorial(slug,changed)}).state).not.toBe("AUTHORITY_READY");
+  for(const changed of [{...rep,district:"House District 134"},{...rep,website:"https://house.texas.gov/members/2101"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
 });
