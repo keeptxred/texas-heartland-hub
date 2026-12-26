@@ -31,6 +31,10 @@ import { articleInlinePlainText, articleInlineTokens } from "@/lib/article-inlin
 import { resolveArticleImage } from "@/lib/seo-headline";
 import type { HeadlineVariants } from "@/lib/ctr-score";
 import { meetsArticleMainWordCount } from "@/lib/article-length";
+import {
+  LEGACY_SOCCER_ARCHIVE_SLUG, LEGACY_SOCCER_ARCHIVE_TITLE, LEGACY_SOCCER_ARCHIVE_DEK,
+  LEGACY_SOCCER_ARCHIVE_AUTHOR, isLegacySoccerArchiveIdentity, projectLegacySoccerArchiveBody,
+} from "@/lib/legacy-soccer-archive";
 import { isStaticArticleIndexable } from "@/lib/static-article-indexability";
 import { formatArticleDate, validArticleDate, visibleArticleDates } from "@/lib/article-visible-dates";
 import {
@@ -45,6 +49,7 @@ type RenderedArticle = Omit<Article, "category"> & {
   noindex?: boolean;
   imageAlt?: string;
   contentModifiedAt?: string | null;
+  legacyPublicNoindexArchive?: true;
 };
 
 const GENERIC_FAQ_PATTERNS = [
@@ -97,8 +102,9 @@ export const Route = createFileRoute("/news/$slug")({
     relatedArticles: Article[];
     ctr?: { variants: HeadlineVariants | null; score: number | null } | null;
   }> => {
+    const exactLegacyArchive = params.slug === LEGACY_SOCCER_ARCHIVE_SLUG;
     const article = ARTICLES.find((a) => a.slug === params.slug);
-    if (article && isStaticArticleIndexable(article)) {
+    if (!exactLegacyArchive && article && isStaticArticleIndexable(article)) {
       if (!isPublished(article)) throw notFound();
       const materials = await getNewsStaticMaterials({ data: { slug: params.slug, category: article.category } });
       const explicitBody = materials.authoredBody;
@@ -117,6 +123,24 @@ export const Route = createFileRoute("/news/$slug")({
       throw redirect({ href: `/news/${encodeURIComponent(mapped.slug)}`, statusCode: 301 });
     }
     const ever = await getEvergreenBySlug({ data: { slug: params.slug } });
+    // This one archival route is accepted only on the server-verified exact
+    // record; no static/chat/slug fallback, promotion, extra detail query or
+    // generic floor exception. Recheck the guarded main/source projection here.
+    if (exactLegacyArchive) {
+      if (!ever?.legacyPublicNoindexArchive || !isLegacySoccerArchiveIdentity(ever)) throw notFound();
+      const body = await projectLegacySoccerArchiveBody(ever.body);
+      if (!body) throw notFound();
+      return {
+        article: {
+          slug: ever.slug, category: normalizeCategoryName(ever.category), noindex: true,
+          legacyPublicNoindexArchive: true, title: LEGACY_SOCCER_ARCHIVE_TITLE,
+          dek: LEGACY_SOCCER_ARCHIVE_DEK, author: LEGACY_SOCCER_ARCHIVE_AUTHOR,
+          date: new Date(ever.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+          publishedAt: ever.published_at, contentModifiedAt: ever.updated_at, image: "/og/default.jpg",
+        },
+        body: { ...body, related: [] }, relatedArticles: [], ctr: null,
+      };
+    }
     if (!ever || !ever.body) {
       if (article) {
         if (!isPublished(article)) throw notFound();
@@ -229,7 +253,7 @@ export const Route = createFileRoute("/news/$slug")({
       imageAlt,
       imageWidth: articleImageWidth,
       imageHeight: articleImageHeight,
-      type: "article",
+      type: article.legacyPublicNoindexArchive ? "website" : "article",
       publishedTime: published,
       modifiedTime: modified,
       section: article.category,
@@ -384,25 +408,27 @@ function ArticlePage() {
   const containHero = shouldContainArticleImage(article.image);
   const isKeepTxRedEditorialGraphic = String(article.image ?? "").startsWith("/images/news/editorial/");
   const lawAuthority = lawAuthorityForArticle(article);
-  const isTexasLawExplainer = shouldShowEditorialLawLibrary(article);
+  const isTexasLawExplainer = !article.legacyPublicNoindexArchive && shouldShowEditorialLawLibrary(article);
+  const isLegacyArchive = article.legacyPublicNoindexArchive === true;
 
 
   return (
-    <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-14">
+    <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-14" data-legacy-soccer-archive={isLegacyArchive ? "true" : undefined} data-adsense-ineligible={isLegacyArchive ? "true" : undefined}>
       <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
         <Link to="/news" className="hover:text-primary">Newsroom</Link>
         <span className="mx-2">/</span>
         <span className="text-primary">{article.category}</span>
       </nav>
 
-      <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary">★ {article.category}</span>
+      <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary">{isLegacyArchive ? "Historical archive" : <>★ {article.category}</>}</span>
       <h1 className="font-display text-4xl md:text-6xl tracking-tight leading-[1.05] mt-2">{article.title}</h1>
       <p className="mt-4 max-w-3xl text-lg md:text-xl text-muted-foreground leading-7 md:leading-8 font-serif italic">{article.dek}</p>
+      {isLegacyArchive ? <aside className="mt-5 rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-foreground">Archived historical reporting. This article preserves the earlier source-backed record and its original dates for readers following historical links. It is not current sports coverage or a newly published report.</aside> : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-y border-border py-3">
-        <Link to={authorHref} className="font-semibold text-foreground hover:text-primary underline-offset-2 hover:underline">
+        {isLegacyArchive ? <span className="font-semibold text-foreground">By {article.author}</span> : <Link to={authorHref} className="font-semibold text-foreground hover:text-primary underline-offset-2 hover:underline">
           By {article.author}
-        </Link>
+        </Link>}
         <span>•</span>
         <span>Published <time dateTime={visibleDates.publishedIso}>{publishedDisplay}</time></span>
         {visibleDates.updatedIso && updatedDisplay ? (
@@ -444,7 +470,7 @@ function ArticlePage() {
         </aside>
       ) : null}
 
-      <GooglePreferredSourceCta />
+      {!isLegacyArchive ? <GooglePreferredSourceCta /> : null}
 
       {body.editorNote ? (
         <p className="mt-5 text-sm bg-accent/10 border-l-4 border-accent px-4 py-3 italic text-foreground/80 leading-6">
@@ -454,7 +480,7 @@ function ArticlePage() {
       ) : null}
 
       <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground border-l-2 border-primary/40 pl-3 leading-5">
-        Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our <Link to="/editorial-standards" className="text-foreground underline decoration-2 underline-offset-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">editorial standards</Link>.
+        {isLegacyArchive ? "The preserved historical text retains its original source references and is not presented as a new update. See our " : "Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our "}<Link to="/editorial-standards" className="text-foreground underline decoration-2 underline-offset-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">editorial standards</Link>.
       </p>
 
       {article.image !== "/og/default.jpg" ? <figure className="my-8 md:my-10">
@@ -518,14 +544,14 @@ function ArticlePage() {
           </p>
         ))}
 
-        <AdSlot placement="top" />
+        {!isLegacyArchive ? <AdSlot placement="top" /> : null}
 
-        <ContextualAffiliatePanel
+        {!isLegacyArchive ? <ContextualAffiliatePanel
           pathname={`/news/${article.slug}`}
           title={article.title}
           dek={article.dek}
           category={article.category}
-        />
+        /> : null}
 
         {body.sections.map((sec, i) => (
           <section key={i} className="mt-12 md:mt-14 first:mt-10">
@@ -577,7 +603,7 @@ function ArticlePage() {
           </section>
         ))}
 
-        <AdSlot placement="in-content" />
+        {!isLegacyArchive ? <AdSlot placement="in-content" /> : null}
 
         {body.faq.length > 0 ? (
           <section className="mt-14 md:mt-16">
@@ -620,7 +646,7 @@ function ArticlePage() {
         ) : null}
       </div>
 
-      {body.cta ? (
+      {!isLegacyArchive && body.cta ? (
         <div className="mx-auto max-w-2xl mt-14 border-2 border-primary bg-primary/5 p-6 md:p-8 text-center">
           <p className="font-display text-xl md:text-2xl tracking-tight mb-3">Take the next step</p>
           <Link
@@ -632,7 +658,7 @@ function ArticlePage() {
         </div>
       ) : null}
 
-      {related.length > 0 ? (
+      {!isLegacyArchive && related.length > 0 ? (
         <section className="mt-14 pt-8 border-t-2 border-foreground">
           <h2 className="font-display text-2xl tracking-tight mb-5">Related Articles</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -649,11 +675,12 @@ function ArticlePage() {
         </section>
       ) : null}
 
-      <AdSlot placement="footer" />
-
-      <div className="mt-10">
-        <NewsletterSignup sourcePage={`/news/${article.slug}`} compact />
-      </div>
+      {!isLegacyArchive ? <>
+        <AdSlot placement="footer" />
+        <div className="mt-10">
+          <NewsletterSignup sourcePage={`/news/${article.slug}`} compact />
+        </div>
+      </> : null}
     </article>
   );
 }
