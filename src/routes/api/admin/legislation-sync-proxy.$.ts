@@ -61,7 +61,7 @@ const VERIFIED_RUN_ETAG_TTL_MS = 30_000;
 const VERIFIED_RUN_ETAG_MAX = 32;
 const verifiedRunEtags = new Map<string,{ etag: string; headSha: string; expiresAt: number }>();
 
-async function verifyGithubRun(request: Request) {
+async function verifyGithubRun(request: Request, recoveryRead: boolean) {
   const credential = parseWorkflowCredential(request);
   if (!credential) return false;
   const keyBytes = await crypto.subtle.digest("SHA-256",
@@ -90,7 +90,7 @@ async function verifyGithubRun(request: Request) {
   let conditionalFallback = false;
   try {
     response = await getRun(stored?.etag);
-  } catch {
+  } catch (initialError) {
     // A fetch exception before an HTTP response is not a verified identity.
     // Revoke conditional proof and use one fresh read-only validation, sharing
     // the existing one-extra-read budget. Never retry any database request.
@@ -99,9 +99,10 @@ async function verifyGithubRun(request: Request) {
     console.warn("legislation_proxy_github_transport_revalidate");
     try {
       response = await getRun();
-    } catch {
+    } catch (fallbackError) {
       verifiedRunEtags.delete(key);
       console.warn("legislation_proxy_github_transport_denied");
+      recoveryTransportDenied(recoveryRead, initialError, fallbackError);
       return false;
     }
   }
@@ -193,10 +194,82 @@ function databaseHeaders(serviceKey: string, request: Request) {
   return headers;
 }
 
+const RECOVERY_READ_CODES = new Set([
+  "57014", "53300", "57P01", "57P02", "57P03", "08000", "08001", "08003", "08004", "08006",
+  "42501", "40P01", "40001", "55P03", "PGRST000", "PGRST001", "PGRST002", "PGRST003",
+]);
+
+function startupRecoveryRead(request: Request) {
+  try {
+    const url = new URL(request.url), q = url.searchParams;
+    return request.method.toUpperCase() === "GET" &&
+      url.pathname === PROXY_PREFIX + "legislative_sync_runs" &&
+      [...q.keys()].length === 4 &&
+      /^eq\.\d+$/.test(q.get("legislature_number") ?? "") &&
+      /^eq\.(?:R|\d+)$/.test(q.get("session_code") ?? "") &&
+      q.get("order") === "started_at.desc" && q.get("limit") === "25";
+  } catch { return false; }
+}
+
+function recoveryReadObservation(
+  applies: boolean, stage: "github_verification_throw" | "database_fetch_throw" | "database_body_throw" | "database_http",
+  status?: number, contentType?: string, body?: string,
+) {
+  if (!applies) return;
+  try {
+    let code = "unclassified";
+    if (stage === "database_http" && body && body.length <= 4096 &&
+        /^application\/(?:json|[^;\s]+\+json)(?:\s*;|\s*$)/i.test(contentType ?? "")) {
+      try {
+        const candidate = JSON.parse(body)?.code;
+        if (typeof candidate === "string" && RECOVERY_READ_CODES.has(candidate)) code = candidate;
+      } catch { /* unclassified, never log provider text */ }
+    }
+    console.warn("legislation_proxy_startup_recovery_failure", { stage, status: status ?? null, code });
+  } catch { /* telemetry cannot alter the original response or throw */ }
+}
+
+const STARTUP_TRANSPORT_NAMES = new Set([
+  "Error", "TypeError", "DOMException", "AbortError", "TimeoutError", "NetworkError", "SecurityError",
+]);
+const STARTUP_TRANSPORT_CODES = new Set([
+  "ETIMEDOUT", "ECONNRESET", "ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "EPIPE",
+  "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_SOCKET",
+  "ERR_NETWORK", "ERR_TLS_CERT_ALTNAME_INVALID", "ERR_SSL_PROTOCOL_ERROR",
+]);
+
+function boundedStartupTransport(error: unknown) {
+  try {
+    const e = error as { name?: unknown; code?: unknown; cause?: { code?: unknown } } | null;
+    const name = typeof e?.name === "string" && STARTUP_TRANSPORT_NAMES.has(e.name) ? e.name : "unclassified";
+    const codeCandidate = e?.cause?.code ?? e?.code;
+    const code = typeof codeCandidate === "string" && STARTUP_TRANSPORT_CODES.has(codeCandidate)
+      ? codeCandidate : "unclassified";
+    return { name, code };
+  } catch { return { name: "unclassified", code: "unclassified" }; }
+}
+
+function recoveryTransportDenied(applies: boolean, initialError: unknown, fallbackError: unknown) {
+  if (!applies) return;
+  try {
+    console.warn("legislation_proxy_startup_recovery_failure", {
+      stage: "github_transport_denied", status: 401, code: "unclassified",
+      initial: boundedStartupTransport(initialError), fallback: boundedStartupTransport(fallbackError),
+    });
+  } catch { /* diagnostics cannot change the intended denial */ }
+}
+
 async function handle(request: Request) {
   const method = request.method.toUpperCase();
   if (!ALLOWED_METHODS.has(method)) return Response.json({ error: "Method not allowed" }, { status: 405 });
-  if (!(await verifyGithubRun(request))) return Response.json({ error: "Unauthorized GitHub Actions run" }, { status: 401 });
+  const recoveryRead = startupRecoveryRead(request);
+  let verified: boolean;
+  try { verified = await verifyGithubRun(request, recoveryRead); }
+  catch (error) {
+    recoveryReadObservation(recoveryRead, "github_verification_throw");
+    throw error;
+  }
+  if (!verified) return Response.json({ error: "Unauthorized GitHub Actions run" }, { status: 401 });
 
   const url = new URL(request.url);
   if (!url.pathname.startsWith(PROXY_PREFIX)) return Response.json({ error: "Invalid proxy path" }, { status: 400 });
@@ -208,13 +281,26 @@ async function handle(request: Request) {
   if (!supabaseUrl || !serviceKey) return Response.json({ error: "Server database credentials are unavailable" }, { status: 503 });
 
   const body = method === "GET" ? undefined : await request.text();
-  const upstream = await fetch(`${supabaseUrl}/rest/v1/${resourcePath}`, {
-    method,
-    headers: databaseHeaders(serviceKey, request),
-    body,
-  });
+  let upstream: Response;
+  try {
+    upstream = await fetch(`${supabaseUrl}/rest/v1/${resourcePath}`, {
+      method,
+      headers: databaseHeaders(serviceKey, request),
+      body,
+    });
+  } catch (error) {
+    recoveryReadObservation(recoveryRead, "database_fetch_throw");
+    throw error;
+  }
   if (upstream.status === 401) console.warn("legislation_proxy_database_auth_denied");
-  const text = await upstream.text();
+  let text: string;
+  try { text = await upstream.text(); }
+  catch (error) {
+    recoveryReadObservation(recoveryRead, "database_body_throw", upstream.status);
+    throw error;
+  }
+  if (recoveryRead && upstream.status >= 500)
+    recoveryReadObservation(true, "database_http", upstream.status, upstream.headers.get("content-type") ?? undefined, text);
   return new Response(text, {
     status: upstream.status,
     headers: { "Content-Type": upstream.headers.get("content-type") || "application/json" },
