@@ -16,6 +16,9 @@ REPRESENTATIVE = "representative-ten-outcomes"
 CAPRIGLIONE = "representative-capriglione-historical"
 CAPRIGLIONE_MARKER = "scripts/authority/pending-capriglione-historical-context.json"
 HD133 = "representative-hd133-staged"
+HD133_PROMOTED = "representative-hd133-promoted"
+HD133_PROMOTION_NEW = frozenset(["scripts/newsroom/pending-hd133-promotion.json","scripts/authority/verify-hd133-promoted-browser.mjs"])
+HD133_PROMOTION_LOCAL = HD133_PROMOTION_NEW | frozenset(["src/lib/representative-quality-gates.ts","docs/operations/representative-authority-inventory.json","docs/operations/representative-authority-inventory.md","src/lib/representative-profile-presentation.test.ts","src/lib/representative-research-expansion.test.ts","src/lib/representative-reviewed-outcomes.test.ts","scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/authority/verify-representative-pilot-production.py","scripts/legislature/verify-district-route-ownership.mjs","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"])
 HD133_VERIFY_REPAIR_MARKER = "scripts/newsroom/pending-hd133-verifier-repair.json"
 HD133_VERIFY_REPAIR_LOCAL = frozenset({HD133_VERIFY_REPAIR_MARKER,"scripts/authority/verify-representative-pilot-production.py","scripts/authority/test_verify_representative_transport.py"})
 HD133_MARKER = "scripts/authority/pending-hd133-staged-authority.json"
@@ -93,6 +96,7 @@ def selected(pages, sha):
     capriglione_created = False
     hd130_created = set()
     hd133_created = set()
+    hd133_promotion_created = set()
     hd133_verify_repair_created = False
     hd130_recovery_created = set()
     hd130_promotion_created = set()
@@ -121,6 +125,8 @@ def selected(pages, sha):
                 hd130_recovery_created.add(name)
             if name == HD133_VERIFY_REPAIR_MARKER and row["status"] == "added":
                 hd133_verify_repair_created = True
+            if name in HD133_PROMOTION_NEW and row["status"] == "added":
+                hd133_promotion_created.add(name)
             if name in HD133_NEW and row["status"] == "added":
                 hd133_created.add(name)
             if name in HD130_NEW and row["status"] == "added":
@@ -156,6 +162,8 @@ def selected(pages, sha):
         return HD130
     if hd133_verify_repair_created and touched == (HD133_VERIFY_REPAIR_LOCAL | SHARED):
         return HD133
+    if hd133_promotion_created == HD133_PROMOTION_NEW and touched == (HD133_PROMOTION_LOCAL | SHARED):
+        return HD133_PROMOTED
     if hd133_created == HD133_NEW and touched == (HD133_LOCAL | SHARED):
         return HD133
     if hd130_created == HD130_NEW and touched == (HD130_LOCAL | SHARED):
@@ -261,6 +269,12 @@ def self_test():
     assert HD133 not in selected([page(hd133_repair+[row("src/routes/privacy.tsx")])],sha)
     for missing in HD133_VERIFY_REPAIR_LOCAL | SHARED:
         assert HD133 not in selected([page([r for r in hd133_repair if r["filename"]!=missing])],sha)
+    hd133p=[row(x,"added" if x in HD133_PROMOTION_NEW else "modified") for x in HD133_PROMOTION_LOCAL|SHARED]
+    assert selected([page(hd133p)],sha)==HD133_PROMOTED
+    assert HD133_PROMOTED not in selected([page([row(x) for x in HD133_PROMOTION_LOCAL|SHARED])],sha)
+    assert HD133_PROMOTED not in selected([page(hd133p+[row("src/routes/privacy.tsx")])],sha)
+    for missing in HD133_PROMOTION_LOCAL | SHARED:
+        assert HD133_PROMOTED not in selected([page([r for r in hd133p if r["filename"]!=missing])],sha)
     hd133=[row(x,"added" if x in HD133_NEW else "modified") for x in HD133_LOCAL|SHARED]
     assert selected([page(hd133)],sha)==HD133
     assert HD133 not in selected([page([row(x) for x in HD133_LOCAL|SHARED])],sha)

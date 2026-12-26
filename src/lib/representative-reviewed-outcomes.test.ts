@@ -46,8 +46,18 @@ describe("ten exact official histories across all existing sampled evidence",()=
         expect(projected.records).toEqual(rendered);expect(projected.review).toBeNull();
       }
       const before=certifyRepresentative({slug:r.slug,representative,authority});
-      expect(before.state,r.slug).toBe(r.baselineCertification);
-      expect(before.gates,r.slug).toEqual(r.baselineGates);
+      if(r.slug==="mano-deayala"){
+        // The original central ledger remains historical and immutable. This one
+        // protected current-only promotion is independently evidenced elsewhere.
+        expect(r.baselineCertification).toBe("NOT_READY");
+        expect(Object.values(r.baselineGates).every(v=>!v)).toBe(true);
+        expect(r.baselineSitemap).toBe(false);
+        expect(before.state).toBe("AUTHORITY_READY");
+        expect(Object.values(before.gates).every(Boolean)).toBe(true);
+      }else{
+        expect(before.state,r.slug).toBe(r.baselineCertification);
+        expect(before.gates,r.slug).toEqual(r.baselineGates);
+      }
       expect(rendered.length,r.slug).toBe(r.recordCount);
       expect(rendered.filter(x=>x.became_law).length).toBe(r.becameLawCount);
       expect(histogram(raw.map(x=>x.sponsor_role))).toEqual(r.roles);

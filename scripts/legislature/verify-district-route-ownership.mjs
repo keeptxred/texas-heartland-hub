@@ -292,7 +292,7 @@ try{
         assert.match(await page.locator("#activity ol li").innerText(),/House failed to pass to third reading; not enacted/);
       }
     }
-    // HD133 stays staged; independent curated source, role, rights and status evidence.
+    // HD133 is now individually promoted; exact curated source, role, rights and status retain reader evidence.
     const hd133=JSON.parse(readFileSync("scripts/authority/pending-hd133-staged-authority.json","utf8"));
     for(const page of [ssr,hydrated]){
       const profile="/representatives/mano-deayala";
@@ -301,10 +301,10 @@ try{
       const m=await facts(page);
       assert.deepEqual(m.h1,["Mano DeAyala"]);
       assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
-      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^index,follow/);
       assert.equal(await page.locator("main img").count(),0);
       assert.ok(m.links.includes("/districts/texas-house-133"));
-      for(const marker of hd133.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+      for(const marker of hd133.textMarkers.map(x=>x==="This page is being reviewed for completeness and source verification."?"Source-backed historical Texas legislative research is available below.":x))assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
       assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
       for(const url of [...hd133.sourceUrls,hd133.financeUrl])assert.ok(m.links.includes(url),url);
       const person=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const j=JSON.parse(n.textContent);return j["@graph"]??[j]}).filter(n=>n["@type"]==="Person"));
