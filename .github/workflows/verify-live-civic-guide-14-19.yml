@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/verify-live-civic-guide-14-19.yml'
       - 'scripts/newsroom/verify-civic-guide-14-19-responsive.mjs'
+      - 'scripts/authority/verify-representative-house-portrait-browser.mjs'
+      - 'scripts/authority/representative-house-portrait-ledger.json'
       - 'scripts/newsroom/verify-civic-guide-22-responsive.mjs'
       - 'src/lib/historical-news-reference-context.ts'
       - 'scripts/lobbying/responsive-deps/package.json'
@@ -120,6 +122,7 @@ jobs:
           node scripts/newsroom/verify-4426-responsive.mjs --self-test
           python3 scripts/newsroom/verify-4426-natural-scope.py --self-test
           node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test
+          node scripts/authority/verify-representative-house-portrait-browser.mjs --self-test
 
   responsive:
     if: >-
@@ -346,10 +349,30 @@ jobs:
             rows18-27) node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test ;;
             rows5-13-15-20-29-78) node scripts/newsroom/verify-4426-responsive.mjs --self-test ;;
             rows1-12) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test ;;
+            representative-house-rights) node scripts/authority/verify-representative-house-portrait-browser.mjs --self-test ;;
 
             *) exit 2 ;;
           esac
           done
+      - name: Verify exact House portrait rights directory and paired profiles
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',representative-house-rights,') }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ steps.identity.outputs.sha }}
+          KTR_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-representative-house-portrait-browser.mjs
+      - name: Upload exact House portrait rights reader report
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',representative-house-rights,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-house-portrait-rights/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-house-portrait-rights-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-house-portrait-rights/
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify two civic guide routes at 320, 390 and 1440 pixels
         if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',rows14-19,') }}
         env:

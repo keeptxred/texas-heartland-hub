@@ -189,7 +189,9 @@ try{
       assert.match(await retired.text(),/temporarily unavailable between election cycles/i);
       assert.ok(seen.includes("sponsor-"+c.slot)&&seen.includes("bill-"+c.slot),"actual detail loader used fake data");
     }
-    // Same two confirmed rights assets also appeared in the representative
+    const houseRights=JSON.parse(readFileSync("scripts/authority/representative-house-portrait-ledger.json","utf8")).cohort;
+    assert.equal(houseRights.length,146);
+    // Exact rights assets also appeared in the representative
     // directory. Verify actual rendered cards and profiles, not data-only logic.
     for(const page of [ssr,hydrated]){
       assert.equal((await page.goto(worker+"/representatives",{waitUntil:"domcontentloaded"})).status(),200);
@@ -197,6 +199,9 @@ try{
       assert.equal(await page.locator('main a[href="/representatives/robert-nichols"]').count(),1);
       assert.equal(await page.locator('main img[src*="/4755.jpg"], main img[src*="/d03/img/headshot.jpg"], main img[src*="/3535.jpg"]').count(),0);
       assert.ok(await page.locator("main img").count()>0,"unrelated cards must not lose all portraits");
+      assert.equal(await page.locator("main img").evaluateAll(nodes=>nodes.filter(n=>{const u=new URL(n.src);return ["house.texas.gov","www.house.texas.gov"].includes(u.hostname)&&new RegExp("^/images/members/[0-9]+[.]jpg$").test(u.pathname)}).length),0);
+      const directoryFacts=await facts(page);
+      for(const row of houseRights){assert.equal(directoryFacts.links.filter(x=>x==="/representatives/"+row.slug).length,1);assert.ok(directoryFacts.links.includes(row.official));}
       for(const c of cases){
         const profile="/representatives/"+c.sponsor;
         assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);

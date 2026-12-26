@@ -8,6 +8,8 @@ misreported as a broken URL or a false zero activity count.
 from __future__ import annotations
 
 import html
+import json
+from pathlib import Path
 import http.client
 import os
 import re
@@ -79,12 +81,21 @@ class ParsedHtml(HTMLParser):
         self.links: list[dict[str, str]] = []
         self.h1 = 0
         self.anchors: list[str] = []
+        self.media: list[str] = []
         self.words: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         row = {name.lower(): (value or "") for name, value in attrs}
         if tag == "meta":
             self.meta.append(row)
+            if row.get("property", "").lower().startswith(("og:image", "twitter:image")) or row.get("name", "").lower().startswith("twitter:image"):
+                self.media.append(row.get("content", ""))
+        if tag in ("img", "source"):
+            self.media.append(row.get("src", ""))
+            self.media.extend(value.strip().split()[0] for value in row.get("srcset", "").split(",") if value.strip())
+        if tag == "link" and (row.get("rel") == "image_src" or row.get("as") == "image"):
+            self.media.append(row.get("href", ""))
+            self.media.extend(value.strip().split()[0] for value in row.get("imagesrcset", "").split(",") if value.strip())
         elif tag == "link":
             self.links.append(row)
         elif tag == "h1":
@@ -151,12 +162,38 @@ def get(path: str) -> tuple[int, str]:
     raise AssertionError(f"{SITE_URL}{path}: unexpected transport retry state")
 
 
+
+HOUSE_RIGHTS_LEDGER = Path(__file__).with_name("representative-house-portrait-ledger.json")
+
+def prohibited_house_portrait(url):
+    try:
+        p = urlparse(url)
+        return (p.scheme == "https" and p.hostname in ("house.texas.gov", "www.house.texas.gov") and
+                re.fullmatch(r"/images/members/[0-9]+[.]jpg", p.path) is not None)
+    except ValueError:
+        return False
+
+def house_rights_ledger():
+    rows = json.loads(HOUSE_RIGHTS_LEDGER.read_text())["cohort"]
+    by_slug = {r["slug"]: r for r in rows}
+    assert len(rows) == len(by_slug) == 146
+    assert len({r["url"] for r in rows}) == 146
+    assert sum(r["baselineSitemap"] for r in rows) == 116
+    assert all(prohibited_house_portrait(r["url"]) for r in rows)
+    return by_slug
+
+def check_house_portrait_rights(parsed, rights):
+    assert not any(prohibited_house_portrait(url) for url in parsed.media), "Prohibited Texas House portrait rendered"
+    for r in rights:
+        assert r["official"] in parsed.anchors, r["slug"] + ": official office source missing"
+
+
 def robots_tags(parsed: ParsedHtml) -> list[str]:
     return [entry.get("content", "").lower()
             for entry in parsed.meta if entry.get("name", "").lower() == "robots"]
 
 
-def check_profile(slug: str, expected_index: bool) -> None:
+def check_profile(slug: str, expected_index: bool, house_rights=None) -> None:
     path = "/representatives/" + slug
     status, body = get(path)
     assert status == 200, f"{path}: HTTP {status} (expected 200)"
@@ -202,14 +239,21 @@ def check_profile(slug: str, expected_index: bool) -> None:
                 if urlparse(link).hostname == "capitol.texas.gov" and "BillLookup/History.aspx" in link
             }
             assert len(official_bill_links) >= 16, f"{path}: only {len(official_bill_links)} linked official bills"
+    if house_rights is not None:
+        check_house_portrait_rights(parsed, [house_rights])
+        print(f"PASS {path}: exact House portrait not rendered; official office source retained")
     print(f"PASS {path}: status=200 robots={robots} canonical={expected} server_html=True")
 
 
 def main() -> None:
+    rights = house_rights_ledger()
+    assert set(slug for slug, r in rights.items() if r["baselineSitemap"]).issubset(READY)
+    held = tuple(slug for slug, r in rights.items() if not r["baselineSitemap"])
+    assert not set(held).intersection(READY)
     for slug in READY:
-        check_profile(slug, True)
-    for slug in (*NOT_READY, *HISTORICAL):
-        check_profile(slug, False)
+        check_profile(slug, True, rights.get(slug))
+    for slug in dict.fromkeys((*NOT_READY, *HISTORICAL, *held)):
+        check_profile(slug, False, rights.get(slug))
 
     status, body = get("/sitemap-representatives.xml")
     assert status == 200, f"representative sitemap HTTP {status}"
@@ -222,6 +266,10 @@ def main() -> None:
     parsed = ParsedHtml()
     parsed.feed(directory)
     assert not any("noindex" in meta for meta in robots_tags(parsed)), "directory became noindex"
+    check_house_portrait_rights(parsed, rights.values())
+    for slug in rights:
+        assert parsed.anchors.count("/representatives/" + slug) == 1, slug + ": current House directory profile missing/duplicated"
+    print("PASS directory 146 exact House links and no prohibited portrait render")
     assert not any("/representatives/" + slug in parsed.anchors for slug in HISTORICAL), "former officeholder listed in current directory"
     copy = " ".join(parsed.words)
     assert re.search(r"House District 98\s*—\s*Vacant", copy), "House District 98 vacancy missing"

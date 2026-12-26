@@ -1,0 +1,1329 @@
+{
+  "reviewedAt": "2026-12-26",
+  "source": "https://www.house.texas.gov/help/privacy",
+  "cohort": [
+    {
+      "name": "Brent Money",
+      "slug": "brent-money",
+      "district": 2,
+      "url": "https://house.texas.gov/images/members/4670.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4670",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Cecil Bell",
+      "slug": "cecil-bell",
+      "district": 3,
+      "url": "https://house.texas.gov/images/members/2335.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2335",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Keith Bell",
+      "slug": "keith-bell",
+      "district": 4,
+      "url": "https://house.texas.gov/images/members/3695.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3695",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Cole Hefner",
+      "slug": "cole-hefner",
+      "district": 5,
+      "url": "https://house.texas.gov/images/members/3505.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3505",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Daniel Alders",
+      "slug": "daniel-alders",
+      "district": 6,
+      "url": "https://house.texas.gov/images/members/4395.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4395",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Jay Dean",
+      "slug": "jay-dean",
+      "district": 7,
+      "url": "https://house.texas.gov/images/members/3515.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3515",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Cody Harris",
+      "slug": "cody-harris",
+      "district": 8,
+      "url": "https://house.texas.gov/images/members/3580.jpg?v=3",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3580",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Trent Ashby",
+      "slug": "trent-ashby",
+      "district": 9,
+      "url": "https://house.texas.gov/images/members/2330.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2330",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Brian Harrison",
+      "slug": "brian-harrison",
+      "district": 10,
+      "url": "https://house.texas.gov/images/members/4085.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4085",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Joanne Shofner",
+      "slug": "joanne-shofner",
+      "district": 11,
+      "url": "https://house.texas.gov/images/members/4755.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4755",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Trey Wharton",
+      "slug": "trey-wharton",
+      "district": 12,
+      "url": "https://house.texas.gov/images/members/4795.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4795",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Angelia Orr",
+      "slug": "angelia-orr",
+      "district": 13,
+      "url": "https://house.texas.gov/images/members/4340.jpg?v=4",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4340",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Paul Dyson",
+      "slug": "paul-dyson",
+      "district": 14,
+      "url": "https://house.texas.gov/images/members/4475.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4475",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Steve Toth",
+      "slug": "steve-toth",
+      "district": 15,
+      "url": "https://house.texas.gov/images/members/2825.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2825",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Will Metcalf",
+      "slug": "will-metcalf",
+      "district": 16,
+      "url": "https://house.texas.gov/images/members/2900.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2900",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Stan Gerdes",
+      "slug": "stan-gerdes",
+      "district": 17,
+      "url": "https://house.texas.gov/images/members/4195.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4195",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Janis Holt",
+      "slug": "janis-holt",
+      "district": 18,
+      "url": "https://house.texas.gov/images/members/4535.jpg?v=4",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4535",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ellen Troxclair",
+      "slug": "ellen-troxclair",
+      "district": 19,
+      "url": "https://house.texas.gov/images/members/4385.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4385",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Terry Wilson",
+      "slug": "terry-wilson",
+      "district": 20,
+      "url": "https://house.texas.gov/images/members/3525.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3525",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Dade Phelan",
+      "slug": "dade-phelan",
+      "district": 21,
+      "url": "https://house.texas.gov/images/members/2905.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2905",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Christian Manuel",
+      "slug": "christian-manuel",
+      "district": 22,
+      "url": "https://house.texas.gov/images/members/4255.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4255",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Terri Leo-Wilson",
+      "slug": "terri-leo-wilson",
+      "district": 23,
+      "url": "https://house.texas.gov/images/members/4290.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4290",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Greg Bonnen",
+      "slug": "greg-bonnen",
+      "district": 24,
+      "url": "https://house.texas.gov/images/members/2875.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2875",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Cody Vasut",
+      "slug": "cody-vasut",
+      "district": 25,
+      "url": "https://house.texas.gov/images/members/4065.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4065",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Matt Morgan",
+      "slug": "matt-morgan",
+      "district": 26,
+      "url": "https://house.texas.gov/images/members/4675.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4675",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ron Reynolds",
+      "slug": "ron-reynolds",
+      "district": 27,
+      "url": "https://house.texas.gov/images/members/2040.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2040",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Gary Gates",
+      "slug": "gary-gates",
+      "district": 28,
+      "url": "https://house.texas.gov/images/members/3920.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3920",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Jeff Barry",
+      "slug": "jeff-barry",
+      "district": 29,
+      "url": "https://house.texas.gov/images/members/4405.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4405",
+      "baselineSitemap": false
+    },
+    {
+      "name": "A.J. Louderback",
+      "slug": "a-j-louderback",
+      "district": 30,
+      "url": "https://house.texas.gov/images/members/4620.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4620",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Ryan Guillen",
+      "slug": "ryan-guillen",
+      "district": 31,
+      "url": "https://house.texas.gov/images/members/3045.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3045",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Todd Hunter",
+      "slug": "todd-hunter",
+      "district": 32,
+      "url": "https://house.texas.gov/images/members/3365.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3365",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Katrina Pierson",
+      "slug": "katrina-pierson",
+      "district": 33,
+      "url": "https://house.texas.gov/images/members/4715.jpg?v=4",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4715",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Denise Villalobos",
+      "slug": "denise-villalobos",
+      "district": 34,
+      "url": "https://house.texas.gov/images/members/4770.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4770",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Oscar Longoria",
+      "slug": "oscar-longoria",
+      "district": 35,
+      "url": "https://house.texas.gov/images/members/2485.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2485",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Sergio Muñoz",
+      "slug": "sergio-munoz",
+      "district": 36,
+      "url": "https://house.texas.gov/images/members/2060.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2060",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Janie Lopez",
+      "slug": "janie-lopez",
+      "district": 37,
+      "url": "https://house.texas.gov/images/members/4295.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4295",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Erin Gámez",
+      "slug": "erin-gamez",
+      "district": 38,
+      "url": "https://house.texas.gov/images/members/4095.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4095",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mando Martinez",
+      "slug": "mando-martinez",
+      "district": 39,
+      "url": "https://house.texas.gov/images/members/3780.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3780",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Terry Canales",
+      "slug": "terry-canales",
+      "district": 40,
+      "url": "https://house.texas.gov/images/members/2340.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2340",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Bobby Guerra",
+      "slug": "bobby-guerra",
+      "district": 41,
+      "url": "https://house.texas.gov/images/members/2325.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2325",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Richard Raymond",
+      "slug": "richard-raymond",
+      "district": 42,
+      "url": "https://house.texas.gov/images/members/4215.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4215",
+      "baselineSitemap": true
+    },
+    {
+      "name": "J.M. Lozano",
+      "slug": "j-m-lozano",
+      "district": 43,
+      "url": "https://house.texas.gov/images/members/2065.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2065",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Alan Schoolcraft",
+      "slug": "alan-schoolcraft",
+      "district": 44,
+      "url": "https://house.texas.gov/images/members/4745.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4745",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Erin Zwiener",
+      "slug": "erin-zwiener",
+      "district": 45,
+      "url": "https://house.texas.gov/images/members/3710.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3710",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Sheryl Cole",
+      "slug": "sheryl-cole",
+      "district": 46,
+      "url": "https://house.texas.gov/images/members/3625.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3625",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Vikki Goodwin",
+      "slug": "vikki-goodwin",
+      "district": 47,
+      "url": "https://house.texas.gov/images/members/3820.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3820",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Donna Howard",
+      "slug": "donna-howard",
+      "district": 48,
+      "url": "https://house.texas.gov/images/members/3310.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3310",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Gina Hinojosa",
+      "slug": "gina-hinojosa",
+      "district": 49,
+      "url": "https://house.texas.gov/images/members/3210.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3210",
+      "baselineSitemap": true
+    },
+    {
+      "name": "James Talarico",
+      "slug": "james-talarico",
+      "district": 50,
+      "url": "https://house.texas.gov/images/members/3685.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3685",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Lulu Flores",
+      "slug": "lulu-flores",
+      "district": 51,
+      "url": "https://house.texas.gov/images/members/4150.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4150",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Caroline Harris Davila",
+      "slug": "caroline-harris-davila",
+      "district": 52,
+      "url": "https://house.texas.gov/images/members/4205.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4205",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Wes Virdell",
+      "slug": "wes-virdell",
+      "district": 53,
+      "url": "https://house.texas.gov/images/members/4775.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4775",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Brad Buckley",
+      "slug": "brad-buckley",
+      "district": 54,
+      "url": "https://house.texas.gov/images/members/3585.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3585",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Hillary Hickland",
+      "slug": "hillary-hickland",
+      "district": 55,
+      "url": "https://house.texas.gov/images/members/4520.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4520",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Pat Curry",
+      "slug": "pat-curry",
+      "district": 56,
+      "url": "https://house.texas.gov/images/members/4415.jpg?v=2",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4415",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Richard Hayes",
+      "slug": "richard-hayes",
+      "district": 57,
+      "url": "https://house.texas.gov/images/members/4165.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4165",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Helen Kerwin",
+      "slug": "helen-kerwin",
+      "district": 58,
+      "url": "https://house.texas.gov/images/members/4575.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4575",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Shelby Slawson",
+      "slug": "shelby-slawson",
+      "district": 59,
+      "url": "https://house.texas.gov/images/members/4055.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4055",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mike Olcott",
+      "slug": "mike-olcott",
+      "district": 60,
+      "url": "https://house.texas.gov/images/members/4705.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4705",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Keresa Richardson",
+      "slug": "keresa-richardson",
+      "district": 61,
+      "url": "https://house.texas.gov/images/members/4735.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4735",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Shelley Luther",
+      "slug": "shelley-luther",
+      "district": 62,
+      "url": "https://house.texas.gov/images/members/4645.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4645",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ben Bumgarner",
+      "slug": "ben-bumgarner",
+      "district": 63,
+      "url": "https://house.texas.gov/images/members/4125.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4125",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Andy Hopper",
+      "slug": "andy-hopper",
+      "district": 64,
+      "url": "https://house.texas.gov/images/members/4555.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4555",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mitch Little",
+      "slug": "mitch-little",
+      "district": 65,
+      "url": "https://house.texas.gov/images/members/4615.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4615",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Matt Shaheen",
+      "slug": "matt-shaheen",
+      "district": 66,
+      "url": "https://house.texas.gov/images/members/2995.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2995",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Jeff Leach",
+      "slug": "jeff-leach",
+      "district": 67,
+      "url": "https://house.texas.gov/images/members/2475.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2475",
+      "baselineSitemap": true
+    },
+    {
+      "name": "David Spiller",
+      "slug": "david-spiller",
+      "district": 68,
+      "url": "https://house.texas.gov/images/members/4075.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4075",
+      "baselineSitemap": true
+    },
+    {
+      "name": "James Frank",
+      "slug": "james-frank",
+      "district": 69,
+      "url": "https://house.texas.gov/images/members/2385.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2385",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mihaela Pleșa",
+      "slug": "mihaela-plesa",
+      "district": 70,
+      "url": "https://house.texas.gov/images/members/4345.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4345",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Stan Lambert",
+      "slug": "stan-lambert",
+      "district": 71,
+      "url": "https://house.texas.gov/images/members/3225.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3225",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Drew Darby",
+      "slug": "drew-darby",
+      "district": 72,
+      "url": "https://house.texas.gov/images/members/2645.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2645",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Carrie Isaac",
+      "slug": "carrie-isaac",
+      "district": 73,
+      "url": "https://house.texas.gov/images/members/4265.jpg?v=3",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4265",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Eddie Morales",
+      "slug": "eddie-morales",
+      "district": 74,
+      "url": "https://house.texas.gov/images/members/4000.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4000",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mary González",
+      "slug": "mary-gonzalez",
+      "district": 75,
+      "url": "https://house.texas.gov/images/members/2410.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2410",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Suleman Lalani",
+      "slug": "suleman-lalani",
+      "district": 76,
+      "url": "https://house.texas.gov/images/members/4285.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4285",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Vince Perez",
+      "slug": "vince-perez",
+      "district": 77,
+      "url": "https://house.texas.gov/images/members/4710.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4710",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Joe Moody",
+      "slug": "joe-moody",
+      "district": 78,
+      "url": "https://house.texas.gov/images/members/3850.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3850",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Claudia Ordaz",
+      "slug": "claudia-ordaz",
+      "district": 79,
+      "url": "https://house.texas.gov/images/members/4015.jpg?v=3",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4015",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Don McLaughlin",
+      "slug": "don-mclaughlin",
+      "district": 80,
+      "url": "https://house.texas.gov/images/members/4655.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4655",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Brooks Landgraf",
+      "slug": "brooks-landgraf",
+      "district": 81,
+      "url": "https://house.texas.gov/images/members/3040.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3040",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Tom Craddick",
+      "slug": "tom-craddick",
+      "district": 82,
+      "url": "https://house.texas.gov/images/members/2610.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2610",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Dustin Burrows",
+      "slug": "dustin-burrows",
+      "district": 83,
+      "url": "https://house.texas.gov/images/members/3055.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3055",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Carl Tepper",
+      "slug": "carl-tepper",
+      "district": 84,
+      "url": "https://house.texas.gov/images/members/4360.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4360",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Stan Kitzman",
+      "slug": "stan-kitzman",
+      "district": 85,
+      "url": "https://house.texas.gov/images/members/4280.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4280",
+      "baselineSitemap": true
+    },
+    {
+      "name": "John Smithee",
+      "slug": "john-smithee",
+      "district": 86,
+      "url": "https://house.texas.gov/images/members/4530.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4530",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Caroline Fairly",
+      "slug": "caroline-fairly",
+      "district": 87,
+      "url": "https://house.texas.gov/images/members/4480.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4480",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ken King",
+      "slug": "ken-king",
+      "district": 88,
+      "url": "https://house.texas.gov/images/members/2455.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2455",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Candy Noble",
+      "slug": "candy-noble",
+      "district": 89,
+      "url": "https://house.texas.gov/images/members/3740.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3740",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ramon Romero",
+      "slug": "ramon-romero",
+      "district": 90,
+      "url": "https://house.texas.gov/images/members/3060.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3060",
+      "baselineSitemap": true
+    },
+    {
+      "name": "David Lowe",
+      "slug": "david-lowe",
+      "district": 91,
+      "url": "https://house.texas.gov/images/members/4643.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4643",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Salman Bhojani",
+      "slug": "salman-bhojani",
+      "district": 92,
+      "url": "https://house.texas.gov/images/members/4115.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4115",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Tony Tinderholt",
+      "slug": "tony-tinderholt",
+      "district": 94,
+      "url": "https://house.texas.gov/images/members/3065.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3065",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Nicole Collier",
+      "slug": "nicole-collier",
+      "district": 95,
+      "url": "https://house.texas.gov/images/members/2360.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2360",
+      "baselineSitemap": true
+    },
+    {
+      "name": "John McQueeney",
+      "slug": "john-mcqueeney",
+      "district": 97,
+      "url": "https://house.texas.gov/images/members/4665.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4665",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Charlie Geren",
+      "slug": "charlie-geren",
+      "district": 99,
+      "url": "https://house.texas.gov/images/members/2945.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2945",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Venton Jones",
+      "slug": "venton-jones",
+      "district": 100,
+      "url": "https://house.texas.gov/images/members/4275.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4275",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Chris Turner",
+      "slug": "chris-turner",
+      "district": 101,
+      "url": "https://house.texas.gov/images/members/4680.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4680",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ana-Maria Rodriguez Ramos",
+      "slug": "ana-maria-rodriguez-ramos",
+      "district": 102,
+      "url": "https://house.texas.gov/images/members/3735.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3735",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Rafael Anchía",
+      "slug": "rafael-anchia",
+      "district": 103,
+      "url": "https://house.texas.gov/images/members/2150.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2150",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Jessica González",
+      "slug": "jessica-gonzalez",
+      "district": 104,
+      "url": "https://house.texas.gov/images/members/3335.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3335",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Terry Meza",
+      "slug": "terry-meza",
+      "district": 105,
+      "url": "https://house.texas.gov/images/members/3455.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3455",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Jared Patterson",
+      "slug": "jared-patterson",
+      "district": 106,
+      "url": "https://house.texas.gov/images/members/3655.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3655",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Linda Garcia",
+      "slug": "linda-garcia",
+      "district": 107,
+      "url": "https://house.texas.gov/images/members/4485.jpg?v=3",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4485",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Morgan Meyer",
+      "slug": "morgan-meyer",
+      "district": 108,
+      "url": "https://house.texas.gov/images/members/3075.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3075",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Aicha Davis",
+      "slug": "aicha-davis",
+      "district": 109,
+      "url": "https://house.texas.gov/images/members/4465.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4465",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Toni Rose",
+      "slug": "toni-rose",
+      "district": 110,
+      "url": "https://house.texas.gov/images/members/2555.jpg?v=3",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2555",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Yvonne Davis",
+      "slug": "yvonne-davis",
+      "district": 111,
+      "url": "https://house.texas.gov/images/members/2625.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2625",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Angie Button",
+      "slug": "angie-button",
+      "district": 112,
+      "url": "https://house.texas.gov/images/members/2510.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2510",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Rhetta Bowers",
+      "slug": "rhetta-bowers",
+      "district": 113,
+      "url": "https://house.texas.gov/images/members/3565.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3565",
+      "baselineSitemap": true
+    },
+    {
+      "name": "John Bryant",
+      "slug": "john-bryant",
+      "district": 114,
+      "url": "https://house.texas.gov/images/members/4120.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4120",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Cas Garcia Hernandez",
+      "slug": "cas-garcia-hernandez",
+      "district": 115,
+      "url": "https://house.texas.gov/images/members/4495.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4495",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Trey Martinez Fischer",
+      "slug": "trey-martinez-fischer",
+      "district": 116,
+      "url": "https://house.texas.gov/images/members/2835.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2835",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Philip Cortez",
+      "slug": "philip-cortez",
+      "district": 117,
+      "url": "https://house.texas.gov/images/members/2365.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/2365",
+      "baselineSitemap": true
+    },
+    {
+      "name": "John Lujan",
+      "slug": "john-lujan",
+      "district": 118,
+      "url": "https://house.texas.gov/images/members/3145.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3145",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Liz Campos",
+      "slug": "liz-campos",
+      "district": 119,
+      "url": "https://house.texas.gov/images/members/3950.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3950",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Barbara Gervin-Hawkins",
+      "slug": "barbara-gervin-hawkins",
+      "district": 120,
+      "url": "https://house.texas.gov/images/members/3445.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3445",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Marc LaHood",
+      "slug": "marc-lahood",
+      "district": 121,
+      "url": "https://house.texas.gov/images/members/4595.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4595",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Mark Dorazio",
+      "slug": "mark-dorazio",
+      "district": 122,
+      "url": "https://house.texas.gov/images/members/4145.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4145",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Diego Bernal",
+      "slug": "diego-bernal",
+      "district": 123,
+      "url": "https://house.texas.gov/images/members/3110.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3110",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Josey Garcia",
+      "slug": "josey-garcia",
+      "district": 124,
+      "url": "https://house.texas.gov/images/members/4170.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4170",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Ray Lopez",
+      "slug": "ray-lopez",
+      "district": 125,
+      "url": "https://house.texas.gov/images/members/3915.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3915",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Sam Harless",
+      "slug": "sam-harless",
+      "district": 126,
+      "url": "https://house.texas.gov/images/members/3775.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3775",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Charles Cunningham",
+      "slug": "charles-cunningham",
+      "district": 127,
+      "url": "https://house.texas.gov/images/members/4130.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/4130",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Briscoe Cain",
+      "slug": "briscoe-cain",
+      "district": 128,
+      "url": "https://house.texas.gov/images/members/3265.jpg?v=2",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3265",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Dennis Paul",
+      "slug": "dennis-paul",
+      "district": 129,
+      "url": "https://house.texas.gov/images/members/3090.jpg?v=1",
+      "cert": "AUTHORITY_READY",
+      "official": "https://house.texas.gov/members/3090",
+      "baselineSitemap": true
+    },
+    {
+      "name": "Tom Oliverson",
+      "slug": "tom-oliverson",
+      "district": 130,
+      "url": "https://house.texas.gov/images/members/3535.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3535",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Alma Allen",
+      "slug": "alma-allen",
+      "district": 131,
+      "url": "https://house.texas.gov/images/members/2100.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2100",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Mike Schofield",
+      "slug": "mike-schofield",
+      "district": 132,
+      "url": "https://house.texas.gov/images/members/3095.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3095",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Mano DeAyala",
+      "slug": "mano-deayala",
+      "district": 133,
+      "url": "https://house.texas.gov/images/members/4135.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4135",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Ann Johnson",
+      "slug": "ann-johnson",
+      "district": 134,
+      "url": "https://house.texas.gov/images/members/3985.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3985",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Jon Rosenthal",
+      "slug": "jon-rosenthal",
+      "district": 135,
+      "url": "https://house.texas.gov/images/members/3635.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3635",
+      "baselineSitemap": false
+    },
+    {
+      "name": "John Bucy",
+      "slug": "john-bucy",
+      "district": 136,
+      "url": "https://house.texas.gov/images/members/3595.jpg?v=5",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3595",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Gene Wu",
+      "slug": "gene-wu",
+      "district": 137,
+      "url": "https://house.texas.gov/images/members/2865.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2865",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Lacey Hull",
+      "slug": "lacey-hull",
+      "district": 138,
+      "url": "https://house.texas.gov/images/members/3975.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3975",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Charlene Ward Johnson",
+      "slug": "charlene-ward-johnson",
+      "district": 139,
+      "url": "https://house.texas.gov/images/members/4785.jpg?v=3",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4785",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Armando Walle",
+      "slug": "armando-walle",
+      "district": 140,
+      "url": "https://house.texas.gov/images/members/4930.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4930",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Senfronia Thompson",
+      "slug": "senfronia-thompson",
+      "district": 141,
+      "url": "https://house.texas.gov/images/members/4630.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4630",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Harold Dutton",
+      "slug": "harold-dutton",
+      "district": 142,
+      "url": "https://house.texas.gov/images/members/2650.jpg?v=3",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2650",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Ana Hernandez",
+      "slug": "ana-hernandez",
+      "district": 143,
+      "url": "https://house.texas.gov/images/members/3155.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3155",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Mary Ann Perez",
+      "slug": "mary-ann-perez",
+      "district": 144,
+      "url": "https://house.texas.gov/images/members/2535.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/2535",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Christina Morales",
+      "slug": "christina-morales",
+      "district": 145,
+      "url": "https://house.texas.gov/images/members/3910.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3910",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Lauren Simmons",
+      "slug": "lauren-simmons",
+      "district": 146,
+      "url": "https://house.texas.gov/images/members/4765.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4765",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Jo Jones",
+      "slug": "jo-jones",
+      "district": 147,
+      "url": "https://house.texas.gov/images/members/4105.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4105",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Penny Morales Shaw",
+      "slug": "penny-morales-shaw",
+      "district": 148,
+      "url": "https://house.texas.gov/images/members/4035.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4035",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Hubert Vo",
+      "slug": "hubert-vo",
+      "district": 149,
+      "url": "https://house.texas.gov/images/members/4900.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/4900",
+      "baselineSitemap": false
+    },
+    {
+      "name": "Valoree Swanson",
+      "slug": "valoree-swanson",
+      "district": 150,
+      "url": "https://house.texas.gov/images/members/3425.jpg?v=1",
+      "cert": "NOT_READY",
+      "official": "https://house.texas.gov/members/3425",
+      "baselineSitemap": false
+    }
+  ],
+  "sourcePins": {
+    "roster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+    "inventory": "c478961cd08a8d6add64d695b99e071ac69a3626"
+  },
+  "counts": {
+    "house": 146,
+    "ready": 116,
+    "held": 30
+  }
+}
