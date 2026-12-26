@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  statuses: read
 
 env:
   # Browser-facing keeptxred.com challenges GitHub-hosted runners. Smoke the
@@ -52,6 +54,8 @@ jobs:
           exit 1
 
   smoke-live-newsroom:
+    outputs:
+      composite_ready: ${{ steps.composite_close.outputs.ready }}
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -59,9 +63,21 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # The existing scheduled source invocation is not repeated. Opening/closing
+      # capture only read-only identity and cannot turn a failed smoke into success.
+      - name: Open exact scheduled composite source receipt
+        id: composite_open
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/bills-composite-recovery.py open /tmp/ktr-bills-source-opening.json
       - name: Verify Cloudflare rewrite provider
         run: |
           node <<'NODE'
@@ -96,7 +112,88 @@ jobs:
             (.eligible[]? | "eligible | candidate=\(.candidateId) | score=\(.score) | pillar=\(.pillar // "-") | format=\(.format) | evidence=\(.evidenceChars)/\(.evidenceFloor) | sources=\(.sourceCount) | primary=\(.primarySourceCount)")
           ' /tmp/newsroom-generation-diagnostics.json
       - name: Check live ingestion and both publication sites
+        id: strict_source
         env:
           KTR_BASE_URL: ${{ env.AUTOMATION_ORIGIN }}
           TEXASDEFINED_BASE_URL: https://texasdefined.com
         run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+      - name: Close exact scheduled composite source receipt
+        id: composite_close
+        if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.composite_open.outcome == 'success' && steps.composite_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/bills-composite-recovery.py close /tmp/ktr-bills-source-opening.json /tmp/ktr-bills-source-receipt.json
+      - name: Upload exact composite source receipt
+        if: ${{ steps.composite_close.outcome == 'success' && steps.composite_close.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bills-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-bills-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  # No manual or post-deployment event can activate this lane. It is a single
+  # reader acceptance only, after the existing scheduled strict source check.
+  recover-bills-acceptance:
+    name: recover-bills-acceptance
+    needs: [smoke-live-newsroom, flyover-coverage]
+    if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && needs.smoke-live-newsroom.result == 'success' && needs.flyover-coverage.result == 'success' && needs.smoke-live-newsroom.outputs.composite_ready == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: ktr-bills-composite-recovery-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate composite source and signed Worker identity
+        id: composite_bind
+        run: python3 scripts/newsroom/bills-composite-recovery.py verify /tmp/ktr-bills-authenticated-source-receipt.json /tmp/ktr-bills-validated-composite.json
+      - uses: actions/setup-node@v5
+        if: steps.composite_bind.outputs.verified == 'true'
+        with:
+          node-version: "24"
+      - name: Install locked browser tools for the single recovered reader
+        if: steps.composite_bind.outputs.verified == 'true'
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify exact recovery and native contrast fixture
+        if: steps.composite_bind.outputs.verified == 'true'
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: |
+          python3 scripts/newsroom/bills-composite-recovery.py --self-test
+          node scripts/newsroom/verify-bills-final-contrast.mjs --self-test
+      - name: Verify the one recovered default Bills reader
+        if: steps.composite_bind.outputs.verified == 'true'
+        env:
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.composite_bind.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-bills-final-contrast.mjs
+      - name: Independently rebind current source and Worker after reader
+        if: steps.composite_bind.outputs.verified == 'true'
+        run: python3 scripts/newsroom/bills-composite-recovery.py verify-close /tmp/ktr-bills-authenticated-source-receipt.json /tmp/ktr-bills-validated-composite.json artifacts/ktr-bills-final-contrast/report.json
+      - name: Collect explicit composite journal alongside original reader evidence
+        if: ${{ always() && steps.composite_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-bills-final-contrast/report.json') != '' }}
+        run: cp /tmp/ktr-bills-validated-composite.json artifacts/ktr-bills-final-contrast/composite-source-receipt.json
+      - name: Upload exact composite Bills recovery evidence
+        if: ${{ always() && steps.composite_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-bills-final-contrast/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-bills-composite-recovery-${{ github.sha }}
+          path: artifacts/ktr-bills-final-contrast/
+          if-no-files-found: error
+          retention-days: 14
+
