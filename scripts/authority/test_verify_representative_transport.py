@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Contract tests for production representative smoke: full-body validation only."""
+import html
 import http.client
 import importlib.util
 import io
@@ -70,6 +71,23 @@ class RepresentativeTransportTests(unittest.TestCase):
         missing.feed('<img src="https://senate.texas.gov/members/d02/img/headshot.jpg">')
         with self.assertRaises(AssertionError):
             smoke.check_house_portrait_rights(missing,[rights])
+
+    def test_exact_reviewed_row_rejects_wrong_source_outcome_and_role(self):
+        c = next(iter(smoke.reviewed_ledger().values()))
+        e = c["affected"][0]
+        tiny = dict(c, recordCount=1, becameLawCount=0, roles={e["role"]:1}, afterOutcome={e["expected"]:1}, affected=[e])
+        role = {"author":"Author","coauthor":"Coauthor","sponsor":"Sponsor in receiving chamber","cosponsor":"Cosponsor"}[e["role"]]
+        row = (f'<li data-research-bill="{e["bill"]}" data-research-session="{e["session"]}" data-research-role="{e["role"]}" '
+               f'data-research-last-action="{e["lastActionDate"]}" data-research-legislature="{e["legislature"]}" data-research-law="false">'
+               f'<strong>{e["bill"]}</strong><span data-research-role-label="true">{role}</span>'
+               f'<span data-research-status="true">{e["expected"]}</span><a href="{html.escape(e["source"])}">Official</a></li>')
+        smoke.check_reviewed_outcomes(row, tiny)
+        for bad in (row.replace(e["expected"], "Passed"),row.replace(e["bill"],"HB 999"),
+                    row.replace('data-research-law="false"','data-research-law="true"'),
+                    row.replace(e["lastActionDate"],"2026-01-01"),row.replace(role,"Untrue role"),
+                    row.replace(html.escape(e["source"]),"https://invalid.example"),row+row,""):
+            with self.assertRaises(AssertionError):
+                smoke.check_reviewed_outcomes(bad,tiny)
 
     def test_returns_complete_response_unchanged(self):
         with patch.object(smoke.urllib.request, "urlopen", return_value=Response(

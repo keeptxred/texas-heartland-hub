@@ -12,6 +12,8 @@ PRODUCT = "rows46-50-shop"
 COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
+REPRESENTATIVE = "representative-ten-outcomes"
+REP_PATHS = frozenset({"src/lib/representative-reviewed-outcomes.ts","scripts/authority/representative-reviewed-outcomes-ledger.json","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"})
 HOUSE_RIGHTS = "representative-house-rights"
 HOUSE_RIGHTS_PATHS = frozenset({"scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs"})
 BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx", "scripts/newsroom/pending-bills-contrast-recovery.json"})
@@ -126,6 +128,8 @@ def selected(pages, sha):
         scopes.append(BILLS)
     if HOUSE_RIGHTS_PATHS.intersection(touched):
         scopes.append(HOUSE_RIGHTS)
+    if REP_PATHS.intersection(touched):
+        scopes.append(REPRESENTATIVE)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
     return ",".join(scopes)
@@ -183,6 +187,11 @@ def self_test():
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json","added")])],sha)==HOUSE_RIGHTS
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+HOUSE_RIGHTS
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
+    assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-reviewed-outcomes.ts","added")])],sha)==REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-reviewed-outcomes.ts"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
+    assert selected([page([row(x) for x in REP_PATHS | HOUSE_RIGHTS_PATHS | SHARED])],sha)==HOUSE_RIGHTS+","+REPRESENTATIVE
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -206,7 +215,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 37} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 42} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":

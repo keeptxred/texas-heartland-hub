@@ -189,6 +189,20 @@ try{
       assert.match(await retired.text(),/temporarily unavailable between election cycles/i);
       assert.ok(seen.includes("sponsor-"+c.slot)&&seen.includes("bill-"+c.slot),"actual detail loader used fake data");
     }
+    const outcomeLedger=JSON.parse(readFileSync("scripts/authority/representative-reviewed-outcomes-ledger.json","utf8")).routes;
+    async function exactOutcomeRows(page,slug){
+      const expected=outcomeLedger.find(x=>x.slug===slug);assert.ok(expected);
+      const rows=page.locator("#activity ol li[data-research-bill]");assert.equal(await rows.count(),expected.recordCount);
+      const observed=await rows.evaluateAll(nodes=>nodes.map(n=>({bill:n.querySelector("strong")?.textContent,role:n.dataset.researchRole,session:n.dataset.researchSession,date:n.dataset.researchLastAction,legislature:Number(n.dataset.researchLegislature),law:n.dataset.researchLaw==="true",status:n.querySelector("[data-research-status]")?.textContent,source:n.querySelector("a")?.getAttribute("href")})));
+      assert.equal(observed.filter(r=>r.law).length,expected.becameLawCount);
+      const hist=values=>Object.fromEntries([...new Set(values)].sort().map(value=>[value,values.filter(x=>x===value).length]));
+      assert.deepEqual(hist(observed.map(r=>r.role)),expected.roles);
+      assert.deepEqual(hist(observed.map(r=>r.status)),expected.afterOutcome);
+      for(const e of expected.affected){
+        const matching=observed.filter(r=>r.bill===e.bill&&r.role===e.role&&r.session===e.session&&r.date===e.lastActionDate&&r.legislature===e.legislature&&r.law===e.becameLaw&&r.source===e.source);
+        assert.equal(matching.length,1);assert.equal(matching[0].status,e.expected);
+      }
+    }
     const houseRights=JSON.parse(readFileSync("scripts/authority/representative-house-portrait-ledger.json","utf8")).cohort;
     assert.equal(houseRights.length,146);
     // Exact rights assets also appeared in the representative
@@ -217,6 +231,7 @@ try{
         assert.equal(await page.getByRole("link",{name:"Read the official biography →",exact:true}).getAttribute("href"),official);
         const whole=m.text+JSON.stringify(m.graphs);
         assert.ok(!whole.includes("deeply held values of faith, family, freedom, and service")&&!whole.includes("No committee assignments to display at this time.")&&!whole.includes("currently serves as Chairman of the Senate Transportation Committee")&&!whole.includes("lists his roles on Transportation, Finance"),profile+" copied or unconfirmed content leaked");
+        await exactOutcomeRows(page,c.sponsor);
         if(c.slot==="house") assert.ok(m.text.includes("Higher Education")&&m.text.includes("Public Health"));
         else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
       }
@@ -247,6 +262,26 @@ try{
         assert.match(await page.locator("#activity ol li").innerText(),/House failed to pass to third reading; not enacted/);
       }
     }
+    // Exact held HD131/132 complement inherited READY profiles; every one
+    // of the ten reviewed bill/session keys is exercised in the compiled Worker.
+    for(const page of [ssr,hydrated])for(const slug of ["alma-allen","mike-schofield"]){
+      const expected=outcomeLedger.find(r=>r.slug===slug),path="/representatives/"+slug;
+      assert.equal((await page.goto(worker+path,{waitUntil:"domcontentloaded"})).status(),200);
+      await page.getByRole("heading",{level:1,name:expected.name,exact:true}).waitFor();
+      const m=await facts(page);
+      assert.deepEqual(m.h1,[expected.name]);assert.deepEqual(m.canonical,["https://keeptxred.com"+path]);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(await page.locator("main img").count(),0);
+      await exactOutcomeRows(page,slug);
+      if(page===hydrated){
+        await page.locator('#activity[data-research-hydrated="true"]').waitFor();
+        const e=expected.affected[0];
+        await page.locator('#activity input[type="search"]').fill(e.bill);
+        const row=page.locator("#activity ol li").filter({has:page.getByText(e.bill,{exact:true})}).filter({has:page.getByText(e.expected,{exact:true})});
+        await row.first().waitFor();assert.ok(await row.count()>0);
+      }
+    }
+    console.log("PASS all ten exact source outcome keys through compiled SSR and hydrated 390px profiles; ready and held unchanged");
     console.log("PASS exact profile and directory two-portrait rights/source corrections");
     assert.equal((await ssr.goto(worker+"/districts/texas-house-999",{waitUntil:"domcontentloaded"})).status(),404);
     assert.match((await facts(ssr)).text,/That page moved or no longer exists/i);

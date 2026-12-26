@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from collections import Counter
 import http.client
 import os
 import re
@@ -188,12 +189,99 @@ def check_house_portrait_rights(parsed, rights):
         assert r["official"] in parsed.anchors, r["slug"] + ": official office source missing"
 
 
+# Source-scoped outcomes only. Existing representative transport and
+# indexability checks remain unchanged; no second request for a READY profile.
+LEDGER_PATH = Path(__file__).with_name("representative-reviewed-outcomes-ledger.json")
+
+
+class ResearchRows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.current = None
+        self.in_status = False
+        self.in_bill = False
+        self.in_role = False
+
+    def handle_starttag(self, tag, attrs):
+        row = dict(attrs)
+        if tag == "li" and "data-research-bill" in row:
+            assert self.current is None, "Nested research rows"
+            self.current = dict(row)
+            self.current.update(status=[], bill=[], role=[], links=[])
+        elif self.current is not None:
+            if tag == "span" and "data-research-status" in row:
+                assert not self.in_status, "Nested status spans"
+                self.in_status = True
+            if tag == "span" and "data-research-role-label" in row:
+                self.in_role = True
+            if tag == "strong":
+                self.in_bill = True
+            if tag == "a":
+                self.current["links"].append(row.get("href", ""))
+
+    def handle_data(self, data):
+        if self.current is not None and self.in_status:
+            self.current["status"].append(data)
+        if self.current is not None and self.in_role:
+            self.current["role"].append(data)
+        if self.current is not None and self.in_bill:
+            self.current["bill"].append(data)
+
+    def handle_endtag(self, tag):
+        if self.current is None:
+            return
+        if tag == "span":
+            self.in_status = False
+            self.in_role = False
+        if tag == "strong":
+            self.in_bill = False
+        if tag == "li":
+            self.current["status"] = "".join(self.current["status"]).strip()
+            self.current["bill"] = "".join(self.current["bill"]).strip()
+            self.current["role"] = "".join(self.current["role"]).strip()
+            self.rows.append(self.current)
+            self.current = None
+
+
+def check_reviewed_outcomes(body, expected):
+    parser = ResearchRows()
+    parser.feed(body)
+    assert parser.current is None and len(parser.rows) == expected["recordCount"], expected["slug"] + ": missing research rows"
+    role_labels = {"author":"Author","coauthor":"Coauthor","sponsor":"Sponsor in receiving chamber","cosponsor":"Cosponsor"}
+    assert all(row["role"] == role_labels.get(row.get("data-research-role")) for row in parser.rows)
+    actual_roles = Counter(row.get("data-research-role") for row in parser.rows)
+    actual_outcomes = Counter(row["status"] for row in parser.rows)
+    assert actual_roles == expected["roles"], expected["slug"] + ": role counts"
+    assert actual_outcomes == expected["afterOutcome"], expected["slug"] + ": outcome counts"
+    assert sum(row.get("data-research-law") == "true" for row in parser.rows) == expected["becameLawCount"]
+    for item in expected["affected"]:
+        rows = [row for row in parser.rows if
+                row["bill"] == item["bill"] and row["data-research-bill"] == item["bill"]
+                and row["data-research-session"] == item["session"]
+                and row["data-research-legislature"] == str(item["legislature"])
+                and row["data-research-last-action"] == item["lastActionDate"]
+                and row["data-research-role"] == item["role"]
+                and row["data-research-law"] == "false"
+                and row["links"] == [item["source"]]]
+        assert len(rows) == 1 and rows[0]["status"] == item["expected"], expected["slug"] + ": exact source outcome mismatch " + item["bill"]
+    print("PASS exact reviewed outcome rows", expected["slug"], len(expected["affected"]))
+
+
+def reviewed_ledger():
+    data = json.loads(LEDGER_PATH.read_text())
+    indexed = {r["slug"]: r for r in data["routes"]}
+    assert len(data["routes"]) == len(indexed) == 111
+    assert sum(len(r["affected"]) for r in indexed.values()) == 255
+    assert sum(r["baselineSitemap"] for r in indexed.values()) == 92
+    return indexed
+
 def robots_tags(parsed: ParsedHtml) -> list[str]:
     return [entry.get("content", "").lower()
             for entry in parsed.meta if entry.get("name", "").lower() == "robots"]
 
 
-def check_profile(slug: str, expected_index: bool, house_rights=None) -> None:
+def check_profile(slug: str, expected_index: bool, house_rights=None, reviewed=None) -> None:
     path = "/representatives/" + slug
     status, body = get(path)
     assert status == 200, f"{path}: HTTP {status} (expected 200)"
@@ -242,18 +330,22 @@ def check_profile(slug: str, expected_index: bool, house_rights=None) -> None:
     if house_rights is not None:
         check_house_portrait_rights(parsed, [house_rights])
         print(f"PASS {path}: exact House portrait not rendered; official office source retained")
+    if reviewed is not None:
+        check_reviewed_outcomes(body, reviewed)
     print(f"PASS {path}: status=200 robots={robots} canonical={expected} server_html=True")
 
 
 def main() -> None:
     rights = house_rights_ledger()
-    assert set(slug for slug, r in rights.items() if r["baselineSitemap"]).issubset(READY)
-    held = tuple(slug for slug, r in rights.items() if not r["baselineSitemap"])
+    reviewed = reviewed_ledger()
+    for cohort in (rights, reviewed):
+        assert set(slug for slug, r in cohort.items() if r["baselineSitemap"]).issubset(READY)
+    held = tuple(dict.fromkeys((*[slug for slug, r in rights.items() if not r["baselineSitemap"]], *[slug for slug, r in reviewed.items() if not r["baselineSitemap"]])))
     assert not set(held).intersection(READY)
     for slug in READY:
-        check_profile(slug, True, rights.get(slug))
+        check_profile(slug, True, rights.get(slug), reviewed.get(slug))
     for slug in dict.fromkeys((*NOT_READY, *HISTORICAL, *held)):
-        check_profile(slug, False, rights.get(slug))
+        check_profile(slug, False, rights.get(slug), reviewed.get(slug))
 
     status, body = get("/sitemap-representatives.xml")
     assert status == 200, f"representative sitemap HTTP {status}"

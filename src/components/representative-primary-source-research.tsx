@@ -89,11 +89,14 @@ export function RepresentativePrimarySourceResearch({ name, records, review }: {
       {matches.length ? (
         <ol className="mt-4 space-y-3">
           {matches.map((bill) => (
-            <li key={bill.bill_id + "-" + bill.sponsor_role} className="rounded-lg border p-4">
+            <li key={bill.bill_id + "-" + bill.sponsor_role} className="rounded-lg border p-4"
+              data-research-bill={bill.bill_identifier} data-research-session={bill.session_code}
+              data-research-role={bill.sponsor_role} data-research-legislature={bill.legislature_number}
+              data-research-last-action={bill.last_action_date} data-research-law={bill.became_law ? "true" : "false"}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <strong>{bill.bill_identifier}</strong>
-                <span>{roleLabels[bill.sponsor_role] ?? bill.sponsor_role}</span>
-                <span className="text-muted-foreground">{bill.current_status_label}</span>
+                <span data-research-role-label="true">{roleLabels[bill.sponsor_role] ?? bill.sponsor_role}</span>
+                <span data-research-status="true" className="text-muted-foreground">{bill.current_status_label}</span>
               </div>
               <p className="mt-2 leading-6">{bill.caption}</p>
               <div className="mt-3 flex flex-wrap gap-4 text-sm">
