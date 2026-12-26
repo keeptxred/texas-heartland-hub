@@ -9,6 +9,7 @@ export function PageHero({
   eyebrow,
   title,
   highlight,
+  fitHighlight = false,
   description,
   answer,
   facts,
@@ -20,6 +21,8 @@ export function PageHero({
   eyebrow: string;
   title: string;
   highlight?: string;
+  /** Opt in only for a long unbroken heading that needs to fit small screens. */
+  fitHighlight?: boolean;
   description?: string;
   answer?: ReactNode;
   facts?: AnswerFact[];
@@ -40,7 +43,11 @@ export function PageHero({
             <>
               {" "}
               <br />
-              <span className="text-primary">{highlight}</span>
+              {fitHighlight ? (
+                <span className="text-primary inline-block max-w-full break-words text-[clamp(1.875rem,9vw,3rem)] md:text-7xl">{highlight}</span>
+              ) : (
+                <span className="text-primary">{highlight}</span>
+              )}
             </>
           ) : null}
         </h1>

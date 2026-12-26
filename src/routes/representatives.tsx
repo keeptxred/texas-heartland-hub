@@ -109,18 +109,22 @@ function RepCard({ rep }: { rep: Rep }) {
           {rep.party}
         </span>
       </div>
-      <dl className="mt-4 space-y-1 text-sm">
-        {rep.phoneDC && (
-          <div>
-            <dt className="inline text-muted-foreground">DC:&nbsp;</dt>
-            <dd className="inline font-mono">{rep.phoneDC}</dd>
-          </div>
-        )}
-        {rep.phoneTX && (
-          <div>
-            <dt className="inline text-muted-foreground">TX:&nbsp;</dt>
-            <dd className="inline font-mono">{rep.phoneTX}</dd>
-          </div>
+      <div className="mt-4 space-y-1 text-sm">
+        {(rep.phoneDC || rep.phoneTX) && (
+          <dl className="space-y-1">
+            {rep.phoneDC && (
+              <div>
+                <dt className="inline text-muted-foreground">DC:&nbsp;</dt>
+                <dd className="inline font-mono">{rep.phoneDC}</dd>
+              </div>
+            )}
+            {rep.phoneTX && (
+              <div>
+                <dt className="inline text-muted-foreground">TX:&nbsp;</dt>
+                <dd className="inline font-mono">{rep.phoneTX}</dd>
+              </div>
+            )}
+          </dl>
         )}
         <a
           href={rep.website}
@@ -130,7 +134,7 @@ function RepCard({ rep }: { rep: Rep }) {
         >
           Official Office →
         </a>
-      </dl>
+      </div>
     </div>
   );
 }
@@ -190,6 +194,7 @@ function RepresentativesPage() {
         eyebrow="Directory"
         title="TEXAS"
         highlight="REPRESENTATIVES"
+        fitHighlight
         description="Every Texan deserves to know who speaks for them in Austin and Washington. Find your federal and state officials, then make the call."
       >
         <Link
