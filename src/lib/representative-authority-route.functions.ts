@@ -23,6 +23,8 @@ export const getRepresentativeAuthorityRouteData = createServerFn({ method: "GET
     const { speakerActivityFor } = await import("@/data/representative-speaker-activity");
     const authority = applyPilotEditorial(data.slug, getRepresentativeAuthority(data.slug) ?? null);
     const representative = findRepresentativeBySlug(data.slug);
+    const { projectReviewedRepresentativeResearch } = await import("@/lib/representative-reviewed-research");
+    const projection = projectReviewedRepresentativeResearch(data.slug, representative, pilotResearchFor(data.slug));
     return {
       authority,
       houseCommittees: getHouseCommitteeAssignments(data.slug),
@@ -32,7 +34,8 @@ export const getRepresentativeAuthorityRouteData = createServerFn({ method: "GET
         authority,
         temporaryDataOutage: data.temporaryDataOutage,
       }),
-      primarySourceResearch: pilotResearchFor(data.slug),
+      primarySourceResearch: projection.records,
+      researchReview: projection.review,
       speakerActivityResearch: speakerActivityFor(data.slug),
     };
   });

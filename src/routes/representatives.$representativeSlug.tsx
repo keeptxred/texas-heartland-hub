@@ -24,7 +24,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
       legislation = null;
     }
     if (!directoryRepresentative && !legislation?.identity) throw notFound();
-    const { authority, houseCommittees, certification, primarySourceResearch, speakerActivityResearch } =
+    const { authority, houseCommittees, certification, primarySourceResearch, researchReview, speakerActivityResearch } =
       await getRepresentativeAuthorityRouteData({
         data: {
           slug: params.representativeSlug,
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
       directoryRepresentative, authority, houseCommittees, news, relatedContent,
       identity: legislation?.identity ?? null,
       bills: legislation?.bills ?? [],
-      certification, primarySourceResearch, speakerActivityResearch,
+      certification, primarySourceResearch, researchReview, speakerActivityResearch,
       legislationUnavailable: legislation === null,
     };
   },
@@ -158,7 +158,7 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
 
 function RepresentativeProfile() {
   const { representativeSlug: slug } = Route.useParams();
-  const { directoryRepresentative: rep, identity, authority, bills, news, relatedContent, certification, primarySourceResearch, speakerActivityResearch, legislationUnavailable } = Route.useLoaderData();
+  const { directoryRepresentative: rep, identity, authority, bills, news, relatedContent, certification, primarySourceResearch, researchReview, speakerActivityResearch, legislationUnavailable } = Route.useLoaderData();
   const portrait = representativePortraitForDisplay(rep);
   const former = rep?.status === "former";
   const federal = rep?.office.startsWith("U.S.") ?? false;
@@ -349,7 +349,7 @@ function RepresentativeProfile() {
           {hasSpeakerActivity ? (
             <RepresentativeSpeakerActivity records={speakerActivityResearch} />
           ) : hasPrimarySourceResearch ? (
-            <RepresentativePrimarySourceResearch name={name} records={primarySourceResearch} />
+            <RepresentativePrimarySourceResearch name={name} records={primarySourceResearch} review={researchReview} />
           ) : federal ? (
             <section className="rounded-xl border bg-card p-6">
               <h2 className="text-2xl font-bold">Federal legislative activity</h2>

@@ -195,7 +195,7 @@ try{
       assert.equal((await page.goto(worker+"/representatives",{waitUntil:"domcontentloaded"})).status(),200);
       assert.equal(await page.locator('main a[href="/representatives/joanne-shofner"]').count(),1);
       assert.equal(await page.locator('main a[href="/representatives/robert-nichols"]').count(),1);
-      assert.equal(await page.locator('main img[src*="/4755.jpg"], main img[src*="/d03/img/headshot.jpg"]').count(),0);
+      assert.equal(await page.locator('main img[src*="/4755.jpg"], main img[src*="/d03/img/headshot.jpg"], main img[src*="/3535.jpg"]').count(),0);
       assert.ok(await page.locator("main img").count()>0,"unrelated cards must not lose all portraits");
       for(const c of cases){
         const profile="/representatives/"+c.sponsor;
@@ -214,6 +214,32 @@ try{
         assert.ok(!whole.includes("deeply held values of faith, family, freedom, and service")&&!whole.includes("No committee assignments to display at this time.")&&!whole.includes("currently serves as Chairman of the Senate Transportation Committee")&&!whole.includes("lists his roles on Transportation, Finance"),profile+" copied or unconfirmed content leaked");
         if(c.slot==="house") assert.ok(m.text.includes("Higher Education")&&m.text.includes("Public Health"));
         else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
+      }
+    }
+    // HD130 stays staged, but its exact official record must be reader-visible.
+    for(const page of [ssr,hydrated]){
+      const profile="/representatives/tom-oliverson";
+      assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);
+      await page.getByRole("heading",{level:1,name:"Tom Oliverson",exact:true}).waitFor();
+      const m=await facts(page);
+      assert.deepEqual(m.h1,["Tom Oliverson"]);
+      assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(await page.locator("main img").count(),0);
+      assert.ok(m.links.includes("/districts/texas-house-130"));
+      assert.ok(m.text.includes("January 10, 2017")&&m.text.includes("Baylor College of Medicine")&&m.text.includes("remains under review"));
+      assert.equal(await page.locator('#activity [data-research-review="matched"]').count(),1);
+      assert.equal(await page.locator("#activity ol li").count(),32);
+      for(const [bill,label] of [["SB 2595","House postponed; not enacted"],["SB 2703","House failed to pass to third reading; not enacted"],["HR 128","Adopted (House resolution; not a law)"]]){
+        const row=page.locator("#activity ol li").filter({has:page.getByText(bill,{exact:true})});
+        assert.equal(await row.count(),1);assert.ok((await row.innerText()).includes(label));
+      }
+      assert.ok(m.text.includes("Author or joint author")&&m.text.includes("Sponsor or joint sponsor in receiving chamber")&&m.text.includes("Second Called Session"));
+      if(page===hydrated) {
+        await page.locator('#activity[data-research-hydrated="true"]').waitFor();
+        await page.locator('#activity input[type="search"]').fill("SB 2703");
+        assert.equal(await page.locator("#activity ol li").count(),1);
+        assert.match(await page.locator("#activity ol li").innerText(),/House failed to pass to third reading; not enacted/);
       }
     }
     console.log("PASS exact profile and directory two-portrait rights/source corrections");

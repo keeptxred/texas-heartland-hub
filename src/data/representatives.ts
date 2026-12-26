@@ -28,17 +28,17 @@ export function verifiedOfficialPortraitUrl(url?: string): string | undefined {
   }
 }
 
-/** Two identified portrait rights holds: same profile and directory card placements.
- * Host provenance alone is not permission; a different URL for either member
+/** Three identified portrait rights holds: same profile and directory card placements.
+ * Host provenance alone is not permission; a different URL for these members
  * is not approved by this hold. Unrelated records retain existing behavior.
  */
 export function representativePortraitForDisplay(rep?: Pick<Rep,"name"|"imageUrl">): string | undefined {
-  if (!rep || ["joanne-shofner","robert-nichols"].includes(representativeSlug(rep.name))) return undefined;
+  if (!rep || ["joanne-shofner","robert-nichols","tom-oliverson"].includes(representativeSlug(rep.name))) return undefined;
   const original = verifiedOfficialPortraitUrl(rep.imageUrl);
   if (!original) return undefined;
   const parsed = new URL(original);
   const host = parsed.hostname.replace(/^www\./, "");
-  if ((host === "house.texas.gov" && parsed.pathname === "/images/members/4755.jpg") ||
+  if ((host === "house.texas.gov" && ["/images/members/4755.jpg","/images/members/3535.jpg"].includes(parsed.pathname)) ||
       (host === "senate.texas.gov" && parsed.pathname === "/members/d03/img/headshot.jpg")) return undefined;
   return original;
 }
