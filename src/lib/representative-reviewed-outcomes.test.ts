@@ -42,6 +42,13 @@ describe("ten exact official histories across all existing sampled evidence",()=
         expect(projected.records).toEqual(rendered.map(row=>exactResolutions.has(row.bill_identifier)&&row.session_code==="2"&&row.current_status_label==="Adopted"&&!row.became_law?{...row,current_status_label:"Adopted (House resolution; not a law)"}:row));
         expect(projected.records.filter((row,i)=>row.current_status_label!==rendered[i].current_status_label).map(row=>row.bill_identifier)).toEqual(["HR 114","HR 115","HR 116","HR 117","HR 118","HR 119","HR 128"]);
         expect(Object.values(projected.review?.rowRoleLabels??{}).filter(label=>label.startsWith("Joint"))).toHaveLength(7);
+      }else if(r.slug==="alma-allen"){
+        const exactResolutions=new Set(["HR 1322","HR 1323","HR 1347","HR 1488"]);
+        expect(projected.review?.status).toBe("matched");
+        expect(projected.review?.scope).toBe("hd131");
+        expect(projected.records).toEqual(rendered.map(row=>exactResolutions.has(row.bill_identifier)&&row.session_code==="R"&&row.current_status_label.startsWith("Reported enrolled:")&&!row.became_law?{...row,current_status_label:"Adopted (House resolution; not a law)"}:row));
+        expect(projected.records.filter((row,i)=>row.current_status_label!==rendered[i].current_status_label).map(row=>row.bill_identifier)).toEqual(["HR 1322","HR 1323","HR 1347","HR 1488"]);
+        expect(Object.values(projected.review?.rowRoleLabels??{}).filter(label=>label.startsWith("Joint"))).toHaveLength(4);
       }else{
         expect(projected.records).toEqual(rendered);expect(projected.review).toBeNull();
       }

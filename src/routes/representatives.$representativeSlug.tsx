@@ -64,7 +64,10 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
     const canonical = `${SITE_URL}/representatives/${params.representativeSlug}`;
     const hd130Current = params.representativeSlug === "tom-oliverson" && !former && name === "Tom Oliverson" && office === "Texas House" && district === "House District 130" && representative?.website === "https://house.texas.gov/members/3535";
     const hd133Current = params.representativeSlug === "mano-deayala" && !former && name === "Mano DeAyala" && office === "Texas House" && district === "House District 133" && representative?.party === "R" && representative?.website === "https://house.texas.gov/members/4135";
-    const description = hd133Current
+    const hd131Current = params.representativeSlug === "alma-allen" && !former && name === "Alma Allen" && office === "Texas House" && district === "House District 131" && representative?.party === "D" && representative?.website === "https://house.texas.gov/members/2100";
+    const description = hd131Current
+      ? "Alma Allen represents Texas House District 131 in Harris County. Find official service, committee, election and 89th Legislature bill records."
+      : hd133Current
       ? "Mano DeAyala represents Texas House District 133 in Harris County. Find official service, election, committee and 89th Legislature bill records."
       : hd130Current
       ? "Tom Oliverson represents Texas House District 130 in Harris County. Explore official service, education, committee and 89th Legislature bill records."
@@ -94,7 +97,11 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
                 "@type": "Organization",
                 name: representative.party === "R" ? "Republican Party" : "Democratic Party",
               },
-              sameAs: hd133Current ? [
+              sameAs: hd131Current ? [
+                representative.website,
+                "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A2100",
+                "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5611",
+              ] : hd133Current ? [
                 representative.website,
                 "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A4135",
                 "https://lrl.texas.gov/legeleaders/members/memberDisplay.cfm?memberID=5901",
@@ -111,7 +118,10 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
         ...(visibleAuthority
           ? {
               description: visibleAuthority.biography,
-              alumniOf: hd133Current ? [
+              alumniOf: hd131Current ? [
+                { "@type": "EducationalOrganization", name: "Texas Southern University" },
+                { "@type": "EducationalOrganization", name: "University of Houston" },
+              ] : hd133Current ? [
                 { "@type": "EducationalOrganization", name: "University of Texas at Austin" },
                 { "@type": "EducationalOrganization", name: "Southern Methodist University" },
               ] : visibleAuthority.education.filter((name) =>

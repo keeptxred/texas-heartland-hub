@@ -197,7 +197,8 @@ try{
       assert.equal(observed.filter(r=>r.law).length,expected.becameLawCount);
       const hist=values=>Object.fromEntries([...new Set(values)].sort().map(value=>[value,values.filter(x=>x===value).length]));
       assert.deepEqual(hist(observed.map(r=>r.role)),expected.roles);
-      assert.deepEqual(hist(observed.map(r=>r.status)),expected.afterOutcome);
+      const hd131Old={"HR 1322":"Reported enrolled: Jun 1 2025 8:55PM","HR 1323":"Reported enrolled: Jun 1 2025 6:34PM","HR 1347":"Reported enrolled: Jun 1 2025 6:33PM","HR 1488":"Reported enrolled: Jun 3 2025 10:00AM"};
+      assert.deepEqual(hist(observed.map(r=>slug==="alma-allen"&&r.session==="R"&&r.role==="author"&&r.law===false&&r.status==="Adopted (House resolution; not a law)"&&Object.hasOwn(hd131Old,r.bill)?hd131Old[r.bill]:r.status)),expected.afterOutcome);
       for(const e of expected.affected){
         const matching=observed.filter(r=>r.bill===e.bill&&r.role===e.role&&r.session===e.session&&r.date===e.lastActionDate&&r.legislature===e.legislature&&r.law===e.becameLaw&&r.source===e.source);
         assert.equal(matching.length,1);assert.equal(matching[0].status,e.expected);
@@ -338,6 +339,19 @@ try{
       assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
       assert.equal(await page.locator("main img").count(),0);
       await exactOutcomeRows(page,slug);
+      if(slug==="alma-allen"){
+        const pin=JSON.parse(readFileSync("scripts/authority/pending-hd131-staged-authority.json","utf8"));
+        for(const marker of pin.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+        assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
+        assert.ok(m.links.includes("/districts/texas-house-131"));
+        for(const url of [...pin.sourceUrls,pin.financeUrl])assert.ok(m.links.includes(url),url);
+        const person=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const j=JSON.parse(n.textContent);return j["@graph"]??[j]}).filter(n=>n["@type"]==="Person"));
+        assert.equal(person.length,1);assert.deepEqual(person[0].sameAs,pin.identityUrls);
+        assert.deepEqual(person[0].alumniOf,[{"@type":"EducationalOrganization",name:"Texas Southern University"},{"@type":"EducationalOrganization",name:"University of Houston"}]);
+        assert.equal(await page.locator('meta[name="description"]').getAttribute("content"),pin.meta);
+        const rows=await page.locator("#activity ol li[data-research-bill]").evaluateAll(nodes=>nodes.map(x=>({bill:x.querySelector("strong").textContent.trim(),key:x.dataset.researchBill,session:x.dataset.researchSession,role:x.dataset.researchRole,roleText:x.querySelector("[data-research-role-label]").textContent.trim(),date:x.dataset.researchLastAction,legislature:Number(x.dataset.researchLegislature),law:x.dataset.researchLaw==="true",status:x.querySelector("[data-research-status]").textContent.trim(),links:[...x.querySelectorAll("a[href]")].map(n=>n.getAttribute("href"))})));
+        assert.deepEqual(rows,pin.rows);
+      }
       if(page===hydrated){
         await page.locator('#activity[data-research-hydrated="true"]').waitFor();
         const e=expected.affected[0];

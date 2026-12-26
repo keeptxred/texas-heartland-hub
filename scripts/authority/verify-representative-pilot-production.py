@@ -193,6 +193,7 @@ def check_house_portrait_rights(parsed, rights):
 # indexability checks remain unchanged; no second request for a READY profile.
 LEDGER_PATH = Path(__file__).with_name("representative-reviewed-outcomes-ledger.json")
 HD133_STAGE_PATH = Path(__file__).with_name("pending-hd133-staged-authority.json")
+HD131_STAGE_PATH = Path(__file__).with_name("pending-hd131-staged-authority.json")
 
 
 class ResearchRows(HTMLParser):
@@ -272,6 +273,29 @@ def check_reviewed_outcomes(body, expected):
         assert {r["bill"] for r in projected if r["status"] == "Adopted (House resolution; not a law)"} == resolutions
         assert sum(r["roleText"].startswith("Joint ") for r in projected) == 7
         actual_outcomes = Counter("Adopted" if row["bill"] in resolutions and row["status"] == "Adopted (House resolution; not a law)" else row["status"] for row in parser.rows)
+    elif expected["slug"] == "alma-allen":
+        # Exact HD131 staged projection adds four official-journal resolution
+        # clarifications and four specific joint roles, not a generic exception.
+        # Preserve the original central-ledger checks after reversing ONLY those
+        # verified presentation labels. Full ordered reader evidence must match.
+        pin = json.loads(HD131_STAGE_PATH.read_text())
+        assert pin["slug"] == expected["slug"] and pin["scope"] == "representative-hd131-staged"
+        assert len(pin["rows"]) == expected["recordCount"] == 26
+        assert sum(r["law"] for r in pin["rows"]) == expected["becameLawCount"] == 13
+        projected = [{"bill":row["bill"], "key":row.get("data-research-bill"),
+                      "session":row.get("data-research-session"), "role":row.get("data-research-role"),
+                      "roleText":row["role"], "date":row.get("data-research-last-action"),
+                      "legislature":row.get("data-research-legislature"),
+                      "law":row.get("data-research-law"), "status":row["status"], "links":row["links"]}
+                     for row in parser.rows]
+        pinned = [{**r, "legislature":str(r["legislature"]), "law":str(r["law"]).lower()}
+                  for r in pin["rows"]]
+        assert projected == pinned, "HD131 exact staged row or role/status/source mismatch"
+        resolutions = {"HR 1322","HR 1323","HR 1347","HR 1488"}
+        assert {r["bill"] for r in projected if r["status"] == "Adopted (House resolution; not a law)"} == resolutions
+        assert sum(r["roleText"].startswith("Joint ") for r in projected) == 4
+        original_resolution_statuses = {"HR 1322":"Reported enrolled: Jun 1 2025 8:55PM","HR 1323":"Reported enrolled: Jun 1 2025 6:34PM","HR 1347":"Reported enrolled: Jun 1 2025 6:33PM","HR 1488":"Reported enrolled: Jun 3 2025 10:00AM"}
+        actual_outcomes = Counter(original_resolution_statuses[row["bill"]] if row["bill"] in resolutions and row["status"] == "Adopted (House resolution; not a law)" else row["status"] for row in parser.rows)
     else:
         assert all(row["role"] == role_labels.get(row.get("data-research-role")) for row in parser.rows)
         actual_outcomes = Counter(row["status"] for row in parser.rows)

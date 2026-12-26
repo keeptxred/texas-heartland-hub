@@ -1,6 +1,7 @@
 import { TEXAS_LEGISLATOR_AUTHORITY, TEXAS_LEGISLATIVE_SEATS } from "./texas-legislators.generated";
 import { HD130_REVIEWED_AUTHORITY } from "./representative-hd130-reviewed";
 import { HD133_REVIEWED_AUTHORITY } from "./representative-hd133-reviewed";
+import { HD131_REVIEWED_AUTHORITY } from "./representative-hd131-reviewed";
 
 export type AuthoritySource = {
   label: string;
@@ -1582,6 +1583,13 @@ const reviewedTexasAuthority = TEXAS_LEGISLATOR_AUTHORITY.map((profile) => {
     if (seat?.name === "Mano DeAyala" && seat.chamber === "house" &&
         seat.district === 133 && seat.party === "R" && !seat.vacant &&
         seat.officialCode === "A4135" && seat.website === "https://house.texas.gov/members/4135") return HD133_REVIEWED_AUTHORITY;
+    return profile;
+  }
+  if (profile.slug === HD131_REVIEWED_AUTHORITY.slug) {
+    const seat = TEXAS_LEGISLATIVE_SEATS.find((item) => item.slug === profile.slug);
+    if (seat?.name === "Alma Allen" && seat.chamber === "house" &&
+        seat.district === 131 && seat.party === "D" && !seat.vacant &&
+        seat.officialCode === "A2100" && seat.website === "https://house.texas.gov/members/2100") return HD131_REVIEWED_AUTHORITY;
     return profile;
   }
   if (profile.slug !== HD130_REVIEWED_AUTHORITY.slug) return profile;
