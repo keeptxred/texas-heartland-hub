@@ -54,6 +54,23 @@ class RepresentativeTransportTests(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "linked official bills"):
                 smoke.check_profile(slug, False)
 
+    def test_house_rights_detects_rendered_graphics_only_and_preserves_other_origins(self):
+        rights=next(iter(smoke.house_rights_ledger().values()))
+        url=rights["url"]
+        safe='<a href="'+rights["official"]+'">Official</a><img src="https://senate.texas.gov/members/d02/img/headshot.jpg">'
+        good=smoke.ParsedHtml()
+        good.feed(safe+'<script type="application/json">{"rawPortrait":"'+url+'"}</script>')
+        smoke.check_house_portrait_rights(good,[rights])
+        for bad in (f'<img src="{url}">',f'<img srcset="{url} 1x">',f'<source srcset="{url} 2x">',f'<meta property="og:image" content="{url}">',f'<link rel="preload" as="image" href="{url}">',f'<img src="{url.replace("house.texas.gov","www.house.texas.gov")}">'):
+            parsed=smoke.ParsedHtml()
+            parsed.feed(safe+bad)
+            with self.assertRaises(AssertionError):
+                smoke.check_house_portrait_rights(parsed,[rights])
+        missing=smoke.ParsedHtml()
+        missing.feed('<img src="https://senate.texas.gov/members/d02/img/headshot.jpg">')
+        with self.assertRaises(AssertionError):
+            smoke.check_house_portrait_rights(missing,[rights])
+
     def test_returns_complete_response_unchanged(self):
         with patch.object(smoke.urllib.request, "urlopen", return_value=Response(
             200, b"<html>expected complete page</html>"

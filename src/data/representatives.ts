@@ -28,9 +28,9 @@ export function verifiedOfficialPortraitUrl(url?: string): string | undefined {
   }
 }
 
-/** Three identified portrait rights holds: same profile and directory card placements.
- * Host provenance alone is not permission; a different URL for these members
- * is not approved by this hold. Unrelated records retain existing behavior.
+/** The Texas House link policy expressly prohibits incorporating individual graphics.
+ * Keep raw source provenance and official office links, but never render the exact House member image namespace.
+ * Existing named portrait holds and unrelated Senate/federal behavior remain unchanged.
  */
 export function representativePortraitForDisplay(rep?: Pick<Rep,"name"|"imageUrl">): string | undefined {
   if (!rep || ["joanne-shofner","robert-nichols","tom-oliverson"].includes(representativeSlug(rep.name))) return undefined;
@@ -38,7 +38,7 @@ export function representativePortraitForDisplay(rep?: Pick<Rep,"name"|"imageUrl
   if (!original) return undefined;
   const parsed = new URL(original);
   const host = parsed.hostname.replace(/^www\./, "");
-  if ((host === "house.texas.gov" && ["/images/members/4755.jpg","/images/members/3535.jpg"].includes(parsed.pathname)) ||
+  if ((host === "house.texas.gov" && /^\/images\/members\/[0-9]+\.jpg$/.test(parsed.pathname)) ||
       (host === "senate.texas.gov" && parsed.pathname === "/members/d03/img/headshot.jpg")) return undefined;
   return original;
 }
