@@ -7,8 +7,8 @@
   "googleSearchConsole": "NOT ASSERTED: a technical readiness state is not a GSC coverage/ranking signal.",
   "counts": {
     "totalCurrentProfiles": 222,
-    "authorityReady": 145,
-    "notReady": 77,
+    "authorityReady": 146,
+    "notReady": 76,
     "verificationFailed": 0,
     "limitedOwnerExceptions": 2,
     "historicalPublicNoindex": 3
@@ -6048,29 +6048,22 @@
       "canonicalUrl": "https://keeptxred.com/representatives/tom-oliverson",
       "officialWebsite": "https://house.texas.gov/members/3535",
       "group": "current",
-      "certification": "NOT_READY",
+      "certification": "AUTHORITY_READY",
       "gates": {
-        "A": false,
-        "B": false,
-        "C": false,
-        "D": false,
-        "E": false,
-        "F": false
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true
       },
-      "failureReasons": [
-        "A: individual official identity and office verification is incomplete",
-        "B: distinctive, profile-specific official legislative role/outcome research not certified",
-        "C: official bill histories, timestamps, or member source traceability incomplete",
-        "D: generic profile copy or independent editorial review remains",
-        "E: canonical office/source and research record linkage incomplete",
-        "F: profile-specific factual distinctiveness unverified"
-      ],
-      "officialSource": null,
-      "lastIdentityReview": "2026-11-04",
-      "researchCapture": null,
+      "failureReasons": [],
+      "officialSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812",
+      "lastIdentityReview": "2026-12-26",
+      "researchCapture": "2026-11-04",
       "officialResearchRecords": 32,
-      "qualifiedForRepresentativeSitemap": false,
-      "serverRobotsPolicy": "noindex,follow",
+      "qualifiedForRepresentativeSitemap": true,
+      "serverRobotsPolicy": "index,follow",
       "ownerApprovedException": false
     },
     {

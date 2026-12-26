@@ -5,8 +5,8 @@
 Official Texas roster last source review: 2026-12-21.
 
 - Current profiles: **222**
-- Authority-ready source candidates: **145**
-- Not ready, public noindex: **77**
+- Authority-ready source candidates: **146**
+- Not ready, public noindex: **76**
 - Verification failed, public noindex: **0**
 - Named owner exceptions (within not-ready): **2**
 - Separate historical, public noindex: **3**

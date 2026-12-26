@@ -16,6 +16,9 @@ REPRESENTATIVE = "representative-ten-outcomes"
 CAPRIGLIONE = "representative-capriglione-historical"
 CAPRIGLIONE_MARKER = "scripts/authority/pending-capriglione-historical-context.json"
 HD130 = "representative-hd130-staged"
+HD130_PROMOTED = "representative-hd130-promoted"
+HD130_PROMOTION_NEW = frozenset(["scripts/authority/verify-hd130-promoted-browser.mjs","scripts/newsroom/hd130-promotion-composite-recovery.py","scripts/newsroom/pending-hd130-promotion.json"])
+HD130_PROMOTION_LOCAL = HD130_PROMOTION_NEW | frozenset(["src/lib/representative-quality-gates.ts","src/lib/representative-profile-presentation.test.ts","src/lib/representative-research-expansion.test.ts","scripts/legislature/verify-district-route-ownership.mjs","docs/operations/representative-authority-inventory.json","docs/operations/representative-authority-inventory.md",".github/workflows/representative-authority-inventory.yml","scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/authority/verify-representative-pilot-production.py",".github/workflows/live-newsroom-smoke.yml"])
 HD130_MARKER = "scripts/authority/pending-hd130-staged-authority.json"
 HD130_RECOVERY_MARKER = "scripts/newsroom/pending-hd130-staged-recovery.json"
 HD130_RECOVERY_NEW = frozenset({HD130_RECOVERY_MARKER,"scripts/newsroom/hd130-staged-composite-recovery.py"})
@@ -84,6 +87,7 @@ def selected(pages, sha):
     capriglione_created = False
     hd130_created = set()
     hd130_recovery_created = set()
+    hd130_promotion_created = set()
     parent = None
     for i, page in enumerate(pages):
         if not isinstance(page, dict) or page.get("sha") != sha:
@@ -103,6 +107,8 @@ def selected(pages, sha):
                 raise ValueError("invalid or duplicate file change")
             name = row["filename"]
             seen.add(name)
+            if name in HD130_PROMOTION_NEW and row["status"] == "added":
+                hd130_promotion_created.add(name)
             if name in HD130_RECOVERY_NEW and row["status"] == "added":
                 hd130_recovery_created.add(name)
             if name in HD130_NEW and row["status"] == "added":
@@ -132,6 +138,8 @@ def selected(pages, sha):
         return COMPANION
     if final_created and touched == (FINAL_LOCAL | SHARED):
         return FINAL
+    if hd130_promotion_created == HD130_PROMOTION_NEW and touched == (HD130_PROMOTION_LOCAL | SHARED):
+        return HD130_PROMOTED
     if hd130_recovery_created == HD130_RECOVERY_NEW and touched == (HD130_RECOVERY_LOCAL | SHARED):
         return HD130
     if hd130_created == HD130_NEW and touched == (HD130_LOCAL | SHARED):
@@ -244,6 +252,12 @@ def self_test():
     assert HD130 not in selected([page(hdre+[row("src/routes/privacy.tsx")])],sha)
     for missing in HD130_RECOVERY_NEW:
         assert HD130 not in selected([page([r for r in hdre if r["filename"]!=missing])],sha)
+    hdpr=[row(x,"added" if x in HD130_PROMOTION_NEW else "modified") for x in HD130_PROMOTION_LOCAL|SHARED]
+    assert selected([page(hdpr)],sha)==HD130_PROMOTED
+    assert HD130_PROMOTED not in selected([page([row(x) for x in HD130_PROMOTION_LOCAL|SHARED])],sha)
+    assert HD130_PROMOTED not in selected([page(hdpr+[row("src/routes/privacy.tsx")])],sha)
+    for missing in HD130_PROMOTION_NEW:
+        assert HD130_PROMOTED not in selected([page([r for r in hdpr if r["filename"]!=missing])],sha)
     receipt_paths={"scripts/news/validate-relayed-google-rotation.test.mjs","src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
     marker_paths={"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json"}
     assert selected([page([row(x) for x in receipt_paths|marker_paths|SHARED])],sha)==REPRESENTATIVE

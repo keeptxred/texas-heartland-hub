@@ -1132,9 +1132,9 @@
       "slug": "tom-oliverson",
       "district": 130,
       "url": "https://house.texas.gov/images/members/3535.jpg?v=1",
-      "cert": "NOT_READY",
+      "cert": "AUTHORITY_READY",
       "official": "https://house.texas.gov/members/3535",
-      "baselineSitemap": false
+      "baselineSitemap": true
     },
     {
       "name": "Alma Allen",
@@ -1319,11 +1319,11 @@
   ],
   "sourcePins": {
     "roster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
-    "inventory": "c478961cd08a8d6add64d695b99e071ac69a3626"
+    "inventory": "cb8f8ee2b9a46321789bab41ee4433a08b975762"
   },
   "counts": {
     "house": 146,
-    "ready": 116,
-    "held": 30
+    "ready": 117,
+    "held": 29
   }
 }

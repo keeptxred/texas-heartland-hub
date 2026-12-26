@@ -3,6 +3,7 @@ import expansion from "@/data/representative-research-script2.json";
 import type { Rep } from "@/data/representatives";
 import { speakerActivityFor } from "@/data/representative-speaker-activity";
 import type { RepresentativeAuthority } from "@/data/representative-authority";
+import { projectReviewedRepresentativeResearch } from "@/lib/representative-reviewed-research";
 
 /** Internal publishing states, not Google's assessment of search quality. */
 export type RepresentativeCertificationState =
@@ -29,6 +30,12 @@ type EditorialReview = {
  * A synchronized roster change that disagrees with a review FAILS CLOSED.
  */
 export const EDITORIAL_REVIEWS: Record<string, EditorialReview> = {
+  "tom-oliverson": {
+    name: "Tom Oliverson", office: "Texas House", district: "House District 130", party: "R",
+    officialUrl: "https://house.texas.gov/members/3535",
+    biography: "Tom Oliverson is the Republican member for Texas House District 130 in Harris County. The Legislative Reference Library records five consecutive terms beginning January 10, 2017. The official Legislative Directory lists his occupation as anesthesiologist and his degrees from Sam Houston State University and Baylor College of Medicine. The 89th Legislature record names five committee assignments, including the Article II appropriations subcommittee and a select committee on health care affordability. The role-linked examples below distinguish official historical bill dispositions from personal voting records; sponsorship does not establish whether legislation became law.",
+    identityChecked: "2026-12-26", source: "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812",
+  },
   "marc-lahood": {
     name: "Marc LaHood", office: "Texas House", district: "House District 121", party: "R",
     officialUrl: "https://house.texas.gov/members/4595",
@@ -949,6 +956,7 @@ export const SCRIPT2_REVIEWED_SLUGS = [
   "chris-turner", "ana-maria-rodriguez-ramos", "rafael-anchia", "jessica-gonzalez", "terry-meza", "jared-patterson", "linda-garcia", "morgan-meyer", "aicha-davis", "toni-rose", "yvonne-davis", "angie-button",
   "rhetta-bowers", "john-bryant", "cas-garcia-hernandez", "trey-martinez-fischer", "philip-cortez", "john-lujan", "liz-campos", "barbara-gervin-hawkins",
   "marc-lahood", "mark-dorazio", "diego-bernal", "josey-garcia", "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain", "dennis-paul",
+  "tom-oliverson",
 ] as const;
 
 export const CERTIFICATION_CANDIDATE_SLUGS = [
@@ -962,6 +970,9 @@ export function applyPilotEditorial(
 ): RepresentativeAuthority | null {
   const review = EDITORIAL_REVIEWS[slug];
   if (!authority || !review) return authority;
+  // HD130 already has the exact individually reviewed shared authority. Do not
+  // overwrite a divergent biography before gate D can reject it.
+  if (slug === "tom-oliverson") return authority;
   const official89RCommittees = "https://www.house.texas.gov/pdfs/committees/89R-Assignments-by-Member.pdf";
   const cohort = ["david-lowe","salman-bhojani","tony-tinderholt","nicole-collier","david-cook","john-mcqueeney","giovanni-capriglione","charlie-geren","venton-jones","chris-turner","ana-maria-rodriguez-ramos","rafael-anchia","jessica-gonzalez","terry-meza","jared-patterson","linda-garcia","morgan-meyer","aicha-davis","toni-rose","yvonne-davis","angie-button","rhetta-bowers","john-bryant","cas-garcia-hernandez","trey-martinez-fischer","philip-cortez","john-lujan","liz-campos","barbara-gervin-hawkins","marc-lahood","mark-dorazio","diego-bernal","josey-garcia","ray-lopez","sam-harless","charles-cunningham","briscoe-cain","dennis-paul"] as readonly string[];
   const authoredBillHighlights: Record<string, string> = {
@@ -1093,6 +1104,11 @@ export function certifyRepresentative(input: {
   const statuses = new Set(records.map((row) => row.current_status_label));
   // Capped role-stratified 89th-legislature sample, not a complete career count.
   gates.B = Boolean(review && ((unique.size >= 16 && roles.size >= 2 && statuses.size >= 2) || speakerEvidence));
+  if (slug === "tom-oliverson") {
+    const projected = projectReviewedRepresentativeResearch(slug, representative ?? undefined, records);
+    gates.B = gates.B && projected.review?.status === "matched" && records.length === 32 &&
+      records.filter((row) => row.became_law).length === 23;
+  }
   if (!gates.B) reasons.push("B: distinctive, profile-specific official legislative role/outcome research not certified");
 
   gates.C = Boolean(review && authority?.reviewedAt && /^\d{4}-\d{2}-\d{2}$/.test(authority.reviewedAt) &&
@@ -1105,6 +1121,12 @@ export function certifyRepresentative(input: {
     ) && authority.sources.some((source) =>
     source.url.replace(/^https:\/\/www\./, "https://") ===
     review.officialUrl.replace(/^https:\/\/www\./, "https://")));
+  if (slug === "tom-oliverson") {
+    // This exact protected review is not permission to promote a later source drift.
+    gates.C = gates.C && authority?.reviewedAt === review?.identityChecked &&
+      authority?.sources.length === 18 &&
+      ["https://house.texas.gov/members/3535","https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A3535&Leg=89","https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535","https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/m1.pdf","https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/r6.pdf","https://elections.sos.state.tx.us/elchist319_state.htm","https://elections.sos.state.tx.us/elchist331_state.htm","https://files.harrisvotes.com/harrisvotes/prd/SampleBallot/Yellow%20Sample%20Ballot%20EN%20SP.pdf#page=8","https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1124/cumulative.pdf#page=11","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=author&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=coauthor&LegSess=892","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=sponsor&LegSess=89R","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=89R","https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=892","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2595","https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2703","https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78"].every((url, index) => authority?.sources[index]?.url === url);
+  }
   if (!gates.C) reasons.push("C: official bill histories, timestamps, or member source traceability incomplete");
 
   const cleanBiography = authority?.biography?.trim() ?? "";

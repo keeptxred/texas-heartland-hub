@@ -66,7 +66,7 @@ READY = (
     "liz-campos", "barbara-gervin-hawkins",
     "marc-lahood", "mark-dorazio", "diego-bernal", "josey-garcia",
     "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain",
-    "dennis-paul",
+    "dennis-paul", "tom-oliverson",
 )
 NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry")
 # LRL member 5750 records resignation effective 2026-11-19. The

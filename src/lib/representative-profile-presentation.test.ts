@@ -51,7 +51,7 @@ describe("two exact source-linked representative presentation corrections", () =
   });
 });
 
-it("serves exact shared HD130 original authority before separate certification", ()=>{
+it("certifies exact shared HD130 original authority only after signed staged acceptance", ()=>{
   const slug="tom-oliverson", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
   expect(authority).toBe(HD130_REVIEWED_AUTHORITY);
   expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
@@ -72,5 +72,9 @@ it("serves exact shared HD130 original authority before separate certification",
   expect(p.biographyUrl).toBeNull();
   expect(presentRepresentativeAuthority(slug,{...rep,district:"House District 131"},authority).authority).toBe(authority);
   expect(presentRepresentativeAuthority(slug,rep,{...authority,reviewedAt:"2027-01-01"}).authority?.biography).toBe(authority.biography);
-  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");
+  const certified=certifyRepresentative({slug,representative:rep,authority});
+  expect(certified.state).toBe("AUTHORITY_READY");
+  expect(Object.values(certified.gates).every(Boolean)).toBe(true);
+  for(const changed of [{...authority,biography:authority.biography+" Drift"},{...authority,reviewedAt:"2027-01-01"},{...authority,sources:authority.sources.slice(1)},{...authority,sources:[...authority.sources].reverse()}]) expect(certifyRepresentative({slug,representative:rep,authority:applyPilotEditorial(slug,changed)}).state).not.toBe("AUTHORITY_READY");
+  for(const changed of [{...rep,district:"House District 131"},{...rep,website:"https://house.texas.gov/members/1234"},{...rep,status:"former" as const}]) expect(certifyRepresentative({slug,representative:changed,authority}).state).not.toBe("AUTHORITY_READY");
 });
