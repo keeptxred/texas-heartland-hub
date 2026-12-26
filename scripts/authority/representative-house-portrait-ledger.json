@@ -1141,9 +1141,9 @@
       "slug": "alma-allen",
       "district": 131,
       "url": "https://house.texas.gov/images/members/2100.jpg?v=1",
-      "cert": "NOT_READY",
+      "cert": "AUTHORITY_READY",
       "official": "https://house.texas.gov/members/2100",
-      "baselineSitemap": false
+      "baselineSitemap": true
     },
     {
       "name": "Mike Schofield",
@@ -1319,11 +1319,11 @@
   ],
   "sourcePins": {
     "roster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
-    "inventory": "9bfffe59a05d5eef6b3fa4ae732da5012b93ea1b"
+    "inventory": "42aca4854a148d69ab509a93e6e2c2952ebc7f62"
   },
   "counts": {
     "house": 146,
-    "ready": 118,
-    "held": 28
+    "ready": 119,
+    "held": 27
   }
 }

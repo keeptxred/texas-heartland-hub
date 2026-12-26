@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-hd131-promoted",
+  "slug": "alma-allen",
+  "parent": "0c0a3b92bcf8dc0dd5e6ac201e1cbe4bc53ed049",
+  "currentState": "AUTHORITY_READY",
+  "previousState": "NOT_READY",
+  "stagedSource": "0c0a3b92bcf8dc0dd5e6ac201e1cbe4bc53ed049",
+  "stagedWorker": "3553734e-cb99-4aec-84e0-1cb95a89fae9",
+  "stagedDeployment": "86d394a7-069e-4850-8152-6f04d7f697cc",
+  "stagedOrdinary": 51955377134,
+  "stagedBrowser": 51956192202,
+  "stagedBrowserJob": 160638968375,
+  "stagedArtifact": 17914668127,
+  "stagedBytes": 494930,
+  "stagedDigest": "2ed23b6f7a1e1659262df6af2240b2fbc3865c3eb1b9029c8f29a081eebe3d0a",
+  "stageMarkerGitBlob": "ef17dd5dfe7c9756dd7252f614b4980e8a5bd0b7",
+  "stageMarkerSha256": "daee5d5a71fdced534830f6fff971c0c1fc986d596174e63c4b63fd43504de4d",
+  "stagedOriginalPngs": 6,
+  "sourceReceipt": "7bde9f84296f72628963eb8ba9f588466d50f44ca570fbf079dfd34568a3d394",
+  "sourceCounts": {
+    "configured": 131,
+    "checked": 57,
+    "healthy": 50,
+    "quiet": 5,
+    "failed": 2
+  },
+  "priorInventory": "9bfffe59a05d5eef6b3fa4ae732da5012b93ea1b",
+  "promotedInventory": "42aca4854a148d69ab509a93e6e2c2952ebc7f62",
+  "unchangedCentralLedger": "823ec9d0485d73f8ae8d84312a4b63c23d2dbb69",
+  "unchangedRoster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+  "scopeCounts": {
+    "total": 222,
+    "ready": 148,
+    "notReady": 74,
+    "historical": 3,
+    "priorReady": 147,
+    "priorNotReady": 75
+  },
+  "internalGrades": {
+    "authority": 97,
+    "aeo": 97,
+    "seo": 98,
+    "crossLinks": 96,
+    "googlePolicy": 96
+  },
+  "limits": "Current-only one exact profile promotion; no actual Google indexing/ranking or manual WCAG claim. 26 historical 89th role records, four explicit joint authors and four journal-confirmed resolution labels, 13 law flags; no votes inferred, no next-term or 90th roster claim. Strict ordinary source and own promoted original both-origin six-view independent archive required."
+}

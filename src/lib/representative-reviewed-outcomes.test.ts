@@ -53,7 +53,7 @@ describe("ten exact official histories across all existing sampled evidence",()=
         expect(projected.records).toEqual(rendered);expect(projected.review).toBeNull();
       }
       const before=certifyRepresentative({slug:r.slug,representative,authority});
-      if(r.slug==="mano-deayala"){
+      if(r.slug==="mano-deayala"||r.slug==="alma-allen"){
         // The original central ledger remains historical and immutable. This one
         // protected current-only promotion is independently evidenced elsewhere.
         expect(r.baselineCertification).toBe("NOT_READY");
