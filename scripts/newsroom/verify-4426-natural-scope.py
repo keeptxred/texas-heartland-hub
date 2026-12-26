@@ -13,7 +13,7 @@ COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
 HOUSE_RIGHTS = "representative-house-rights"
-HOUSE_RIGHTS_PATHS = frozenset({"scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs"})
+HOUSE_RIGHTS_PATHS = frozenset({"scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/newsroom/pending-house-rights-recovery.json","scripts/newsroom/house-rights-composite-recovery.py"})
 BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx", "scripts/newsroom/pending-bills-contrast-recovery.json"})
 FINAL_SCRIPT = "scripts/newsroom/verify-final-six-readers.mjs"
 FINAL_LOCAL = frozenset({FINAL_SCRIPT, "src/data/final-six-reader-source.test.ts", "src/data/article-bodies.ts"})
@@ -183,6 +183,7 @@ def self_test():
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json","added")])],sha)==HOUSE_RIGHTS
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+HOUSE_RIGHTS
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
+    assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -206,7 +207,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 37} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 38} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":

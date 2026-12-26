@@ -56,6 +56,7 @@ jobs:
   smoke-live-newsroom:
     outputs:
       composite_ready: ${{ steps.composite_close.outputs.ready }}
+      house_rights_ready: ${{ steps.house_rights_close.outputs.ready }}
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -78,6 +79,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
         run: python3 scripts/newsroom/bills-composite-recovery.py open /tmp/ktr-bills-source-opening.json
+      - name: Open exact scheduled House rights source receipt
+        id: house_rights_open
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/house-rights-composite-recovery.py open /tmp/ktr-house-rights-opening.json
       - name: Verify Cloudflare rewrite provider
         run: |
           node <<'NODE'
@@ -132,6 +142,24 @@ jobs:
         with:
           name: bills-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ktr-bills-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Close exact scheduled House rights source receipt
+        id: house_rights_close
+        if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.house_rights_open.outcome == 'success' && steps.house_rights_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/house-rights-composite-recovery.py close /tmp/ktr-house-rights-opening.json /tmp/ktr-house-rights-source-receipt.json
+      - name: Upload exact House rights source receipt
+        if: ${{ steps.house_rights_close.outcome == 'success' && steps.house_rights_close.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: house-rights-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-house-rights-source-receipt.json
           if-no-files-found: error
           retention-days: 14
 
@@ -197,3 +225,67 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+
+  # Exact House rights only. No new source invocation, manual event, or stale
+  # ordinary revision can enter the composite reader lane.
+  recover-house-rights-acceptance:
+    name: recover-house-rights-acceptance
+    needs: [smoke-live-newsroom, flyover-coverage]
+    if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && needs.smoke-live-newsroom.result == 'success' && needs.flyover-coverage.result == 'success' && needs.smoke-live-newsroom.outputs.house_rights_ready == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    concurrency:
+      group: ktr-house-rights-composite-recovery-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate exact House rights composite source and signed Worker identity
+        id: rights_bind
+        run: python3 scripts/newsroom/house-rights-composite-recovery.py verify /tmp/ktr-house-rights-authenticated-source-receipt.json /tmp/ktr-house-rights-validated-composite.json
+      - uses: actions/setup-node@v5
+        if: steps.rights_bind.outputs.verified == 'true'
+        with:
+          node-version: "24"
+      - name: Install locked browser tools for the exact recovered rights readers
+        if: steps.rights_bind.outputs.verified == 'true'
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify exact recovery and House rights reader native controls
+        if: steps.rights_bind.outputs.verified == 'true'
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: |
+          python3 scripts/newsroom/house-rights-composite-recovery.py --self-test
+          node scripts/authority/verify-representative-house-portrait-browser.mjs --self-test
+      - name: Verify the recovered House rights directory and paired profiles
+        if: steps.rights_bind.outputs.verified == 'true'
+        env:
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.rights_bind.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ github.sha }}
+          KTR_DEPLOY_RUN: ${{ steps.rights_bind.outputs.ordinary_run }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-representative-house-portrait-browser.mjs
+      - name: Independently rebind exact House rights source and Worker after reader
+        if: steps.rights_bind.outputs.verified == 'true'
+        run: python3 scripts/newsroom/house-rights-composite-recovery.py verify-close /tmp/ktr-house-rights-authenticated-source-receipt.json /tmp/ktr-house-rights-validated-composite.json artifacts/ktr-house-portrait-rights/report.json
+      - name: Collect explicit House rights composite journal alongside original reader evidence
+        if: ${{ always() && steps.rights_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-house-portrait-rights/report.json') != '' }}
+        run: cp /tmp/ktr-house-rights-validated-composite.json artifacts/ktr-house-portrait-rights/composite-source-receipt.json
+      - name: Upload exact House rights composite recovery evidence
+        if: ${{ always() && steps.rights_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-house-portrait-rights/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-house-rights-composite-recovery-${{ github.sha }}
+          path: artifacts/ktr-house-portrait-rights/
+          if-no-files-found: error
+          retention-days: 14
