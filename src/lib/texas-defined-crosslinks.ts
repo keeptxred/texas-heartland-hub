@@ -1,3 +1,5 @@
+import { LEGACY_SOCCER_ARCHIVE_SLUG } from "@/lib/legacy-soccer-archive";
+
 export type TexasDefinedLink = {
   href: string;
   label: string;
@@ -161,7 +163,9 @@ export function getTexasDefinedLinks(pathname: string): TexasDefinedLink[] {
   if (!pathname.startsWith("/news/")) return [];
 
   const slug = decodeURIComponent(pathname.slice("/news/".length)).toLowerCase();
-  if (!slug) return [];
+  // This exact quarantined historical article is a preserved reader, not a
+  // current editorial cross-promotion surface. Preserve all other routing.
+  if (!slug || slug === LEGACY_SOCCER_ARCHIVE_SLUG || slug === LEGACY_SOCCER_ARCHIVE_SLUG + "/") return [];
 
   const topicLinks = TOPIC_RULES.filter(({ pattern }) => pattern.test(slug)).map(({ link }) => link);
   const hasNonPoliticalSignal = topicLinks.length > 0;
