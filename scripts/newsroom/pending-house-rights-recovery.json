@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "representative-house-rights",
+  "parent": "cd8480634c47f2895c73719ea176fee3e81f8f99",
+  "originalFailedOrdinary": 51912876974,
+  "originalFailedWorker": "11ee5496-baa8-4b58-9f6a-01b0bdfe9ca6",
+  "pins": {
+    "src/data/representatives.ts": "b5aabfdc6c1c7dedafae61b9ea521e5ee05869e3",
+    "src/data/texas-legislators.generated.ts": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+    "docs/operations/representative-authority-inventory.json": "c478961cd08a8d6add64d695b99e071ac69a3626",
+    "scripts/authority/representative-house-portrait-ledger.json": "6fc2606f1f3c578df8bdf10656963c8d79049603",
+    "scripts/authority/verify-representative-pilot-production.py": "afa3e3e249ea6aa1f7d088c7de1cb83e62536c60",
+    "scripts/authority/verify-representative-house-portrait-browser.mjs": "4c231e9682f08571dd4368c8e069ad676b67d0e1",
+    "scripts/news/smoke-live-newsroom.mjs": "e797a897f065f97a409072047d643da4ea941458",
+    "scripts/news/worker-origin-canonical-fetch.mjs": "de455a96202ad6793fc74ed526ce5a279e63483e",
+    "src/routes/api/public/hooks/ingest-feeds.ts": "b919e66c888e57ec57c03da05ecd5681fb02e744",
+    "scripts/newsroom/bills-composite-recovery.py": "9b122fa4fe5ab14ddf4ceb180f359190e228e9e1"
+  },
+  "notes": "One-shot exact rights reader continuation only. Original technical deployment/raw rights successful, separate strict source failure remains failure. New marker revision either ordinary source success or same-Worker naturally scheduled strict source composite. No replay, scope relaxation, source change, grade or database write."
+}
