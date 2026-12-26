@@ -258,7 +258,7 @@ try{
         else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
       }
     }
-    // HD130 stays staged, but its exact curated official record must be reader-visible.
+    // HD130 is now individually reviewed; the exact prior curated content stays reader-visible.
     const hd130=JSON.parse(readFileSync("scripts/authority/pending-hd130-staged-authority.json","utf8"));
     for(const page of [ssr,hydrated]){
       const profile="/representatives/tom-oliverson";
@@ -267,10 +267,10 @@ try{
       const m=await facts(page);
       assert.deepEqual(m.h1,["Tom Oliverson"]);
       assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
-      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^index,follow/);
       assert.equal(await page.locator("main img").count(),0);
       assert.ok(m.links.includes("/districts/texas-house-130"));
-      for(const marker of hd130.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+      for(const marker of hd130.textMarkers.map(x=>x==="This page is being reviewed for completeness and source verification."?"Source-backed historical Texas legislative research is available below.":x))assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
       assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
       for(const url of [...hd130.sourceUrls,hd130.financeUrl])assert.ok(m.links.includes(url),url);
       const person=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const j=JSON.parse(n.textContent);return j["@graph"]??[j]}).filter(n=>n["@type"]==="Person"));

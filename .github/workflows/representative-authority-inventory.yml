@@ -18,6 +18,9 @@ on:
       - .github/workflows/representative-authority-inventory.yml
   pull_request:
     paths:
+      - src/lib/representative-quality-gates.ts
+      - docs/operations/representative-authority-inventory.json
+      - docs/operations/representative-authority-inventory.md
       - scripts/authority/report-representative-rollout.ts
       - .github/workflows/representative-authority-inventory.yml
 
@@ -66,6 +69,10 @@ jobs:
           }
           console.log("Complete representative disposition ledger:", json.counts);
           NODE
+
+      - name: Require committed source inventory to match generated six-gate result
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code -- docs/operations/representative-authority-inventory.json docs/operations/representative-authority-inventory.md
 
       - uses: actions/upload-artifact@v4
         with:
