@@ -235,6 +235,7 @@ try{
       console.log("Exact representative directory native layout",JSON.stringify(directoryLayout));
       assert.ok(directoryLayout.every(x=>x.invalid===0&&x.official===222&&x.officialInsideList===0&&x.heading==="TEXAS REPRESENTATIVES"&&x.highlight==="REPRESENTATIVES"&&x.highlightRight<=x.width&&x.highlightWidth>0&&x.highlightFont>=30&&x.glyphRects.length>0&&x.glyphRects.every(r=>r.left>=0&&r.right<=x.width&&r.width>0)&&x.highlightOverflow==="visible"&&x.highlightEllipsis!=="ellipsis"&&x.scroll<=x.width&&x.body<=x.width),"Representative directory overflowing or invalid definition groups");
       const directoryFacts=await facts(page);
+      assert.ok(!directoryFacts.links.includes("/representatives/giovanni-capriglione"),"historical member must not enter active directory");
       for(const row of houseRights){assert.equal(directoryFacts.links.filter(x=>x==="/representatives/"+row.slug).length,1);assert.ok(directoryFacts.links.includes(row.official));}
       for(const c of cases){
         const profile="/representatives/"+c.sponsor;
@@ -252,6 +253,7 @@ try{
         const whole=m.text+JSON.stringify(m.graphs);
         assert.ok(!whole.includes("deeply held values of faith, family, freedom, and service")&&!whole.includes("No committee assignments to display at this time.")&&!whole.includes("currently serves as Chairman of the Senate Transportation Committee")&&!whole.includes("lists his roles on Transportation, Finance"),profile+" copied or unconfirmed content leaked");
         await exactOutcomeRows(page,c.sponsor);
+        assert.equal(await page.locator("[data-historical-district-context]").count(),0,"active member must not receive historical district context");
         if(c.slot==="house") assert.ok(m.text.includes("Higher Education")&&m.text.includes("Public Health"));
         else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
       }
@@ -301,6 +303,36 @@ try{
         await row.first().waitFor();assert.ok(await row.count()>0);
       }
     }
+    // Exact former HD98 reader context, not a new current officeholder or registry grade.
+    for(const page of [ssr,hydrated]){
+      const slug="giovanni-capriglione",profile="/representatives/"+slug;
+      assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);
+      await page.getByRole("heading",{level:1,name:"Giovanni Capriglione",exact:true}).waitFor();
+      const m=await facts(page);
+      assert.deepEqual(m.h1,["Giovanni Capriglione"]);assert.deepEqual(m.canonical,["https://keeptxred.com"+profile]);
+      assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
+      assert.ok(m.text.includes("Former officeholder — not listed as the current representative.")&&m.text.includes("Former Texas House representative"));
+      const context=page.locator('[data-historical-district-context="giovanni-capriglione"]');
+      assert.equal(await context.count(),1);
+      assert.equal(await context.locator("h3").innerText(),"Former district context — House District 98");
+      assert.match(await context.innerText(),/service ending November 19, 2026/);
+      assert.match(await context.innerText(),/does not identify him as the current officeholder/);
+      assert.deepEqual(await context.locator("a").evaluateAll(nodes=>nodes.map(n=>({href:n.getAttribute("href"),label:n.textContent.trim()}))),[
+        {href:"/districts/texas-house-98",label:"Former district — current House District 98 guide"},
+        {href:"https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",label:"Legislative Reference Library service record"},
+        {href:"https://house.texas.gov/members/98",label:"Official current House District 98 record"}
+      ]);
+      assert.ok(m.links.includes("https://house.texas.gov/members"));
+      if(page===hydrated)await page.locator('#activity[data-research-hydrated="true"]').waitFor();
+      await exactOutcomeRows(page,slug);
+      assert.equal((await page.goto(worker+"/districts/texas-house-98",{waitUntil:"domcontentloaded"})).status(),200);
+      const district=await facts(page);
+      assert.deepEqual(district.h1,["Texas House District 98"]);
+      assert.match(district.text,/currently recorded as vacant/);
+      assert.ok(!district.links.includes(profile),"former profile must not be linked as current district member");
+      assert.equal(await page.getByRole("link",{name:"Current member profile",exact:true}).count(),0);
+    }
+    console.log("PASS exact historical Capriglione office/source/district context, corrections, noindex and no false current reverse relationship");
     console.log("PASS all ten exact source outcome keys through compiled SSR and hydrated 390px profiles; ready and held unchanged");
     console.log("PASS exact profile and directory two-portrait rights/source corrections");
     assert.equal((await ssr.goto(worker+"/districts/texas-house-999",{waitUntil:"domcontentloaded"})).status(),404);

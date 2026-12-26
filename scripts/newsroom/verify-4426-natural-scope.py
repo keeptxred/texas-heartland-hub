@@ -13,6 +13,9 @@ COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
 REPRESENTATIVE = "representative-ten-outcomes"
+CAPRIGLIONE = "representative-capriglione-historical"
+CAPRIGLIONE_MARKER = "scripts/authority/pending-capriglione-historical-context.json"
+CAPRIGLIONE_LOCAL = frozenset({CAPRIGLIONE_MARKER,"src/routes/representatives.$representativeSlug.tsx","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs","scripts/legislature/verify-district-route-ownership.mjs"})
 REP_PATHS = frozenset({"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json","src/lib/representative-reviewed-outcomes.ts","scripts/authority/representative-reviewed-outcomes-ledger.json","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"})
 HOUSE_RIGHTS = "representative-house-rights"
 DIRECTORY_RIGHTS = "representative-directory-rights"
@@ -71,6 +74,7 @@ def selected(pages, sha):
     product_module_created = False
     companion_created = False
     final_created = False
+    capriglione_created = False
     parent = None
     for i, page in enumerate(pages):
         if not isinstance(page, dict) or page.get("sha") != sha:
@@ -90,6 +94,8 @@ def selected(pages, sha):
                 raise ValueError("invalid or duplicate file change")
             name = row["filename"]
             seen.add(name)
+            if name == CAPRIGLIONE_MARKER and row["status"] == "added":
+                capriglione_created = True
             if name == FINAL_SCRIPT and row["status"] == "added":
                 final_created = True
             if name == COMPANION_NEW and row["status"] == "added":
@@ -113,6 +119,8 @@ def selected(pages, sha):
         return COMPANION
     if final_created and touched == (FINAL_LOCAL | SHARED):
         return FINAL
+    if capriglione_created and touched == (CAPRIGLIONE_LOCAL | SHARED):
+        return CAPRIGLIONE
     scopes = []
     if NEWS_PATHS.intersection(touched):
         scopes.append(NEWS_SCOPE)
@@ -201,6 +209,11 @@ def self_test():
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
     assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
     assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
+    cap=[row(x,"added" if x==CAPRIGLIONE_MARKER else "modified") for x in CAPRIGLIONE_LOCAL|SHARED]
+    assert selected([page(cap)],sha)==CAPRIGLIONE
+    assert selected([page([row(x) for x in CAPRIGLIONE_LOCAL|SHARED])],sha)==REPRESENTATIVE
+    assert selected([page(cap+[row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
+    assert selected([page([row(CAPRIGLIONE_MARKER,"added")])],sha)==""
     receipt_paths={"scripts/news/validate-relayed-google-rotation.test.mjs","src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
     marker_paths={"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json"}
     assert selected([page([row(x) for x in receipt_paths|marker_paths|SHARED])],sha)==REPRESENTATIVE
@@ -234,7 +247,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 52} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 56} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":

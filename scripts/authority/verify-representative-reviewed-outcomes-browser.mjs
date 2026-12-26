@@ -6,6 +6,9 @@ import {resolve} from "node:path";
 const pub="https://keeptxred.com",direct="https://keeptxred-site.freddy-coppola.workers.dev";
 const ledger=JSON.parse(await readFile(new URL("./representative-reviewed-outcomes-ledger.json",import.meta.url),"utf8"));
 const cases=ledger.routes;
+const capriglioneOnly=process.argv.includes("--capriglione-only");
+const scopeCases=capriglioneOnly?cases.filter(x=>x.slug==="giovanni-capriglione"):cases;
+assert.equal(scopeCases.length,capriglioneOnly?1:111);
 assert.equal(cases.length,111);assert.equal(new Set(cases.map(x=>x.slug)).size,111);assert.equal(cases.reduce((n,r)=>n+r.affected.length,0),255);
 const expectedRelated=new Map(ledger.exactStatusMap.map(e=>["/bills#bill="+e.legislature+"-"+e.session.toLowerCase()+"-"+e.number.toLowerCase().replace(/ +/g,"-"),e.number]));
 function relatedEvidence(d){
@@ -19,9 +22,18 @@ function snapshot(raw){
   const rows=a("#activity ol li[data-research-bill]").map(x=>({bill:txt(x.querySelector("strong")),key:x.dataset.researchBill,session:x.dataset.researchSession,role:x.dataset.researchRole,date:x.dataset.researchLastAction,legislature:Number(x.dataset.researchLegislature),law:x.dataset.researchLaw==="true",roleText:txt(x.querySelector("[data-research-role-label]")),status:txt(x.querySelector("[data-research-status]")),links:[...x.querySelectorAll("a[href]")].map(n=>n.getAttribute("href"))}));
   const relatedCandidates=a('section[aria-labelledby="related-authority-heading"] a[href]').filter(n=>raw||n.getClientRects().length>0).map(n=>{const p=[...n.querySelectorAll("p")];return {title:txt(n.querySelector("h3")),status:p.length===2?txt(p[0]):null,href:n.getAttribute("href")};});
   const schema=a('script[type="application/ld+json"]').flatMap(x=>{const j=JSON.parse(x.textContent);return j["@graph"]??(Array.isArray(j)?j:[j]);});
-  return {relatedCandidates,schema:schema.map(x=>x["@type"]),main:a("main").length,h1:a("main h1").map(txt),canonical:a("link[rel=canonical]").map(x=>x.getAttribute("href")),robots:a("meta[name=robots]").map(x=>x.content),title:a("title").map(txt),description:a("meta[name=description]").map(x=>x.content),links:a("main a[href]").map(x=>x.getAttribute("href")),rows,width:raw?null:innerWidth,scroll:raw?null:d.documentElement.scrollWidth,body:raw?null:d.body.scrollWidth};
+  const historical=a("[data-historical-district-context]");
+  const historicalContext=historical.length?{count:historical.length,slug:historical[0].getAttribute("data-historical-district-context"),heading:txt(historical[0].querySelector("h3")),text:txt(historical[0]),links:[...historical[0].querySelectorAll("a[href]")].map(n=>({href:n.getAttribute("href"),label:txt(n),marked:n.getAttribute("data-historical-district-link")}))}:null;
+  return {historicalContext,relatedCandidates,schema:schema.map(x=>x["@type"]),main:a("main").length,h1:a("main h1").map(txt),canonical:a("link[rel=canonical]").map(x=>x.getAttribute("href")),robots:a("meta[name=robots]").map(x=>x.content),title:a("title").map(txt),description:a("meta[name=description]").map(x=>x.content),links:a("main a[href]").map(x=>x.getAttribute("href")),rows,width:raw?null:innerWidth,scroll:raw?null:d.documentElement.scrollWidth,body:raw?null:d.body.scrollWidth};
+}
+function validateHistoricalContext(h,slug){
+  if(slug!=="giovanni-capriglione"){assert.ok(!h,"historical context leaked to another profile");return;}
+  assert.ok(h&&h.count===1&&h.slug===slug&&h.heading==="Former district context — House District 98");
+  assert.ok(h.text.includes("service ending November 19, 2026")&&h.text.includes("does not identify him as the current officeholder")&&h.text.includes("current contact information"));
+  assert.deepEqual(h.links,[{href:"/districts/texas-house-98",label:"Former district — current House District 98 guide",marked:"true"},{href:"https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",label:"Legislative Reference Library service record",marked:null},{href:"https://house.texas.gov/members/98",label:"Official current House District 98 record",marked:null}]);
 }
 function validate(d,c){
+  validateHistoricalContext(d.historicalContext,c.slug);
   assert.equal(d.main,1);assert.deepEqual(d.h1,[c.name]);assert.deepEqual(d.canonical,[c.canonical]);
   assert.equal(d.robots.length,1);assert.ok(d.robots[0].startsWith(c.baselineExpectedRobots));
   assert.equal(d.robots[0].includes("noindex"),!c.baselineSitemap);
@@ -57,7 +69,11 @@ if(process.argv.includes("--self-test")){
       assert.deepEqual(relatedEvidence({relatedCandidates:[wrong]}).relatedCards,[]);
     }
   }
-  console.log("Exact 111 ledger, one strict positive and 16 negative reader controls passed; ten related evidence matches and 50 unconfirmed candidates excluded");
+  const h={count:1,slug:"giovanni-capriglione",heading:"Former district context — House District 98",text:"service ending November 19, 2026; does not identify him as the current officeholder; current contact information",links:[{href:"/districts/texas-house-98",label:"Former district — current House District 98 guide",marked:"true"},{href:"https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",label:"Legislative Reference Library service record",marked:null},{href:"https://house.texas.gov/members/98",label:"Official current House District 98 record",marked:null}]};
+  validateHistoricalContext(h,"giovanni-capriglione");validateHistoricalContext(null,c.slug);
+  for(const bad of [null,{...h,count:2},{...h,slug:"other"},{...h,text:"Current officeholder"},{...h,heading:"Current district"},{...h,links:h.links.slice(1)},{...h,links:[{...h.links[0],label:"Current member profile"},...h.links.slice(1)]}])assert.throws(()=>validateHistoricalContext(bad,"giovanni-capriglione"));
+  assert.throws(()=>validateHistoricalContext(h,c.slug));
+  console.log("Exact 111 ledger, strict historical context and active negative; 24 negative reader controls passed; ten related evidence matches and 50 unconfirmed candidates excluded");
 }else{
   const worker=process.env.KTR_EXPECTED_WORKER_VERSION,account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN,sha=process.env.KTR_EXPECTED_SHA,gh=process.env.GH_TOKEN;
   assert.match(worker??"",/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);assert.match(account??"",/^[0-9a-f]{32}$/);assert.match(sha??"",/^[0-9a-f]{40}$/);assert.ok(token&&gh);
@@ -80,15 +96,15 @@ if(process.argv.includes("--self-test")){
     for(const origin of [pub,direct]){
       const r=await fetch(origin+"/sitemap-representatives.xml",{headers:origin===direct?{"x-keeptxred-deployment-smoke":"canonical"}:{},signal:AbortSignal.timeout(15000),redirect:"error"});assert.equal(r.status,200);
       const xml=await r.text(),urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-      for(const c of cases)assert.equal(urls.filter(x=>x===c.canonical).length,c.baselineSitemap?1:0);
-      sitemap[origin]={urls:urls.length,expectedSiteCases:cases.length};
+      for(const c of scopeCases)assert.equal(urls.filter(x=>x===c.canonical).length,c.baselineSitemap?1:0);
+      sitemap[origin]={urls:urls.length,expectedSiteCases:scopeCases.length};
     }
-    for(const [index,start,end] of [[1,0,24],[2,24,48],[3,48,72],[4,72,96],[5,96,111]]){
-      const out=resolve("artifacts/ktr-representative-outcomes/group-"+index);await mkdir(out,{recursive:true});
+    for(const [index,start,end] of (capriglioneOnly?[[1,0,1]]:[[1,0,24],[2,24,48],[3,48,72],[4,72,96],[5,96,111]])){
+      const out=resolve(capriglioneOnly?"artifacts/ktr-representative-capriglione":"artifacts/ktr-representative-outcomes/group-"+index);await mkdir(out,{recursive:true});
       const rows=[];let opening=null,closing=null;
       try{
         opening=await current();
-        for(const c of cases.slice(start,end)){
+        for(const c of scopeCases.slice(start,end)){
           for(const origin of [pub,direct]){
             const row={slug:c.slug,origin,pass:false,viewports:[]};rows.push(row);
             const ctx=await browser.newContext({viewport:{width:1366,height:900},serviceWorkers:"block",extraHTTPHeaders:origin===direct?{"x-keeptxred-deployment-smoke":"canonical"}:{}});
@@ -138,9 +154,9 @@ if(process.argv.includes("--self-test")){
           if(stop)break;
         }
         closing=await current();assert.deepEqual(closing,opening);
-      }finally{await writeFile(resolve(out,"report.json"),JSON.stringify({group:index,sha,worker,opening,closing,rows,sitemap,stop,relatedCardsEvidenceOnly:true,rosterHash,inventoryHash,ledgerHash,run,verificationOnly:true},null,2)+"\n");}
+      }finally{await writeFile(resolve(out,"report.json"),JSON.stringify({group:index,capriglioneOnly,sha,worker,opening,closing,rows,sitemap,stop,relatedCardsEvidenceOnly:true,rosterHash,inventoryHash,ledgerHash,run,verificationOnly:true},null,2)+"\n");}
       if(stop)break;
     }
   }finally{await browser.close();}
-  assert.equal(navs,222);assert.equal(globalFailures,0);assert.equal(stop,false);
+  assert.equal(navs,scopeCases.length*2);assert.equal(globalFailures,0);assert.equal(stop,false);
 }

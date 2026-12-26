@@ -344,6 +344,24 @@ function RepresentativeProfile() {
             {districtReference ? (
               <a href={districtReference} className="mt-3 block font-semibold text-primary hover:underline">Read the district reference →</a>
             ) : null}
+            {former && slug === "giovanni-capriglione" && office === "Former Texas House representative" && district === "House District 98" ? (
+              <div data-historical-district-context="giovanni-capriglione" className="mt-5 rounded-md border p-4 text-sm leading-6">
+                <h3 className="font-bold">Former district context — House District 98</h3>
+                <p className="mt-2">
+                  The Texas Legislative Reference Library records Capriglione's House service ending November 19, 2026.
+                  This historical profile does not identify him as the current officeholder. The permanent district guide below covers the seat and current contact information.
+                </p>
+                <p className="mt-3">
+                  <a href="/districts/texas-house-98" data-historical-district-link="true" className="font-semibold text-primary underline underline-offset-4">Former district — current House District 98 guide</a>
+                </p>
+                <p className="mt-2">
+                  <a href="https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750" className="font-semibold text-primary underline underline-offset-4">Legislative Reference Library service record</a>
+                  {" · "}
+                  <a href="https://house.texas.gov/members/98" className="font-semibold text-primary underline underline-offset-4">Official current House District 98 record</a>
+                </p>
+              </div>
+            ) : null}
+
           </section>
 
           {hasSpeakerActivity ? (

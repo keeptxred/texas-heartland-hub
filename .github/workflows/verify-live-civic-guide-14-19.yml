@@ -9,6 +9,7 @@ on:
       - 'scripts/authority/verify-representative-house-portrait-browser.mjs'
       - 'src/routes/representatives.tsx'
       - 'scripts/authority/verify-representative-reviewed-outcomes-browser.mjs'
+      - 'scripts/authority/pending-capriglione-historical-context.json'
       - 'scripts/authority/representative-reviewed-outcomes-ledger.json'
       - 'src/lib/representative-reviewed-outcomes.ts'
       - 'scripts/authority/representative-house-portrait-ledger.json'
@@ -367,7 +368,7 @@ jobs:
             rows5-13-15-20-29-78) node scripts/newsroom/verify-4426-responsive.mjs --self-test ;;
             rows1-12) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test ;;
             representative-house-rights|representative-directory-rights) node scripts/authority/verify-representative-house-portrait-browser.mjs --self-test ;;
-            representative-ten-outcomes) node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs --self-test ;;
+            representative-ten-outcomes|representative-capriglione-historical) node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs --self-test ;;
 
             *) exit 2 ;;
           esac
@@ -408,6 +409,25 @@ jobs:
         with:
           name: exact-house-rights-directory-${{ steps.identity.outputs.sha }}
           path: artifacts/ktr-house-rights-directory/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify exact historical Capriglione reader on both origins
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',representative-capriglione-historical,') }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ steps.identity.outputs.sha }}
+          KTR_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs --capriglione-only
+      - name: Upload exact historical Capriglione reader report
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',representative-capriglione-historical,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-representative-capriglione/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-capriglione-historical-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-representative-capriglione/
           if-no-files-found: error
           retention-days: 14
       - name: Verify exact reviewed outcome 111-route browser scope in serial groups

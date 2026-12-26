@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-capriglione-historical",
+  "parent": "7c5be825adbda8c66026b321b3bb816c420cc187",
+  "originalFailedRun": 51929211839,
+  "originalGroup2Artifact": 17905655494,
+  "priorIndependentAcceptance": {
+    "profiles": 110,
+    "correctedRows": 253,
+    "actualCases": 220
+  },
+  "pending": {
+    "slug": "giovanni-capriglione",
+    "cases": 2,
+    "viewports": [
+      1366,
+      390,
+      320
+    ],
+    "correctedRows": 2,
+    "disposition": "historical-noindex-follow",
+    "district": "House District 98",
+    "serviceEnded": "2026-11-19",
+    "officialSources": [
+      "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",
+      "https://house.texas.gov/members/98"
+    ]
+  },
+  "note": "Bounded historical context only; original failed run remains failed, prior exact subset is not rescanned or promoted."
+}
