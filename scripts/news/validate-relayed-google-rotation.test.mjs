@@ -15,7 +15,8 @@ test('relayed Google discovery stays in the bounded Google rotation', () => {
   expect(ingest).toContain('const SUPPLEMENTAL_DIRECT_FEEDS_PER_RUN = 12');
   expect(ingest).toContain('directSourcesDeferred: directWindow.deferred');
   expect(ingest).toContain('const allGoogle = sources.filter((source) => isGoogleNewsDiscoveryTransport(source.url))');
-  expect(ingest).toContain('const google = rotateGoogleSources(allGoogle)');
+  expect(ingest).toContain('const googleWindow = rotateGoogleSources(allGoogle)');
+  expect(ingest).toContain('const google = googleWindow.selected');
   expect(ingest).toContain('sourceOuterFetchAttempts(source.url, fixedRelayUrl, isGoogle, isHtmlLinks)');
   expect(ingest).toContain('return fixedRelayUrl || priorityRelay ? 1 : isGoogle ? 2 : isHtmlLinks ? 1 : 2;');
   expect(ingest).toContain('sourceOuterFetchTimeout(source.url, fixedRelayUrl, isGoogle, isHtmlLinks)');

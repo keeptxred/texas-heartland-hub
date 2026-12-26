@@ -201,6 +201,11 @@ def self_test():
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
     assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
     assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
+    receipt_paths={"scripts/news/validate-relayed-google-rotation.test.mjs","src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
+    marker_paths={"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json"}
+    assert selected([page([row(x) for x in receipt_paths|marker_paths|SHARED])],sha)==REPRESENTATIVE
+    assert selected([page([row(x) for x in receipt_paths])],sha)==""
+    assert selected([page([row(x) for x in receipt_paths|{"src/routes/privacy.tsx"}])],sha)==SCOPE
     assert selected([page([row("scripts/newsroom/representative-outcomes-composite-recovery.py","added"),row("scripts/newsroom/pending-representative-outcomes-recovery.json","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==REPRESENTATIVE
     assert selected([page([row("src/lib/representative-reviewed-outcomes.ts","added")])],sha)==REPRESENTATIVE
     assert selected([page([row("src/lib/representative-reviewed-outcomes.ts"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
@@ -229,7 +234,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 49} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 52} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
