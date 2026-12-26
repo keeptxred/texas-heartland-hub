@@ -43,7 +43,11 @@ export function PageHero({
             <>
               {" "}
               <br />
-              <span className={fitHighlight ? "text-primary inline-block max-w-full break-words text-[clamp(1.875rem,9vw,3rem)] md:text-7xl" : "text-primary"}>{highlight}</span>
+              {fitHighlight ? (
+                <span className="text-primary inline-block max-w-full break-words text-[clamp(1.875rem,9vw,3rem)] md:text-7xl">{highlight}</span>
+              ) : (
+                <span className="text-primary">{highlight}</span>
+              )}
             </>
           ) : null}
         </h1>
