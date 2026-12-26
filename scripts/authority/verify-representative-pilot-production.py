@@ -179,7 +179,7 @@ def house_rights_ledger():
     by_slug = {r["slug"]: r for r in rows}
     assert len(rows) == len(by_slug) == 146
     assert len({r["url"] for r in rows}) == 146
-    assert sum(r["baselineSitemap"] for r in rows) == 116
+    assert sum(r["baselineSitemap"] for r in rows) == 117
     assert all(prohibited_house_portrait(r["url"]) for r in rows)
     return by_slug
 

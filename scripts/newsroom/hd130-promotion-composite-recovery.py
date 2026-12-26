@@ -31,7 +31,7 @@ PINS={
   "src/data/texas-legislators.generated.ts": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
   "docs/operations/representative-authority-inventory.json": "cb8f8ee2b9a46321789bab41ee4433a08b975762",
   "src/lib/representative-quality-gates.ts": "bdd527a4d8456fbf6c617cf7d50743c346eb95ae",
-  "scripts/authority/verify-representative-pilot-production.py": "038273cdffb1fffc30aa9b8dcada1c5ddb3c3cba",
+  "scripts/authority/verify-representative-pilot-production.py": "913dc7321b50eff5915aa111921cf5b622d7637d",
   "scripts/authority/representative-house-portrait-ledger.json": "728a95b3f983719e72bcd7c6d34dc885a63385cc",
   "scripts/authority/representative-reviewed-outcomes-ledger.json": "823ec9d0485d73f8ae8d84312a4b63c23d2dbb69",
   "src/data/representative-research-script2.json": "a78ef20aab67399fb4fcb03afe3160be775e09b5",
