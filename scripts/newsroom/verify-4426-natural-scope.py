@@ -12,7 +12,7 @@ PRODUCT = "rows46-50-shop"
 COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
-BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx"})
+BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx", "scripts/newsroom/pending-bills-contrast-recovery.json"})
 FINAL_SCRIPT = "scripts/newsroom/verify-final-six-readers.mjs"
 FINAL_LOCAL = frozenset({FINAL_SCRIPT, "src/data/final-six-reader-source.test.ts", "src/data/article-bodies.ts"})
 COMPANION_NEW = "scripts/newsroom/verify-shop-companions-11-46-51-73.mjs"
@@ -174,6 +174,7 @@ def self_test():
     assert selected([page([row("src/routes/bills/index.tsx")])],sha)==BILLS
     assert selected([page([row("scripts/newsroom/verify-bills-final-contrast.mjs")])],sha)==BILLS
     assert selected([page([row("src/routes/bills/index.tsx"),row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + BILLS
+    assert selected([page([row("scripts/newsroom/pending-bills-contrast-recovery.json","added"),row("scripts/newsroom/bills-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==BILLS
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -197,7 +198,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 32} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 33} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
