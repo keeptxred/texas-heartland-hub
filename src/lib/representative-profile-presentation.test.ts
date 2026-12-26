@@ -88,8 +88,9 @@ it("certifies the exact HD133 reviewed identity only after independently signed 
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
   expect(raw.reviewedAt).toBe("2026-12-21");
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson"&&x.slug!=="alma-allen")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   expect(getRepresentativeAuthority("tom-oliverson")).toBe(HD130_REVIEWED_AUTHORITY);
+  expect(getRepresentativeAuthority("alma-allen")).toBe(HD131_REVIEWED_AUTHORITY);
   expect(rep.district).toBe("House District 133");
   expect(rep.phoneTX).toBeFalsy();
   expect(representativePortraitForDisplay(rep)).toBeUndefined();
