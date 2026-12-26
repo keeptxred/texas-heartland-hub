@@ -32,7 +32,19 @@ describe("ten exact official histories across all existing sampled evidence",()=
       const raw=pilotResearchFor(r.slug), rendered=raw.map(displayReviewedBillOutcome);
       const representative=findRepresentativeBySlug(r.slug), authority=applyPilotEditorial(r.slug,getRepresentativeAuthority(r.slug)??null);
       const projected=projectReviewedRepresentativeResearch(r.slug,representative,raw);
-      expect(projected.records).toEqual(rendered);expect(projected.review).toBeNull();
+      if(r.slug==="mano-deayala"){
+        // The exact HD133 stage adds seven independently journal-confirmed resolution
+        // labels and role qualifiers on top of the original 255 central corrections.
+        // The central output, every stored row, prior certification and ledger stay exact.
+        const exactResolutions=new Set(["HR 114","HR 115","HR 116","HR 117","HR 118","HR 119","HR 128"]);
+        expect(projected.review?.status).toBe("matched");
+        expect(projected.review?.scope).toBe("hd133");
+        expect(projected.records).toEqual(rendered.map(row=>exactResolutions.has(row.bill_identifier)&&row.session_code==="2"&&row.current_status_label==="Adopted"&&!row.became_law?{...row,current_status_label:"Adopted (House resolution; not a law)"}:row));
+        expect(projected.records.filter((row,i)=>row.current_status_label!==rendered[i].current_status_label).map(row=>row.bill_identifier)).toEqual(["HR 114","HR 115","HR 116","HR 117","HR 118","HR 119","HR 128"]);
+        expect(Object.values(projected.review?.rowRoleLabels??{}).filter(label=>label.startsWith("Joint"))).toHaveLength(7);
+      }else{
+        expect(projected.records).toEqual(rendered);expect(projected.review).toBeNull();
+      }
       const before=certifyRepresentative({slug:r.slug,representative,authority});
       expect(before.state,r.slug).toBe(r.baselineCertification);
       expect(before.gates,r.slug).toEqual(r.baselineGates);
