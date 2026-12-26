@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTexasDefinedLinks } from "@/lib/texas-defined-crosslinks";
+import { LEGACY_SOCCER_ARCHIVE_SLUG } from "@/lib/legacy-soccer-archive";
 
 describe("getTexasDefinedLinks", () => {
   it("does not cross-promote hard-politics stories without a nonpolitical reason", () => {
@@ -22,6 +23,14 @@ describe("getTexasDefinedLinks", () => {
   it("supports Texas history companion resources", () => {
     const links = getTexasDefinedLinks("/news/2026-08-13-historic-texas-alamo-anniversary");
     expect(links.map((link) => link.href)).toContain("https://texasdefined.com/texas-history");
+  });
+
+  it("suppresses only the exact quarantined archive contextual recommendation", () => {
+    const archive = "/news/" + LEGACY_SOCCER_ARCHIVE_SLUG;
+    expect(getTexasDefinedLinks(archive)).toEqual([]);
+    expect(getTexasDefinedLinks(archive + "/")).toEqual([]);
+    expect(getTexasDefinedLinks(archive + "-other").map(link => link.href)).toEqual(["https://texasdefined.com/sports"]);
+    expect(getTexasDefinedLinks("/news/2026-12-26-texas-soccer-fan-culture").map(link => link.href)).toEqual(["https://texasdefined.com/sports"]);
   });
 
   it("never adds the module outside the newsroom", () => {
