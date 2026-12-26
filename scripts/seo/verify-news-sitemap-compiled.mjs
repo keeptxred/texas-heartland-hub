@@ -108,7 +108,8 @@ try{
     const descriptions=[...html.matchAll(/<meta\b[^>]*name="description"[^>]*>/gi)].map(m=>/\bcontent="([^"]+)"/.exec(m[0])?.[1]);
     assert.deepEqual(descriptions,["Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report."]);
     assert.ok(!html.includes('aria-label="More Texas from TexasDefined"'));
-    assert.ok(html.includes('href="https://texasdefined.com/"')&&html.includes('href="/privacy"'),"ordinary site footer remains");
+    const footer=html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+    assert.ok(footer&&footer.includes('href="https://texasdefined.com"')&&footer.includes('href="/privacy"'),"ordinary site footer remains");
     const article=html.match(/<article[^>]*data-legacy-soccer-archive="true"[\s\S]*?<\/article>/)?.[0];
     assert.ok(article,mode+" explicit archive article");
     assert.ok(article.includes('data-adsense-ineligible="true"'));
