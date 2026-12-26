@@ -258,7 +258,8 @@ try{
         else assert.ok(m.text.includes("Current committee assignments are not confirmed in this profile.")&&m.text.includes("This does not mean the officeholder has no assignments."));
       }
     }
-    // HD130 stays staged, but its exact official record must be reader-visible.
+    // HD130 stays staged, but its exact curated official record must be reader-visible.
+    const hd130=JSON.parse(readFileSync("scripts/authority/pending-hd130-staged-authority.json","utf8"));
     for(const page of [ssr,hydrated]){
       const profile="/representatives/tom-oliverson";
       assert.equal((await page.goto(worker+profile,{waitUntil:"domcontentloaded"})).status(),200);
@@ -269,7 +270,14 @@ try{
       assert.equal(m.robots.length,1);assert.match(m.robots[0],/^noindex,follow/);
       assert.equal(await page.locator("main img").count(),0);
       assert.ok(m.links.includes("/districts/texas-house-130"));
-      assert.ok(m.text.includes("January 10, 2017")&&m.text.includes("Baylor College of Medicine")&&m.text.includes("remains under review"));
+      for(const marker of hd130.textMarkers)assert.ok(m.text.replace(/\s+/g," ").includes(marker),marker);
+      assert.ok(m.text.includes("Profile source review recorded December 26, 2026"));
+      for(const url of [...hd130.sourceUrls,hd130.financeUrl])assert.ok(m.links.includes(url),url);
+      const person=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const j=JSON.parse(n.textContent);return j["@graph"]??[j]}).filter(n=>n["@type"]==="Person"));
+      assert.equal(person.length,1);assert.deepEqual(person[0].sameAs,hd130.identityUrls);
+      assert.equal(await page.locator('meta[name="description"]').getAttribute("content"),hd130.meta);
+      const exact=await page.locator("#activity ol li[data-research-bill]").evaluateAll(nodes=>nodes.map(x=>({bill:x.querySelector("strong").textContent.trim(),key:x.dataset.researchBill,session:x.dataset.researchSession,role:x.dataset.researchRole,roleText:x.querySelector("[data-research-role-label]").textContent.trim(),date:x.dataset.researchLastAction,legislature:Number(x.dataset.researchLegislature),law:x.dataset.researchLaw==="true",status:x.querySelector("[data-research-status]").textContent.trim(),links:[...x.querySelectorAll("a[href]")].map(n=>n.getAttribute("href"))})));
+      assert.deepEqual(exact,hd130.rows);
       assert.equal(await page.locator('#activity [data-research-review="matched"]').count(),1);
       assert.equal(await page.locator("#activity ol li").count(),32);
       for(const [bill,label] of [["SB 2595","House postponed; not enacted"],["SB 2703","House failed to pass to third reading; not enacted"],["HR 128","Adopted (House resolution; not a law)"]]){

@@ -8,33 +8,6 @@ import { districtCommitteePresentation, districtMemberContext } from "@/lib/stat
 export function presentRepresentativeAuthority(slug: string, rep: Rep | undefined, authority: RepresentativeAuthority | null | undefined) {
   const unchanged = { authority, committeeUnconfirmed: false, biographyUrl: null as string | null };
   if (!rep || !authority || authority.slug !== slug || rep.status === "former") return unchanged;
-  if (slug === "tom-oliverson" && rep.name === "Tom Oliverson" && rep.office === "Texas House" && rep.district === "House District 130" && rep.website === "https://house.texas.gov/members/3535" && authority.reviewedAt === "2026-12-21" && authority.biography.startsWith("Tom Oliverson represents Texas’ 130th State House District")) {
-    const member = "https://house.texas.gov/members/3535";
-    const report = (role: string, session: string) => `https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=${role}&LegSess=${session}`;
-    return { authority: { ...authority,
-      biography: "Tom Oliverson represents House District 130 in northwest Harris County and is an anesthesiologist. The Legislative Reference Library records his House service beginning January 10, 2017. The legislative directory identifies his medical and undergraduate degrees. The linked 89th Legislature records distinguish committee assignments and bill roles from floor votes. House identity, historical committee assignments and the selected bill-role sample were checked December 26, 2026; this profile remains under review.",
-      career: ["Texas House service began January 10, 2017, according to the Legislative Reference Library.", "The recorded 89th Legislature term runs January 14, 2025 through January 12, 2027.", "Official legislative directory occupation: anesthesiologist."],
-      education: ["B.S., Sam Houston State University.", "M.D., Baylor College of Medicine."],
-      committees: ["89th Legislature — Appropriations", "89th Legislature — Appropriations, Subcommittee on Article II", "89th Legislature — Environmental Regulation", "89th Legislature — Health Care Affordability, Select", "89th Legislature — Redistricting"],
-      districtOverview: "House District 130 covers part of northwest Harris County, including communities around Tomball, Cypress, Waller and Hockley. Use the linked official district information to confirm address-level representation.",
-      electionHistory: authority.electionHistory,
-      sources: [
-        {label: "Official Texas House member record", url: member},
-        {label: "Official Texas House biography", url: member+"/biography"},
-        {label: "89th Legislature member and committee record", url: "https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A3535&Leg=89"},
-        {label: "Official Legislative Directory education and profession", url: "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535"},
-        {label: "Legislative Reference Library service history", url: "https://www.lrl.texas.gov/legeLeaders/members/memberdisplay.cfm?memberID=5812"},
-        {label: "Second called session author and joint-author report", url: report("author","892")},
-        {label: "Second called session coauthor report", url: report("coauthor","892")},
-        {label: "Regular session sponsor and joint-sponsor report", url: report("sponsor","89R")},
-        {label: "Regular session cosponsor report", url: report("cosponsor","89R")},
-        {label: "Second called session cosponsor report", url: report("cosponsor","892")},
-        {label: "SB 2595 official history", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2595"},
-        {label: "SB 2703 official history", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2703"},
-        {label: "House Journal: September 3 resolution adoption", url: "https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78"},
-      ],
-    }, committeeUnconfirmed: false, biographyUrl: member+"/biography" };
-  }
   const house = slug === "joanne-shofner" && rep.name === "Joanne Shofner" && rep.office === "Texas House" && rep.district === "House District 11";
   const senate = slug === "robert-nichols" && rep.name === "Robert Nichols" && rep.office === "Texas Senate" && rep.district === "Senate District 3";
   if (!house && !senate) return unchanged;

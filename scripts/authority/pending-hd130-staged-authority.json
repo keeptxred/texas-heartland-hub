@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-hd130-staged",
+  "parent": "479342811a852a6b91b6f8d4bb84f26a4f34cfdb",
+  "slug": "tom-oliverson",
+  "name": "Tom Oliverson",
+  "district": "House District 130",
+  "canonical": "https://keeptxred.com/representatives/tom-oliverson",
+  "meta": "Tom Oliverson represents Texas House District 130 in Harris County. Explore official service, education, committee and 89th Legislature bill records.",
+  "sourceReviewed": "December 26, 2026",
+  "noindex": true,
+  "sourceUrls": [
+    "https://house.texas.gov/members/3535",
+    "https://capitol.texas.gov/Members/MemberInfo.aspx?Chamber=H&Code=A3535&Leg=89",
+    "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535",
+    "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812",
+    "https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/m1.pdf",
+    "https://wrm.capitol.texas.gov/fyiwebdocs/PDF/house/dist130/r6.pdf",
+    "https://elections.sos.state.tx.us/elchist319_state.htm",
+    "https://elections.sos.state.tx.us/elchist331_state.htm",
+    "https://files.harrisvotes.com/harrisvotes/prd/SampleBallot/Yellow%20Sample%20Ballot%20EN%20SP.pdf#page=8",
+    "https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1124/cumulative.pdf#page=11",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=author&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=coauthor&LegSess=892",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=sponsor&LegSess=89R",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=89R",
+    "https://capitol.texas.gov/reports/report.aspx?Code=A3535&ID=cosponsor&LegSess=892",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2595",
+    "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2703",
+    "https://journals.house.texas.gov/HJRNL/892/PDF/89C2DAY11CFINAL.PDF#page=78"
+  ],
+  "identityUrls": [
+    "https://house.texas.gov/members/3535",
+    "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535",
+    "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812"
+  ],
+  "textMarkers": [
+    "Tom Oliverson is the Republican member for Texas House District 130 in Harris County. The Legislative Reference Library records five consecutive terms beginning January 10, 2017. The official Legislative Directory lists his occupation as anesthesiologist and his degrees from Sam Houston State University and Baylor College of Medicine. The 89th Legislature record names five committee assignments, including the Article II appropriations subcommittee and a select committee on health care affordability. The role-linked examples below distinguish official historical bill dispositions from personal voting records; sponsorship does not establish whether legislation became law.",
+    "First entered the Texas House on January 10, 2017 (85th Legislature).",
+    "House District 130 service continued through the 86th, 87th and 88th Legislatures; the 89th term is recorded as January 14, 2025 to January 12, 2027.",
+    "Official Legislative Directory occupation: anesthesiologist.",
+    "Previously chaired House Insurance during the 87th and 88th Legislatures, as recorded by the Legislative Reference Library.",
+    "B.S., Sam Houston State University.",
+    "M.D., Baylor College of Medicine.",
+    "89th Legislature — Appropriations",
+    "89th Legislature — Appropriations, Subcommittee on Article II",
+    "89th Legislature — Environmental Regulation",
+    "89th Legislature — Health Care Affordability, Select",
+    "89th Legislature — Redistricting",
+    "Elected in the November 8 general election; the Secretary of State records 62,952 canvassed votes.",
+    "Began Texas House service January 10.",
+    "Reelected November 6; the Secretary of State records 52,106 canvassed votes.",
+    "Began the 87th Legislature term on January 12, as recorded by the Legislative Reference Library.",
+    "Declared elected unopposed for the November 8 general election, rather than a contested vote total.",
+    "Harris County's November 5 official results recorded 63,270 votes for Oliverson; the district is within Harris County.",
+    "The Legislative Reference Library records the 89th Legislature term from January 14, 2025 to January 12, 2027.",
+    "House District 130 covers part of Harris County. The official PLANH2316 district map and 2020 Census city report identify areas in Tomball, Waller and Houston; municipal boundaries do not determine address-level eligibility. Use the official district lookup for a specific address and the House member page for published office contact information.",
+    "This page is being reviewed for completeness and source verification.",
+    "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026."
+  ],
+  "financeUrl": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
+  "rows": [
+    {
+      "bill": "HB 151",
+      "key": "HB 151",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-08-18",
+      "legislature": 89,
+      "law": false,
+      "status": "In committee",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB151"
+      ]
+    },
+    {
+      "bill": "HB 153",
+      "key": "HB 153",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-08-15",
+      "legislature": 89,
+      "law": false,
+      "status": "Filed",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB153"
+      ]
+    },
+    {
+      "bill": "HB 154",
+      "key": "HB 154",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-08-15",
+      "legislature": 89,
+      "law": false,
+      "status": "Filed",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB154"
+      ]
+    },
+    {
+      "bill": "HB 160",
+      "key": "HB 160",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-08-15",
+      "legislature": 89,
+      "law": false,
+      "status": "Filed",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB160"
+      ]
+    },
+    {
+      "bill": "HB 163",
+      "key": "HB 163",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-08-15",
+      "legislature": 89,
+      "law": false,
+      "status": "Filed",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB163"
+      ]
+    },
+    {
+      "bill": "HB 192",
+      "key": "HB 192",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB192"
+      ]
+    },
+    {
+      "bill": "HB 23",
+      "key": "HB 23",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB23"
+      ]
+    },
+    {
+      "bill": "HB 26",
+      "key": "HB 26",
+      "session": "2",
+      "role": "author",
+      "roleText": "Author or joint author",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB26"
+      ]
+    },
+    {
+      "bill": "HB 1",
+      "key": "HB 1",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-05",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB1"
+      ]
+    },
+    {
+      "bill": "HB 18",
+      "key": "HB 18",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB18"
+      ]
+    },
+    {
+      "bill": "HB 20",
+      "key": "HB 20",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB20"
+      ]
+    },
+    {
+      "bill": "HB 25",
+      "key": "HB 25",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB25"
+      ]
+    },
+    {
+      "bill": "HB 4",
+      "key": "HB 4",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-05",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB4"
+      ]
+    },
+    {
+      "bill": "HB 7",
+      "key": "HB 7",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB7"
+      ]
+    },
+    {
+      "bill": "HCR 13",
+      "key": "HCR 13",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": false,
+      "status": "Signed by governor (resolution)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HCR13"
+      ]
+    },
+    {
+      "bill": "HR 128",
+      "key": "HR 128",
+      "session": "2",
+      "role": "coauthor",
+      "roleText": "Coauthor",
+      "date": "2025-09-04",
+      "legislature": 89,
+      "law": false,
+      "status": "Adopted (House resolution; not a law)",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HR128"
+      ]
+    },
+    {
+      "bill": "SB 1",
+      "key": "SB 1",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-09-05",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB1"
+      ]
+    },
+    {
+      "bill": "SB 10",
+      "key": "SB 10",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB10"
+      ]
+    },
+    {
+      "bill": "SB 11",
+      "key": "SB 11",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-09-17",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB11"
+      ]
+    },
+    {
+      "bill": "SB 1362",
+      "key": "SB 1362",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-22",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1362"
+      ]
+    },
+    {
+      "bill": "SB 17",
+      "key": "SB 17",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB17"
+      ]
+    },
+    {
+      "bill": "SB 269",
+      "key": "SB 269",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB269"
+      ]
+    },
+    {
+      "bill": "SB 33",
+      "key": "SB 33",
+      "session": "R",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB33"
+      ]
+    },
+    {
+      "bill": "SB 5",
+      "key": "SB 5",
+      "session": "2",
+      "role": "cosponsor",
+      "roleText": "Cosponsor",
+      "date": "2025-09-18",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB5"
+      ]
+    },
+    {
+      "bill": "SB 1233",
+      "key": "SB 1233",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1233"
+      ]
+    },
+    {
+      "bill": "SB 1467",
+      "key": "SB 1467",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1467"
+      ]
+    },
+    {
+      "bill": "SB 21",
+      "key": "SB 21",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21"
+      ]
+    },
+    {
+      "bill": "SB 24",
+      "key": "SB 24",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB24"
+      ]
+    },
+    {
+      "bill": "SB 2480",
+      "key": "SB 2480",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2480"
+      ]
+    },
+    {
+      "bill": "SB 2595",
+      "key": "SB 2595",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-05-27",
+      "legislature": 89,
+      "law": false,
+      "status": "House postponed; not enacted",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2595"
+      ]
+    },
+    {
+      "bill": "SB 2703",
+      "key": "SB 2703",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-05-27",
+      "legislature": 89,
+      "law": false,
+      "status": "House failed to pass to third reading; not enacted",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2703"
+      ]
+    },
+    {
+      "bill": "SB 527",
+      "key": "SB 527",
+      "session": "R",
+      "role": "sponsor",
+      "roleText": "Sponsor or joint sponsor in receiving chamber",
+      "date": "2025-06-20",
+      "legislature": 89,
+      "law": true,
+      "status": "Effective",
+      "links": [
+        "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB527"
+      ]
+    }
+  ],
+  "lawCount": 23,
+  "reciprocal": [
+    "/representatives",
+    "/districts/texas-house-130"
+  ]
+}

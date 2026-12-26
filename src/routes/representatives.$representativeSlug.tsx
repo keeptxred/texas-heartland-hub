@@ -62,7 +62,10 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
     const office = representative?.office ?? identity?.chamber ?? "Texas legislator";
     const district = representative?.district ?? identity?.district ?? null;
     const canonical = `${SITE_URL}/representatives/${params.representativeSlug}`;
-    const description = former
+    const hd130Current = params.representativeSlug === "tom-oliverson" && !former && name === "Tom Oliverson" && office === "Texas House" && district === "House District 130" && representative?.website === "https://house.texas.gov/members/3535";
+    const description = hd130Current
+      ? "Tom Oliverson represents Texas House District 130 in Harris County. Explore official service, education, committee and 89th Legislature bill records."
+      : former
       ? `Historical profile for former Texas legislator ${name}. This person does not currently hold the seat; verify its status with the Texas House.`
       : `Government record for ${name}: ${office}${district ? `, ${district}` : ""}, official sources, contact details and research coverage.`;
     const { authority: visibleAuthority } = presentRepresentativeAuthority(params.representativeSlug, representative, loaderData.authority);
@@ -88,7 +91,11 @@ export const Route = createFileRoute("/representatives/$representativeSlug")({
                 "@type": "Organization",
                 name: representative.party === "R" ? "Republican Party" : "Democratic Party",
               },
-              sameAs: [
+              sameAs: hd130Current ? [
+                representative.website,
+                "https://legdir.capitol.texas.gov/MemberInfo.aspx?Chamber=H&Code=A3535",
+                "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5812",
+              ] : [
                 representative.website,
                 ...(visibleAuthority?.sources.map((source: any) => source.url) ?? []),
               ],

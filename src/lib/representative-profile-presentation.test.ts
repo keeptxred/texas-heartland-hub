@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { getRepresentativeAuthority } from "@/data/representative-authority";
+import { getRepresentativeAuthority, ALL_REPRESENTATIVE_AUTHORITY } from "@/data/representative-authority";
+import { HD130_REVIEWED_AUTHORITY } from "@/data/representative-hd130-reviewed";
+import { TEXAS_LEGISLATOR_AUTHORITY } from "@/data/texas-legislators.generated";
 import { findRepresentativeBySlug } from "@/data/representatives";
 import { applyPilotEditorial, certifyRepresentative } from "@/lib/representative-quality-gates";
 import { presentRepresentativeAuthority } from "./representative-profile-presentation";
@@ -49,16 +51,25 @@ describe("two exact source-linked representative presentation corrections", () =
   });
 });
 
-it("presents exact HD130 source facts without promoting certification or changing source date", ()=>{
+it("serves exact shared HD130 original authority before separate certification", ()=>{
   const slug="tom-oliverson", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
-  const p=presentRepresentativeAuthority(slug,rep,authority);
+  expect(authority).toBe(HD130_REVIEWED_AUTHORITY);
+  expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
+  const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
+  expect(raw.reviewedAt).toBe("2026-12-21");
+  expect(raw.biography).not.toBe(authority.biography);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug)) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  const editorial=applyPilotEditorial(slug,authority);
+  const p=presentRepresentativeAuthority(slug,rep,editorial);
+  expect(editorial).toBe(authority);
+  expect(p.authority).toBe(authority);
   expect(p.authority?.biography).toContain("January 10, 2017");
-  expect(p.authority?.biography).toContain("remains under review");
   expect(p.authority?.education).toEqual(["B.S., Sam Houston State University.","M.D., Baylor College of Medicine."]);
   expect(p.authority?.committees).toHaveLength(5);
-  expect(p.authority?.reviewedAt).toBe(authority.reviewedAt);
-  expect(p.authority?.sources.length).toBe(13);
-  expect(p.biographyUrl).toBe("https://house.texas.gov/members/3535/biography");
+  expect(p.authority?.reviewedAt).toBe("2026-12-26");
+  expect(p.authority?.sources.length).toBe(18);
+  expect(p.authority?.electionHistory.map(x=>x.year)).toEqual(["2016","2017","2018","2021","2022","2024","2025–2027"]);
+  expect(p.biographyUrl).toBeNull();
   expect(presentRepresentativeAuthority(slug,{...rep,district:"House District 131"},authority).authority).toBe(authority);
   expect(presentRepresentativeAuthority(slug,rep,{...authority,reviewedAt:"2027-01-01"}).authority?.biography).toBe(authority.biography);
   expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");

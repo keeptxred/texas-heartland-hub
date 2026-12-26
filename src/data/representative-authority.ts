@@ -1,4 +1,5 @@
-import { TEXAS_LEGISLATOR_AUTHORITY } from "./texas-legislators.generated";
+import { TEXAS_LEGISLATOR_AUTHORITY, TEXAS_LEGISLATIVE_SEATS } from "./texas-legislators.generated";
+import { HD130_REVIEWED_AUTHORITY } from "./representative-hd130-reviewed";
 
 export type AuthoritySource = {
   label: string;
@@ -1572,16 +1573,24 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
   },
 ];
 
-export function getRepresentativeAuthority(slug: string) {
-  return [...REPRESENTATIVE_AUTHORITY, ...TEXAS_LEGISLATOR_AUTHORITY].find(
-    (profile) => profile.slug === slug,
-  );
-}
-
+// Curated single-member authority replaces only the generated profile for the
+// independently checked, current seated identity. The roster itself is untouched.
+const reviewedTexasAuthority = TEXAS_LEGISLATOR_AUTHORITY.map((profile) => {
+  if (profile.slug !== HD130_REVIEWED_AUTHORITY.slug) return profile;
+  const seat = TEXAS_LEGISLATIVE_SEATS.find((item) => item.slug === profile.slug);
+  if (seat?.name !== "Tom Oliverson" || seat.chamber !== "house" ||
+      seat.district !== 130 || seat.party !== "R" || seat.vacant ||
+      seat.website !== "https://house.texas.gov/members/3535") return profile;
+  return HD130_REVIEWED_AUTHORITY;
+});
 export const ALL_REPRESENTATIVE_AUTHORITY = [
   ...REPRESENTATIVE_AUTHORITY,
-  ...TEXAS_LEGISLATOR_AUTHORITY,
+  ...reviewedTexasAuthority,
 ];
+
+export function getRepresentativeAuthority(slug: string) {
+  return ALL_REPRESENTATIVE_AUTHORITY.find((profile) => profile.slug === slug);
+}
 
 /** Current 119th Congress assignments, reviewed against House.gov on 2026-07-30. */
 export const US_HOUSE_COMMITTEES: Record<string, string[]> = {
