@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "scope": "bills-default-contrast",
+  "parent": "a6747b0fe84de696e3d32d68d0a442f30be0335c",
+  "originalFailedOrdinary": 51876997709,
+  "billsRouteBlob": "a88036523a387d46c0afd5a8ffe33919b1623fe0",
+  "sourceScriptBlob": "e797a897f065f97a409072047d643da4ea941458",
+  "sourceOriginWrapperBlob": "de455a96202ad6793fc74ed526ce5a279e63483e",
+  "sourceIngestBlob": "b919e66c888e57ec57c03da05ecd5681fb02e744",
+  "notes": "One-time reader acceptance continuation only. Original ordinary deploy technical Worker receipt current but separate source smoke failed. New exact protected marker revision must either pass ordinary acceptance or establish same-Worker natural scheduled strict source composite proof. No source replay, query change, grade, DB, or publication claim."
+}
