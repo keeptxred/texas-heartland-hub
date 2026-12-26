@@ -200,6 +200,22 @@ try{
       assert.equal(await page.locator('main img[src*="/4755.jpg"], main img[src*="/d03/img/headshot.jpg"], main img[src*="/3535.jpg"]').count(),0);
       assert.ok(await page.locator("main img").count()>0,"unrelated cards must not lose all portraits");
       assert.equal(await page.locator("main img").evaluateAll(nodes=>nodes.filter(n=>{const u=new URL(n.src);return ["house.texas.gov","www.house.texas.gov"].includes(u.hostname)&&new RegExp("^/images/members/[0-9]+[.]jpg$").test(u.pathname)}).length),0);
+      // Measure the existing compiled directory layout before any profile navigation.
+      // Keep the exact visible overflow owners in failed native logs for causal repair.
+      const directoryLayout=[];
+      for(const width of [390,320]){
+        await page.setViewportSize({width,height:844});
+        const evidence=await page.evaluate(()=>{
+          const w=innerWidth;
+          const fringe=[...document.querySelectorAll("main *")].map(e=>({tag:e.tagName,cls:typeof e.className==="string"?e.className:"",rect:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth,text:(e.textContent||"").trim().slice(0,70)})).filter(e=>e.rect.width&&e.rect.right>w+1).sort((a,b)=>b.rect.right-a.rect.right).slice(0,12).map(e=>({tag:e.tag,cls:e.cls,right:e.rect.right,width:e.rect.width,scroll:e.scroll,client:e.client,text:e.text}));
+          const invalid=[...document.querySelectorAll("#representative-results dl")].filter(d=>!d.children.length||[...d.children].some(n=>n.tagName!=="DIV"||n.children.length!==2||n.children[0]?.tagName!=="DT"||n.children[1]?.tagName!=="DD")).length;
+          return {width:w,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,invalid,fringe};
+        });
+        directoryLayout.push(evidence);
+      }
+      await page.setViewportSize({width:390,height:844});
+      console.log("Exact representative directory native layout",JSON.stringify(directoryLayout));
+      assert.ok(directoryLayout.every(x=>x.invalid===0&&x.scroll<=x.width&&x.body<=x.width),"Representative directory overflowing or invalid definition groups");
       const directoryFacts=await facts(page);
       for(const row of houseRights){assert.equal(directoryFacts.links.filter(x=>x==="/representatives/"+row.slug).length,1);assert.ok(directoryFacts.links.includes(row.official));}
       for(const c of cases){
