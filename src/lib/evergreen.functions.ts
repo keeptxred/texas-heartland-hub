@@ -181,11 +181,18 @@ export const getEvergreenBySlug = createServerFn({ method: "GET" })
     // list loader. Object-mode `.maybeSingle()` made a valid production article
     // disappear behind a 404 even though the same row was visible in `/news`.
     // Slugs are unique in production, so one ordered/limited row is sufficient.
-    const { data: rows, error } = await supabase
+    // Keep both literal select contracts separately typed. Only the selected
+    // branch is executed, so this adds a field, not another provider request.
+    const result = exactLegacyArchive ? await supabase
       .from("daily_articles")
-      .select(exactLegacyArchive ? "slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind,quality_flags" : "slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind")
+      .select("slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind,quality_flags")
+      .eq("slug", data.slug)
+      .limit(1) : await supabase
+      .from("daily_articles")
+      .select("slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind")
       .eq("slug", data.slug)
       .limit(1);
+    const { data: rows, error } = result;
     if (error) {
       console.error("getEvergreenBySlug lookup failed", { slug: data.slug, code: error.code });
       return fallback;
