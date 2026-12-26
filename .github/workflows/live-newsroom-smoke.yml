@@ -60,6 +60,7 @@ jobs:
       representative_outcomes_ready: ${{ steps.representative_outcomes_close.outputs.ready }}
       hd130_ready: ${{ steps.hd130_close.outputs.ready }}
       hd130_promotion_ready: ${{ steps.hd130_promotion_close.outputs.ready }}
+      hd131_promotion_ready: ${{ steps.hd131_promotion_close.outputs.ready }}
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -118,6 +119,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
         run: python3 scripts/newsroom/hd130-promotion-composite-recovery.py open /tmp/ktr-hd130-promotion-opening.json
+      - name: Open exact scheduled HD131 promotion source receipt
+        id: hd131_promotion_open
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/hd131-promotion-composite-recovery.py open /tmp/ktr-hd131-promotion-opening.json
       - name: Verify Cloudflare rewrite provider
         run: |
           node <<'NODE'
@@ -244,6 +254,24 @@ jobs:
         with:
           name: hd130-promotion-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ktr-hd130-promotion-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Close exact scheduled HD131 promotion source receipt
+        id: hd131_promotion_close
+        if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.hd131_promotion_open.outcome == 'success' && steps.hd131_promotion_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/hd131-promotion-composite-recovery.py close /tmp/ktr-hd131-promotion-opening.json /tmp/ktr-hd131-promotion-source-receipt.json
+      - name: Upload exact HD131 promotion source receipt
+        if: ${{ steps.hd131_promotion_close.outcome == 'success' && steps.hd131_promotion_close.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hd131-promotion-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-hd131-promotion-source-receipt.json
           if-no-files-found: error
           retention-days: 14
 
@@ -604,5 +632,72 @@ jobs:
         with:
           name: exact-hd130-promotion-composite-reader-${{ github.sha }}
           path: artifacts/ktr-hd130-promoted/
+          if-no-files-found: error
+          retention-days: 14
+
+  recover-hd131-promotion-acceptance:
+    name: recover-hd131-promotion-acceptance
+    needs: [smoke-live-newsroom, flyover-coverage]
+    if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && needs.smoke-live-newsroom.result == 'success' && needs.flyover-coverage.result == 'success' && needs.smoke-live-newsroom.outputs.hd131_promotion_ready == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    concurrency:
+      group: ktr-hd131-promotion-composite-recovery-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate exact HD131 composite source and signed Worker identity
+        id: hd131_promotion_bind
+        run: python3 scripts/newsroom/hd131-promotion-composite-recovery.py verify /tmp/ktr-hd131-promotion-authenticated-source-receipt.json /tmp/ktr-hd131-promotion-validated-composite.json
+      - uses: actions/setup-node@v5
+        if: steps.hd131_promotion_bind.outputs.verified == 'true'
+        with:
+          node-version: "24"
+      - name: Install locked browser tools for the exact recovered rights readers
+        if: steps.hd131_promotion_bind.outputs.verified == 'true'
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify exact recovery and HD131 reader native controls
+        if: steps.hd131_promotion_bind.outputs.verified == 'true'
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: |
+          python3 scripts/newsroom/hd131-promotion-composite-recovery.py --self-test
+          node scripts/authority/verify-hd131-promoted-browser.mjs --self-test
+      - name: Verify recovered exact promoted HD131 reader
+        if: steps.hd131_promotion_bind.outputs.verified == 'true'
+        env:
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.hd131_promotion_bind.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ github.sha }}
+          KTR_DEPLOY_RUN: ${{ steps.hd131_promotion_bind.outputs.ordinary_run }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-hd131-promoted-browser.mjs
+      - name: Independently rebind exact HD131 source and Worker after reader
+        if: steps.hd131_promotion_bind.outputs.verified == 'true'
+        run: python3 scripts/newsroom/hd131-promotion-composite-recovery.py verify-close /tmp/ktr-hd131-promotion-authenticated-source-receipt.json /tmp/ktr-hd131-promotion-validated-composite.json artifacts/ktr-hd131-promoted/report.json
+      - name: Upload explicit HD131 composite journal
+        if: ${{ always() && steps.hd131_promotion_bind.outputs.verified == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-hd131-promotion-composite-journal-${{ github.sha }}
+          path: /tmp/ktr-hd131-promotion-validated-composite.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered HD131 reader
+        if: ${{ always() && steps.hd131_promotion_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-hd131-promoted/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-hd131-promotion-composite-reader-${{ github.sha }}
+          path: artifacts/ktr-hd131-promoted/
           if-no-files-found: error
           retention-days: 14

@@ -15,6 +15,8 @@ on:
       - 'scripts/authority/verify-hd131-staged-browser.mjs'
       - 'scripts/newsroom/pending-hd133-promotion.json'
       - 'scripts/newsroom/pending-hd131-promotion.json'
+      - 'scripts/newsroom/pending-hd131-promotion-recovery.json'
+      - 'scripts/newsroom/hd131-promotion-composite-recovery.py'
       - 'scripts/authority/verify-hd131-promoted-browser.mjs'
       - 'scripts/authority/verify-hd133-promoted-browser.mjs'
       - 'scripts/newsroom/pending-hd133-verifier-repair.json'
@@ -155,6 +157,7 @@ jobs:
           node scripts/authority/verify-hd130-promoted-browser.mjs --self-test
           node scripts/authority/verify-hd133-promoted-browser.mjs --self-test
           node scripts/authority/verify-hd131-promoted-browser.mjs --self-test
+          python3 scripts/newsroom/hd131-promotion-composite-recovery.py --self-test
           node scripts/authority/verify-hd131-staged-browser.mjs --self-test
           node scripts/news/ingestion-selection-identity.check.mjs
           node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
