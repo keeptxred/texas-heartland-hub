@@ -104,6 +104,12 @@ try{
     assert.ok(html.includes('href="https://keeptxred.com'+path+'"'));
     const robots=[...html.matchAll(/<meta\b[^>]*name="robots"[^>]*>/gi)].map(m=>/\bcontent="([^"]+)"/.exec(m[0])?.[1]);
     assert.deepEqual(robots,["noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"]);
+    assert.deepEqual([...html.matchAll(/<title>([^<]*)<\/title>/gi)].map(m=>m[1]),["Texas Soccer and the 2026 World Cup Archive | Keep TX Red"]);
+    const descriptions=[...html.matchAll(/<meta\b[^>]*name="description"[^>]*>/gi)].map(m=>/\bcontent="([^"]+)"/.exec(m[0])?.[1]);
+    assert.deepEqual(descriptions,["Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report."]);
+    assert.ok(!html.includes('aria-label="More Texas from TexasDefined"'));
+    const footer=html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+    assert.ok(footer&&footer.includes('href="https://texasdefined.com"')&&footer.includes('href="/privacy"'),"ordinary site footer remains");
     const article=html.match(/<article[^>]*data-legacy-soccer-archive="true"[\s\S]*?<\/article>/)?.[0];
     assert.ok(article,mode+" explicit archive article");
     assert.ok(article.includes('data-adsense-ineligible="true"'));
