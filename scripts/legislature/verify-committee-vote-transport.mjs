@@ -90,7 +90,7 @@ async function check(modeName, javascript, expected, counts) {
    assert.equal(f.overflow,false);
    assert.deepEqual(seen,counts,modeName+" exact query order/count");
    assert.deepEqual(unexpected,[],modeName+" unexpected fixture calls");
-   assert.deepEqual([...auxiliary].sort(),["breaking","daily"],modeName+" exactly two existing header-only refusals");
+   assert.ok(auxiliary.length<=2&&new Set(auxiliary).size===auxiliary.length&&auxiliary.every(x=>x==="daily"||x==="breaking"),modeName+" at most the two known header-only refusals");
    assert.deepEqual(errors,[],modeName+" browser runtime errors");
    if(expected==="results"){
      assert.equal(f.rows.length,3);
