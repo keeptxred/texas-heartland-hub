@@ -13,6 +13,10 @@ COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
 HOUSE_RIGHTS = "representative-house-rights"
+DIRECTORY_RIGHTS = "representative-directory-rights"
+DIRECTORY_ROUTE = "src/routes/representatives.tsx"
+DIRECTORY_VERIFIER = "scripts/authority/verify-representative-house-portrait-browser.mjs"
+DIRECTORY_FIXTURE = "scripts/legislature/verify-district-route-ownership.mjs"
 HOUSE_RIGHTS_PATHS = frozenset({"scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/newsroom/pending-house-rights-recovery.json","scripts/newsroom/house-rights-composite-recovery.py"})
 BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx", "scripts/newsroom/pending-bills-contrast-recovery.json"})
 FINAL_SCRIPT = "scripts/newsroom/verify-final-six-readers.mjs"
@@ -124,7 +128,10 @@ def selected(pages, sha):
         scopes.append(FINAL)
     if BILLS_PATHS.intersection(touched):
         scopes.append(BILLS)
-    if HOUSE_RIGHTS_PATHS.intersection(touched):
+    directory_only = DIRECTORY_ROUTE in touched and not (((HOUSE_RIGHTS_PATHS - {DIRECTORY_VERIFIER}) | {"src/data/representatives.ts", "src/data/texas-legislators.generated.ts", "src/routes/representatives.$representativeSlug.tsx"}) & touched)
+    if directory_only:
+        scopes.append(DIRECTORY_RIGHTS)
+    elif HOUSE_RIGHTS_PATHS.intersection(touched) or DIRECTORY_ROUTE in touched:
         scopes.append(HOUSE_RIGHTS)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
@@ -180,6 +187,11 @@ def self_test():
     assert selected([page([row("src/routes/bills/index.tsx"),row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + BILLS
     assert selected([page([row("scripts/newsroom/pending-bills-contrast-recovery.json","added"),row("scripts/newsroom/bills-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==BILLS
     assert selected([page([row(x) for x in HOUSE_RIGHTS_PATHS | SHARED])],sha)==HOUSE_RIGHTS
+    assert selected([page([row(x) for x in {DIRECTORY_ROUTE,DIRECTORY_VERIFIER,DIRECTORY_FIXTURE} | SHARED])],sha)==DIRECTORY_RIGHTS
+    assert selected([page([row(DIRECTORY_ROUTE)])],sha)==DIRECTORY_RIGHTS
+    assert selected([page([row(DIRECTORY_ROUTE),row(DIRECTORY_VERIFIER),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+DIRECTORY_RIGHTS
+    assert selected([page([row(DIRECTORY_ROUTE),row("scripts/authority/representative-house-portrait-ledger.json")])],sha)==HOUSE_RIGHTS
+    assert selected([page([row(DIRECTORY_ROUTE),row("scripts/newsroom/pending-house-rights-recovery.json")])],sha)==HOUSE_RIGHTS
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json","added")])],sha)==HOUSE_RIGHTS
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+HOUSE_RIGHTS
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
