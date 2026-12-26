@@ -11,6 +11,8 @@ REFERENCE = "rows18-27"
 PRODUCT = "rows46-50-shop"
 COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
+BILLS = "bills-default-contrast"
+BILLS_PATHS = frozenset({"scripts/newsroom/verify-bills-final-contrast.mjs", "src/routes/bills/index.tsx"})
 FINAL_SCRIPT = "scripts/newsroom/verify-final-six-readers.mjs"
 FINAL_LOCAL = frozenset({FINAL_SCRIPT, "src/data/final-six-reader-source.test.ts", "src/data/article-bodies.ts"})
 COMPANION_NEW = "scripts/newsroom/verify-shop-companions-11-46-51-73.mjs"
@@ -118,6 +120,8 @@ def selected(pages, sha):
         scopes.append(COMPANION)
     if (FINAL_LOCAL - {"src/data/article-bodies.ts"}).intersection(touched):
         scopes.append(FINAL)
+    if BILLS_PATHS.intersection(touched):
+        scopes.append(BILLS)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
     return ",".join(scopes)
@@ -166,6 +170,10 @@ def self_test():
     assert selected([page(first_final_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + FINAL
     assert selected([page([row("src/data/article-bodies.ts")])],sha)==""
     assert selected([page([row(FINAL_SCRIPT)])],sha)==FINAL
+    assert selected([page([row(x) for x in BILLS_PATHS | SHARED])],sha)==BILLS
+    assert selected([page([row("src/routes/bills/index.tsx")])],sha)==BILLS
+    assert selected([page([row("scripts/newsroom/verify-bills-final-contrast.mjs")])],sha)==BILLS
+    assert selected([page([row("src/routes/bills/index.tsx"),row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + BILLS
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -189,7 +197,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 28} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 32} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
