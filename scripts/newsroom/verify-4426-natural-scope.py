@@ -15,6 +15,10 @@ BILLS = "bills-default-contrast"
 REPRESENTATIVE = "representative-ten-outcomes"
 CAPRIGLIONE = "representative-capriglione-historical"
 CAPRIGLIONE_MARKER = "scripts/authority/pending-capriglione-historical-context.json"
+HD133 = "representative-hd133-staged"
+HD133_MARKER = "scripts/authority/pending-hd133-staged-authority.json"
+HD133_NEW = frozenset(["src/data/representative-hd133-reviewed.ts","src/lib/representative-hd133-research.ts","src/lib/representative-hd133-research.test.ts","scripts/authority/pending-hd133-staged-authority.json","scripts/authority/verify-hd133-staged-browser.mjs"])
+HD133_LOCAL = HD133_NEW | frozenset(["src/data/representative-authority.ts","src/routes/representatives.$representativeSlug.tsx","src/lib/representative-reviewed-research.ts","src/components/representative-primary-source-research.tsx","src/lib/representative-profile-presentation.test.ts","scripts/legislature/verify-district-route-ownership.mjs", "src/lib/representative-reviewed-outcomes.test.ts"])
 HD130 = "representative-hd130-staged"
 HD130_PROMOTED = "representative-hd130-promoted"
 HD130_PROMOTION_NEW = frozenset(["scripts/authority/verify-hd130-promoted-browser.mjs","scripts/newsroom/hd130-promotion-composite-recovery.py","scripts/newsroom/pending-hd130-promotion.json"])
@@ -86,6 +90,7 @@ def selected(pages, sha):
     final_created = False
     capriglione_created = False
     hd130_created = set()
+    hd133_created = set()
     hd130_recovery_created = set()
     hd130_promotion_created = set()
     parent = None
@@ -111,6 +116,8 @@ def selected(pages, sha):
                 hd130_promotion_created.add(name)
             if name in HD130_RECOVERY_NEW and row["status"] == "added":
                 hd130_recovery_created.add(name)
+            if name in HD133_NEW and row["status"] == "added":
+                hd133_created.add(name)
             if name in HD130_NEW and row["status"] == "added":
                 hd130_created.add(name)
             if name == CAPRIGLIONE_MARKER and row["status"] == "added":
@@ -142,6 +149,8 @@ def selected(pages, sha):
         return HD130_PROMOTED
     if hd130_recovery_created == HD130_RECOVERY_NEW and touched == (HD130_RECOVERY_LOCAL | SHARED):
         return HD130
+    if hd133_created == HD133_NEW and touched == (HD133_LOCAL | SHARED):
+        return HD133
     if hd130_created == HD130_NEW and touched == (HD130_LOCAL | SHARED):
         return HD130
     if capriglione_created and touched == (CAPRIGLIONE_LOCAL | SHARED):
@@ -239,6 +248,13 @@ def self_test():
     assert selected([page([row(x) for x in CAPRIGLIONE_LOCAL|SHARED])],sha)==REPRESENTATIVE
     assert selected([page(cap+[row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
     assert selected([page([row(CAPRIGLIONE_MARKER,"added")])],sha)==""
+    hd133=[row(x,"added" if x in HD133_NEW else "modified") for x in HD133_LOCAL|SHARED]
+    assert selected([page(hd133)],sha)==HD133
+    assert HD133 not in selected([page([row(x) for x in HD133_LOCAL|SHARED])],sha)
+    assert HD133 not in selected([page(hd133+[row("src/routes/privacy.tsx")])],sha)
+    assert selected([page([row(HD133_MARKER,"added")])],sha)==""
+    for missing in HD133_LOCAL | SHARED:
+        assert HD133 not in selected([page([r for r in hd133 if r["filename"]!=missing])],sha)
     hd=[row(x,"added" if x in HD130_NEW else "modified") for x in HD130_LOCAL|SHARED]
     assert selected([page(hd)],sha)==HD130
     assert HD130 not in selected([page([row(x) for x in HD130_LOCAL|SHARED])],sha)

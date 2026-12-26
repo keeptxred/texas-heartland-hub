@@ -38,7 +38,7 @@ export function RepresentativePrimarySourceResearch({ name, records, review }: {
         authors, coauthors, sponsors in the other chamber, and cosponsors. These roles are not
         interchangeable; none of the entries establishes how this member cast a floor vote.
       </p>
-      {review ? <p data-research-review={review.status} className="mt-3 leading-7">{review.status === "matched" ? "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026. Two misleading passed labels and one resolution clarification are shown; the original stored sample is unchanged." : "Some source evidence no longer matches this review. Historical records are retained; recheck linked official sources before relying on labels."}</p> : null}
+      {review ? <p data-research-review={review.status} className="mt-3 leading-7">{review.status === "matched" ? (review.scope === "hd133" ? "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026. Four already verified non-enactment or failed-adoption labels, seven House-resolution clarifications and seven exact joint-role distinctions are reflected in this sample; the original stored records are unchanged." : "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026. Two misleading passed labels and one resolution clarification are shown; the original stored sample is unchanged.") : "Some source evidence no longer matches this review. Historical records are retained; recheck linked official sources before relying on labels."}</p> : null}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <ResearchFact label="Role-linked sample entries" value={String(records.length)} />
         <ResearchFact label="Entries flagged became law" value={String(laws)} />
@@ -95,7 +95,7 @@ export function RepresentativePrimarySourceResearch({ name, records, review }: {
               data-research-last-action={bill.last_action_date} data-research-law={bill.became_law ? "true" : "false"}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <strong>{bill.bill_identifier}</strong>
-                <span data-research-role-label="true">{roleLabels[bill.sponsor_role] ?? bill.sponsor_role}</span>
+                <span data-research-role-label="true">{(review?.status === "matched" ? review.rowRoleLabels?.[bill.bill_id+"|"+bill.sponsor_role] : undefined) ?? roleLabels[bill.sponsor_role] ?? bill.sponsor_role}</span>
                 <span data-research-status="true" className="text-muted-foreground">{bill.current_status_label}</span>
               </div>
               <p className="mt-2 leading-6">{bill.caption}</p>
