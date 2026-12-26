@@ -1,4 +1,5 @@
 import { assessIngestionTransport } from "./ingestion-transport-health.mjs";
+import { buildLoggedSelectionIdentity } from "./ingestion-selection-identity.mjs";
 const baseUrl = (process.env.KTR_BASE_URL || "https://keeptxred.com").replace(/\/$/, "");
 const texasDefinedUrl = (process.env.TEXASDEFINED_BASE_URL || "https://texasdefined.com").replace(/\/$/, "");
 const expectedFingerprint = (process.env.KTR_EXPECTED_FINGERPRINT || "").trim();
@@ -473,6 +474,15 @@ async function checkIngestion() {
   if (typeof payload.sourceCount === "number" && payload.sourceCount < 1) throw new Error(`ingest-feeds reports zero configured sources: ${text.slice(0, 500)}`);
   if (typeof payload.healthySources === "number" && payload.healthySources < 1) throw new Error(`ingest-feeds reports zero healthy sources: ${text.slice(0, 500)}`);
   const transport = assessIngestionTransport(payload);
+  // Existing POST only. No additional source call, no URL or secret in diagnostics.
+  // Absence/invalid receipt does not change the existing source gate; it only prevents composite eligibility.
+  try {
+    const identity = buildLoggedSelectionIdentity(payload, startedAt, Date.now());
+    console.log(`INFO strict-ingest-source-identity-v1 ${JSON.stringify(identity)}`);
+  } catch {
+    console.warn("WARN strict-ingest-source-identity-v1 unavailable");
+  }
+
   if (transport.failureRatio > 0.10) {
     throw new Error(`ingest-feeds transport failure ratio is ${(transport.failureRatio * 100).toFixed(1)}% (${transport.failedSources}/${transport.sourcesChecked} attempted); ${transport.countsText}; failed sources: ${transport.detail || "not reported"}`);
   }

@@ -4,6 +4,7 @@ import { isLowValueTitle } from "@/lib/low-value-titles";
 import { scoreFeedItem, TEXAS_RELEVANCE_MIN } from "@/lib/viral-score";
 import { isVerifiedTexasInstitutionalDiscovery } from "@/lib/newsroom-institution-source-relevance";
 import { selectRotatedSourceWindow } from "@/lib/ingest-source-window";
+import { buildIngestionSelectionIdentity } from "@/lib/ingest-selection-identity";
 import { parseTexasAgPressReleaseIndex, TEXAS_AG_PRESS_RELEASE_INDEX_URL } from "@/lib/texas-ag-press-releases";
 import { datedTdemReleasePublishedAt } from "@/lib/texas-tdem-press-release-date";
 import { datedDpsReleaseFromIndexTail } from "@/lib/texas-dps-press-release-date";
@@ -452,13 +453,13 @@ function isTexasRelevant(item: Item, configuredSource: string): boolean {
   return result.texasRelevanceScore >= TEXAS_RELEVANCE_MIN;
 }
 
-function rotateGoogleSources(sources: Source[]): Source[] {
-  if (sources.length <= GOOGLE_FEEDS_PER_RUN) return sources;
+function rotateGoogleSources(sources: Source[]): { selected: Source[]; slot: number | null } {
+  if (sources.length <= GOOGLE_FEEDS_PER_RUN) return { selected: sources, slot: null };
   const window = Math.floor(Date.now() / (30 * 60 * 1000));
   const start = (window * GOOGLE_FEEDS_PER_RUN) % sources.length;
   const selected: Source[] = [];
   for (let i = 0; i < GOOGLE_FEEDS_PER_RUN; i++) selected.push(sources[(start + i) % sources.length]);
-  return selected;
+  return { selected, slot: window };
 }
 
 function sourceOuterFetchAttempts(url: string, fixedRelayUrl: string | null, isGoogle: boolean, isHtmlLinks: boolean): number {
@@ -779,12 +780,14 @@ async function handler() {
   const { sources, skippedLegacyYoutube } = await loadSources();
   const configuredDirect = sources.filter((source) => !isGoogleNewsDiscoveryTransport(source.url));
   const allGoogle = sources.filter((source) => isGoogleNewsDiscoveryTransport(source.url));
-  const google = rotateGoogleSources(allGoogle);
+  const googleWindow = rotateGoogleSources(allGoogle);
+  const google = googleWindow.selected;
+  const directSlot = Math.floor(Date.now() / (30 * 60 * 1000));
   const directWindow = selectRotatedSourceWindow(
     configuredDirect,
     DIRECT_CORE_URLS,
     SUPPLEMENTAL_DIRECT_FEEDS_PER_RUN,
-    Math.floor(Date.now() / (30 * 60 * 1000)),
+    directSlot,
   );
   const direct = directWindow.selected;
   // Execute independent Google and direct waves concurrently, while limiting
@@ -948,6 +951,18 @@ async function handler() {
     sourceKey: `${attemptedSources[index].mode}:${attemptedSources[index].url.toLowerCase()}`,
     transportClass: index < direct.length ? "direct" : "google",
   }));
+  // A receipt failure must not change existing ingestion or source-health behavior.
+  // Only the independently authenticated future acceptance lane requires this metadata.
+  let selectionIdentity: Awaited<ReturnType<typeof buildIngestionSelectionIdentity>> | null = null;
+  try {
+    selectionIdentity = await buildIngestionSelectionIdentity({
+      configuredDirect, configuredGoogle: allGoogle, directCoreUrls: DIRECT_CORE_URLS,
+      directSelected: direct, googleSelected: google, directSlot, googleSlot: googleWindow.slot,
+      supplementalPerRun: SUPPLEMENTAL_DIRECT_FEEDS_PER_RUN, googlePerRun: GOOGLE_FEEDS_PER_RUN,
+    });
+  } catch {
+    // Never log raw source keys or errors from the receipt builder.
+  }
   const successfulResults = results.filter((result) => result.status >= 200 && result.status < 300);
   return Response.json({
     ok: true,
@@ -976,6 +991,7 @@ async function handler() {
     attributionFailures,
     rssBodiesRecovered,
     diag,
+    selectionIdentity,
   });
 }
 

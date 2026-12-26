@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "scope": "representative-ten-outcomes",
-  "parent": "4a4579594a98b33a2a6285aee72af769d6cd4222",
-  "originalFailedOrdinary": 51922301468,
-  "originalFailedWorker": "54a76124-b6e1-410d-bf07-eb90c4f0b9b6",
+  "parent": "52140bd65cee7cae3d5cfaa804eaf6f6b2e3659e",
+  "originalFailedOrdinary": 51924795074,
+  "originalFailedWorker": "e2c3a9b2-b156-44e6-a854-94dcc52f620d",
   "pins": {
     "src/data/representatives.ts": "b5aabfdc6c1c7dedafae61b9ea521e5ee05869e3",
     "src/data/texas-legislators.generated.ts": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
@@ -20,11 +20,16 @@
     "src/routes/representatives.tsx": "b08f40d6693a2432c4e3ce4c61f68a9513b445bb",
     "src/routes/representatives.$representativeSlug.tsx": "5a6ae5990c6cbba4865862a523aa994bbf92b1c9",
     "src/routes/sitemap-representatives[.]xml.ts": "f20b16942455dac5926bd97df3836b0d7d3342d7",
-    "scripts/news/smoke-live-newsroom.mjs": "e797a897f065f97a409072047d643da4ea941458",
+    "scripts/news/smoke-live-newsroom.mjs": "3b8cbd4d43c87fa0e98d7e879de349ea8e9f8504",
     "scripts/news/worker-origin-canonical-fetch.mjs": "de455a96202ad6793fc74ed526ce5a279e63483e",
-    "src/routes/api/public/hooks/ingest-feeds.ts": "b919e66c888e57ec57c03da05ecd5681fb02e744",
+    "src/routes/api/public/hooks/ingest-feeds.ts": "9c8ccc2a1b745d5e9c215b19bd1a65d3679f9889",
     "scripts/newsroom/bills-composite-recovery.py": "9b122fa4fe5ab14ddf4ceb180f359190e228e9e1",
-    "scripts/newsroom/house-rights-composite-recovery.py": "8e4771bdaf400a163567fc1f287160d450ab8b1e"
+    "scripts/newsroom/house-rights-composite-recovery.py": "8e4771bdaf400a163567fc1f287160d450ab8b1e",
+    "src/lib/ingest-selection-identity.ts": "f99f7a5f3c90a23c413de1e5f8f8a9609e936c7c",
+    "scripts/news/ingestion-selection-identity.mjs": "43613bed26665bad66ff9cae0fa2d9290d118e83",
+    "scripts/news/ingestion-selection-identity.check.mjs": "4d046cf475c19ef75ebc049d05490bcd2c01e28a",
+    "src/lib/ingest-source-window.ts": "e23be4f4ad344fe69f0ba2cb50b6d33cfcaf913d",
+    "scripts/news/ingestion-transport-health.mjs": "46ed1e7f606d46a7d6f5a84fa30e4547557d0842"
   },
-  "notes": "One-shot exact ten reviewed outcomes reader acceptance only. Original technical release and 111/255 raw proof successful, independent strict newsroom source failure remains failure. Own new revision must pass ordinary source gate or later naturally scheduled compatible strict source receipt on same exact signed Worker. No source invocation, database or grade change."
+  "notes": "One-shot central reader scope on this next exact revision only. Earlier failed source logs lack complete identity matrices and remain ineligible. Own ordinary normal source success or own witnessed sole-source failure plus naturally scheduled witnessed strict success on same signed current Worker, exact unchanged ordered configuration and independently derived per-run selected windows; different window is not proof specific prior source recovered. No extra POST, DB action, cost, selection or policy change."
 }
