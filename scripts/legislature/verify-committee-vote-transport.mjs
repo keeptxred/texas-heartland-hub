@@ -18,10 +18,24 @@ const bills = [
  {id:"fixture-a",bill_identifier:"HB 1001",legislature_number:89,session_code:"R",bill_type:"hb",bill_number:1001,caption:"Fixture first bill",current_status_label:"Filed"}
 ];
 let mode = "success";
-const seen = [], unexpected = [];
+const seen = [], unexpected = [], auxiliary = [];
 const fixture = Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,async fetch(req){
  const url = new URL(req.url), q = url.searchParams;
- if(req.headers.get("apikey") !== key || req.headers.has("authorization")) {unexpected.push("auth");return Response.json({message:"Fixture authentication refused"},{status:403});}
+ // Existing site header reads these two separate news lists. Keep their fixture
+ // auth refusal, but never mistake them for vote queries. All other calls fail.
+ const newsSelect="slug,category,title,dek,author,source_name,source_url,image_url,image_hash,image_category,image_generation_status,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,kind,score,is_breaking,body_json,quality_flags,content_quality_score";
+ if(req.method==="GET" && url.pathname==="/rest/v1/daily_articles" &&
+    req.headers.get("apikey")===key && req.headers.get("authorization")==="Bearer "+key &&
+    q.get("select")===newsSelect && q.get("order")==="published_at.desc,slug.asc" &&
+    /^gte\.\d{4}-\d{2}-\d{2}T/.test(q.get("published_at")||"")){
+   const keys=[...q.keys()].sort().join(",");
+   const list=keys==="limit,offset,order,published_at,select"&&q.get("offset")==="0"&&q.get("limit")==="80"?"daily":
+     keys==="is_breaking,limit,order,published_at,select"&&q.get("is_breaking")==="eq.true"&&q.get("limit")==="12"?"breaking":null;
+   if(list&&!auxiliary.includes(list)){
+     auxiliary.push(list);return Response.json({message:"Fixture authentication refused"},{status:403});
+   }
+ }
+ if(req.headers.get("apikey") !== key || req.headers.has("authorization")) {unexpected.push("auth:"+req.method+" "+url.pathname);return Response.json({message:"Fixture authentication refused"},{status:403});}
  if(req.method==="GET" && url.pathname==="/rest/v1/bill_committee_history"){
   seen.push("votes");
   assert.deepEqual([...q.keys()].sort(),["limit","order","select","vote_date"]);
@@ -46,7 +60,7 @@ const fixture = Bun.serve({hostname:"127.0.0.1",port:4186,idleTimeout:25,async f
 const browser = await chromium.launch();
 const proc = Bun.spawn(["bunx","wrangler","dev","--config","dist/server/wrangler.json","--local","--ip","127.0.0.1","--port","4185","--compatibility-date","2026-08-11","--var","SUPABASE_URL:"+upstream,"--var","SUPABASE_PUBLISHABLE_KEY:"+key],{stdout:"inherit",stderr:"inherit"});
 async function check(modeName, javascript, expected, counts) {
- mode=modeName; seen.length=0; unexpected.length=0;
+ mode=modeName; seen.length=0; unexpected.length=0; auxiliary.length=0;
  const ctx=await browser.newContext({javaScriptEnabled:javascript,serviceWorkers:"block",viewport:{width:390,height:844}});
  await ctx.route("**/*",r=>new URL(r.request().url()).origin===worker?r.continue({headers:{...r.request().headers(),...edge}}):r.abort());
  const page=await ctx.newPage();
@@ -76,6 +90,7 @@ async function check(modeName, javascript, expected, counts) {
    assert.equal(f.overflow,false);
    assert.deepEqual(seen,counts,modeName+" exact query order/count");
    assert.deepEqual(unexpected,[],modeName+" unexpected fixture calls");
+   assert.deepEqual([...auxiliary].sort(),["breaking","daily"],modeName+" exactly two existing header-only refusals");
    assert.deepEqual(errors,[],modeName+" browser runtime errors");
    if(expected==="results"){
      assert.equal(f.rows.length,3);
