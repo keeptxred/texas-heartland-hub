@@ -1,4 +1,5 @@
 import type { Rep } from "@/data/representatives";
+import { displayReviewedBillOutcome } from "./representative-reviewed-outcomes";
 import type { PilotResearchRecord } from "@/lib/representative-quality-gates";
 
 export type ReviewedRepresentativeResearchPresentation = { checkedAt: string; status: "matched" | "recheck" };
@@ -17,7 +18,10 @@ export function applyExactReviewedOutcome(record: PilotResearchRecord, exact: Pr
   return same(record, exact) ? {...record,current_status_label:label} : record;
 }
 export function projectReviewedRepresentativeResearch(slug: string, rep: Rep | undefined, records: PilotResearchRecord[]) {
-  if (slug !== "tom-oliverson" || rep?.name !== "Tom Oliverson" || rep.office !== "Texas House" || rep.district !== "House District 130" || rep.website !== "https://house.texas.gov/members/3535" || rep.status === "former") return {records,review:null};
+  if (slug !== "tom-oliverson" || rep?.name !== "Tom Oliverson" || rep.office !== "Texas House" || rep.district !== "House District 130" || rep.website !== "https://house.texas.gov/members/3535" || rep.status === "former") {
+    const mapped=records.map(r=>r.sponsor_slug===slug?displayReviewedBillOutcome(r):r);
+    return {records:mapped.some((r,i)=>r!==records[i])?mapped:records,review:null};
+  }
   const fullMatch = records.length === HD130.length && HD130.every(pin => records.filter(r=>same(r,pin)).length===1);
   const updated = records.map(r=>{
     const correction=corrections.find(c=>c.bill===r.bill_identifier&&c.session===r.session_code&&r.legislature_number===89);

@@ -12,6 +12,8 @@ PRODUCT = "rows46-50-shop"
 COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
+REPRESENTATIVE = "representative-ten-outcomes"
+REP_PATHS = frozenset({"src/lib/representative-reviewed-outcomes.ts","scripts/authority/representative-reviewed-outcomes-ledger.json","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"})
 HOUSE_RIGHTS = "representative-house-rights"
 DIRECTORY_RIGHTS = "representative-directory-rights"
 DIRECTORY_ROUTE = "src/routes/representatives.tsx"
@@ -133,6 +135,8 @@ def selected(pages, sha):
         scopes.append(DIRECTORY_RIGHTS)
     elif HOUSE_RIGHTS_PATHS.intersection(touched) or DIRECTORY_ROUTE in touched:
         scopes.append(HOUSE_RIGHTS)
+    if REP_PATHS.intersection(touched):
+        scopes.append(REPRESENTATIVE)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
     return ",".join(scopes)
@@ -196,6 +200,11 @@ def self_test():
     assert selected([page([row("scripts/authority/representative-house-portrait-ledger.json"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+HOUSE_RIGHTS
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
     assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
+    assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-reviewed-outcomes.ts","added")])],sha)==REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-reviewed-outcomes.ts"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
+    assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
+    assert selected([page([row(x) for x in REP_PATHS | HOUSE_RIGHTS_PATHS | SHARED])],sha)==HOUSE_RIGHTS+","+REPRESENTATIVE
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -219,7 +228,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 38} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 48} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
