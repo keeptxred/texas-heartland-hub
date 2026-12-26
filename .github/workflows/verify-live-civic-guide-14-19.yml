@@ -11,6 +11,8 @@ on:
       - 'scripts/authority/verify-representative-reviewed-outcomes-browser.mjs'
       - 'scripts/authority/pending-capriglione-historical-context.json'
       - 'scripts/authority/pending-hd130-staged-authority.json'
+      - 'scripts/newsroom/pending-hd130-staged-recovery.json'
+      - 'scripts/newsroom/hd130-staged-composite-recovery.py'
       - 'scripts/authority/verify-hd130-staged-browser.mjs'
       - 'scripts/authority/representative-reviewed-outcomes-ledger.json'
       - 'src/lib/representative-reviewed-outcomes.ts'
@@ -136,6 +138,7 @@ jobs:
           python3 scripts/newsroom/bills-composite-recovery.py --self-test
           python3 scripts/newsroom/house-rights-composite-recovery.py --self-test
           python3 scripts/newsroom/representative-outcomes-composite-recovery.py --self-test
+          python3 scripts/newsroom/hd130-staged-composite-recovery.py --self-test
           node scripts/news/ingestion-selection-identity.check.mjs
           node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
           node scripts/newsroom/verify-4426-responsive.mjs --self-test

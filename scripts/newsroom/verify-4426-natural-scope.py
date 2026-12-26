@@ -17,6 +17,9 @@ CAPRIGLIONE = "representative-capriglione-historical"
 CAPRIGLIONE_MARKER = "scripts/authority/pending-capriglione-historical-context.json"
 HD130 = "representative-hd130-staged"
 HD130_MARKER = "scripts/authority/pending-hd130-staged-authority.json"
+HD130_RECOVERY_MARKER = "scripts/newsroom/pending-hd130-staged-recovery.json"
+HD130_RECOVERY_NEW = frozenset({HD130_RECOVERY_MARKER,"scripts/newsroom/hd130-staged-composite-recovery.py"})
+HD130_RECOVERY_LOCAL = HD130_RECOVERY_NEW | frozenset({".github/workflows/live-newsroom-smoke.yml"})
 HD130_NEW = frozenset({HD130_MARKER,"src/data/representative-hd130-reviewed.ts","scripts/authority/verify-hd130-staged-browser.mjs"})
 HD130_LOCAL = HD130_NEW | frozenset({"src/data/representative-authority.ts","src/lib/representative-profile-presentation.ts","src/lib/representative-profile-presentation.test.ts","src/routes/representatives.$representativeSlug.tsx","scripts/legislature/verify-district-route-ownership.mjs"})
 CAPRIGLIONE_LOCAL = frozenset({CAPRIGLIONE_MARKER,"src/routes/representatives.$representativeSlug.tsx","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs","scripts/legislature/verify-district-route-ownership.mjs"})
@@ -80,6 +83,7 @@ def selected(pages, sha):
     final_created = False
     capriglione_created = False
     hd130_created = set()
+    hd130_recovery_created = set()
     parent = None
     for i, page in enumerate(pages):
         if not isinstance(page, dict) or page.get("sha") != sha:
@@ -99,6 +103,8 @@ def selected(pages, sha):
                 raise ValueError("invalid or duplicate file change")
             name = row["filename"]
             seen.add(name)
+            if name in HD130_RECOVERY_NEW and row["status"] == "added":
+                hd130_recovery_created.add(name)
             if name in HD130_NEW and row["status"] == "added":
                 hd130_created.add(name)
             if name == CAPRIGLIONE_MARKER and row["status"] == "added":
@@ -126,6 +132,8 @@ def selected(pages, sha):
         return COMPANION
     if final_created and touched == (FINAL_LOCAL | SHARED):
         return FINAL
+    if hd130_recovery_created == HD130_RECOVERY_NEW and touched == (HD130_RECOVERY_LOCAL | SHARED):
+        return HD130
     if hd130_created == HD130_NEW and touched == (HD130_LOCAL | SHARED):
         return HD130
     if capriglione_created and touched == (CAPRIGLIONE_LOCAL | SHARED):
@@ -230,6 +238,12 @@ def self_test():
     assert selected([page([row(HD130_MARKER,"added")])],sha)==""
     for missing in HD130_NEW:
         assert HD130 not in selected([page([r for r in hd if r["filename"]!=missing])],sha)
+    hdre=[row(x,"added" if x in HD130_RECOVERY_NEW else "modified") for x in HD130_RECOVERY_LOCAL|SHARED]
+    assert selected([page(hdre)],sha)==HD130
+    assert HD130 not in selected([page([row(x) for x in HD130_RECOVERY_LOCAL|SHARED])],sha)
+    assert HD130 not in selected([page(hdre+[row("src/routes/privacy.tsx")])],sha)
+    for missing in HD130_RECOVERY_NEW:
+        assert HD130 not in selected([page([r for r in hdre if r["filename"]!=missing])],sha)
     receipt_paths={"scripts/news/validate-relayed-google-rotation.test.mjs","src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
     marker_paths={"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json"}
     assert selected([page([row(x) for x in receipt_paths|marker_paths|SHARED])],sha)==REPRESENTATIVE
