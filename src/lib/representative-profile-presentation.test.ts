@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getRepresentativeAuthority } from "@/data/representative-authority";
 import { findRepresentativeBySlug } from "@/data/representatives";
-import { applyPilotEditorial } from "@/lib/representative-quality-gates";
+import { applyPilotEditorial, certifyRepresentative } from "@/lib/representative-quality-gates";
 import { presentRepresentativeAuthority } from "./representative-profile-presentation";
 
 describe("two exact source-linked representative presentation corrections", () => {
@@ -47,4 +47,19 @@ describe("two exact source-linked representative presentation corrections", () =
     const other=findRepresentativeBySlug("john-cornyn")!, otherAuthority=getRepresentativeAuthority("john-cornyn")!;
     expect(presentRepresentativeAuthority("john-cornyn",other,otherAuthority).authority).toBe(otherAuthority);
   });
+});
+
+it("presents exact HD130 source facts without promoting certification or changing source date", ()=>{
+  const slug="tom-oliverson", rep=findRepresentativeBySlug(slug)!, authority=getRepresentativeAuthority(slug)!;
+  const p=presentRepresentativeAuthority(slug,rep,authority);
+  expect(p.authority?.biography).toContain("January 10, 2017");
+  expect(p.authority?.biography).toContain("remains under review");
+  expect(p.authority?.education).toEqual(["B.S., Sam Houston State University.","M.D., Baylor College of Medicine."]);
+  expect(p.authority?.committees).toHaveLength(5);
+  expect(p.authority?.reviewedAt).toBe(authority.reviewedAt);
+  expect(p.authority?.sources.length).toBe(13);
+  expect(p.biographyUrl).toBe("https://house.texas.gov/members/3535/biography");
+  expect(presentRepresentativeAuthority(slug,{...rep,district:"House District 131"},authority).authority).toBe(authority);
+  expect(presentRepresentativeAuthority(slug,rep,{...authority,reviewedAt:"2027-01-01"}).authority?.biography).toBe(authority.biography);
+  expect(certifyRepresentative({slug,representative:rep,authority}).state).toBe("NOT_READY");
 });

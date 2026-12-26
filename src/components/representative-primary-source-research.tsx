@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import type { PilotResearchRecord } from "@/lib/representative-quality-gates";
 
+import type { ReviewedRepresentativeResearchPresentation } from "@/lib/representative-reviewed-research";
+
 const ROLE_LABELS: Record<string, string> = {
   author: "Author", coauthor: "Coauthor",
   sponsor: "Sponsor in receiving chamber", cosponsor: "Cosponsor",
 };
 
-export function RepresentativePrimarySourceResearch({ name, records }: { name: string; records: PilotResearchRecord[] }) {
+export function RepresentativePrimarySourceResearch({ name, records, review }: { name: string; records: PilotResearchRecord[]; review?: ReviewedRepresentativeResearchPresentation | null }) {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("all");
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
   if (!records.length) return null;
 
+  const roleLabels = review?.status === "matched" ? {...ROLE_LABELS,author:"Author or joint author",sponsor:"Sponsor or joint sponsor in receiving chamber"} : ROLE_LABELS;
   const normalized = query.trim().toLocaleLowerCase("en");
   const matches = records.filter((entry) =>
     (role === "all" || role === entry.sponsor_role) &&
@@ -35,6 +38,7 @@ export function RepresentativePrimarySourceResearch({ name, records }: { name: s
         authors, coauthors, sponsors in the other chamber, and cosponsors. These roles are not
         interchangeable; none of the entries establishes how this member cast a floor vote.
       </p>
+      {review ? <p data-research-review={review.status} className="mt-3 leading-7">{review.status === "matched" ? "All 32 historical roles, captions and last-action dates were compared with official member reports on December 26, 2026. Two misleading passed labels and one resolution clarification are shown; the original stored sample is unchanged." : "Some source evidence no longer matches this review. Historical records are retained; recheck linked official sources before relying on labels."}</p> : null}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <ResearchFact label="Role-linked sample entries" value={String(records.length)} />
         <ResearchFact label="Entries flagged became law" value={String(laws)} />
@@ -44,7 +48,7 @@ export function RepresentativePrimarySourceResearch({ name, records }: { name: s
       <div className="mt-3 flex flex-wrap gap-2">
         {roleCounts.map(({ key, count }) => (
           <span key={key} className="rounded-full border bg-muted/30 px-3 py-1.5 text-sm">
-            {ROLE_LABELS[key] ?? key}: {count} in sample
+            {roleLabels[key] ?? key}: {count} in sample
           </span>
         ))}
       </div>
@@ -75,7 +79,7 @@ export function RepresentativePrimarySourceResearch({ name, records }: { name: s
             className="mt-2 block w-full rounded-md border bg-background px-3 py-2"
           >
             <option value="all">All roles</option>
-            {roleCounts.map(({ key }) => <option key={key} value={key}>{ROLE_LABELS[key] ?? key}</option>)}
+            {roleCounts.map(({ key }) => <option key={key} value={key}>{roleLabels[key] ?? key}</option>)}
           </select>
         </label>
       </div>
@@ -88,12 +92,12 @@ export function RepresentativePrimarySourceResearch({ name, records }: { name: s
             <li key={bill.bill_id + "-" + bill.sponsor_role} className="rounded-lg border p-4">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <strong>{bill.bill_identifier}</strong>
-                <span>{ROLE_LABELS[bill.sponsor_role] ?? bill.sponsor_role}</span>
+                <span>{roleLabels[bill.sponsor_role] ?? bill.sponsor_role}</span>
                 <span className="text-muted-foreground">{bill.current_status_label}</span>
               </div>
               <p className="mt-2 leading-6">{bill.caption}</p>
               <div className="mt-3 flex flex-wrap gap-4 text-sm">
-                <span>{String(bill.legislature_number)}th Legislature · {bill.session_code}</span>
+                <span>{String(bill.legislature_number)}th Legislature · {review?.status === "matched" ? (bill.session_code === "R" ? "Regular Session" : bill.session_code === "2" ? "Second Called Session" : bill.session_code) : bill.session_code}</span>
                 <a href={bill.source_url} target="_blank" rel="noopener noreferrer"
                   className="font-semibold text-primary underline-offset-4 hover:underline">
                   Official Texas Legislature bill history

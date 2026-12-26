@@ -19,7 +19,13 @@ describe("Texas congressional and legislative authority SSR payload boundary", (
     expect(server).toContain('import("@/data/representative-authority")');
     expect(server).toContain('import("@/lib/representative-quality-gates")');
     expect(server).toContain("certifyRepresentative({");
-    expect(server).toContain("primarySourceResearch: pilotResearchFor(data.slug)");
+    expect(server).toContain('import("@/lib/representative-reviewed-research")');
+    expect(server).toContain("projectReviewedRepresentativeResearch(data.slug, representative, pilotResearchFor(data.slug))");
+    expect(server).toContain("primarySourceResearch: projection.records");
+    expect(server).toContain("researchReview: projection.review");
+    expect(server).not.toContain("RESEARCH_BY_SLUG");
+    expect(route).not.toContain('from "@/lib/representative-reviewed-research"');
+    expect(route).not.toContain("representative-research-script2.json");
     expect(server).toContain("getRepresentativeAuthority(data.slug)");
     expect(server).toContain("getHouseCommitteeAssignments(data.slug)");
     expect(route).not.toContain('from "@/data/representative-authority"');

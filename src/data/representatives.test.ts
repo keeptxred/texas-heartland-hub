@@ -32,14 +32,15 @@ describe("Texas legislative directory integrity", () => {
     expect(TEXAS_HOUSE_MEMBERS.some((rep) => rep.name === "Gary VanDeaver" || rep.name === "Nate Schatzline")).toBe(false);
   });
 
-  it("holds only the two known unverified portrait identities and exact image assets", () => {
-    for (const slug of ["joanne-shofner","robert-nichols"]) {
+  it("holds only the three known unverified portrait identities and exact image assets", () => {
+    for (const slug of ["joanne-shofner","robert-nichols","tom-oliverson"]) {
       const rep=findRepresentativeBySlug(slug)!;
       expect(rep.imageUrl).toBeTruthy();
       expect(representativePortraitForDisplay(rep)).toBeUndefined();
       expect(representativePortraitForDisplay({...rep,imageUrl:"https://house.texas.gov/images/members/1234.jpg"})).toBeUndefined();
     }
     expect(representativePortraitForDisplay({name:"Other Member",imageUrl:"https://www.house.texas.gov/images/members/4755.jpg?v=2"})).toBeUndefined();
+    expect(representativePortraitForDisplay({name:"Other Member",imageUrl:"https://house.texas.gov/images/members/3535.jpg?v=1"})).toBeUndefined();
     expect(representativePortraitForDisplay({name:"Other Member",imageUrl:"https://senate.texas.gov/members/d03/img/headshot.jpg?x=1"})).toBeUndefined();
     expect(representativePortraitForDisplay({name:"Other Member",imageUrl:"https://house.texas.gov/images/members/1234.jpg"})).toBe("https://house.texas.gov/images/members/1234.jpg");
     expect(representativePortraitForDisplay({name:"Other Member",imageUrl:"https://example.com/portrait.jpg"})).toBeUndefined();
