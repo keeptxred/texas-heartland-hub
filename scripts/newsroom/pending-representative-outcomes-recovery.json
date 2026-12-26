@@ -29,7 +29,8 @@
     "scripts/news/ingestion-selection-identity.mjs": "43613bed26665bad66ff9cae0fa2d9290d118e83",
     "scripts/news/ingestion-selection-identity.check.mjs": "4d046cf475c19ef75ebc049d05490bcd2c01e28a",
     "src/lib/ingest-source-window.ts": "e23be4f4ad344fe69f0ba2cb50b6d33cfcaf913d",
-    "scripts/news/ingestion-transport-health.mjs": "46ed1e7f606d46a7d6f5a84fa30e4547557d0842"
+    "scripts/news/ingestion-transport-health.mjs": "46ed1e7f606d46a7d6f5a84fa30e4547557d0842",
+    "scripts/news/validate-relayed-google-rotation.test.mjs": "869a793061655bf68de3f586070010fec63ed810"
   },
   "notes": "One-shot central reader scope on this next exact revision only. Earlier failed source logs lack complete identity matrices and remain ineligible. Own ordinary normal source success or own witnessed sole-source failure plus naturally scheduled witnessed strict success on same signed current Worker, exact unchanged ordered configuration and independently derived per-run selected windows; different window is not proof specific prior source recovered. No extra POST, DB action, cost, selection or policy change."
 }

@@ -56,9 +56,10 @@ PINS = {
     "scripts/news/ingestion-selection-identity.mjs": "43613bed26665bad66ff9cae0fa2d9290d118e83",
     "scripts/news/ingestion-selection-identity.check.mjs": "4d046cf475c19ef75ebc049d05490bcd2c01e28a",
     "src/lib/ingest-source-window.ts": "e23be4f4ad344fe69f0ba2cb50b6d33cfcaf913d",
-    "scripts/news/ingestion-transport-health.mjs": "46ed1e7f606d46a7d6f5a84fa30e4547557d0842"
+    "scripts/news/ingestion-transport-health.mjs": "46ed1e7f606d46a7d6f5a84fa30e4547557d0842",
+    "scripts/news/validate-relayed-google-rotation.test.mjs": "869a793061655bf68de3f586070010fec63ed810"
 }
-EXPECTED_DIFF = {"scripts/newsroom/pending-representative-outcomes-recovery.json":"M","scripts/newsroom/representative-outcomes-composite-recovery.py":"M","src/routes/api/public/hooks/ingest-feeds.ts":"M","src/lib/ingest-selection-identity.ts":"A","scripts/news/smoke-live-newsroom.mjs":"M","scripts/news/ingestion-selection-identity.mjs":"A","scripts/news/ingestion-selection-identity.check.mjs":"A",".github/workflows/verify-live-civic-guide-14-19.yml":"M","scripts/newsroom/verify-4426-natural-scope.py":"M"}
+EXPECTED_DIFF = {"scripts/newsroom/pending-representative-outcomes-recovery.json":"M","scripts/newsroom/representative-outcomes-composite-recovery.py":"M","src/routes/api/public/hooks/ingest-feeds.ts":"M","src/lib/ingest-selection-identity.ts":"A","scripts/news/smoke-live-newsroom.mjs":"M","scripts/news/ingestion-selection-identity.mjs":"A","scripts/news/ingestion-selection-identity.check.mjs":"A",".github/workflows/verify-live-civic-guide-14-19.yml":"M","scripts/newsroom/verify-4426-natural-scope.py":"M","scripts/news/validate-relayed-google-rotation.test.mjs":"M"}
 SOURCE_STEPS = ("Open exact scheduled representative outcome source receipt","Verify Cloudflare rewrite provider",
                 "Report zero-AI newsroom generation eligibility","Check live ingestion and both publication sites",
                 "Close exact scheduled representative outcome source receipt","Upload exact representative outcome source receipt")
@@ -82,7 +83,7 @@ def validate_marker(marker):
 
 def exact_scope(diff):
     need(len(diff)==len(EXPECTED_DIFF) and dict((line.split("\t")[1],line.split("\t")[0]) for line in diff if len(line.split("\t"))==2)==EXPECTED_DIFF,
-         "not the exact nine-path source identity and central recovery revision")
+         "not the exact ten-path source identity and central recovery revision")
 
 
 def context():

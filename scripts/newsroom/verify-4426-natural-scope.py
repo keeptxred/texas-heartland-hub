@@ -201,7 +201,7 @@ def self_test():
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
     assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
     assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
-    receipt_paths={"src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
+    receipt_paths={"scripts/news/validate-relayed-google-rotation.test.mjs","src/routes/api/public/hooks/ingest-feeds.ts","src/lib/ingest-selection-identity.ts","scripts/news/smoke-live-newsroom.mjs","scripts/news/ingestion-selection-identity.mjs","scripts/news/ingestion-selection-identity.check.mjs"}
     marker_paths={"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json"}
     assert selected([page([row(x) for x in receipt_paths|marker_paths|SHARED])],sha)==REPRESENTATIVE
     assert selected([page([row(x) for x in receipt_paths])],sha)==""
