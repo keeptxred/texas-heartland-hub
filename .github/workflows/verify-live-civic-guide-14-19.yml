@@ -13,6 +13,8 @@ on:
       - 'src/lib/representative-reviewed-outcomes.ts'
       - 'scripts/authority/representative-house-portrait-ledger.json'
       - 'scripts/newsroom/house-rights-composite-recovery.py'
+      - 'scripts/newsroom/representative-outcomes-composite-recovery.py'
+      - 'scripts/newsroom/pending-representative-outcomes-recovery.json'
       - 'scripts/newsroom/pending-house-rights-recovery.json'
       - 'scripts/newsroom/verify-civic-guide-22-responsive.mjs'
       - 'src/lib/historical-news-reference-context.ts'
@@ -125,6 +127,7 @@ jobs:
           node scripts/newsroom/verify-bills-final-contrast.mjs --self-test
           python3 scripts/newsroom/bills-composite-recovery.py --self-test
           python3 scripts/newsroom/house-rights-composite-recovery.py --self-test
+          python3 scripts/newsroom/representative-outcomes-composite-recovery.py --self-test
           node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
           node scripts/newsroom/verify-4426-responsive.mjs --self-test
           python3 scripts/newsroom/verify-4426-natural-scope.py --self-test
