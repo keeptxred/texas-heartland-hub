@@ -13,6 +13,12 @@ export const DEFAULT_LEDGER = "docs/recovery/ktr-news-phase2a-disposition-ledger
 const ROOT = "https://keeptxred.com";
 const DAY_MS = 86_400_000;
 const MAX_BATCH_SIZE = 40;
+// Only the single currently verified suppressed-target archive redirect identified by the December
+// cohort uses this additional target-proof contract. Both Paxton mappings
+// remain under separate editorial review and retain their previous strict policy.
+export const SUPPRESSED_REDIRECT_TARGETS = Object.freeze({
+  "https://keeptxred.com/news/2026-10-04-president-trump-to-host-rally-in-san-antonio-next-week": "https://keeptxred.com/news/2026-10-03-trump-to-visit-san-antonio-next-week-for-rally-with-paxton-de-la-cruz"
+});
 
 export function csvRow(line) {
   const fields = [];
@@ -177,6 +183,39 @@ export function assess(row, response, sitemapXmls = []) {
   };
 }
 
+// Reuse actual responses already collected in the same bounded cohort; a
+// redirect cannot certify an indexable, absent or otherwise unsafe target.
+// Never fetch more URLs when the target is absent in a nondefault batch.
+export function reconcileSuppressedRedirectTargets(rows, results) {
+  const resultsByUrl = new Map(results.map(entry => [entry.url, entry]));
+  const rowsByUrl = new Map(rows.map(entry => [entry.url, entry]));
+  for (const row of rows) {
+    const pinnedTarget = SUPPRESSED_REDIRECT_TARGETS[row.url];
+    if (!pinnedTarget && row.expected_url_state !== "existing-noindex-target-redirect-unverified") continue;
+    const result = resultsByUrl.get(row.url);
+    if (!result) throw new Error("Missing scoped redirect result: " + row.url);
+    const errors = [...(result.errors ?? [])];
+    if (!pinnedTarget || row.disposition !== "D" || row.expected_indexability !== "redirect" ||
+        row.expected_url_state !== "existing-noindex-target-redirect-unverified" || row.redirect_to !== pinnedTarget)
+      errors.push("unverified-scoped-redirect-mapping");
+    const target = resultsByUrl.get(pinnedTarget);
+    const targetRow = rowsByUrl.get(pinnedTarget);
+    if (!target || !targetRow) errors.push("scoped-redirect-target-not-in-bounded-cohort");
+    else if (targetRow.disposition !== "C" || targetRow.expected_indexability !== "noindex" ||
+      target.status !== 200 || target.canonical !== pinnedTarget || !isNoindex(target.robots ?? "") ||
+      target.inSitemap !== false || target.hasNewsArticleSchema !== false ||
+      target.passedHttpPolicy !== true) errors.push("scoped-redirect-target-not-safely-suppressed");
+    result.errors = [...new Set(errors)];
+    result.passedHttpPolicy = result.errors.length === 0;
+    result.targetVerification = target ? {
+      url: target.url, status: target.status, canonical: target.canonical,
+      robots: target.robots, inSitemap: target.inSitemap,
+      hasNewsArticleSchema: target.hasNewsArticleSchema
+    } : null;
+  }
+  return results;
+}
+
 async function fetchOnce(url) {
   const response = await fetch(url, {
     method: "GET",
@@ -267,6 +306,7 @@ export async function run({ ledgerPath = DEFAULT_LEDGER, outputPath = "", batchI
       });
     }
   }
+  reconcileSuppressedRedirectTargets(batch.rows, results);
   const report = {
     recordedAt: new Date().toISOString(),
     ledgerPath,
