@@ -20,6 +20,9 @@ HD133_PROMOTED = "representative-hd133-promoted"
 HD133_PROMOTION_NEW = frozenset(["scripts/newsroom/pending-hd133-promotion.json","scripts/authority/verify-hd133-promoted-browser.mjs"])
 HD133_PROMOTION_LOCAL = HD133_PROMOTION_NEW | frozenset(["src/lib/representative-quality-gates.ts","docs/operations/representative-authority-inventory.json","docs/operations/representative-authority-inventory.md","src/lib/representative-profile-presentation.test.ts","src/lib/representative-research-expansion.test.ts","src/lib/representative-reviewed-outcomes.test.ts","scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/authority/verify-representative-pilot-production.py","scripts/legislature/verify-district-route-ownership.mjs","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"])
 HD131_PROMOTED = "representative-hd131-promoted"
+HD131_RECOVERY_MARKER = "scripts/newsroom/pending-hd131-promotion-recovery.json"
+HD131_RECOVERY_NEW = frozenset([HD131_RECOVERY_MARKER,"scripts/newsroom/hd131-promotion-composite-recovery.py"])
+HD131_RECOVERY_LOCAL = HD131_RECOVERY_NEW | frozenset([".github/workflows/live-newsroom-smoke.yml"])
 HD131_PROMOTION_NEW = frozenset(["scripts/newsroom/pending-hd131-promotion.json","scripts/authority/verify-hd131-promoted-browser.mjs"])
 HD131_PROMOTION_LOCAL = HD131_PROMOTION_NEW | frozenset(["src/lib/representative-quality-gates.ts","docs/operations/representative-authority-inventory.json","docs/operations/representative-authority-inventory.md","src/lib/representative-profile-presentation.test.ts","src/lib/representative-research-expansion.test.ts","src/lib/representative-reviewed-outcomes.test.ts","scripts/authority/representative-house-portrait-ledger.json","scripts/authority/verify-representative-house-portrait-browser.mjs","scripts/authority/verify-representative-pilot-production.py","scripts/legislature/verify-district-route-ownership.mjs","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"])
 HD133_VERIFY_REPAIR_MARKER = "scripts/newsroom/pending-hd133-verifier-repair.json"
@@ -106,6 +109,7 @@ def selected(pages, sha):
     hd131_created = set()
     hd133_promotion_created = set()
     hd131_promotion_created = set()
+    hd131_recovery_created = set()
     hd133_verify_repair_created = False
     hd130_recovery_created = set()
     hd130_promotion_created = set()
@@ -138,6 +142,8 @@ def selected(pages, sha):
                 hd133_promotion_created.add(name)
             if name in HD131_PROMOTION_NEW and row["status"] == "added":
                 hd131_promotion_created.add(name)
+            if name in HD131_RECOVERY_NEW and row["status"] == "added":
+                hd131_recovery_created.add(name)
             if name in HD133_NEW and row["status"] == "added":
                 hd133_created.add(name)
             if name in HD131_NEW and row["status"] == "added":
@@ -178,6 +184,8 @@ def selected(pages, sha):
     if hd133_promotion_created == HD133_PROMOTION_NEW and touched == (HD133_PROMOTION_LOCAL | SHARED):
         return HD133_PROMOTED
     if hd131_promotion_created == HD131_PROMOTION_NEW and touched == (HD131_PROMOTION_LOCAL | SHARED):
+        return HD131_PROMOTED
+    if hd131_recovery_created == HD131_RECOVERY_NEW and touched == (HD131_RECOVERY_LOCAL | SHARED):
         return HD131_PROMOTED
     if hd133_created == HD133_NEW and touched == (HD133_LOCAL | SHARED):
         return HD133
@@ -298,6 +306,12 @@ def self_test():
     assert HD131_PROMOTED not in selected([page(hd131p+[row("src/routes/privacy.tsx")])],sha)
     for missing in HD131_PROMOTION_LOCAL | SHARED:
         assert HD131_PROMOTED not in selected([page([r for r in hd131p if r["filename"]!=missing])],sha)
+    hd131r=[row(x,"added" if x in HD131_RECOVERY_NEW else "modified") for x in HD131_RECOVERY_LOCAL|SHARED]
+    assert selected([page(hd131r)],sha)==HD131_PROMOTED
+    assert HD131_PROMOTED not in selected([page([row(x) for x in HD131_RECOVERY_LOCAL|SHARED])],sha)
+    assert HD131_PROMOTED not in selected([page(hd131r+[row("src/routes/privacy.tsx")])],sha)
+    for missing in HD131_RECOVERY_LOCAL | SHARED:
+        assert HD131_PROMOTED not in selected([page([r for r in hd131r if r["filename"]!=missing])],sha)
     hd133=[row(x,"added" if x in HD133_NEW else "modified") for x in HD133_LOCAL|SHARED]
     assert selected([page(hd133)],sha)==HD133
     assert HD133 not in selected([page([row(x) for x in HD133_LOCAL|SHARED])],sha)
