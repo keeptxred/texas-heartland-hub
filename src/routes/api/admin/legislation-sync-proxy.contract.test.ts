@@ -251,3 +251,121 @@ describe("legislation proxy runtime conditional verification", () => {
       expect(JSON.stringify(logs.mock.calls)).not.toContain(privateToken);
   });
 });
+
+describe("startup recovery proxy observation", () => {
+  const route = WildcardRoute as unknown as { server: { handlers: { GET: (args: { request: Request }) => Promise<Response> } } };
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+  it("classifies only exact startup read failures without changing response, throw, or request count", async () => {
+    vi.stubEnv("SUPABASE_URL", "https://fixture.invalid");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_recovery_private");
+    const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const query = "legislature_number=eq.89&session_code=eq.R&order=started_at.desc&limit=25";
+    let next = 9300;
+    const failureTag = "legislation_proxy_startup_recovery_failure";
+    const original = new Error("private token and URL must never be logged");
+    const firstTransport = Object.assign(new TypeError("private URL transport"), { cause: { code: "ECONNRESET" } });
+    const fallbackTransport = new DOMException("private token timeout", "TimeoutError");
+    const attackerTransport = Object.assign(new Error("private transport"), { name: "PRIVATE_NAME", code: "PRIVATE_CODE" });
+    const execute = (stage: string, databaseResponse?: Response,
+      path = "/rest/v1/legislative_sync_runs?" + query) => {
+      const id = ++next;
+      let github = 0, db = 0;
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+        if (url.startsWith("https://api.github.com/")) {
+          github++;
+          if (stage === "auth-transport") throw github === 1 ? firstTransport : fallbackTransport;
+          if (stage === "auth-transport-unknown") throw attackerTransport;
+          if (stage === "auth-recovered" && github === 1) throw firstTransport;
+          if (stage === "auth-deny") return new Response(null, { status: 401 });
+          return Response.json({id, repository:{full_name:"keeptxred/texas-heartland-hub"},
+            head_repository:{full_name:"keeptxred/texas-heartland-hub"}, event:"schedule",
+            status:"in_progress", head_branch:"main", head_sha:"a".repeat(40),
+            path:".github/workflows/sync-texas-legislation.yml"});
+        }
+        db++;
+        expect(url).toBe("https://fixture.invalid" + path);
+        expect(init.method).toBe("GET");
+        expect(init.body).toBeUndefined();
+        if (stage === "db-throw") throw original;
+        return databaseResponse!;
+      }));
+      if (stage === "auth-throw") vi.spyOn(crypto.subtle, "digest").mockRejectedValueOnce(original);
+      const call = route.server.handlers.GET({ request: new Request(CANONICAL_PROXY + path, {
+        headers: {authorization:"Bearer recovery_private_token_" + id,
+          "x-github-run-id":String(id),"x-github-repository":"keeptxred/texas-heartland-hub"},
+      })});
+      return {call, counts:()=>[github,db]};
+    };
+    const observations=()=>log.mock.calls.filter(x=>x[0]===failureTag);
+    for(const [stage,expected,count] of [["auth-throw","github_verification_throw",0],["db-throw","database_fetch_throw",1]] as const) {
+      log.mockClear();
+      const x=execute(stage);
+      await expect(x.call).rejects.toBe(original);
+      expect(x.counts()).toEqual([stage === "auth-throw" ? 0 : 1,count]);
+      expect(observations()).toEqual([[failureTag,{stage:expected,status:null,code:"unclassified"}]]);
+    }
+    log.mockClear();
+    const transportDenied = execute("auth-transport");
+    expect((await transportDenied.call).status).toBe(401);
+    expect(transportDenied.counts()).toEqual([2,0]);
+    expect(observations()).toEqual([[failureTag,{stage:"github_transport_denied",status:401,code:"unclassified",
+      initial:{name:"TypeError",code:"ECONNRESET"},fallback:{name:"TimeoutError",code:"unclassified"}}]]);
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/private URL transport|private token timeout|recovery_private_token|sb_secret_recovery_private/);
+    log.mockClear();
+    const unknownDenied = execute("auth-transport-unknown");
+    expect((await unknownDenied.call).status).toBe(401);
+    expect(unknownDenied.counts()).toEqual([2,0]);
+    expect(observations()).toEqual([[failureTag,{stage:"github_transport_denied",status:401,code:"unclassified",
+      initial:{name:"unclassified",code:"unclassified"},fallback:{name:"unclassified",code:"unclassified"}}]]);
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/PRIVATE_NAME|PRIVATE_CODE|private transport/);
+    log.mockClear();
+    const recovered = execute("auth-recovered", new Response("[]",{status:200}));
+    expect((await recovered.call).status).toBe(200);
+    expect(recovered.counts()).toEqual([2,1]);
+    expect(observations()).toHaveLength(0);
+    log.mockClear();
+    const unrelatedTransport = execute("auth-transport",undefined,"/rest/v1/bills?limit=25");
+    expect((await unrelatedTransport.call).status).toBe(401);
+    expect(unrelatedTransport.counts()).toEqual([2,0]);
+    expect(observations()).toHaveLength(0);
+    log.mockClear();
+    const bodyFailed = new Response(new ReadableStream({start(c){c.error(original)}}),{status:500});
+    const bodyCase=execute("body-throw",bodyFailed);
+    await expect(bodyCase.call).rejects.toBe(original);
+    expect(bodyCase.counts()).toEqual([1,1]);
+    expect(observations()).toEqual([[failureTag,{stage:"database_body_throw",status:500,code:"unclassified"}]]);
+    for(const [status,body,type,code] of [
+      [500,'{"code":"57014","message":"private token"}',"application/json","57014"],
+      [503,'{"code":"PGRST003","details":"private URL"}',"application/json","PGRST003"],
+      [500,'{"code":"PRIVATE"}',"application/json","unclassified"],
+      [500,'{"code":"57014"}',"text/html","unclassified"],
+      [500,'{"code":"57014"',"application/json","unclassified"],
+      [500,JSON.stringify({code:"57014",private:"x".repeat(4096)}),"application/json","unclassified"],
+    ] as const) {
+      log.mockClear();
+      const x=execute("db-http",new Response(body,{status,headers:{"content-type":type}}));
+      const result=await x.call;
+      expect(result.status).toBe(status);
+      expect(await result.text()).toBe(body);
+      expect(result.headers.get("content-type")).toBe(type);
+      expect(x.counts()).toEqual([1,1]);
+      expect(observations()).toEqual([[failureTag,{stage:"database_http",status,code}]]);
+    }
+    for(const [stage,response,path,expected,db] of [
+      ["auth-deny",undefined,undefined,401,0],
+      ["healthy",new Response("[]",{status:200}),undefined,200,1],
+      ["unrelated",new Response("private",{status:500}),"/rest/v1/bills?limit=25",500,1],
+      ["duplicate",new Response("private",{status:500}),"/rest/v1/legislative_sync_runs?"+query+"&limit=25",500,1],
+      ["different limit",new Response("private",{status:500}),"/rest/v1/legislative_sync_runs?"+query.replace("limit=25","limit=24"),500,1],
+    ] as const) {
+      log.mockClear();
+      const x=execute(stage,response,path);
+      expect((await x.call).status).toBe(expected);
+      expect(x.counts()).toEqual([1,db]);
+      expect(observations()).toHaveLength(0);
+    }
+    const captured=JSON.stringify(log.mock.calls);
+    expect(captured).not.toContain("recovery_private_token");
+    expect(captured).not.toContain("sb_secret_recovery_private");
+  });
+});
