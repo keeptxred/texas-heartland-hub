@@ -5726,7 +5726,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
 
   "constitutional-carry-one-year-later": {
     "updated": "2026-11-25",
-    "editorNote": "Corrected the earlier retrospective to distinguish the 2021 enactment from current enforcement and remove unsupported reciprocity and population claims.",
+    "editorNote": "Corrected the earlier retrospective to distinguish the 2021 enactment from current enforcement and remove unsupported reciprocity and population claims. Focused December 25 citation addition identifies the original August 25, 2022 court opinion; broader November 25 review date unchanged. General public-information guide, not individualized legal advice.",
     "intro": [
       "Texas House Bill 1927 took effect September 1, 2021. It changed the state's handgun carry licensing framework, commonly described as constitutional or permitless carry. It did not repeal the state's entire firearm code or federal law.",
       "The original article examined the law after enactment. This reviewed version retains that history while separating the 2021 statutory change from subsequent developments in legal interpretation."
@@ -5742,7 +5742,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "Why the 2022 court ruling matters",
         "paragraphs": [
-          "The statutory framework includes a minimum age of 21 in the relevant permitless carry provision. As the Texas State Law Library explains, a federal court ruled in 2022 that otherwise eligible adults ages 18 to 20 cannot be prosecuted under this restriction solely on the basis of age. DPS also publishes current eligibility guidance.",
+          "The statutory framework includes a minimum age of 21 in the relevant permitless carry provision. The [August 25, 2022 federal district court opinion](https://www.govinfo.gov/content/pkg/USCOURTS-txnd-4_21-cv-01245/pdf/USCOURTS-txnd-4_21-cv-01245-0.pdf) in Firearms Policy Coalition v. McCraw, No. 4:21-cv-1245-P, is the original judicial record. As the Texas State Law Library explains, the ruling limits prosecution based solely on that age restriction for otherwise eligible adults ages 18 to 20. DPS also publishes eligibility guidance concerning licensing.",
           "This is a specific age-related enforcement distinction, not a declaration that every younger adult can lawfully possess, transfer or carry a weapon in all circumstances. Federal and other state restrictions continue to apply."
         ]
       },
@@ -5787,6 +5787,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Penal Code Chapter 30",
         "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm"
+      },
+      {
+        "label": "Federal district court — August 25, 2022 opinion and docket record",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-txnd-4_21-cv-01245/USCOURTS-txnd-4_21-cv-01245-0"
       },
       {
         "label": "State Law Library — permitless carry",
@@ -6373,7 +6377,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   },
   "texas-gun-laws-explained": {
     "updated": "2026-11-25",
-    "editorNote": "Substantive legal accuracy review. Corrected outdated age and enforcement guidance, repealed statutory citations, property notices and misleading statements about federal law. General public-information guide, not individualized legal advice.",
+    "editorNote": "Substantive legal accuracy review. Corrected outdated age and enforcement guidance, repealed statutory citations, property notices and misleading statements about federal law. Focused December 25 citation addition identifies the original August 25, 2022 court opinion; broader November 25 review date unchanged. General public-information guide, not individualized legal advice.",
     "intro": [
       "Texas firearm law is a combination of state statutes, federal law, court decisions and location-specific restrictions. The 2021 permitless handgun carry law changed the licensing framework, but it did not eliminate the other requirements. A person who may lawfully possess a firearm is not necessarily authorized to carry it in every setting.",
       "This guide explains how to identify the controlling law and avoid relying on obsolete summaries. For the legislative background, see our [HB 1927 and permitless carry guide](/news/constitutional-carry-one-year-later)."
@@ -6389,7 +6393,7 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "heading": "The age rule and subsequent court decision",
         "paragraphs": [
-          "The statutory text includes a minimum age of 21 for the relevant permitless carry provision. The Texas State Law Library explains that a 2022 federal court ruling prevents prosecution of otherwise eligible 18-to-20-year-olds under that age restriction solely because of age. DPS has also published eligibility guidance reflecting the ruling.",
+          "The statutory text includes a minimum age of 21 for the relevant permitless carry provision. The [August 25, 2022 federal district court opinion](https://www.govinfo.gov/content/pkg/USCOURTS-txnd-4_21-cv-01245/pdf/USCOURTS-txnd-4_21-cv-01245-0.pdf) in Firearms Policy Coalition v. McCraw, No. 4:21-cv-1245-P, is the original judicial record. The Texas State Law Library explains the ruling’s age-only enforcement limitation for otherwise eligible 18-to-20-year-olds. DPS has also published licensing eligibility guidance reflecting the ruling.",
           "This distinction matters because a quotation from the statute alone may not describe current enforcement. It is not a general exemption from other state or federal firearm restrictions, and the decision does not resolve every transfer or possession question."
         ]
       },
@@ -6459,6 +6463,10 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
       {
         "label": "Texas Penal Code Chapter 30",
         "url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.30.htm"
+      },
+      {
+        "label": "Federal district court — August 25, 2022 opinion and docket record",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-txnd-4_21-cv-01245/USCOURTS-txnd-4_21-cv-01245-0"
       },
       {
         "label": "State Law Library — permitless carry",
