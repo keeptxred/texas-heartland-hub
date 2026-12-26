@@ -11,6 +11,7 @@ on:
       - 'scripts/authority/verify-representative-reviewed-outcomes-browser.mjs'
       - 'scripts/authority/pending-capriglione-historical-context.json'
       - 'scripts/authority/pending-hd133-staged-authority.json'
+      - 'scripts/newsroom/pending-hd133-verifier-repair.json'
       - 'scripts/authority/verify-hd133-staged-browser.mjs'
       - 'scripts/authority/pending-hd130-staged-authority.json'
       - 'scripts/newsroom/pending-hd130-staged-recovery.json'

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scope": "representative-hd133-staged",
+  "parent": "9286df5323235f863a2adb7226c59466f69605d4",
+  "stageRun": 51946334544,
+  "stageJob": 160608034961,
+  "failedStep": "Certify representative pilot on Worker and public hostname",
+  "failure": "Exact HD133 source-role labels differ from old generic production fixture; no production-current receipt, source gate or browser accepted",
+  "originalStageMarker": "034da893f86ad9cd538e0d3b6295eceed32896be",
+  "unchangedRoster": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+  "unchangedInventory": "cb8f8ee2b9a46321789bab41ee4433a08b975762",
+  "centralLedger": "823ec9d0485d73f8ae8d84312a4b63c23d2dbb69",
+  "acceptance": "Fresh successful ordinary deploy and unchanged strict source gate, exact signed six-view browser evidence. Prior failed deployment remains failed."
+}
