@@ -7,6 +7,7 @@ on:
       - 'package.json'
       - 'src/start.ts'
       - 'src/routes/bills/**'
+      - 'src/routes/texas-legislature.votes.tsx'
       - 'src/routes/districts*.tsx'
       - 'src/lib/state-districts*'
       - 'src/routes/admin/bills/**'
@@ -90,3 +91,4 @@ jobs:
           bun scripts/legislature/verify-bill-directory-transport.mjs
           bun scripts/legislature/verify-bill-directory-deep-default.mjs
           bun scripts/legislature/verify-district-route-ownership.mjs
+          bun scripts/legislature/verify-committee-vote-transport.mjs
