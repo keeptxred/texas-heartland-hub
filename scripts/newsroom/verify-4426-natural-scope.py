@@ -24,6 +24,10 @@ HD133_VERIFY_REPAIR_LOCAL = frozenset({HD133_VERIFY_REPAIR_MARKER,"scripts/autho
 HD133_MARKER = "scripts/authority/pending-hd133-staged-authority.json"
 HD133_NEW = frozenset(["src/data/representative-hd133-reviewed.ts","src/lib/representative-hd133-research.ts","src/lib/representative-hd133-research.test.ts","scripts/authority/pending-hd133-staged-authority.json","scripts/authority/verify-hd133-staged-browser.mjs"])
 HD133_LOCAL = HD133_NEW | frozenset(["src/data/representative-authority.ts","src/routes/representatives.$representativeSlug.tsx","src/lib/representative-reviewed-research.ts","src/components/representative-primary-source-research.tsx","src/lib/representative-profile-presentation.test.ts","scripts/legislature/verify-district-route-ownership.mjs", "src/lib/representative-reviewed-outcomes.test.ts"])
+HD131 = "representative-hd131-staged"
+HD131_MARKER = "scripts/authority/pending-hd131-staged-authority.json"
+HD131_NEW = frozenset(["src/data/representative-hd131-reviewed.ts","src/lib/representative-hd131-research.ts","src/lib/representative-hd131-research.test.ts","scripts/authority/pending-hd131-staged-authority.json","scripts/authority/verify-hd131-staged-browser.mjs"])
+HD131_LOCAL = HD131_NEW | frozenset(["src/data/representative-authority.ts","src/routes/representatives.$representativeSlug.tsx","src/lib/representative-reviewed-research.ts","src/components/representative-primary-source-research.tsx","src/lib/representative-profile-presentation.test.ts","scripts/legislature/verify-district-route-ownership.mjs", "src/lib/representative-reviewed-outcomes.test.ts","scripts/authority/verify-representative-pilot-production.py","scripts/authority/test_verify_representative_transport.py"])
 HD130 = "representative-hd130-staged"
 HD130_PROMOTED = "representative-hd130-promoted"
 HD130_PROMOTION_NEW = frozenset(["scripts/authority/verify-hd130-promoted-browser.mjs","scripts/newsroom/hd130-promotion-composite-recovery.py","scripts/newsroom/pending-hd130-promotion.json"])
@@ -96,6 +100,7 @@ def selected(pages, sha):
     capriglione_created = False
     hd130_created = set()
     hd133_created = set()
+    hd131_created = set()
     hd133_promotion_created = set()
     hd133_verify_repair_created = False
     hd130_recovery_created = set()
@@ -129,6 +134,8 @@ def selected(pages, sha):
                 hd133_promotion_created.add(name)
             if name in HD133_NEW and row["status"] == "added":
                 hd133_created.add(name)
+            if name in HD131_NEW and row["status"] == "added":
+                hd131_created.add(name)
             if name in HD130_NEW and row["status"] == "added":
                 hd130_created.add(name)
             if name == CAPRIGLIONE_MARKER and row["status"] == "added":
@@ -166,6 +173,8 @@ def selected(pages, sha):
         return HD133_PROMOTED
     if hd133_created == HD133_NEW and touched == (HD133_LOCAL | SHARED):
         return HD133
+    if hd131_created == HD131_NEW and touched == (HD131_LOCAL | SHARED):
+        return HD131
     if hd130_created == HD130_NEW and touched == (HD130_LOCAL | SHARED):
         return HD130
     if capriglione_created and touched == (CAPRIGLIONE_LOCAL | SHARED):
@@ -282,6 +291,13 @@ def self_test():
     assert selected([page([row(HD133_MARKER,"added")])],sha)==""
     for missing in HD133_LOCAL | SHARED:
         assert HD133 not in selected([page([r for r in hd133 if r["filename"]!=missing])],sha)
+    hd131=[row(x,"added" if x in HD131_NEW else "modified") for x in HD131_LOCAL|SHARED]
+    assert selected([page(hd131)],sha)==HD131
+    assert HD131 not in selected([page([row(x) for x in HD131_LOCAL|SHARED])],sha)
+    assert HD131 not in selected([page(hd131+[row("src/routes/privacy.tsx")])],sha)
+    assert selected([page([row(HD131_MARKER,"added")])],sha)==""
+    for missing in HD131_LOCAL | SHARED:
+        assert HD131 not in selected([page([r for r in hd131 if r["filename"]!=missing])],sha)
     hd=[row(x,"added" if x in HD130_NEW else "modified") for x in HD130_LOCAL|SHARED]
     assert selected([page(hd)],sha)==HD130
     assert HD130 not in selected([page([row(x) for x in HD130_LOCAL|SHARED])],sha)

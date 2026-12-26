@@ -113,6 +113,29 @@ class RepresentativeTransportTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 smoke.check_reviewed_outcomes(bad,c)
 
+    def test_exact_hd131_staged_projection_preserves_central_ledger(self):
+        c = smoke.reviewed_ledger()["alma-allen"]
+        pin = json.loads(smoke.HD131_STAGE_PATH.read_text())
+        rows = []
+        for e in pin["rows"]:
+            links = "".join(f'<a href="{html.escape(url)}">Official</a>' for url in e["links"])
+            rows.append(f'<li data-research-bill="{e["key"]}" data-research-session="{e["session"]}" data-research-role="{e["role"]}" '
+                        f'data-research-last-action="{e["date"]}" data-research-legislature="{e["legislature"]}" data-research-law="{str(e["law"]).lower()}">'
+                        f'<strong>{e["bill"]}</strong><span data-research-role-label="true">{e["roleText"]}</span>'
+                        f'<span data-research-status="true">{e["status"]}</span>{links}</li>')
+        page = "".join(rows)
+        smoke.check_reviewed_outcomes(page,c)
+        for bad in (page.replace("Joint author", "Author", 1),
+                    page.replace("Sponsor in receiving chamber", "Author", 1),
+                    page.replace("Adopted (House resolution; not a law)", "Adopted", 1),
+                    page.replace("Referred to Senate committee; not enacted", "Passed", 1),
+                    page.replace("2025-06-22","2026-01-01",1),
+                    page.replace('data-research-law="true"','data-research-law="false"',1),
+                    page.replace(html.escape(pin["rows"][0]["links"][0]),"https://invalid.example",1),
+                    "".join(rows[1:]),page+rows[0],"".join([rows[1],rows[0],*rows[2:]])):
+            with self.assertRaises(AssertionError):
+                smoke.check_reviewed_outcomes(bad,c)
+
     def test_returns_complete_response_unchanged(self):
         with patch.object(smoke.urllib.request, "urlopen", return_value=Response(
             200, b"<html>expected complete page</html>"
