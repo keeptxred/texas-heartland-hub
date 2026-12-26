@@ -9,9 +9,12 @@ COMBINED = NEWS_SCOPE + "," + SCOPE
 ROW11 = "row11-shop"
 REFERENCE = "rows18-27"
 PRODUCT = "rows46-50-shop"
+COMPANION = "rows11-46-51-73"
+COMPANION_NEW = "scripts/newsroom/verify-shop-companions-11-46-51-73.mjs"
+COMPANION_LOCAL = frozenset({COMPANION_NEW, "src/lib/indexed-product-companions.test.ts", "src/lib/indexed-product-copy.ts"})
 PRODUCT_MODULE = "src/lib/truncated-indexed-product-copy.ts"
 PRODUCT_LOCAL = frozenset({PRODUCT_MODULE, "src/lib/truncated-indexed-product-copy.test.ts", "scripts/newsroom/verify-46-50-shop-responsive.mjs", "src/lib/shop-seo.ts"})
-PRODUCT_PATHS = PRODUCT_LOCAL | {"src/routes/shop.$productId.tsx"}
+PRODUCT_PATHS = PRODUCT_LOCAL | {"src/routes/shop.$productId.tsx", "src/lib/indexed-product-copy.ts"}
 BOOTSTRAP = "scripts/newsroom/pending-signed-recovery-11-18-27.json"
 ROW11_PATHS = frozenset({BOOTSTRAP, "scripts/newsroom/verify-row11-shop-responsive.mjs", "src/routes/shop.$productId.tsx", "src/components/cart-drawer.tsx", "src/lib/cart-context.tsx", "src/lib/shop-seo.ts"})
 REFERENCE_PATHS = frozenset({BOOTSTRAP, "scripts/newsroom/verify-reference-18-27-responsive.mjs", "src/routes/about.tsx", "src/routes/county-elections.tsx", "src/data/counties.ts"})
@@ -53,6 +56,7 @@ def selected(pages, sha):
     seen = set()
     touched = set()
     product_module_created = False
+    companion_created = False
     parent = None
     for i, page in enumerate(pages):
         if not isinstance(page, dict) or page.get("sha") != sha:
@@ -72,6 +76,8 @@ def selected(pages, sha):
                 raise ValueError("invalid or duplicate file change")
             name = row["filename"]
             seen.add(name)
+            if name == COMPANION_NEW and row["status"] == "added":
+                companion_created = True
             if name == PRODUCT_MODULE and row["status"] == "added":
                 product_module_created = True
             if row.get("status") != "unchanged":
@@ -87,17 +93,21 @@ def selected(pages, sha):
     # Other changes to shared SEO or the product route retain all prior scopes.
     if product_module_created and touched == (PRODUCT_LOCAL | SHARED):
         return PRODUCT
+    if companion_created and touched == (COMPANION_LOCAL | SHARED):
+        return COMPANION
     scopes = []
     if NEWS_PATHS.intersection(touched):
         scopes.append(NEWS_SCOPE)
-    if (PATHS - SHARED).intersection(touched):
+    if (PATHS - SHARED).intersection(touched) or "src/lib/indexed-product-copy.ts" in touched:
         scopes.append(SCOPE)
-    if ROW11_PATHS.intersection(touched):
+    if ROW11_PATHS.intersection(touched) or "src/lib/indexed-product-copy.ts" in touched:
         scopes.append(ROW11)
     if REFERENCE_PATHS.intersection(touched):
         scopes.append(REFERENCE)
     if PRODUCT_PATHS.intersection(touched):
         scopes.append(PRODUCT)
+    if COMPANION_LOCAL.intersection(touched) or {"src/routes/shop.$productId.tsx", "src/lib/shop-seo.ts"}.intersection(touched):
+        scopes.append(COMPANION)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
     return ",".join(scopes)
@@ -110,9 +120,9 @@ def self_test():
     def page(rows, **kw):
         return dict(sha=sha, parents=[{"sha": parent}], files=rows) | kw
     assert selected([page([row("src/routes/shop.index.tsx")])], sha) == SCOPE
-    assert selected([page([row("src/routes/shop.$productId.tsx")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT
+    assert selected([page([row("src/routes/shop.$productId.tsx")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     assert selected([page([row("src/routes/shop-seo.ts")])], sha) == ""
-    assert selected([page([row("src/lib/shop-seo.ts")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT
+    assert selected([page([row("src/lib/shop-seo.ts")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     assert selected([page([row("src/routes/bills.tsx")])], sha) == ""
     assert selected([page([row("x/src/routes/shop.index.tsx")])], sha) == ""
     assert selected([page([row("src/routes/shop.index.tsx", "unchanged")])], sha) == ""
@@ -124,18 +134,23 @@ def self_test():
     assert all(selected([page([row(x)])], sha) == (COMBINED if x in PATHS else NEWS_SCOPE) for x in NEWS_PATHS)
     assert selected([page([row(BOOTSTRAP)])], sha) == ROW11 + "," + REFERENCE
     assert selected([page([row(BOOTSTRAP), row(".github/workflows/verify-live-civic-guide-14-19.yml")])], sha) == ROW11 + "," + REFERENCE
-    for x in ROW11_PATHS - {BOOTSTRAP}: assert selected([page([row(x)])], sha) == (SCOPE + "," if x in PATHS else "") + ROW11 + ("," + PRODUCT if x in PRODUCT_PATHS else "")
+    for x in ROW11_PATHS - {BOOTSTRAP}: assert selected([page([row(x)])], sha) == (SCOPE + "," if x in PATHS else "") + ROW11 + ("," + PRODUCT if x in PRODUCT_PATHS else "") + ("," + COMPANION if x in {"src/routes/shop.$productId.tsx", "src/lib/shop-seo.ts"} else "")
     for x in REFERENCE_PATHS - {BOOTSTRAP}: assert selected([page([row(x)])], sha) == REFERENCE
     assert selected([page([row("src/routes/index.tsx"), row("src/routes/about.tsx"), row("src/routes/shop.index.tsx"), row(BOOTSTRAP)])], sha) == COMBINED + "," + ROW11 + "," + REFERENCE
     assert selected([page([row("src/routes/index.tsx"), row(".github/workflows/verify-live-civic-guide-14-19.yml")])], sha) == NEWS_SCOPE
     assert selected([page([row("src/routes/index.tsx"), row("src/routes/shop.index.tsx")])], sha) == COMBINED
     first_product_patch = [row(x, "added" if x == PRODUCT_MODULE else "modified") for x in PRODUCT_LOCAL | SHARED]
     assert selected([page(first_product_patch)],sha)==PRODUCT
-    assert selected([page([row(x) for x in PRODUCT_LOCAL | SHARED])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT
-    assert selected([page(first_product_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT
-    assert selected([page([row(PRODUCT_MODULE),row("src/lib/shop-seo.ts"),row("src/routes/privacy.tsx")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT
+    assert selected([page([row(x) for x in PRODUCT_LOCAL | SHARED])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
+    assert selected([page(first_product_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
+    assert selected([page([row(PRODUCT_MODULE),row("src/lib/shop-seo.ts"),row("src/routes/privacy.tsx")])], sha) == SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     assert selected([page([row(PRODUCT_MODULE)])],sha)==PRODUCT
     assert selected([page([row("scripts/newsroom/verify-46-50-shop-responsive.mjs")])],sha)==PRODUCT
+    first_companion_patch = [row(x, "added" if x == COMPANION_NEW else "modified") for x in COMPANION_LOCAL | SHARED]
+    assert selected([page(first_companion_patch)],sha)==COMPANION
+    assert selected([page([row(x) for x in COMPANION_LOCAL | SHARED])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
+    assert selected([page(first_companion_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
+    assert selected([page([row("src/lib/indexed-product-copy.ts")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -159,7 +174,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 20} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 24} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
