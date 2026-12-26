@@ -17,6 +17,8 @@ on:
       - 'scripts/newsroom/verify-row11-shop-responsive.mjs'
       - 'scripts/newsroom/verify-46-50-shop-responsive.mjs'
       - 'scripts/newsroom/verify-shop-companions-11-46-51-73.mjs'
+      - 'scripts/newsroom/verify-final-six-readers.mjs'
+      - 'src/data/final-six-reader-source.test.ts'
       - 'src/lib/indexed-product-copy.ts'
       - 'src/lib/indexed-product-companions.test.ts'
       - 'src/lib/truncated-indexed-product-copy.ts'
@@ -59,6 +61,7 @@ on:
           - row11-shop
           - rows46-50-shop
           - rows11-46-51-73
+          - final-six-readers
           - rows18-27
           - rows5-13-15-20-29-78
           - rows1-12
@@ -104,6 +107,7 @@ jobs:
           node scripts/newsroom/verify-row11-shop-responsive.mjs --self-test
           node scripts/newsroom/verify-46-50-shop-responsive.mjs --self-test
           node scripts/newsroom/verify-shop-companions-11-46-51-73.mjs --self-test
+          node scripts/newsroom/verify-final-six-readers.mjs --self-test
           node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
           node scripts/newsroom/verify-4426-responsive.mjs --self-test
           python3 scripts/newsroom/verify-4426-natural-scope.py --self-test
@@ -138,7 +142,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$EVENT" == workflow_dispatch ]]; then
-            case "$MANUAL_SCOPE" in rows14-19|row22|row25|editor-note-labels|row53|row11-shop|rows46-50-shop|rows11-46-51-73|rows18-27|rows5-13-15-20-29-78|rows1-12|rows1-12-and-5-13-15-20-29-78) ;; *) exit 2 ;; esac
+            case "$MANUAL_SCOPE" in rows14-19|row22|row25|editor-note-labels|row53|row11-shop|rows46-50-shop|rows11-46-51-73|final-six-readers|rows18-27|rows5-13-15-20-29-78|rows1-12|rows1-12-and-5-13-15-20-29-78) ;; *) exit 2 ;; esac
             if [[ "$MANUAL_SCOPE" == rows1-12-and-5-13-15-20-29-78 ]]; then MANUAL_SCOPE=rows1-12,rows5-13-15-20-29-78; fi
             printf 'selected=%s\n' "$MANUAL_SCOPE" >> "$GITHUB_OUTPUT"
           elif [[ "$EVENT" == workflow_run ]]; then
@@ -329,6 +333,7 @@ jobs:
             row11-shop) node scripts/newsroom/verify-row11-shop-responsive.mjs --self-test ;;
             rows46-50-shop) node scripts/newsroom/verify-46-50-shop-responsive.mjs --self-test ;;
             rows11-46-51-73) node scripts/newsroom/verify-shop-companions-11-46-51-73.mjs --self-test ;;
+            final-six-readers) node scripts/newsroom/verify-final-six-readers.mjs --self-test ;;
             rows18-27) node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test ;;
             rows5-13-15-20-29-78) node scripts/newsroom/verify-4426-responsive.mjs --self-test ;;
             rows1-12) node scripts/newsroom/verify-1-12-news-receipts.mjs --self-test ;;
@@ -415,6 +420,22 @@ jobs:
         with:
           name: exact-rows11-46-51-73-responsive-${{ steps.identity.outputs.sha }}
           path: artifacts/ktr-shop-companions-11-46-51-73/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify final six reader surfaces, one default public Bills visit
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.selected_fixtures.outcome == 'success' && contains(format(',{0},', steps.scope.outputs.selected), ',final-six-readers,') }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.identity.outputs.worker }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/newsroom/verify-final-six-readers.mjs
+      - name: Upload strict final six reader report and screenshots
+        if: ${{ always() && contains(format(',{0},', steps.scope.outputs.selected), ',final-six-readers,') && steps.identity.outcome == 'success' && hashFiles('artifacts/ktr-final-six-readers/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-final-six-readers-responsive-${{ steps.identity.outputs.sha }}
+          path: artifacts/ktr-final-six-readers/
           if-no-files-found: error
           retention-days: 14
       - name: Verify contact row 53 at 320, 390 and 1440 pixels

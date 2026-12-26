@@ -10,6 +10,9 @@ ROW11 = "row11-shop"
 REFERENCE = "rows18-27"
 PRODUCT = "rows46-50-shop"
 COMPANION = "rows11-46-51-73"
+FINAL = "final-six-readers"
+FINAL_SCRIPT = "scripts/newsroom/verify-final-six-readers.mjs"
+FINAL_LOCAL = frozenset({FINAL_SCRIPT, "src/data/final-six-reader-source.test.ts", "src/data/article-bodies.ts"})
 COMPANION_NEW = "scripts/newsroom/verify-shop-companions-11-46-51-73.mjs"
 COMPANION_LOCAL = frozenset({COMPANION_NEW, "src/lib/indexed-product-companions.test.ts", "src/lib/indexed-product-copy.ts"})
 PRODUCT_MODULE = "src/lib/truncated-indexed-product-copy.ts"
@@ -57,6 +60,7 @@ def selected(pages, sha):
     touched = set()
     product_module_created = False
     companion_created = False
+    final_created = False
     parent = None
     for i, page in enumerate(pages):
         if not isinstance(page, dict) or page.get("sha") != sha:
@@ -76,6 +80,8 @@ def selected(pages, sha):
                 raise ValueError("invalid or duplicate file change")
             name = row["filename"]
             seen.add(name)
+            if name == FINAL_SCRIPT and row["status"] == "added":
+                final_created = True
             if name == COMPANION_NEW and row["status"] == "added":
                 companion_created = True
             if name == PRODUCT_MODULE and row["status"] == "added":
@@ -95,6 +101,8 @@ def selected(pages, sha):
         return PRODUCT
     if companion_created and touched == (COMPANION_LOCAL | SHARED):
         return COMPANION
+    if final_created and touched == (FINAL_LOCAL | SHARED):
+        return FINAL
     scopes = []
     if NEWS_PATHS.intersection(touched):
         scopes.append(NEWS_SCOPE)
@@ -108,6 +116,8 @@ def selected(pages, sha):
         scopes.append(PRODUCT)
     if COMPANION_LOCAL.intersection(touched) or {"src/routes/shop.$productId.tsx", "src/lib/shop-seo.ts"}.intersection(touched):
         scopes.append(COMPANION)
+    if (FINAL_LOCAL - {"src/data/article-bodies.ts"}).intersection(touched):
+        scopes.append(FINAL)
     if not scopes and SHARED.intersection(touched):
         scopes.append(SCOPE)
     return ",".join(scopes)
@@ -151,6 +161,11 @@ def self_test():
     assert selected([page([row(x) for x in COMPANION_LOCAL | SHARED])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     assert selected([page(first_companion_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
     assert selected([page([row("src/lib/indexed-product-copy.ts")])],sha)==SCOPE + "," + ROW11 + "," + PRODUCT + "," + COMPANION
+    first_final_patch = [row(x,"added" if x==FINAL_SCRIPT else "modified") for x in FINAL_LOCAL | SHARED]
+    assert selected([page(first_final_patch)],sha)==FINAL
+    assert selected([page(first_final_patch+[row("src/routes/privacy.tsx")])],sha)==SCOPE + "," + FINAL
+    assert selected([page([row("src/data/article-bodies.ts")])],sha)==""
+    assert selected([page([row(FINAL_SCRIPT)])],sha)==FINAL
     negatives = [
         [],
         [page([row("x")], sha="c" * 40)],
@@ -174,7 +189,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 24} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 28} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
