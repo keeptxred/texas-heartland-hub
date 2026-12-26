@@ -30,39 +30,59 @@ type BillSummary = {
   current_status_label: string;
 };
 
+/** One deadline for both existing reads, even if a transport ignores cancellation. */
+function readWithinVoteDeadline<T>(query: PromiseLike<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(signal.reason);
+      return;
+    }
+    const abort = () => reject(signal.reason);
+    signal.addEventListener('abort', abort, { once: true });
+    Promise.resolve(query).then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+  });
+}
+
 export const Route = createFileRoute('/texas-legislature/votes')({
   loader: async () => {
-    const { data: voteRows, error: voteError } = await db
-      .from('bill_committee_history')
-      .select('id,bill_id,committee_name,action_description,action_type,vote_date,source_url,legislative_committees(committee_name,committee_slug)')
-      .not('vote_date', 'is', null)
-      .order('vote_date', { ascending: false })
-      .limit(250);
+    // A single bounded budget; do not replay either read or expose incomplete results.
+    const signal = AbortSignal.timeout(5_000);
+    let stage = 'committee-history';
+    const unavailable = () => ({ votes: [] as VoteActivity[], bills: [] as BillSummary[], dataUnavailable: true });
+    try {
+      const { data: voteRows, error: voteError } = await readWithinVoteDeadline<{ data: VoteActivity[] | null; error: unknown }>(db
+        .from('bill_committee_history')
+        .select('id,bill_id,committee_name,action_description,action_type,vote_date,source_url,legislative_committees(committee_name,committee_slug)')
+        .not('vote_date', 'is', null)
+        .order('vote_date', { ascending: false })
+        .limit(250)
+        .retry(false)
+        .abortSignal(signal), signal);
 
-    if (voteError) {
-      console.error('[legislature-votes] committee-history query failed', voteError);
-      return { votes: [] as VoteActivity[], bills: [] as BillSummary[], dataUnavailable: true };
-    }
+      if (voteError || signal.aborted || !Array.isArray(voteRows)) throw new Error('committee-history unavailable');
 
-    const votes = (voteRows ?? []) as VoteActivity[];
-    const billIds = [...new Set(votes.map((vote) => vote.bill_id))];
-    let bills: BillSummary[] = [];
+      const votes = voteRows;
+      const billIds = [...new Set(votes.map((vote) => vote.bill_id))];
+      let bills: BillSummary[] = [];
 
-    if (billIds.length) {
-      const { data: billRows, error: billError } = await db
-        .from('bills')
-        .select('id,bill_identifier,legislature_number,session_code,bill_type,bill_number,caption,current_status_label')
-        .in('id', billIds);
+      if (billIds.length) {
+        stage = 'bill-lookup';
+        const { data: billRows, error: billError } = await readWithinVoteDeadline<{ data: BillSummary[] | null; error: unknown }>(db
+          .from('bills')
+          .select('id,bill_identifier,legislature_number,session_code,bill_type,bill_number,caption,current_status_label')
+          .in('id', billIds)
+          .retry(false)
+          .abortSignal(signal), signal);
 
-      if (billError) {
-        console.error('[legislature-votes] bill lookup failed', billError);
-        return { votes, bills: [] as BillSummary[], dataUnavailable: true };
+        if (billError || signal.aborted || !Array.isArray(billRows)) throw new Error('bill-lookup unavailable');
+        bills = billRows;
       }
 
-      bills = (billRows ?? []) as BillSummary[];
+      return { votes, bills, dataUnavailable: false };
+    } catch {
+      console.error('[legislature-votes] normalized vote data unavailable', stage, signal.aborted ? 'deadline' : 'read');
+      return unavailable();
     }
-
-    return { votes, bills, dataUnavailable: false };
   },
   head: () => ({
     meta: [
@@ -98,7 +118,9 @@ function LegislativeVoteReference() {
       <section className="mt-8" aria-labelledby="committee-vote-activity">
         <div className="flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-wide text-primary">Latest available records</p><h2 id="committee-vote-activity" className="mt-2 text-3xl font-bold">Committee vote activity</h2></div><p className="text-sm text-muted-foreground">Showing up to 250 recorded vote-date entries</p></div>
         <div className="mt-5 divide-y rounded-xl border bg-card">
-          {votes.length ? votes.map((vote) => {
+          {dataUnavailable ? (
+            <p className="p-6 text-muted-foreground" role="status">The vote records could not be loaded. No current record count can be confirmed; consult Texas Legislature Online.</p>
+          ) : votes.length ? votes.map((vote) => {
             const bill = billById.get(vote.bill_id);
             const committeeName = vote.committee_name || vote.legislative_committees?.committee_name || 'Legislative committee';
             const committeeSlug = vote.legislative_committees?.committee_slug;
