@@ -246,8 +246,8 @@ export const Route = createFileRoute("/news/$slug")({
       "texas-energy-economy-overview": "Texas Energy Economy: Oil, Gas, Power & ERCOT",
     };
     const seo = buildSeo({
-      title: indexedGuideTitle[article.slug] ?? article.title,
-      description: article.dek,
+      title: article.legacyPublicNoindexArchive ? "Texas Soccer and the 2026 World Cup Archive" : indexedGuideTitle[article.slug] ?? article.title,
+      description: article.legacyPublicNoindexArchive ? "Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report." : article.dek,
       path,
       image: article.image,
       imageAlt,
