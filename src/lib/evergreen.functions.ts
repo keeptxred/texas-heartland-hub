@@ -14,6 +14,7 @@ import {
 import { readCompleteCloudSitemapRows } from "@/lib/cloud-sitemap-pages";
 import { getChatNewsFallbackBySlug } from "@/lib/chat-news-fallback";
 import { historicalNewsReferenceUpdatedAt } from "@/lib/historical-news-reference-context";
+import { LEGACY_SOCCER_ARCHIVE_SLUG, qualifyLegacySoccerArchive } from "@/lib/legacy-soccer-archive";
 
 export type EvergreenSection = {
   heading: string;
@@ -56,6 +57,7 @@ export type EvergreenArticle = {
   kind: string;
   keywords: string[] | null;
   body: EvergreenBody | null;
+  legacyPublicNoindexArchive?: true;
 };
 
 const GENERIC_VISIBLE_CONTENT = [
@@ -170,7 +172,8 @@ function sanitizeEvergreenBody(body: EvergreenBody, publishedAt: string): Evergr
 export const getEvergreenBySlug = createServerFn({ method: "GET" })
   .validator((d) => z.object({ slug: z.string().min(1).max(120) }).parse(d))
   .handler(async ({ data }): Promise<EvergreenArticle | null> => {
-    const fallback = getChatNewsFallbackBySlug(data.slug) as EvergreenArticle | null;
+    const exactLegacyArchive = data.slug === LEGACY_SOCCER_ARCHIVE_SLUG;
+    const fallback = exactLegacyArchive ? null : getChatNewsFallbackBySlug(data.slug) as EvergreenArticle | null;
     const supabase = client();
     if (!supabase) return fallback;
 
@@ -178,11 +181,18 @@ export const getEvergreenBySlug = createServerFn({ method: "GET" })
     // list loader. Object-mode `.maybeSingle()` made a valid production article
     // disappear behind a 404 even though the same row was visible in `/news`.
     // Slugs are unique in production, so one ordered/limited row is sufficient.
-    const { data: rows, error } = await supabase
+    // Keep both literal select contracts separately typed. Only the selected
+    // branch is executed, so this adds a field, not another provider request.
+    const result = exactLegacyArchive ? await supabase
+      .from("daily_articles")
+      .select("slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind,quality_flags")
+      .eq("slug", data.slug)
+      .limit(1) : await supabase
       .from("daily_articles")
       .select("slug,category,title,dek,author,source_name,source_url,image_url,image_category,featured_image_url,image_alt_text,seo_headline,discover_category,seo_keywords,ctr_score,headline_variants,published_at,updated_at,keywords,body_json,kind")
       .eq("slug", data.slug)
       .limit(1);
+    const { data: rows, error } = result;
     if (error) {
       console.error("getEvergreenBySlug lookup failed", { slug: data.slug, code: error.code });
       return fallback;
@@ -191,8 +201,10 @@ export const getEvergreenBySlug = createServerFn({ method: "GET" })
     if (!row || !PUBLIC_ARTICLE_KINDS.has(row.kind)) return fallback;
     const rawBody = (row as { body_json?: EvergreenBody | null }).body_json ?? null;
     if (!rawBody) return fallback;
-    const body = sanitizeEvergreenBody(rawBody, row.published_at);
-    if (!meetsArticleMainWordCount(row.kind, body)) return fallback;
+    const archiveBody = exactLegacyArchive ? await qualifyLegacySoccerArchive(row, rawBody) : null;
+    if (exactLegacyArchive && !archiveBody) return null;
+    const body = archiveBody ?? sanitizeEvergreenBody(rawBody, row.published_at);
+    if (!exactLegacyArchive && !meetsArticleMainWordCount(row.kind, body)) return fallback;
     return {
       slug: row.slug,
       category: row.category,
@@ -216,6 +228,7 @@ export const getEvergreenBySlug = createServerFn({ method: "GET" })
       kind: row.kind,
       keywords: (row as { keywords?: string[] | null }).keywords ?? null,
       body,
+      ...(archiveBody ? { legacyPublicNoindexArchive: true as const } : {}),
     };
   });
 
