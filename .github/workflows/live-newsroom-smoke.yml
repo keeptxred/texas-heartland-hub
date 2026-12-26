@@ -57,6 +57,7 @@ jobs:
     outputs:
       composite_ready: ${{ steps.composite_close.outputs.ready }}
       house_rights_ready: ${{ steps.house_rights_close.outputs.ready }}
+      representative_outcomes_ready: ${{ steps.representative_outcomes_close.outputs.ready }}
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -88,6 +89,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
         run: python3 scripts/newsroom/house-rights-composite-recovery.py open /tmp/ktr-house-rights-opening.json
+      - name: Open exact scheduled representative outcome source receipt
+        id: representative_outcomes_open
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/representative-outcomes-composite-recovery.py open /tmp/ktr-representative-outcomes-opening.json
       - name: Verify Cloudflare rewrite provider
         run: |
           node <<'NODE'
@@ -160,6 +170,24 @@ jobs:
         with:
           name: house-rights-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ktr-house-rights-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Close exact scheduled representative outcome source receipt
+        id: representative_outcomes_close
+        if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.representative_outcomes_open.outcome == 'success' && steps.representative_outcomes_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: python3 scripts/newsroom/representative-outcomes-composite-recovery.py close /tmp/ktr-representative-outcomes-opening.json /tmp/ktr-representative-outcomes-source-receipt.json
+      - name: Upload exact representative outcome source receipt
+        if: ${{ steps.representative_outcomes_close.outcome == 'success' && steps.representative_outcomes_close.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: representative-outcomes-strict-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-representative-outcomes-source-receipt.json
           if-no-files-found: error
           retention-days: 14
 
@@ -287,5 +315,104 @@ jobs:
         with:
           name: exact-house-rights-composite-recovery-${{ github.sha }}
           path: artifacts/ktr-house-portrait-rights/
+          if-no-files-found: error
+          retention-days: 14
+
+  recover-representative-outcomes-acceptance:
+    name: recover-representative-outcomes-acceptance
+    needs: [smoke-live-newsroom, flyover-coverage]
+    if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && needs.smoke-live-newsroom.result == 'success' && needs.flyover-coverage.result == 'success' && needs.smoke-live-newsroom.outputs.representative_outcomes_ready == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    concurrency:
+      group: ktr-representative-outcomes-composite-recovery-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate exact representative outcome composite source and signed Worker identity
+        id: outcomes_bind
+        run: python3 scripts/newsroom/representative-outcomes-composite-recovery.py verify /tmp/ktr-representative-outcomes-authenticated-source-receipt.json /tmp/ktr-representative-outcomes-validated-composite.json
+      - uses: actions/setup-node@v5
+        if: steps.outcomes_bind.outputs.verified == 'true'
+        with:
+          node-version: "24"
+      - name: Install locked browser tools for the exact recovered rights readers
+        if: steps.outcomes_bind.outputs.verified == 'true'
+        working-directory: scripts/lobbying/responsive-deps
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify exact recovery and representative outcome reader native controls
+        if: steps.outcomes_bind.outputs.verified == 'true'
+        env:
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: |
+          python3 scripts/newsroom/representative-outcomes-composite-recovery.py --self-test
+          node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs --self-test
+      - name: Verify the recovered exact 111 representative outcome routes
+        if: steps.outcomes_bind.outputs.verified == 'true'
+        env:
+          KTR_EXPECTED_WORKER_VERSION: ${{ steps.outcomes_bind.outputs.worker }}
+          KTR_EXPECTED_SHA: ${{ github.sha }}
+          KTR_DEPLOY_RUN: ${{ steps.outcomes_bind.outputs.ordinary_run }}
+          NODE_PATH: ${{ github.workspace }}/scripts/lobbying/responsive-deps/node_modules
+        run: node scripts/authority/verify-representative-reviewed-outcomes-browser.mjs
+      - name: Independently rebind exact representative outcome source and Worker after reader
+        if: steps.outcomes_bind.outputs.verified == 'true'
+        run: python3 scripts/newsroom/representative-outcomes-composite-recovery.py verify-close /tmp/ktr-representative-outcomes-authenticated-source-receipt.json /tmp/ktr-representative-outcomes-validated-composite.json artifacts/ktr-representative-outcomes
+      - name: Upload explicit representative outcome composite journal
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcomes-composite-journal-${{ github.sha }}
+          path: /tmp/ktr-representative-outcomes-validated-composite.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered outcome group 1
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-representative-outcomes/group-1/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcome-composite-group-1-${{ github.sha }}
+          path: artifacts/ktr-representative-outcomes/group-1/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered outcome group 2
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-representative-outcomes/group-2/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcome-composite-group-2-${{ github.sha }}
+          path: artifacts/ktr-representative-outcomes/group-2/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered outcome group 3
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-representative-outcomes/group-3/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcome-composite-group-3-${{ github.sha }}
+          path: artifacts/ktr-representative-outcomes/group-3/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered outcome group 4
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-representative-outcomes/group-4/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcome-composite-group-4-${{ github.sha }}
+          path: artifacts/ktr-representative-outcomes/group-4/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload exact recovered outcome group 5
+        if: ${{ always() && steps.outcomes_bind.outputs.verified == 'true' && hashFiles('artifacts/ktr-representative-outcomes/group-5/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-representative-outcome-composite-group-5-${{ github.sha }}
+          path: artifacts/ktr-representative-outcomes/group-5/
           if-no-files-found: error
           retention-days: 14

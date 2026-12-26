@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "representative-ten-outcomes",
+  "parent": "4a4579594a98b33a2a6285aee72af769d6cd4222",
+  "originalFailedOrdinary": 51922301468,
+  "originalFailedWorker": "54a76124-b6e1-410d-bf07-eb90c4f0b9b6",
+  "pins": {
+    "src/data/representatives.ts": "b5aabfdc6c1c7dedafae61b9ea521e5ee05869e3",
+    "src/data/texas-legislators.generated.ts": "9eda3e517ca76c5c342595c486bc4061afb6a1a5",
+    "docs/operations/representative-authority-inventory.json": "c478961cd08a8d6add64d695b99e071ac69a3626",
+    "scripts/authority/representative-house-portrait-ledger.json": "6fc2606f1f3c578df8bdf10656963c8d79049603",
+    "scripts/authority/representative-reviewed-outcomes-ledger.json": "823ec9d0485d73f8ae8d84312a4b63c23d2dbb69",
+    "scripts/authority/verify-representative-pilot-production.py": "c05c8a4a38a29042c99911b1a43bb99bbddd6f04",
+    "scripts/authority/verify-representative-reviewed-outcomes-browser.mjs": "fc0498fc168336b36d36ff72a12cfb73c3f99b3c",
+    "src/lib/representative-reviewed-outcomes.ts": "41820e818560d989cd57e77481e51462841c3a7e",
+    "src/lib/representative-reviewed-research.ts": "793b8e7faa33b4a9eb6b669710ab25107383d270",
+    "src/components/representative-primary-source-research.tsx": "f8e6851f1717afe6e63334f6e73eeea37e25d73d",
+    "src/data/representative-research-script2.json": "a78ef20aab67399fb4fcb03afe3160be775e09b5",
+    "src/data/representative-research-pilot.json": "2b07a1180077e45b09e3b9366d26db605d9b3f80",
+    "src/routes/representatives.tsx": "b08f40d6693a2432c4e3ce4c61f68a9513b445bb",
+    "src/routes/representatives.$representativeSlug.tsx": "5a6ae5990c6cbba4865862a523aa994bbf92b1c9",
+    "src/routes/sitemap-representatives[.]xml.ts": "f20b16942455dac5926bd97df3836b0d7d3342d7",
+    "scripts/news/smoke-live-newsroom.mjs": "e797a897f065f97a409072047d643da4ea941458",
+    "scripts/news/worker-origin-canonical-fetch.mjs": "de455a96202ad6793fc74ed526ce5a279e63483e",
+    "src/routes/api/public/hooks/ingest-feeds.ts": "b919e66c888e57ec57c03da05ecd5681fb02e744",
+    "scripts/newsroom/bills-composite-recovery.py": "9b122fa4fe5ab14ddf4ceb180f359190e228e9e1",
+    "scripts/newsroom/house-rights-composite-recovery.py": "8e4771bdaf400a163567fc1f287160d450ab8b1e"
+  },
+  "notes": "One-shot exact ten reviewed outcomes reader acceptance only. Original technical release and 111/255 raw proof successful, independent strict newsroom source failure remains failure. Own new revision must pass ordinary source gate or later naturally scheduled compatible strict source receipt on same exact signed Worker. No source invocation, database or grade change."
+}

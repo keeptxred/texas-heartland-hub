@@ -13,7 +13,7 @@ COMPANION = "rows11-46-51-73"
 FINAL = "final-six-readers"
 BILLS = "bills-default-contrast"
 REPRESENTATIVE = "representative-ten-outcomes"
-REP_PATHS = frozenset({"src/lib/representative-reviewed-outcomes.ts","scripts/authority/representative-reviewed-outcomes-ledger.json","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"})
+REP_PATHS = frozenset({"scripts/newsroom/representative-outcomes-composite-recovery.py","scripts/newsroom/pending-representative-outcomes-recovery.json","src/lib/representative-reviewed-outcomes.ts","scripts/authority/representative-reviewed-outcomes-ledger.json","scripts/authority/verify-representative-reviewed-outcomes-browser.mjs"})
 HOUSE_RIGHTS = "representative-house-rights"
 DIRECTORY_RIGHTS = "representative-directory-rights"
 DIRECTORY_ROUTE = "src/routes/representatives.tsx"
@@ -201,6 +201,7 @@ def self_test():
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
     assert selected([page([row("scripts/newsroom/pending-house-rights-recovery.json","added"),row("scripts/newsroom/house-rights-composite-recovery.py","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==HOUSE_RIGHTS
     assert selected([page([row(x) for x in REP_PATHS | SHARED])],sha)==REPRESENTATIVE
+    assert selected([page([row("scripts/newsroom/representative-outcomes-composite-recovery.py","added"),row("scripts/newsroom/pending-representative-outcomes-recovery.json","added"),row(".github/workflows/live-newsroom-smoke.yml"),row(".github/workflows/verify-live-civic-guide-14-19.yml"),row("scripts/newsroom/verify-4426-natural-scope.py")])],sha)==REPRESENTATIVE
     assert selected([page([row("src/lib/representative-reviewed-outcomes.ts","added")])],sha)==REPRESENTATIVE
     assert selected([page([row("src/lib/representative-reviewed-outcomes.ts"),row("src/routes/privacy.tsx")])],sha)==SCOPE+","+REPRESENTATIVE
     assert selected([page([row("src/lib/representative-profile-presentation.ts")])],sha)==""
@@ -228,7 +229,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("malformed pagination accepted")
-    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 48} positive/skip controls and {len(negatives)} negative controls passed")
+    print(f"{len(NEWS_PATHS) + len(ROW11_PATHS) + len(REFERENCE_PATHS) + 49} positive/skip controls and {len(negatives)} negative controls passed")
 
 
 if __name__ == "__main__":
