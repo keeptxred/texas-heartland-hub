@@ -19,6 +19,9 @@ on:
       - 'scripts/newsroom/verify-shop-companions-11-46-51-73.mjs'
       - 'scripts/newsroom/verify-final-six-readers.mjs'
       - 'scripts/newsroom/verify-bills-final-contrast.mjs'
+      - 'scripts/newsroom/bills-composite-recovery.py'
+      - 'scripts/newsroom/pending-bills-contrast-recovery.json'
+      - '.github/workflows/live-newsroom-smoke.yml'
       - 'src/routes/bills/index.tsx'
       - 'src/data/final-six-reader-source.test.ts'
       - 'src/lib/indexed-product-copy.ts'
@@ -112,6 +115,7 @@ jobs:
           node scripts/newsroom/verify-shop-companions-11-46-51-73.mjs --self-test
           node scripts/newsroom/verify-final-six-readers.mjs --self-test
           node scripts/newsroom/verify-bills-final-contrast.mjs --self-test
+          python3 scripts/newsroom/bills-composite-recovery.py --self-test
           node scripts/newsroom/verify-reference-18-27-responsive.mjs --self-test
           node scripts/newsroom/verify-4426-responsive.mjs --self-test
           python3 scripts/newsroom/verify-4426-natural-scope.py --self-test
