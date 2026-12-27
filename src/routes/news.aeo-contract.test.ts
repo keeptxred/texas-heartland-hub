@@ -25,6 +25,25 @@ describe("news article SEO/AEO contract", () => {
     expect(source).toContain("scripts: article.noindex ? [] : [");
   });
 
+  it("uses the same evidenced image and byline decisions in head and reader and preserves noindex archives", () => {
+    expect(source.match(/articleSearchImage\(article.image, isUsableSeoImage\(article.image\)/g)).toHaveLength(2);
+    expect(source).toContain('...(articleImage ? { image: articleImage, thumbnailUrl: seo.image } : {})');
+    expect(source).toContain('imageWidth: imageEvidence.width');
+    expect(source).toContain('width={imageEvidence.width}');
+    expect(source).not.toContain('width={1280}');
+    expect(source.match(/articleSearchAuthor\(article.author,/g)).toHaveLength(2);
+    expect(source).not.toContain('authorSlug(article.author)');
+    expect(source).toContain('isLegacyArchive || !authorIdentity.profilePath');
+    expect(source).toContain('!isLegacyArchive && article.noindex !== true ? <>Explore our');
+    expect(source).toContain('to="/sources"');
+    expect(source).toContain('to="/contact"');
+    expect(source).toContain('!isLegacyArchive && article.noindex !== true && article.slug === "texas-border-policy-full-guide"');
+    expect(source).toContain('to="/texas-border-security"');
+    expect(source).toContain('scripts: article.noindex ? [] : [');
+    const hub = readFileSync(new URL("./texas-border-security.tsx", import.meta.url), "utf8");
+    expect(hub).toContain('href: "/news/texas-border-policy-full-guide"');
+  });
+
   it("keeps visible evidence and answer-oriented article fields", () => {
     expect(source).toContain(">Sources</h2>");
     expect(source).not.toContain("Official Sources");
