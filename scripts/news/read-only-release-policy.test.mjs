@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { REPO, MARKER, BOOTSTRAP_PARENT, BOOTSTRAP_PATHS, READER_SCOPES, authorizeMode, authorizeEditorial, hasOlderReleaseWork, exactDeployRun } from "./read-only-release-policy.mjs";
+import { REPO, MARKER, BOOTSTRAP_PARENT, BOOTSTRAP_PATHS, READER_SCOPES, authorizeMode, authorizeEditorial, hasOlderReleaseWork, exactDeployRun, authorizePRPreflight, noOlderReleaseWork } from "./read-only-release-policy.mjs";
 const sha="b".repeat(40),tree="c".repeat(40),head="d".repeat(40);
 const diff=Object.entries(BOOTSTRAP_PATHS).map(([path,pin])=>({path,...pin,post:"e".repeat(40)}));
 const manifest={schema:1,intent:"one-shot-bootstrap",parent:BOOTSTRAP_PARENT,reviewedPr:99,files:diff.filter(x=>x.path!==MARKER)};
@@ -51,6 +51,35 @@ describe("exact protected read-only infrastructure",()=>{
     for(const [key,value] of Object.entries({name:"workflow_dispatch",attempt:"2",ref:"refs/heads/draft",repository:"fork/repo",after:head}))expect(()=>authorizeEditorial(facts,manifest,{...event,[key]:value})).toThrow();
     expect(()=>authorizeEditorial({...facts,pr:{...pr,headTree:head}},manifest,event)).toThrow();
     expect(()=>authorizeEditorial(facts,null,event)).toThrow();
+  });
+  it("premerge verifies actual candidate identity and complete older-run inventory before marked release",()=>{
+    const merge="a".repeat(40),base=BOOTSTRAP_PARENT,event={name:"pull_request",attempt:"1",ref:"refs/pull/99/merge",headRepo:REPO,baseRepo:REPO,baseRef:"main",headSha:head,baseSha:base,number:99};
+    const candidate={head,base,merge,parents:[merge,base,head],tree,headTree:tree,current:base,repository:REPO,number:99,diff,event};
+    let called=[];
+    const inventory=(sha)=>{called.push(sha);return true};
+    expect(authorizePRPreflight(candidate,manifest,inventory)).toBe("read-only-premerge");
+    expect(called).toEqual([head]);
+    called=[];
+    expect(authorizePRPreflight({...candidate,diff:diff.filter(x=>x.path!==MARKER)},null,inventory)).toBe("ordinary");
+    expect(called).toEqual([]);
+    for(const [key,value] of Object.entries({head:base,base:head,merge:head,parents:[merge,head,base],tree:"1".repeat(40),headTree:"1".repeat(40),current:head,repository:"fork/repo",number:100,diff:[...diff,{path:"unapproved"}]}))
+      expect(()=>authorizePRPreflight({...candidate,[key]:value},manifest,inventory)).toThrow();
+    for(const [key,value] of Object.entries({name:"push",attempt:"2",ref:"refs/pull/100/merge",headRepo:"fork/repo",baseRepo:"other/repo",baseRef:"draft",headSha:base,baseSha:head,number:100}))
+      expect(()=>authorizePRPreflight({...candidate,event:{...event,[key]:value}},manifest,inventory)).toThrow();
+    expect(()=>authorizePRPreflight(candidate,{...manifest,reviewedPr:0},inventory)).toThrow();
+    expect(()=>authorizePRPreflight(candidate,manifest,()=>false)).toThrow();
+    expect(()=>authorizePRPreflight(candidate,manifest,()=>{throw Error("incomplete");})).toThrow();
+    let statuses=[];
+    const none=(path)=>{statuses.push(path);return {total_count:0,workflow_runs:[]}};
+    const counts=[];
+    expect(noOlderReleaseWork(head,none,(state,total,returned)=>counts.push([state,total,returned]))).toBe(true);
+    expect(counts).toEqual(["queued","in_progress","requested","waiting","pending"].map(state=>[state,0,0]));
+    expect(statuses).toEqual(["queued","in_progress","requested","waiting","pending"].map(state=>"actions/runs?per_page=100&status="+state));
+    const old={head_sha:base,path:".github/workflows/ensure-cloudflare-production-current.yml",event:"schedule"};
+    expect(noOlderReleaseWork(head,()=>({total_count:1,workflow_runs:[old]}))).toBe(false);
+    expect(()=>noOlderReleaseWork(head,()=>({total_count:2,workflow_runs:[old]}))).toThrow();
+    expect(()=>noOlderReleaseWork(head,()=>({total_count:1,workflow_runs:[{...old,head_sha:""}]}))).toThrow();
+    expect(()=>noOlderReleaseWork(head,()=>({total_count:1,workflow_runs:[]}))).toThrow();
   });
   it("authenticates exact successful upstream deploy identity only",()=>{
     const run={workflow_id:334803970,path:".github/workflows/deploy-cloudflare-after-verify.yml",head_sha:sha,head_repository:{full_name:REPO},head_branch:"main",event:"workflow_run",run_attempt:1,status:"completed",conclusion:"success"};

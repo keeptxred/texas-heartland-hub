@@ -30,7 +30,7 @@
       "old": null,
       "mode": "100644",
       "status": "A",
-      "post": "9eb0eb0a44b49d6ebb2a216fc33d36e41e60b132"
+      "post": "58b4c8b802343511c17872fbc64bb6cb4c963a68"
     },
     {
       "path": "scripts/news/source-read-only-receipt.mjs",
@@ -86,7 +86,7 @@
       "old": null,
       "mode": "100644",
       "status": "A",
-      "post": "5448e4b3a7e31619b696a978938844b960c43da3"
+      "post": "2b0b01e5dee7ad2e275e033562a9cebaf3c50832"
     },
     {
       "path": "scripts/news/source-read-only-receipt.test.mjs",
@@ -122,6 +122,13 @@
       "mode": "100644",
       "status": "M",
       "post": "63551a55a05299a9b003b311e1876a7736a19260"
+    },
+    {
+      "path": ".github/workflows/publication-writers.yml",
+      "old": "17980d110991d64dc1e957e2b50529fbdb32711a",
+      "mode": "100644",
+      "status": "M",
+      "post": "dfe1c03ce9be1d053ab8d609cfd87337668e45fc"
     }
   ]
 }

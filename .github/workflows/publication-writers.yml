@@ -20,10 +20,12 @@ on:
       - 'scripts/shared/validate-publication-writers.mjs'
       - '.github/workflows/run-daily-news-now.yml'
       - '.github/workflows/publication-writers.yml'
+      - '.github/ktr-readonly-release-intent.json'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: publication-writers-${{ github.event.pull_request.number || github.ref }}
@@ -35,6 +37,22 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+      - name: Authenticate older release inventory for explicit read-only PR only
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Ordinary PRs perform only a local exact marker-change test; no API call.
+          if git diff --quiet --no-renames HEAD^1 HEAD -- '.github/ktr-readonly-release-intent.json'; then
+            exit 0
+          else
+            result=$?
+            test "$result" -eq 1
+          fi
+          node scripts/news/read-only-release-policy.mjs pr-preflight
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14

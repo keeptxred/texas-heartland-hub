@@ -90,6 +90,11 @@ export const BOOTSTRAP_PATHS = {
     "mode": "100644",
     "status": "A"
   },
+  ".github/workflows/publication-writers.yml": {
+    "old": "17980d110991d64dc1e957e2b50529fbdb32711a",
+    "mode": "100644",
+    "status": "M"
+  },
   ".github/workflows/editorial-acceptance.yml": {
     "old": "5e0f419b064fac2502207593c29592957ea37be4",
     "mode": "100644",
@@ -184,11 +189,14 @@ export function authorizeReviewedDiff(facts, manifest) {
   if (!changedIntent(facts.diff)) return "ordinary";
   const { sha,parent,diff,pr,tree,current,repository } = facts;
   need(repository===REPO && SHA.test(sha) && sha===current && SHA.test(tree) && SHA.test(parent),"Exact current main required");
+  need(manifest&&pr?.number===manifest.reviewedPr && pr.merged===true && pr.repository===REPO && pr.base==="main" && pr.mergeSha===sha &&
+    pr.baseSha===parent && pr.headTree===tree && pr.checkedHead===pr.headSha && pr.checkSuccess===true,"Exact merged, checked PR tree required");
+  return authorizeExactScope(parent,diff,manifest);
+}
+function authorizeExactScope(parent,diff,manifest) {
   need(manifest && Object.keys(manifest).sort().join(",")==="files,intent,parent,reviewedPr,schema" && manifest.schema===1 &&
     manifest.parent===parent && Number.isSafeInteger(manifest.reviewedPr) && manifest.reviewedPr>0 && Array.isArray(manifest.files) && manifest.files.length>0,
     "Invalid explicit release manifest");
-  need(pr?.number===manifest.reviewedPr && pr.merged===true && pr.repository===REPO && pr.base==="main" && pr.mergeSha===sha &&
-    pr.baseSha===parent && pr.headTree===tree && pr.checkedHead===pr.headSha && pr.checkSuccess===true,"Exact merged, checked PR tree required");
   const bootstrap=manifest.intent==="one-shot-bootstrap", scope=bootstrap?BOOTSTRAP_PATHS:READER_SCOPES[manifest.intent];
   need(scope && (bootstrap?parent===BOOTSTRAP_PARENT:parent!==BOOTSTRAP_PARENT) &&
     diff.length===Object.keys(scope).length+(bootstrap?0:1) && manifest.files.length===diff.length-1,"Unreviewed release intention or scope");
@@ -228,17 +236,21 @@ const run=(command,args)=>execFileSync(command,args,{encoding:"utf8",timeout:350
 const git=(...args)=>run("git",args).trim();
 const api=path=>JSON.parse(run("gh",["api","repos/"+REPO+"/"+path]));
 export const currentMain=()=>api("git/ref/heads/main").object.sha;
-const baseFacts=sha=>{
-  need(SHA.test(sha)&&git("rev-parse","HEAD")===sha,"Checked-out source is not exact");
-  const parents=git("rev-list","--parents","-n","1",sha).split(" ");
-  need(parents.length>=2&&parents[0]===sha&&SHA.test(parents[1]),"Missing exact parent");
-  const parent=parents[1],tree=git("rev-parse",sha+"^{tree}");
+const rawDiff=(parent,sha)=>{
   const raw=run("git",["diff-tree","--no-commit-id","-r","--raw","--no-renames","-z",parent,sha]).split("\0"),diff=[];
   for(let i=0;i<raw.length-1;i+=2){
     const m=/^:(\d{6}) (\d{6}) ([0-9a-f]{40}) ([0-9a-f]{40}) ([A-Z])$/.exec(raw[i]);
     need(m&&raw[i+1],"Malformed exact git diff");
     diff.push({path:raw[i+1],old:m[5]==="A"?null:m[3],post:m[5]==="D"?null:m[4],status:m[5],mode:m[2]});
   }
+  return diff;
+};
+const baseFacts=sha=>{
+  need(SHA.test(sha)&&git("rev-parse","HEAD")===sha,"Checked-out source is not exact");
+  const parents=git("rev-list","--parents","-n","1",sha).split(" ");
+  need(parents.length>=2&&parents[0]===sha&&SHA.test(parents[1]),"Missing exact parent");
+  const parent=parents[1],tree=git("rev-parse",sha+"^{tree}");
+  const diff=rawDiff(parent,sha);
   if(changedIntent(diff))need(parents.length===2,"Expected exact one-parent read-only squash");
   return {sha,parent,tree,diff};
 };
@@ -274,14 +286,44 @@ export function hasOlderReleaseWork(runs,sha) {
       (path===".github/workflows/run-daily-news-now.yml"&&r.event==="workflow_dispatch");
   });
 }
-function noOlderReleaseWork(sha) {
+export function noOlderReleaseWork(sha,load=api,onInventory) {
   const records=[];
   for(const state of ["queued","in_progress","requested","waiting","pending"]) {
-    const data=api("actions/runs?per_page=100&status="+state);
+    const data=load("actions/runs?per_page=100&status="+state);
+    if(onInventory)onInventory(state,Number.isSafeInteger(data.total_count)?data.total_count:null,Array.isArray(data.workflow_runs)?data.workflow_runs.length:null);
     need(Number.isSafeInteger(data.total_count)&&Array.isArray(data.workflow_runs)&&data.total_count===data.workflow_runs.length,"Incomplete bounded active workflow inventory");
     records.push(...data.workflow_runs);
   }
   return !hasOlderReleaseWork(records,sha);
+}
+export function authorizePRPreflight(facts,manifest,inventoryCheck) {
+  if(!changedIntent(facts.diff))return "ordinary";
+  const {head,base,merge,parents,tree,headTree,current,repository,event,number}=facts;
+  need(repository===REPO&&event?.name==="pull_request"&&event.attempt==="1"&&event.ref==="refs/pull/"+number+"/merge"&&
+    Number.isSafeInteger(number)&&number>0&&SHA.test(head)&&SHA.test(base)&&SHA.test(merge)&&head!==base&&merge!==head&&merge!==base&&
+    Array.isArray(parents)&&parents.length===3&&parents[0]===merge&&parents[1]===base&&parents[2]===head&&
+    SHA.test(tree)&&tree===headTree&&current===base&&event.headRepo===REPO&&event.baseRepo===REPO&&event.baseRef==="main"&&event.headSha===head&&event.baseSha===base&&event.number===number,
+    "Exact current protected PR merge tree required");
+  need(manifest?.reviewedPr===number,"Wrong marked PR identity");
+  authorizeExactScope(base,facts.diff,manifest);
+  need(inventoryCheck(head)===true,"Older release workflow work remains or inventory unavailable");
+  return "read-only-premerge";
+}
+export function resolvePRPreflight() {
+  const e=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,"utf8")),pr=e.pull_request;
+  const merge=git("rev-parse","HEAD"),parents=git("rev-list","--parents","-n","1",merge).split(" ");
+  need(SHA.test(merge)&&parents.length===3&&parents[0]===merge&&SHA.test(parents[1])&&SHA.test(parents[2]),"Missing exact PR preflight merge parents");
+  const diff=rawDiff(parents[1],merge);
+  if(!changedIntent(diff))return "ordinary";
+  need(merge===process.env.GITHUB_SHA,"Checked-out merge is not exact PR event SHA");
+  const facts={head:parents[2],base:parents[1],merge,parents,tree:git("rev-parse",merge+"^{tree}"),
+    headTree:git("rev-parse",parents[2]+"^{tree}"),current:currentMain(),repository:process.env.GITHUB_REPOSITORY,number:e.number,diff,
+    event:{name:process.env.GITHUB_EVENT_NAME,attempt:process.env.GITHUB_RUN_ATTEMPT,ref:process.env.GITHUB_REF,headRepo:pr?.head?.repo?.full_name,
+      baseRepo:pr?.base?.repo?.full_name,baseRef:pr?.base?.ref,headSha:pr?.head?.sha,baseSha:pr?.base?.sha,number:pr?.number}};
+  return authorizePRPreflight(facts,manifestOf(),head=>{
+    console.log(`Protected PR inventory head=${head} base=${facts.base} number=${facts.number}`);
+    return noOlderReleaseWork(head,api,(state,total,returned)=>console.log(`Active workflow inventory ${state}: total=${total} returned=${returned}`));
+  });
 }
 function manifestOf(){return JSON.parse(readFileSync(MARKER,"utf8"));}
 function reviewedFacts(facts,manifest){return {...facts,current:currentMain(),repository:REPO,pr:reviewedPR(facts.sha,facts.parent,facts.tree,manifest)};}
@@ -312,6 +354,7 @@ function cli(args){const [action,sha,a,b]=args;let mode;
   else if(action==="intent")mode=resolveIntent(sha);
   else if(action==="downstream")mode=resolveDownstream(sha,a);
   else if(action==="editorial")mode=resolveEditorial(sha);
+  else if(action==="pr-preflight")mode=resolvePRPreflight();
   else throw new Error("Unknown release policy command");
   process.stdout.write(mode+"\n");
 }
