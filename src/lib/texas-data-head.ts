@@ -6,8 +6,8 @@ import { dataReferenceSourceCollectionJsonLd } from "@/lib/data-reference-struct
 export function texasDataHead(dataset: TexasDataSet) {
   const path = `/data/${dataset.slug}`;
   const url = `${SITE_URL}${path}`;
-  const published = dataset.slug === "border-security" ? "2026-09-06" : dataset.updated;
-  const seo = buildSeo({ title: dataset.slug === "border-security" ? "Texas Border Security Spending Tracker" : dataset.title, description: dataset.dek, path, type: "article", publishedTime: `${published}T12:00:00-05:00`, modifiedTime: `${dataset.updated}T12:00:00-05:00`, section: "Texas Data Center", author: "Keep TX Red Data Desk" });
+  const published = dataset.slug === "border-security" ? "2026-09-06" : (dataset.published ?? dataset.updated);
+  const seo = buildSeo({ title: dataset.slug === "border-security" ? "Texas Border Security Spending Tracker" : dataset.title, description: dataset.slug === "crime-public-safety" ? "Texas public-safety data: reported crime, offense rates, clearances, felony court activity, corrections populations and comparison limits." : dataset.dek, path, type: "article", publishedTime: `${published}T12:00:00-05:00`, modifiedTime: `${dataset.updated}T12:00:00-05:00`, section: "Texas Data Center", author: "Keep TX Red Data Desk" });
   return { meta: seo.meta, links: seo.links, scripts: [
     { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`, headline: dataset.title, description: dataset.dek, datePublished: published, dateModified: dataset.updated, articleSection: "Texas Data Center", mainEntityOfPage: { "@type": "WebPage", "@id": url }, hasPart: { "@id": `${url}#source-directory` }, author: { "@type": "Organization", name: "Keep TX Red Data Desk", url: `${SITE_URL}/about` }, publisher: { "@type": "Organization", name: "Keep TX Red", url: SITE_URL } }) },
     { type: "application/ld+json", children: JSON.stringify(dataReferenceSourceCollectionJsonLd(dataset)) },
