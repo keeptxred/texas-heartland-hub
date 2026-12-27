@@ -136,3 +136,37 @@ describe("exact protected read-only infrastructure",()=>{
     for(const [key,value] of Object.entries({workflow_id:1,path:"old",head_sha:head,head_repository:{full_name:"fork/repo"},head_branch:"draft",event:"workflow_dispatch",run_attempt:2,status:"in_progress",conclusion:"failure"}))expect(()=>exactDeployRun({...run,[key]:value},sha)).toThrow();
   });
 });
+
+describe("fixed additional reader scopes reviewed with the bootstrap",()=>{
+  it("preserves the initial three and authorizes only six exact later scopes",()=>{
+    expect(Object.entries(READER_SCOPES).map(([intent,scope])=>[intent,Object.keys(scope).length])).toEqual([
+      ["reader-stage-1",2],["reader-stage-2",8],["reader-stage-3",2],
+      ["reader-stage-5-government-history",5],["reader-stage-6-political-history",15],
+      ["reader-stage-7-tefa",3],["reader-stage-8-policy-route-and-facts",64],
+      ["reader-stage-9-data-eight",8],["reader-stage-10-finite-guide-metadata",15],
+    ]);
+    const seen=new Set(),parent="f".repeat(40),marker={path:MARKER,status:"M",old:"1".repeat(40),post:"2".repeat(40),mode:"100644"};
+    const event={name:"push",attempt:"1",ref:"refs/heads/main",repository:REPO,after:sha};
+    for(const [intent,scope] of Object.entries(READER_SCOPES)){
+      const files=Object.entries(scope).map(([path,row])=>({path,...row}));
+      for(const row of files){
+        expect(seen.has(row.path)).toBe(false);seen.add(row.path);
+        expect(/^(?:\.github\/|src\/server\.ts$|src\/start\.ts$|src\/routes\/api\/|supabase\/|scripts\/news\/)/.test(row.path)).toBe(false);
+      }
+      const next={...facts,parent,pr:{...pr,baseSha:parent},diff:[...files,marker]},approval={...manifest,intent,parent,files};
+      expect(authorizeMode(next,approval)).toBe("read-only");
+      expect(authorizeEditorial(next,approval,event)).toBe("read-only");
+      for(const mutation of [{old:"9".repeat(40)},{post:"9".repeat(40)},{mode:"100755"},{status:"R"},{path:"src/server.ts"},{previousPath:"other"}]){
+        const bad={...files[0],...mutation},changed=[bad,...files.slice(1)];
+        expect(()=>authorizeMode({...next,diff:[...changed,marker]},{...approval,files:changed})).toThrow();
+      }
+      expect(()=>authorizeMode({...next,diff:[...files.slice(1),marker]},approval)).toThrow();
+      expect(()=>authorizeMode({...next,diff:[files[0],...files.slice(1,-1),files[0],marker]},approval)).toThrow();
+      expect(()=>authorizeMode(next,{...approval,intent:"reader-stage-4-civic-metadata"})).toThrow();
+      expect(()=>authorizeMode(next,{...approval,intent:"reader-*"})).toThrow();
+      expect(()=>authorizeMode({...next,diff:[...files,{...marker,status:"M",mode:"100755"}]},approval)).toThrow();
+      expect(authorizeMode({...next,diff:files},null)).toBe("ordinary");
+    }
+    expect(seen.size).toBe(122);
+  });
+});

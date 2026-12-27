@@ -179,6 +179,678 @@ export const READER_SCOPES = {
       "status": "M",
       "mode": "100644"
     }
+  },
+  "reader-stage-5-government-history": {
+    "src/components/government-history-authority-page.tsx": {
+      "old": "bb87cb91b633d8bd28d7481094e85c860a2a2ebe",
+      "post": "d29b661a704395f1f4f6ac77a36fce9c46ba55ee",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/components/texas-supreme-court-history-page.tsx": {
+      "old": "0256fbab83ab5c0299f4f988c6d21a811c4b27b1",
+      "post": "6947982173b700cdf82a8cebeece2ee73e863658",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/components/texas-court-of-criminal-appeals-history-page.tsx": {
+      "old": "ddf6284417e7d18ff33e50361081251594309c7f",
+      "post": "4546118e64f51cb6ed0fcbc5b1b3ff1547d30379",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/components/texas-judicial-selection-history-page.tsx": {
+      "old": "c773f21a28c5ecd4cb640e7c7732463728c5b30b",
+      "post": "38f2db1dbd455516d0b723532737f527b952f785",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/components/government-history-social-metadata.test.ts": {
+      "old": null,
+      "post": "84b1866cd6748aeb875e3a42e46c03da8067c744",
+      "status": "A",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-6-political-history": {
+    "src/routes/districts.index.tsx": {
+      "old": "06dd7897a637d03f4c1361c91542ef6d650ef59c",
+      "post": "8b19004c45f6c6d5be13d9580bb2eb1811dfcad4",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/issues/texas-policy-handbook.tsx": {
+      "old": "2f2111ec223b02d6d5a2bb11128b94360f05b74a",
+      "post": "73d19e211532aaa3d792e8dd19fc7f755dcb86da",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/issues/texas-government-accountability-handbook.tsx": {
+      "old": "a586e16975f97dc9be14dd0853fb5bd35eb4a1a0",
+      "post": "2a820ed4dd51f42af8df27c2f43168a6597d46e0",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/issues/texas-local-government-handbook.tsx": {
+      "old": "d844609d989f52f45a37d79a15143976433fd7f9",
+      "post": "9ad15f8c1ec58acdd4971cb77b67b3c5bdbe8ae1",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/tools/texas-spending-growth-cap.tsx": {
+      "old": "bf66ddf0f9f68423a2cfaa34e10b3b6b07be435f",
+      "post": "1932faa7f2c8a3d1762973ad08dcf0d4f6ad8396",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/tools/texas-tax-structure-comparison.tsx": {
+      "old": "6b9d5301dc6d6c87a8c0314f4f1c4fb1de22ebb8",
+      "post": "831b8126ce3cd27ad9b36b2a5a5ad7f0fb939e0b",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/tools/texas-rainy-day-fund.tsx": {
+      "old": "74422096b8ae57ddf52bc3ff09e33ab6553a42d6",
+      "post": "25b795bc0956536a5549c8b084a66fd82179f633",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/tools/texas-budget-headroom.tsx": {
+      "old": "14afe3c85db5e3348244289bfa7edd1f3083d07a",
+      "post": "167ffb0248d9e1d23e0701c3824bb864afbd28f3",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/texas-political-history-authority.ts": {
+      "old": "9080be31e4f001e69ca3c67cf87755587f2829c5",
+      "post": "bd8960ce389091c0611a61c28e0711c0925175fe",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/texas-republic-government-authority.ts": {
+      "old": "4c3ba321dd0b7e0ccc25383dd71586302c2b531b",
+      "post": "e8095b15b38348cd4f0f62d8d31c49db9d303ca6",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/components/political-history-authority-page.tsx": {
+      "old": "680139e75e73cc1b9087b157b4b8e17cecf3f565",
+      "post": "bd1e0e623daf8d6f07ef4b328c12bc3dc16011e9",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/proactive-reader-discovery-rotation3.test.ts": {
+      "old": null,
+      "post": "75428b1a1596c7364ec42c829280ff9c7949964e",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/data/texas-civil-war-reconstruction-authority.ts": {
+      "old": "2a7bc774e9e5cc8646d47701f1e57c70f41eaf37",
+      "post": "02ac2195ee48e4cf192976ec277c38fd60c445c9",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/texas-political-eras-authority.ts": {
+      "old": "ef0465172b05e9dac0caa8253ce23f0af943a23f",
+      "post": "6fbb041f22a89795c2a1e4c39125e5ef516f222e",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/texas-political-reference.tsx": {
+      "old": "69d76a9e9dc79c5f917546b873d66e3d2409e333",
+      "post": "e0e63c86680511b062aafd24d3dd3f36e1f38143",
+      "status": "M",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-7-tefa": {
+    "src/routes/civic-tools.education-freedom-account-guide.tsx": {
+      "old": "77843eb98d60bd9287319e8ba1c2dc9a182baadb",
+      "post": "4a60baf0553647d175405a7af95b441b948eac3a",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/tefa-year-one-screen.ts": {
+      "old": null,
+      "post": "e54ee0e41b525a8b45e6e3ad389bb796bf7fbc0f",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/lib/tefa-year-one-screen.test.ts": {
+      "old": null,
+      "post": "373e17ebe3fda9558cb33f3e822b4cd761ad4b12",
+      "status": "A",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-8-policy-route-and-facts": {
+    "src/routes/policy.advanced-nuclear-energy.tsx": {
+      "old": "fdafcc03e81739a1fbd16b66dd5552939f5b0135",
+      "post": "1701f1a470537b3a4493b0bdd5c01e5642b4575a",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.agriculture-family-farms.tsx": {
+      "old": "166d9f7c34e16bd79c52a9b8fbbf7b3b8a927b5c",
+      "post": "d507fec801bef690db905c7dd3c0d9ceb005b302",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.ai-governance.tsx": {
+      "old": "516ff1454766020a79708df0e6282c80d32bedfa",
+      "post": "356faa1944ebdd63f9b4d3f00c83f2834f6d94e4",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.app-store-parental-controls.tsx": {
+      "old": "55477a070dc15905e4280c2dc04ae94501807bd7",
+      "post": "d3d38a5573a9728269dd0cef6c9eeee00961b748",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.assisted-suicide.tsx": {
+      "old": "40e701c054dda440db5d46d36708dfbb593312a4",
+      "post": "964d2f11cdd6ce5a250ee06402fd7caabf3abbec",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.biometric-privacy.tsx": {
+      "old": "4b836811debd22f74149cae3b3bfb792f6601e0b",
+      "post": "b74d0d9aea449e5a8a89b13b8caa28bacef7428e",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.bitcoin-reserve.tsx": {
+      "old": "e6aaa075499b7c97af1bb3a74704611e500b9765",
+      "post": "8d3a271d9c473e294f6395885cd949e93e859f0f",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.campus-free-speech.tsx": {
+      "old": "87dcd5ba965cc109078604e0fc9a080c8148cd14",
+      "post": "0969ed7f1a63adf941aeb48f47a57f2c5dbd700e",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.career-technical-workforce.tsx": {
+      "old": "d7384000aff826854e61ca7a2f941de811f2ca9b",
+      "post": "befb5512990c90345e17dabb0eba9d4f09fd9e2d",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.central-bank-digital-currency.tsx": {
+      "old": "4af82620c7cee09054cb9323c00545492ff6271d",
+      "post": "8bcf88d7981b739e7eebe0187f9ef6e7b2e845f7",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.charter-schools.tsx": {
+      "old": "85dab2453cbbd0d547023a08b74e2429f6db634d",
+      "post": "a5894409d724797c763cc1d5c2ada5d1f7564171",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.china-investment-restrictions.tsx": {
+      "old": "982a87f14a4e96cf3d8e4f19e9673b5732e2c7df",
+      "post": "55e31cd724fa7c48a24f43b499c0ccf964afc595",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.constitutional-tax-protections.tsx": {
+      "old": "f2e5c52bcf123a1fbff7b9badade50f1594505d2",
+      "post": "6ba6bf22abb0614d793b5331319b90b0278fe644",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.consumable-hemp-cannabis.tsx": {
+      "old": "b346fe84750e96b6f7ed41e197ffb54759455635",
+      "post": "5858dc1a09b87753f373250dc4da042e93db1b04",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy-tracker-static-route-binding.test.ts": {
+      "old": null,
+      "post": "34bf0d2b3ebb1b079d463175cad7247e7453799a",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/policy.consumer-data-privacy.tsx": {
+      "old": "a2ab5448d7ce1bb47c017f7675e8cfe978e2cf08",
+      "post": "8a013775ad326ec059cf81927f47180a1ba1d2bf",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.critical-minerals-rare-earths.tsx": {
+      "old": "93160ed236ae95854d28799f43bbaa2a0e320a2c",
+      "post": "1f41e66362305be7b6cbc291f311158b003070e9",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.data-brokers.tsx": {
+      "old": "f62523cbd011388870e7dcb8daad090b4d765a25",
+      "post": "274de2ddb683477363ab99c752d073375e40ea78",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.data-centers-large-loads.tsx": {
+      "old": "5f3f97be36fc27d2369b00416d7b50862220b711",
+      "post": "15092416bb859e9b1aa1978ee9be927ea062ec24",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.e-verify-employment.tsx": {
+      "old": "6dd87bb3fe7ac54a5dc4c250a7f435d3e9da1339",
+      "post": "422628d4a6054369ee9ad46c2bf88b22f9ae3f38",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.election-integrity.tsx": {
+      "old": "c9840fa0aee1cbcbfd790d52d70ddae9a466ba8b",
+      "post": "aaf842f547df5d3228986d307cb09bc4c98e098e",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.esg-energy-boycotts.tsx": {
+      "old": "ab8bd4e8aad4079ad6ab0fa6b40edce7f7bf757e",
+      "post": "8d88d3ee88e2b958efe6c833bd30b787ebb02d93",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.faith-based-child-welfare.tsx": {
+      "old": "3072964fe11c9f76704cd4f3e606e5db123c8487",
+      "post": "8bce7756800abc16e4dbc5b6915a9f8254140999",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.foreign-adversary-property.tsx": {
+      "old": "d943f789aa37267da8a8f019ca8ed362ed3d8673",
+      "post": "19fe86cedec10a4428f6036bc96b251ca7b23cc1",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.genetic-data-privacy.tsx": {
+      "old": "a0aa4789105098c978fd4c15ab4ca2cda2259de0",
+      "post": "54c319931d52b479648fdd49c0320b084b7245e4",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.higher-education-dei.tsx": {
+      "old": "ce757d4ddb8592136227ca1876975a3ab4abe77d",
+      "post": "04ec197ef38c5b2fa301d6dedec946ffa0cad059",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.homeschool-autonomy.tsx": {
+      "old": "beef2a76cb74e1347e55c4aeb42ccc74716171dd",
+      "post": "59dffeacf8c420d665bfde4042fd28c31927acc7",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.local-preemption-regulatory-consistency.tsx": {
+      "old": "038215bdd971ca4fbac9c0f26bed430d8ea3b202",
+      "post": "80d01d48aef57166173833dccd7b474a66cbaa06",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.medical-freedom.tsx": {
+      "old": "c6681ebda2d70ea161522af202689ff204d5a871",
+      "post": "478c9d5abab981f0106a30daa9d1927d68c67b53",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.minor-gender-transition-medical-law.tsx": {
+      "old": "974ec14a5e22dfcdd4c27b14ba1f7f61b19b153f",
+      "post": "0577b322756b609a0b315208c8458360167beed8",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.occupational-licensing-mobility.tsx": {
+      "old": "e5b25679d219e815502c28cdcc2a2601b5d89f8a",
+      "post": "f32191a2982949a319226ef88bbcc83631f033f6",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.online-age-verification.tsx": {
+      "old": "9edad9fe8505b5614663d56d12f56a06366d329e",
+      "post": "fb4b0bfb24c7b07a10a5be5b0adba403d7e09c64",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.parental-rights.tsx": {
+      "old": "c110d71cedb1fb0589f6409fffc962ce9888673d",
+      "post": "5087fa0c71003c2cce72d710b12ce131a8b3bf82",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.public-sector-labor.tsx": {
+      "old": "034837570a29d7055691b830cd63e812fe135443",
+      "post": "c0b3b564565e968488506424705bdaa94c1bb4d1",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.regulatory-reform-treo.tsx": {
+      "old": "666a31cac5986781a399f44f04604582599ef369",
+      "post": "6f0a278d21fef0efe8487173897871efc6afcdbd",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy-tracker-static-route-binding-rotation9.test.ts": {
+      "old": null,
+      "post": "1d695db96a9b6633a0e15cb089938bc4e527a1d6",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/policy.religious-liberty.tsx": {
+      "old": "3e2ddaabb60c11f832de9e46cf8bc20fa37a5974",
+      "post": "b439481d346c894ee2c234ac6a631cb4bda6d073",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.right-to-work.tsx": {
+      "old": "6c94499d3e07c1bead998f093a3e6e3d80a6dc63",
+      "post": "976f7f09acf4c17085e492640f033c243736f480",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.school-library-materials.tsx": {
+      "old": "afce25ef15ce2965b5c5f292bdec48849d23ae73",
+      "post": "aaf0c659a85df72d44930c27ab8d3c4895f31470",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.school-safety-security.tsx": {
+      "old": "c97b53d8c2db397aa243eeae1c54db0fc2c01983",
+      "post": "289ba762ff244ccaa5f96f4fa01103fbaf893bb8",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.scope-act-online-minors.tsx": {
+      "old": "68e2782ece0e59f65d2348804a07041964a221ce",
+      "post": "3cb3f2d21002e46f79d36741d787c032378b9594",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.semiconductor-manufacturing.tsx": {
+      "old": "82557f04d8600f7c8572b85524fc1a56d592ea8e",
+      "post": "719c3abd7a0e47bc697530918508a4e7cbc67d67",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.state-federal-power.tsx": {
+      "old": "011c2375db6848ac05b8b0180e45ee038381813f",
+      "post": "ce101408d9f9df13862e00351761fdc4af3fa320",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.tanf-work-participation.tsx": {
+      "old": "a53df2cceb75e0a0388f03e48913a740a3cf8872",
+      "post": "d336eb2596189be814758401aac0c7665faf03d2",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.texas-cyber-command.tsx": {
+      "old": "c8ee734e6bfebbf5f8f4d642b21263240aa9e539",
+      "post": "8e2fe020986a8024d6cba9b13868ccb901e0653c",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.violent-offense-bail.tsx": {
+      "old": "49c65c8c7f5a4234a06480dba7132ea602605766",
+      "post": "84facedbc4fe9f9b417b262d85fa74aed7b95d1d",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy.womens-sports.tsx": {
+      "old": "6f12c3e7776f090422c72477f9547891a6dbaf5e",
+      "post": "291d3163645df4ceedb2788812a2771ee52b64bb",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/policy-tracker-static-route-binding-rotation10.test.ts": {
+      "old": null,
+      "post": "0879e073141210c0740f73bcb9c471e3b8c74660",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave13-upgrades.ts": {
+      "old": "5e463614fe46a0895d1c55352503882b895b8dfd",
+      "post": "401b7e015c62fc3ad599272e373c9bca394aa4c7",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave14-upgrades.ts": {
+      "old": "99676f6e6b03ea3e7c6c3074569c257f1493a276",
+      "post": "8057709a191a1eb18988340ab2241f0180f567b0",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave15-upgrades.ts": {
+      "old": "1a264acb0236e674239a9ee179fed3bf14078290",
+      "post": "6b0a6faad68c37ab3e530e81e3b7884dac0c1976",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave10-upgrades.ts": {
+      "old": "50db7aadc7f3f3dc4ae46fbb093bc0c762ed2b52",
+      "post": "69ca22986d44252d3b3e6859e31bf2499a109d54",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave11-upgrades.ts": {
+      "old": "524997eff596482a263def42c732210a29618703",
+      "post": "4b057ceb9623927803edfa8e321398f2492f9d72",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave8-upgrades.ts": {
+      "old": "014eab1cbf70f9ff23b1591b2bc555ee2be22739",
+      "post": "7dcb3cb470bf18761a04d66d9d5aba3b952b6ad3",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave4-upgrades.ts": {
+      "old": "1ea1f7017daec7f78ade01ee3054f332e10ac073",
+      "post": "a5d5f61cff0341af876c657b1a5d0131cdc1e2cd",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave6-upgrades.ts": {
+      "old": "a88cc05c8243b73912197f49cb26ba44c712333a",
+      "post": "abebc8876a972d57cf9e1872d61bbec919ee30f9",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave5-upgrades.ts": {
+      "old": "39cbb815c6c338240596334703a39ca42b8743cf",
+      "post": "eedbc3282f88a89ce9ea7655e5bcd47eceff3720",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave7-upgrades.ts": {
+      "old": "6b9a733f6c1be69d83698bb233337ce2b8369de2",
+      "post": "ddc40493eb02272b796e2915ac9cbdf167e62d45",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave12-upgrades.ts": {
+      "old": "443628a4402bb50743b0c27c1e40bd7b12c10057",
+      "post": "8cdb5e26b792f4cf27b6ccd9f0c0cf7bec3fc6e7",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-trackers-wave16.ts": {
+      "old": "8fb8968bb65a65c696a1158e6368f39ea54bd2e8",
+      "post": "43d1ac17f1020f7bc6f50cc893fea972b8736489",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave16-upgrades.ts": {
+      "old": "cbd52088c6ba826601e7915fdfccef55e48544c9",
+      "post": "d5569e1a2fe0e778a14aa5de8bcacb32b6f67f5e",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave3-upgrades.ts": {
+      "old": "98c5a63008c1aff624c4e375afddbb080f576f98",
+      "post": "580df969ddd1f211acb4e0f3528ce9522f05ecea",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave18-upgrades.ts": {
+      "old": "d6df317cb416ec2a1094eac402ba95b18bc12789",
+      "post": "8f00d68d377019e063d8b0e69cb7c0966928ef07",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/policy-tracker-wave20-upgrades.ts": {
+      "old": "c16d3bd30cdf1792ee3cf207860daf142f0996c1",
+      "post": "74896d070cac0bea2425dcc7de0aae64a0d9611d",
+      "status": "M",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-9-data-eight": {
+    "src/data/texas-data-catalog.ts": {
+      "old": "b749985b1ce915c92b43680d51ba6b448f42a711",
+      "post": "ececee8b54af65d0190ef6ec112880cedfb619ea",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/data/accountability-data-catalog.ts": {
+      "old": "e04b103fa73855c78c8a6f2d79b0d6de04d27030",
+      "post": "35e18afe0383b48b8f13ecadd795201493d33987",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/data-detail-indexability.ts": {
+      "old": "e6c54b6ad4a48cc11f2015f44f1acd44aa638f1c",
+      "post": "cb743d1a018e87d16b67305fd3017db13a392f9f",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/data.index.tsx": {
+      "old": "2199d714f6535afa3bb53536af218b8e3526f42e",
+      "post": "92344b5f88a2683e8be506ba360bb17c1b2f0834",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/texas-data-head.ts": {
+      "old": "3161f8f4b58eda7ca0bd523faccb078c04b66b41",
+      "post": "9125d950d10e5b59cacd0df332cb7781b3e23402",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/data-tax-contracts-editorial-hold.test.ts": {
+      "old": null,
+      "post": "32883cd46dd5a1e7aec816e2dedd62fc47c53226",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/data-energy-water-editorial-hold.test.ts": {
+      "old": null,
+      "post": "904093010518f84fef950984e61f9d4939a48247",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/data-rules-elections-editorial-hold.test.ts": {
+      "old": null,
+      "post": "d21b553f54698d995aea8925754cedc8befbbb79",
+      "status": "A",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-10-finite-guide-metadata": {
+    "src/components/cornerstone-guide-page.tsx": {
+      "old": "81523560412a2b27c27ae63cbafff543c11496e0",
+      "post": "862cec1aa9bc0a0ea4699a03b4d3e15dea04d5c4",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-source-reader-rotation14.test.ts": {
+      "old": null,
+      "post": "06a6ce305af93f53d97d33d281d1bf3e45f2533d",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation15.test.ts": {
+      "old": null,
+      "post": "6af1008a758b1e12d69714c3eecb8cf88f24a165",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation16.test.ts": {
+      "old": null,
+      "post": "63c958962f0fab79410a3f074700d68795101771",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation17.test.ts": {
+      "old": null,
+      "post": "470e6e1349239a48109cd5ad3f70bf8b2457925f",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation18.test.ts": {
+      "old": null,
+      "post": "f4cf695cbc26a62d0dc11c7a0d7140e85e7a9c51",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation19.test.ts": {
+      "old": null,
+      "post": "0895728c188a1089f2f5cf371d550fdc1b2940bb",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation20.test.ts": {
+      "old": null,
+      "post": "db79aee6b23ef42a3595159974bf89f2d77f8489",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation21.test.ts": {
+      "old": null,
+      "post": "71cde90b83cd76de4515280ad83fece5800f566a",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation22.test.ts": {
+      "old": null,
+      "post": "7daaad6327ec7be6e8a1fda3b267ddd55c2a4f08",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation23.test.ts": {
+      "old": null,
+      "post": "a5bb9dffb5ba8e780716c21ebdbae57311d5bda2",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation24.test.ts": {
+      "old": null,
+      "post": "c63f4fe4c4bcc50bdf07223f91eb59c81c61aac1",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation25.test.ts": {
+      "old": null,
+      "post": "ea2c316a226a1702f7824a93ee09ea305f0eb417",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation26.test.ts": {
+      "old": null,
+      "post": "86d388371e5650b2f4a8993e9f21b43e5f91c34d",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/dynamic-guide-reader-rotation27.test.ts": {
+      "old": null,
+      "post": "6542e576246adc07b4e8822078cdc0328d5648e3",
+      "status": "A",
+      "mode": "100644"
+    }
   }
 };
 const SHA = /^[0-9a-f]{40}$/;
