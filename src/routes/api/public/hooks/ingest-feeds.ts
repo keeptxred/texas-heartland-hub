@@ -412,12 +412,13 @@ function normalizeDbSource(row: { source_name: string; rss_url: string | null; c
   return { name, url, category: row.category, mode: "rss" };
 }
 
-async function loadSources(): Promise<{ sources: Source[]; skippedLegacyYoutube: number }> {
+async function loadSources(requireComplete = false): Promise<{ sources: Source[]; skippedLegacyYoutube: number }> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const list: Source[] = [...DIRECT_SOURCES];
   const seen = new Set(list.map((source) => `${source.mode}:${source.url.toLowerCase()}`));
   let skippedLegacyYoutube = 0;
   const { data, error } = await supabaseAdmin.from("content_sources").select("source_name,rss_url,category,enabled").eq("enabled", true).not("rss_url", "is", null);
+  if (error && requireComplete) throw new Error("Complete configured source read required for read-only verification");
   if (error) console.warn("[ingest-feeds] content_sources read failed", error.message);
   for (const row of (data ?? []) as Array<{ source_name: string; rss_url: string | null; category: string | null }>) {
     const normalized = normalizeDbSource(row);
@@ -775,9 +776,9 @@ async function backfillTrendSourceAdaptive(
   return { splits: 0, retries: singletonRetry, error: { code: error.code, message: error.message } };
 }
 
-async function handler() {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { sources, skippedLegacyYoutube } = await loadSources();
+async function runFeedDiscovery(mode: "ingest" | "read-only") {
+  if (mode !== "ingest" && mode !== "read-only") throw new Error("Invalid source mode");
+  const { sources, skippedLegacyYoutube } = await loadSources(mode === "read-only");
   const configuredDirect = sources.filter((source) => !isGoogleNewsDiscoveryTransport(source.url));
   const allGoogle = sources.filter((source) => isGoogleNewsDiscoveryTransport(source.url));
   const googleWindow = rotateGoogleSources(allGoogle);
@@ -818,7 +819,8 @@ async function handler() {
   let attributionRetries = 0;
   let attributionFailures = 0;
   let rssBodiesRecovered = 0;
-  if (rows.length > 0) {
+  if (mode === "ingest" && rows.length > 0) {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const existingLinks = new Set<string>();
     const attributionNeededLinks = new Set<string>();
     const lookupBatches = partitionFeedLinkLookups(rows.map(row => row.link));
@@ -992,7 +994,17 @@ async function handler() {
     rssBodiesRecovered,
     diag,
     selectionIdentity,
+    ...(mode === "read-only" ? { mode: "source-read-only-v1", verificationOnly: true, databaseWritesAttempted: 0 } : {}),
   });
+}
+
+async function handler() {
+  return runFeedDiscovery("ingest");
+}
+
+/** Only the separately signed source inspector invokes this capability. */
+export async function inspectFeedSources() {
+  return runFeedDiscovery("read-only");
 }
 
 export const Route = createFileRoute("/api/public/hooks/ingest-feeds")({

@@ -77,3 +77,14 @@ describe("verified Cloudflare deployment reconciliation", () => {
     expect(canonical).toContain("- name: Verify promoted Worker health and production edge route");
   });
 });
+
+describe("explicit read-only deployment cannot use legacy fallback", () => {
+  it("fences both fallback branches before dispatch", () => {
+    expect(ensure).toContain('node scripts/news/read-only-release-policy.mjs intent "$main_sha"');
+    expect(ensure.match(/Exact read-only release cannot use unbound legacy fallback/g)).toHaveLength(2);
+    expect(ensure.indexOf("Exact read-only release cannot use unbound legacy fallback")).toBeLessThan(ensure.indexOf("Verified main $main_sha is not recorded as current in production"));
+    expect(ensure).toContain('if [[ "$mode" == read-only-intent ]]');
+    expect(ensure).toContain('gh workflow run deploy-cloudflare-production.yml');
+    expect(ensure).toContain('gh workflow run shared-vitest.yml');
+  });
+});

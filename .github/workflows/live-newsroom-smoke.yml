@@ -64,6 +64,11 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      statuses: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -72,6 +77,25 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Resolve exact release-triggered source mode
+        id: release_policy
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KTR_RELEASE_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          KTR_RELEASE_PARENT_RUN: ${{ github.event.workflow_run.id }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          mode="$(node scripts/news/read-only-release-policy.mjs downstream "$KTR_RELEASE_SOURCE_SHA" "$KTR_RELEASE_PARENT_RUN")"
+          [[ "$mode" == ordinary || "$mode" == read-only ]]
+          if [[ "$mode" == read-only ]]; then
+            worker="$(node scripts/news/source-read-only-receipt.mjs upstream /tmp/ktr-readonly-upstream.json)"
+            [[ "$worker" =~ ^[0-9a-f-]{36}$ ]]
+            echo "worker=$worker" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       # The existing scheduled source invocation is not repeated. Opening/closing
       # capture only read-only identity and cannot turn a failed smoke into success.
       - name: Open exact scheduled composite source receipt
@@ -166,7 +190,36 @@ jobs:
         env:
           KTR_BASE_URL: ${{ env.AUTOMATION_ORIGIN }}
           TEXASDEFINED_BASE_URL: https://texasdefined.com
-        run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+          KTR_SOURCE_RELEASE_MODE: ${{ steps.release_policy.outputs.mode }}
+          KTR_RELEASE_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          KTR_RELEASE_WORKER: ${{ steps.release_policy.outputs.worker }}
+          KTR_RELEASE_SOURCE_WORKFLOW: .github/workflows/live-newsroom-smoke.yml
+          KTR_SOURCE_EVIDENCE_PATH: /tmp/ktr-readonly-source-evidence.json
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != workflow_run ]]; then export KTR_SOURCE_RELEASE_MODE=ordinary; fi
+          if [[ "$KTR_SOURCE_RELEASE_MODE" == read-only ]]; then
+            node scripts/news/source-read-only-receipt.mjs open /tmp/ktr-readonly-opening.json
+            KTR_SOURCE_READ_ONLY_TOKEN="$(curl -fsS --max-time 15 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=keeptxred-source-readonly-v1" | jq -er '.value')"
+            echo "::add-mask::$KTR_SOURCE_READ_ONLY_TOKEN"
+            export KTR_SOURCE_READ_ONLY_TOKEN
+          elif [[ "$KTR_SOURCE_RELEASE_MODE" != ordinary ]]; then
+            exit 1
+          fi
+          node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+          if [[ "$KTR_SOURCE_RELEASE_MODE" == read-only ]]; then
+            node scripts/news/source-read-only-receipt.mjs close /tmp/ktr-readonly-opening.json "$KTR_SOURCE_EVIDENCE_PATH" /tmp/ktr-read-only-source-receipt.json
+          fi
+      - name: Upload exact release-triggered read-only strict source receipt
+        if: steps.release_policy.outputs.mode == 'read-only'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktr-read-only-secondary-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-read-only-source-receipt.json
+          if-no-files-found: error
       - name: Close exact scheduled composite source receipt
         id: composite_close
         if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.composite_open.outcome == 'success' && steps.composite_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}

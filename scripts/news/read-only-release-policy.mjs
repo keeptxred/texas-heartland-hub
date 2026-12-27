@@ -1,0 +1,318 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+export const REPO = "keeptxred/texas-heartland-hub";
+export const MARKER = ".github/ktr-readonly-release-intent.json";
+export const BOOTSTRAP_PARENT = "72e6fc6a4fe72fff64da7c0a258dc4cdbe27ae62";
+export const BOOTSTRAP_PATHS = {
+  ".github/workflows/deploy-cloudflare-after-verify.yml": {
+    "old": "bbbb476abbe80892b04009cff9830625655787bd",
+    "mode": "100644",
+    "status": "M"
+  },
+  ".github/workflows/live-newsroom-smoke.yml": {
+    "old": "0f9e31e5117844a424ccfb6ee320d564b1c8c69d",
+    "mode": "100644",
+    "status": "M"
+  },
+  ".github/workflows/research-newsroom-evidence.yml": {
+    "old": "e54701ae89bfcf05f7dc9fc7b71c28572c2dd69f",
+    "mode": "100644",
+    "status": "M"
+  },
+  ".github/workflows/ensure-cloudflare-production-current.yml": {
+    "old": "aa7c136557e6475dcbb77256f335a0fc88d755ca",
+    "mode": "100644",
+    "status": "M"
+  },
+  "src/routes/api/public/hooks/ingest-feeds.ts": {
+    "old": "9c8ccc2a1b745d5e9c215b19bd1a65d3679f9889",
+    "mode": "100644",
+    "status": "M"
+  },
+  "scripts/news/smoke-live-newsroom.mjs": {
+    "old": "3b8cbd4d43c87fa0e98d7e879de349ea8e9f8504",
+    "mode": "100644",
+    "status": "M"
+  },
+  "scripts/news/ingestion-selection-identity.check.mjs": {
+    "old": "4d046cf475c19ef75ebc049d05490bcd2c01e28a",
+    "mode": "100644",
+    "status": "M"
+  },
+  "src/routeTree.gen.ts": {
+    "old": "26ea937895a08f6310814bc9a2a2cb244987fda4",
+    "mode": "100644",
+    "status": "M"
+  },
+  "scripts/news/live-newsroom-smoke-deploy-order.test.mjs": {
+    "old": "5f00ab217575ba8cf1f01f2bea18ad3a92906c91",
+    "mode": "100644",
+    "status": "M"
+  },
+  "src/lib/verified-deploy-dedup-contract.test.ts": {
+    "old": "4196683f02f569fe45dfbad7fecf9ab883618aa2",
+    "mode": "100644",
+    "status": "M"
+  },
+  ".github/ktr-readonly-release-intent.json": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "scripts/news/read-only-release-policy.mjs": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "scripts/news/read-only-release-policy.test.mjs": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "scripts/news/source-read-only-receipt.mjs": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "scripts/news/source-read-only-receipt.test.mjs": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "src/routes/api/public/hooks/inspect-feed-sources.ts": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  "src/lib/ingest-read-only-contract.test.ts": {
+    "old": null,
+    "mode": "100644",
+    "status": "A"
+  },
+  ".github/workflows/editorial-acceptance.yml": {
+    "old": "5e0f419b064fac2502207593c29592957ea37be4",
+    "mode": "100644",
+    "status": "M"
+  }
+};
+export const READER_SCOPES = {
+  "reader-stage-1": {
+    "src/lib/authority-relationships-cache.test.ts": {
+      "old": null,
+      "post": "f02bc52895bec573a4ad4eb37811f7db67a5d920",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/lib/authority-relationships.ts": {
+      "old": "ac596ae1a36c23118a24a2707de0332eba1e939a",
+      "post": "97f9b75f32b14e943ca44bc3607d90c25ef5ca6c",
+      "status": "M",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-2": {
+    "scripts/seo/validate.mjs": {
+      "old": "5c75c607d005c73ccab81353cc490aacb4617123",
+      "post": "c96692a021eeb751b4c02e247f96c3a37cda7f25",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/google-discover-image-contract.test.ts": {
+      "old": "d74133a218d436d8fa47513340dd5620e4562df7",
+      "post": "55ea2bbf69a2a66c0797da83ae88ac3a8fe479bd",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/google-news-pipeline-contract.test.ts": {
+      "old": "d00c95a0506c3800a04fa858401c1824aad7d90b",
+      "post": "5ab25079aa0289e4019ee8c08055367d29ed182f",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/lib/news-article-search-metadata.test.ts": {
+      "old": null,
+      "post": "fecc02e9e7c6e5f0bccd759eb3a3a8a9a8a3ee2a",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/lib/news-article-search-metadata.ts": {
+      "old": null,
+      "post": "f38fcca44f5a67a8b2ca19845488369796c74288",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/news.$slug.tsx": {
+      "old": "f99c4e4b972f88a5551b65c856808fcf19dae3ce",
+      "post": "3a977872501232c66a600b9e780ef5cac8c68f93",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/news.aeo-contract.test.ts": {
+      "old": "29f06f2497f1a69fd0c79148a7aef86bf43ddba3",
+      "post": "6e7f772cbdce9555ef5f5be2710d9ff20fa7d824",
+      "status": "M",
+      "mode": "100644"
+    },
+    "src/routes/texas-border-security.tsx": {
+      "old": "b3f833749d629b97f999652f611d36359591f490",
+      "post": "2460d08859bcba18dc91c46f11cf16b7d067e2f3",
+      "status": "M",
+      "mode": "100644"
+    }
+  },
+  "reader-stage-3": {
+    "src/routes/texas-legislature.committees.index.test.ts": {
+      "old": null,
+      "post": "3d96620ccfcc3a997043c2e7ea9ee81abf3d56b7",
+      "status": "A",
+      "mode": "100644"
+    },
+    "src/routes/texas-legislature.committees.index.tsx": {
+      "old": "2076a6ee0a4b1b913300a9dad6ac947aa45523cd",
+      "post": "f9fae6aa9d8895af9128322f3eb0a6920f8036d7",
+      "status": "M",
+      "mode": "100644"
+    }
+  }
+};
+const SHA = /^[0-9a-f]{40}$/;
+const INT = /^[1-9][0-9]*$/;
+export function need(ok, message) { if (!ok) throw new Error(message); }
+export function changedIntent(diff) { return diff.some(x => x.path === MARKER || x.previousPath === MARKER); }
+export function authorizeReviewedDiff(facts, manifest) {
+  if (!changedIntent(facts.diff)) return "ordinary";
+  const { sha,parent,diff,pr,tree,current,repository } = facts;
+  need(repository===REPO && SHA.test(sha) && sha===current && SHA.test(tree) && SHA.test(parent),"Exact current main required");
+  need(manifest && Object.keys(manifest).sort().join(",")==="files,intent,parent,reviewedPr,schema" && manifest.schema===1 &&
+    manifest.parent===parent && Number.isSafeInteger(manifest.reviewedPr) && manifest.reviewedPr>0 && Array.isArray(manifest.files) && manifest.files.length>0,
+    "Invalid explicit release manifest");
+  need(pr?.number===manifest.reviewedPr && pr.merged===true && pr.repository===REPO && pr.base==="main" && pr.mergeSha===sha &&
+    pr.baseSha===parent && pr.headTree===tree && pr.checkedHead===pr.headSha && pr.checkSuccess===true,"Exact merged, checked PR tree required");
+  const bootstrap=manifest.intent==="one-shot-bootstrap", scope=bootstrap?BOOTSTRAP_PATHS:READER_SCOPES[manifest.intent];
+  need(scope && (bootstrap?parent===BOOTSTRAP_PARENT:parent!==BOOTSTRAP_PARENT) &&
+    diff.length===Object.keys(scope).length+(bootstrap?0:1) && manifest.files.length===diff.length-1,"Unreviewed release intention or scope");
+  const seen=new Set();
+  for(const row of diff) {
+    if(row.path===MARKER&&!bootstrap) {
+      need(!seen.has(row.path)&&!row.previousPath&&row.status==="M"&&SHA.test(row.old??"")&&row.mode==="100644"&&SHA.test(row.post??""),"Invalid reader intent transition");
+      seen.add(row.path);continue;
+    }
+    const proof=scope[row.path];
+    need(proof&&!seen.has(row.path)&&!row.previousPath&&row.status===proof.status&&row.old===proof.old&&row.mode===proof.mode&&
+      SHA.test(row.post??"")&&(bootstrap||row.post===proof.post),"Unexpected exact reviewed diff");
+    seen.add(row.path);
+    if(row.path!==MARKER) {
+      const matches=manifest.files.filter(x=>x.path===row.path);
+      need(matches.length===1&&["path","old","post","mode","status"].every(key=>matches[0][key]===row[key]),"Reviewed blob mismatch");
+    }
+  }
+  return "read-only";
+}
+export function authorizeMode(facts, manifest) {
+  const mode=authorizeReviewedDiff(facts,manifest);
+  if(mode==="ordinary")return mode;
+  const v=facts.verification;
+  need(v?.sameRepo===true&&v.branch==="main"&&v.success===true&&v.attempt===1&&facts.noOlderRelease===true&&
+    ["push","workflow_dispatch"].includes(v.event)&&v.sha===facts.sha,"Exact protected current main verification required");
+  return mode;
+}
+export function authorizeEditorial(facts,manifest,event) {
+  const mode=authorizeReviewedDiff(facts,manifest);
+  if(mode==="ordinary")return mode;
+  need(event?.name==="push"&&event.attempt==="1"&&event.ref==="refs/heads/main"&&event.repository===REPO&&event.after===facts.sha,
+    "Exact authenticated marked push required to skip editorial mutation");
+  return mode;
+}
+const run=(command,args)=>execFileSync(command,args,{encoding:"utf8",timeout:35000,maxBuffer:4000000,env:{...process.env,GH_PAGER:"cat",NO_COLOR:"1"}});
+const git=(...args)=>run("git",args).trim();
+const api=path=>JSON.parse(run("gh",["api","repos/"+REPO+"/"+path]));
+export const currentMain=()=>api("git/ref/heads/main").object.sha;
+const baseFacts=sha=>{
+  need(SHA.test(sha)&&git("rev-parse","HEAD")===sha,"Checked-out source is not exact");
+  const parents=git("rev-list","--parents","-n","1",sha).split(" ");
+  need(parents.length>=2&&parents[0]===sha&&SHA.test(parents[1]),"Missing exact parent");
+  const parent=parents[1],tree=git("rev-parse",sha+"^{tree}");
+  const raw=run("git",["diff-tree","--no-commit-id","-r","--raw","--no-renames","-z",parent,sha]).split("\0"),diff=[];
+  for(let i=0;i<raw.length-1;i+=2){
+    const m=/^:(\d{6}) (\d{6}) ([0-9a-f]{40}) ([0-9a-f]{40}) ([A-Z])$/.exec(raw[i]);
+    need(m&&raw[i+1],"Malformed exact git diff");
+    diff.push({path:raw[i+1],old:m[5]==="A"?null:m[3],post:m[5]==="D"?null:m[4],status:m[5],mode:m[2]});
+  }
+  if(changedIntent(diff))need(parents.length===2,"Expected exact one-parent read-only squash");
+  return {sha,parent,tree,diff};
+};
+function verifyRun(id,sha) {
+  need(INT.test(String(id)),"Missing exact protected verification run");
+  const r=api("actions/runs/"+id);
+  need(r.id===Number(id)&&r.head_sha===sha&&r.workflow_id===327505496&&r.path===".github/workflows/shared-vitest.yml"&&r.head_repository?.full_name===REPO&&
+    r.head_branch==="main"&&r.run_attempt===1&&r.status==="completed"&&r.conclusion==="success"&&["push","workflow_dispatch"].includes(r.event),"Unverified exact upstream source");
+  return {sha,sameRepo:true,branch:"main",success:true,attempt:1,event:r.event};
+}
+function reviewedPR(sha,parent,tree,manifest) {
+  const links=api("commits/"+sha+"/pulls?per_page=100");
+  need(Array.isArray(links)&&links.filter(x=>x.number===manifest.reviewedPr).length===1,"No exact merged PR association");
+  const p=api("pulls/"+manifest.reviewedPr);
+  need(p.merged===true&&p.merge_commit_sha===sha&&p.base.ref==="main"&&p.base.sha===parent&&p.head.repo.full_name===REPO,"Wrong exact protected PR");
+  const head=api("git/commits/"+p.head.sha);
+  need(head.tree.sha===tree,"Merged tree not identical to checked PR head");
+  const runs=api("actions/workflows/shared-vitest.yml/runs?head_sha="+p.head.sha+"&event=pull_request&per_page=100");
+  const valid=runs.workflow_runs.filter(x=>x.head_sha===p.head.sha&&x.head_repository?.full_name===REPO&&x.conclusion==="success"&&x.status==="completed"&&x.event==="pull_request"&&x.workflow_id===327505496&&x.run_attempt===1);
+  need(valid.length>=1,"Exact PR health did not pass");
+  return {number:p.number,merged:true,repository:REPO,base:"main",baseSha:parent,mergeSha:sha,headTree:head.tree.sha,headSha:p.head.sha,checkedHead:p.head.sha,checkSuccess:true};
+}
+const OLD_RELEASE_PATHS=new Set([".github/workflows/deploy-cloudflare-after-verify.yml",".github/workflows/deploy-cloudflare-production.yml",
+  ".github/workflows/ensure-cloudflare-production-current.yml",".github/workflows/editorial-acceptance.yml"]);
+export function hasOlderReleaseWork(runs,sha) {
+  need(Array.isArray(runs),"Incomplete older release inventory");
+  return runs.some(r=>{
+    const path=String(r.path??"").split("@")[0];
+    need(r.head_sha&&SHA.test(r.head_sha)&&path&&r.event,"Unidentified active workflow");
+    if(r.head_sha===sha)return false;
+    return OLD_RELEASE_PATHS.has(path)||
+      ([".github/workflows/live-newsroom-smoke.yml",".github/workflows/research-newsroom-evidence.yml"].includes(path)&&r.event==="workflow_run")||
+      (path===".github/workflows/run-daily-news-now.yml"&&r.event==="workflow_dispatch");
+  });
+}
+function noOlderReleaseWork(sha) {
+  const records=[];
+  for(const state of ["queued","in_progress","requested","waiting","pending"]) {
+    const data=api("actions/runs?per_page=100&status="+state);
+    need(Number.isSafeInteger(data.total_count)&&Array.isArray(data.workflow_runs)&&data.total_count===data.workflow_runs.length,"Incomplete bounded active workflow inventory");
+    records.push(...data.workflow_runs);
+  }
+  return !hasOlderReleaseWork(records,sha);
+}
+function manifestOf(){return JSON.parse(readFileSync(MARKER,"utf8"));}
+function reviewedFacts(facts,manifest){return {...facts,current:currentMain(),repository:REPO,pr:reviewedPR(facts.sha,facts.parent,facts.tree,manifest)};}
+export function resolveForDeploy(sha,event,verifyID) {
+  const facts=baseFacts(sha);if(!changedIntent(facts.diff))return "ordinary";
+  need(event==="workflow_run","Explicit read-only release requires protected upstream verification");
+  const manifest=manifestOf(),verification=verifyRun(verifyID,sha);
+  return authorizeMode({...reviewedFacts(facts,manifest),verification,noOlderRelease:noOlderReleaseWork(sha)},manifest);
+}
+export function resolveIntent(sha){return changedIntent(baseFacts(sha).diff)?"read-only-intent":"ordinary";}
+export function resolveEditorial(sha) {
+  const facts=baseFacts(sha);if(!changedIntent(facts.diff))return "ordinary";
+  const manifest=manifestOf(),e=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,"utf8"));
+  return authorizeEditorial(reviewedFacts(facts,manifest),manifest,{name:process.env.GITHUB_EVENT_NAME,attempt:process.env.GITHUB_RUN_ATTEMPT,
+    ref:e.ref,repository:e.repository?.full_name,after:e.after});
+}
+export function exactDeployRun(run,sha) {
+  need(run?.workflow_id===334803970&&run.path===".github/workflows/deploy-cloudflare-after-verify.yml"&&run.head_sha===sha&&run.head_repository?.full_name===REPO&&run.head_branch==="main"&&run.event==="workflow_run"&&run.run_attempt===1&&run.status==="completed"&&run.conclusion==="success","Wrong successful exact ordinary deployment");
+}
+export function resolveDownstream(sha,runID) {
+  const facts=baseFacts(sha);if(!changedIntent(facts.diff))return "ordinary";
+  need(INT.test(String(runID))&&currentMain()===sha,"Stale explicit read-only downstream run");
+  const manifest=manifestOf();authorizeReviewedDiff(reviewedFacts(facts,manifest),manifest);
+  const run=api("actions/runs/"+runID);exactDeployRun(run,sha);return "read-only";
+}
+function cli(args){const [action,sha,a,b]=args;let mode;
+  if(action==="deploy")mode=resolveForDeploy(sha,a,b);
+  else if(action==="intent")mode=resolveIntent(sha);
+  else if(action==="downstream")mode=resolveDownstream(sha,a);
+  else if(action==="editorial")mode=resolveEditorial(sha);
+  else throw new Error("Unknown release policy command");
+  process.stdout.write(mode+"\n");
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{cli(process.argv.slice(2));}catch{console.error("Protected read-only release policy refused");process.exitCode=1;}}

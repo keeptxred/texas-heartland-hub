@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   id-token: write
 
 concurrency:
@@ -24,7 +25,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'workflow_run'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate exact release-triggered research permission
+        id: release_policy
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KTR_RELEASE_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          KTR_RELEASE_PARENT_RUN: ${{ github.event.workflow_run.id }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          mode="$(node scripts/news/read-only-release-policy.mjs downstream "$KTR_RELEASE_SOURCE_SHA" "$KTR_RELEASE_PARENT_RUN")"
+          [[ "$mode" == ordinary || "$mode" == read-only ]]
+          if [[ "$mode" == read-only ]]; then
+            node scripts/news/source-read-only-receipt.mjs upstream /tmp/ktr-readonly-upstream.json >/dev/null
+            echo "Exact read-only release: no release-triggered database research writes."
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - name: Collect event-specific primary evidence without publishing
+        if: github.event_name != 'workflow_run' || steps.release_policy.outputs.mode == 'ordinary'
         shell: bash
         run: |
           set -euo pipefail

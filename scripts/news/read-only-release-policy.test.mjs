@@ -1,0 +1,60 @@
+import { describe, it, expect } from "vitest";
+import { REPO, MARKER, BOOTSTRAP_PARENT, BOOTSTRAP_PATHS, READER_SCOPES, authorizeMode, authorizeEditorial, hasOlderReleaseWork, exactDeployRun } from "./read-only-release-policy.mjs";
+const sha="b".repeat(40),tree="c".repeat(40),head="d".repeat(40);
+const diff=Object.entries(BOOTSTRAP_PATHS).map(([path,pin])=>({path,...pin,post:"e".repeat(40)}));
+const manifest={schema:1,intent:"one-shot-bootstrap",parent:BOOTSTRAP_PARENT,reviewedPr:99,files:diff.filter(x=>x.path!==MARKER)};
+const pr={number:99,merged:true,repository:REPO,base:"main",baseSha:BOOTSTRAP_PARENT,mergeSha:sha,headTree:tree,headSha:head,checkedHead:head,checkSuccess:true};
+const verification={sha,sameRepo:true,branch:"main",success:true,attempt:1,event:"push"};
+const facts={sha,current:sha,tree,parent:BOOTSTRAP_PARENT,repository:REPO,pr,verification,noOlderRelease:true,diff};
+describe("exact protected read-only infrastructure",()=>{
+  it("allows only reviewed bootstrap and preserves unmarked ordinary",()=>{
+    expect(authorizeMode(facts,manifest)).toBe("read-only");
+    expect(authorizeMode({...facts,verification:{...verification,event:"workflow_dispatch"}},manifest)).toBe("read-only");
+    expect(authorizeMode({...facts,diff:diff.filter(x=>x.path!==MARKER)},null)).toBe("ordinary");
+    expect(authorizeMode({...facts,diff:[...diff].reverse()},manifest)).toBe("read-only");
+  });
+  it("fails closed for stale, forged, absent or wide explicit intent",()=>{
+    for(const [key,value] of Object.entries({sha:head,current:head,tree:head,parent:head,repository:"fork/repo",noOlderRelease:false,diff:[...diff,{path:"supabase/migrations/unreviewed.sql"}]})) expect(()=>authorizeMode({...facts,[key]:value},manifest)).toThrow();
+    for(const [key,value] of Object.entries({sha:head,sameRepo:false,branch:"draft",success:false,attempt:2,event:"pull_request"})) expect(()=>authorizeMode({...facts,verification:{...verification,[key]:value}},manifest)).toThrow();
+    for(const [key,value] of Object.entries({number:12,merged:false,repository:"fork/repo",base:"draft",baseSha:head,mergeSha:head,headTree:head,checkedHead:tree,checkSuccess:false})) expect(()=>authorizeMode({...facts,pr:{...pr,[key]:value}},manifest)).toThrow();
+    for(const [key,value] of Object.entries({schema:2,intent:"unreviewed",parent:head,reviewedPr:0,files:manifest.files.slice(1),extra:true})) expect(()=>authorizeMode(facts,{...manifest,[key]:value})).toThrow();
+    for(const delta of [{old:head},{post:head},{mode:"100755"},{status:"R"},{previousPath:"x"},{path:"wrong"}]) expect(()=>authorizeMode({...facts,diff:[{...diff[0],...delta},...diff.slice(1)]},manifest)).toThrow();
+    expect(()=>authorizeMode(facts,null)).toThrow();
+  });
+  it("allows only exact independently reviewed reader stages after bootstrap",()=>{
+    const parent="f".repeat(40);
+    for(const [intent,scope] of Object.entries(READER_SCOPES)){
+      const files=Object.entries(scope).map(([path,row])=>({path,...row})),marker={path:MARKER,status:"M",old:"1".repeat(40),post:"2".repeat(40),mode:"100644"};
+      const next={...facts,parent,pr:{...pr,baseSha:parent},diff:[...files,marker]},approval={...manifest,intent,parent,files};
+      expect(authorizeMode(next,approval)).toBe("read-only");
+      expect(()=>authorizeMode({...next,diff:[{...files[0],post:"3".repeat(40)},...files.slice(1),marker]},approval)).toThrow();
+      expect(()=>authorizeMode({...next,diff:[...files,{...marker,status:"A",old:null}]},approval)).toThrow();
+      expect(()=>authorizeMode({...next,diff:[...files,marker,{path:"src/routes/api/public/hooks/ingest-feeds.ts",status:"M",old:"1".repeat(40),post:"2".repeat(40),mode:"100644"}]},approval)).toThrow();
+    }
+  });
+  it("blocks active older release work without treating independent schedules as release triggers",()=>{
+    const older={head_sha:head,event:"schedule",path:".github/workflows/ensure-cloudflare-production-current.yml"};
+    expect(hasOlderReleaseWork([older],sha)).toBe(true);expect(hasOlderReleaseWork([{...older,head_sha:sha}],sha)).toBe(false);
+    for(const path of [".github/workflows/deploy-cloudflare-after-verify.yml",".github/workflows/deploy-cloudflare-production.yml",".github/workflows/editorial-acceptance.yml"]) expect(hasOlderReleaseWork([{...older,path,event:"push"}],sha)).toBe(true);
+    for(const path of [".github/workflows/live-newsroom-smoke.yml",".github/workflows/research-newsroom-evidence.yml"]){
+      expect(hasOlderReleaseWork([{...older,path,event:"workflow_run"}],sha)).toBe(true);
+      expect(hasOlderReleaseWork([{...older,path,event:"schedule"}],sha)).toBe(false);
+      expect(hasOlderReleaseWork([{...older,path,event:"workflow_dispatch"}],sha)).toBe(false);
+    }
+    expect(hasOlderReleaseWork([{...older,path:".github/workflows/run-daily-news-now.yml",event:"workflow_dispatch"}],sha)).toBe(true);
+    expect(()=>hasOlderReleaseWork([{...older,head_sha:""}],sha)).toThrow();
+  });
+  it("editorial push independently verifies reviewed PR, exact main and push provenance before suppressing scoring",()=>{
+    const event={name:"push",attempt:"1",ref:"refs/heads/main",repository:REPO,after:sha};
+    expect(authorizeEditorial(facts,manifest,event)).toBe("read-only");
+    expect(authorizeEditorial({...facts,diff:diff.filter(x=>x.path!==MARKER)},null,event)).toBe("ordinary");
+    for(const [key,value] of Object.entries({name:"workflow_dispatch",attempt:"2",ref:"refs/heads/draft",repository:"fork/repo",after:head}))expect(()=>authorizeEditorial(facts,manifest,{...event,[key]:value})).toThrow();
+    expect(()=>authorizeEditorial({...facts,pr:{...pr,headTree:head}},manifest,event)).toThrow();
+    expect(()=>authorizeEditorial(facts,null,event)).toThrow();
+  });
+  it("authenticates exact successful upstream deploy identity only",()=>{
+    const run={workflow_id:334803970,path:".github/workflows/deploy-cloudflare-after-verify.yml",head_sha:sha,head_repository:{full_name:REPO},head_branch:"main",event:"workflow_run",run_attempt:1,status:"completed",conclusion:"success"};
+    expect(()=>exactDeployRun(run,sha)).not.toThrow();
+    for(const [key,value] of Object.entries({workflow_id:1,path:"old",head_sha:head,head_repository:{full_name:"fork/repo"},head_branch:"draft",event:"workflow_dispatch",run_attempt:2,status:"in_progress",conclusion:"failure"}))expect(()=>exactDeployRun({...run,[key]:value},sha)).toThrow();
+  });
+});

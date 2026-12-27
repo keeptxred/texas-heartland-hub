@@ -416,6 +416,7 @@ import { Route as ApiPublicHooksPublishOverdueGapRouteImport } from './routes/ap
 import { Route as ApiPublicHooksNormalizeNewsroomFeedRouteImport } from './routes/api/public/hooks/normalize-newsroom-feed'
 import { Route as ApiPublicHooksNewsroomGenerationDiagnosticsRouteImport } from './routes/api/public/hooks/newsroom-generation-diagnostics'
 import { Route as ApiPublicHooksListShopsRouteImport } from './routes/api/public/hooks/list-shops'
+import { Route as ApiPublicHooksInspectFeedSourcesRouteImport } from './routes/api/public/hooks/inspect-feed-sources'
 import { Route as ApiPublicHooksIngestSportsRouteImport } from './routes/api/public/hooks/ingest-sports'
 import { Route as ApiPublicHooksIngestFeedsRouteImport } from './routes/api/public/hooks/ingest-feeds'
 import { Route as ApiPublicHooksImageBacklogRecoveryRouteImport } from './routes/api/public/hooks/image-backlog-recovery'
@@ -2640,6 +2641,12 @@ const ApiPublicHooksListShopsRoute = ApiPublicHooksListShopsRouteImport.update({
   path: '/api/public/hooks/list-shops',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHooksInspectFeedSourcesRoute =
+  ApiPublicHooksInspectFeedSourcesRouteImport.update({
+    id: '/api/public/hooks/inspect-feed-sources',
+    path: '/api/public/hooks/inspect-feed-sources',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksIngestSportsRoute =
   ApiPublicHooksIngestSportsRouteImport.update({
     id: '/api/public/hooks/ingest-sports',
@@ -3257,6 +3264,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/image-backlog-recovery': typeof ApiPublicHooksImageBacklogRecoveryRoute
   '/api/public/hooks/ingest-feeds': typeof ApiPublicHooksIngestFeedsRoute
   '/api/public/hooks/ingest-sports': typeof ApiPublicHooksIngestSportsRoute
+  '/api/public/hooks/inspect-feed-sources': typeof ApiPublicHooksInspectFeedSourcesRoute
   '/api/public/hooks/list-shops': typeof ApiPublicHooksListShopsRoute
   '/api/public/hooks/newsroom-generation-diagnostics': typeof ApiPublicHooksNewsroomGenerationDiagnosticsRoute
   '/api/public/hooks/normalize-newsroom-feed': typeof ApiPublicHooksNormalizeNewsroomFeedRoute
@@ -3687,6 +3695,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/image-backlog-recovery': typeof ApiPublicHooksImageBacklogRecoveryRoute
   '/api/public/hooks/ingest-feeds': typeof ApiPublicHooksIngestFeedsRoute
   '/api/public/hooks/ingest-sports': typeof ApiPublicHooksIngestSportsRoute
+  '/api/public/hooks/inspect-feed-sources': typeof ApiPublicHooksInspectFeedSourcesRoute
   '/api/public/hooks/list-shops': typeof ApiPublicHooksListShopsRoute
   '/api/public/hooks/newsroom-generation-diagnostics': typeof ApiPublicHooksNewsroomGenerationDiagnosticsRoute
   '/api/public/hooks/normalize-newsroom-feed': typeof ApiPublicHooksNormalizeNewsroomFeedRoute
@@ -4130,6 +4139,7 @@ export interface FileRoutesById {
   '/api/public/hooks/image-backlog-recovery': typeof ApiPublicHooksImageBacklogRecoveryRoute
   '/api/public/hooks/ingest-feeds': typeof ApiPublicHooksIngestFeedsRoute
   '/api/public/hooks/ingest-sports': typeof ApiPublicHooksIngestSportsRoute
+  '/api/public/hooks/inspect-feed-sources': typeof ApiPublicHooksInspectFeedSourcesRoute
   '/api/public/hooks/list-shops': typeof ApiPublicHooksListShopsRoute
   '/api/public/hooks/newsroom-generation-diagnostics': typeof ApiPublicHooksNewsroomGenerationDiagnosticsRoute
   '/api/public/hooks/normalize-newsroom-feed': typeof ApiPublicHooksNormalizeNewsroomFeedRoute
@@ -4574,6 +4584,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/image-backlog-recovery'
     | '/api/public/hooks/ingest-feeds'
     | '/api/public/hooks/ingest-sports'
+    | '/api/public/hooks/inspect-feed-sources'
     | '/api/public/hooks/list-shops'
     | '/api/public/hooks/newsroom-generation-diagnostics'
     | '/api/public/hooks/normalize-newsroom-feed'
@@ -5004,6 +5015,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/image-backlog-recovery'
     | '/api/public/hooks/ingest-feeds'
     | '/api/public/hooks/ingest-sports'
+    | '/api/public/hooks/inspect-feed-sources'
     | '/api/public/hooks/list-shops'
     | '/api/public/hooks/newsroom-generation-diagnostics'
     | '/api/public/hooks/normalize-newsroom-feed'
@@ -5446,6 +5458,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/image-backlog-recovery'
     | '/api/public/hooks/ingest-feeds'
     | '/api/public/hooks/ingest-sports'
+    | '/api/public/hooks/inspect-feed-sources'
     | '/api/public/hooks/list-shops'
     | '/api/public/hooks/newsroom-generation-diagnostics'
     | '/api/public/hooks/normalize-newsroom-feed'
@@ -5683,6 +5696,7 @@ export interface RootRouteChildren {
   ApiPublicHooksImageBacklogRecoveryRoute: typeof ApiPublicHooksImageBacklogRecoveryRoute
   ApiPublicHooksIngestFeedsRoute: typeof ApiPublicHooksIngestFeedsRoute
   ApiPublicHooksIngestSportsRoute: typeof ApiPublicHooksIngestSportsRoute
+  ApiPublicHooksInspectFeedSourcesRoute: typeof ApiPublicHooksInspectFeedSourcesRoute
   ApiPublicHooksListShopsRoute: typeof ApiPublicHooksListShopsRoute
   ApiPublicHooksNewsroomGenerationDiagnosticsRoute: typeof ApiPublicHooksNewsroomGenerationDiagnosticsRoute
   ApiPublicHooksNormalizeNewsroomFeedRoute: typeof ApiPublicHooksNormalizeNewsroomFeedRoute
@@ -8551,6 +8565,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksListShopsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/inspect-feed-sources': {
+      id: '/api/public/hooks/inspect-feed-sources'
+      path: '/api/public/hooks/inspect-feed-sources'
+      fullPath: '/api/public/hooks/inspect-feed-sources'
+      preLoaderRoute: typeof ApiPublicHooksInspectFeedSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/ingest-sports': {
       id: '/api/public/hooks/ingest-sports'
       path: '/api/public/hooks/ingest-sports'
@@ -9790,6 +9811,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicHooksImageBacklogRecoveryRoute,
   ApiPublicHooksIngestFeedsRoute: ApiPublicHooksIngestFeedsRoute,
   ApiPublicHooksIngestSportsRoute: ApiPublicHooksIngestSportsRoute,
+  ApiPublicHooksInspectFeedSourcesRoute: ApiPublicHooksInspectFeedSourcesRoute,
   ApiPublicHooksListShopsRoute: ApiPublicHooksListShopsRoute,
   ApiPublicHooksNewsroomGenerationDiagnosticsRoute:
     ApiPublicHooksNewsroomGenerationDiagnosticsRoute,

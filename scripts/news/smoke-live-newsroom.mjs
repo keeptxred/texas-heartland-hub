@@ -1,5 +1,7 @@
 import { assessIngestionTransport } from "./ingestion-transport-health.mjs";
 import { buildLoggedSelectionIdentity } from "./ingestion-selection-identity.mjs";
+import { inspectPayload } from "./source-read-only-receipt.mjs";
+import { writeFileSync } from "node:fs";
 const baseUrl = (process.env.KTR_BASE_URL || "https://keeptxred.com").replace(/\/$/, "");
 const texasDefinedUrl = (process.env.TEXASDEFINED_BASE_URL || "https://texasdefined.com").replace(/\/$/, "");
 const expectedFingerprint = (process.env.KTR_EXPECTED_FINGERPRINT || "").trim();
@@ -453,12 +455,23 @@ async function checkNewsArchiveIndexability() {
 
 async function checkIngestion() {
   const startedAt = Date.now();
+  const releaseMode = process.env.KTR_SOURCE_RELEASE_MODE ?? "ordinary";
+  if (!["ordinary", "read-only"].includes(releaseMode)) throw new Error("Invalid source release mode");
+  const readOnly = releaseMode === "read-only";
+  const token = process.env.KTR_SOURCE_READ_ONLY_TOKEN;
+  if (readOnly && (!token || !process.env.KTR_RELEASE_SOURCE_SHA || !process.env.KTR_RELEASE_SOURCE_WORKFLOW || !process.env.GITHUB_RUN_ID || !process.env.KTR_SOURCE_EVIDENCE_PATH)) throw new Error("Missing protected read-only source identity");
   let response;
   try {
-    response = await fetchWithTimeout(`${baseUrl}/api/public/hooks/ingest-feeds`, {
+    const sourceUrl = readOnly ? `${baseUrl}/api/public/hooks/inspect-feed-sources` : `${baseUrl}/api/public/hooks/ingest-feeds`;
+    response = await fetchWithTimeout(sourceUrl, {
       method: "POST",
-      redirect: "follow",
-      headers: { Accept: "application/json", "User-Agent": "KeepTXRed-Newsroom-Smoke/1.0" },
+      redirect: readOnly ? "error" : "follow",
+      headers: { Accept: "application/json", "User-Agent": "KeepTXRed-Newsroom-Smoke/1.0", ...(readOnly ? {
+        Authorization: `Bearer ${token}`,
+        "x-ktr-release-source-sha": process.env.KTR_RELEASE_SOURCE_SHA,
+        "x-ktr-release-source-workflow": process.env.KTR_RELEASE_SOURCE_WORKFLOW,
+        "x-ktr-release-source-run": process.env.GITHUB_RUN_ID,
+      } : {}) },
     }, 180000);
   } catch (error) {
     const elapsed = Math.round((Date.now() - startedAt) / 1000);
@@ -490,6 +503,7 @@ async function checkIngestion() {
     console.warn(`WARN ingest-feeds transient transport failures; below 10% outage threshold: ${transport.countsText}; ${transport.detail}`);
   }
   if (payload.fetched < 1) throw new Error(`ingest-feeds completed but fetched zero Texas-relevant candidates: ${text.slice(0, 500)}`);
+  if (readOnly) writeFileSync(process.env.KTR_SOURCE_EVIDENCE_PATH, JSON.stringify(inspectPayload(payload, startedAt, Date.now())) + "\n");
   const elapsed = Math.round((Date.now() - startedAt) / 1000);
   console.log(`OK ingest-feeds elapsed=${elapsed}s fetched=${payload.fetched} inserted=${payload.inserted} healthySources=${payload.healthySources ?? "n/a"} quietSources=${payload.quietSources ?? "n/a"} failedSources=${payload.failedSources ?? "n/a"}`);
   // DPS was added as an original first-party source. A successful *overall*
