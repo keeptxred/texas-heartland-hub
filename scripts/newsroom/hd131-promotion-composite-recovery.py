@@ -147,6 +147,19 @@ def current_ordinary(sha):
     verify_hd131_raw(deploylogs);native["hd131Raw"]={"originCases":2,"promotedIndex":True,"portraitSuppressed":True}
     return native
 
+def validated_composite_json(value):
+    # Source proof digests authenticate the exact logged object field order.
+    # Only this newly generated HD131 journal uses ordered serialization;
+    # the original source artifact and shared writers remain unchanged.
+    return json.dumps(value,indent=2,sort_keys=False)+"\n"
+
+def validate_natural_counts(fetched,inserted,healthy,quiet,failed,counts):
+    checked=healthy+quiet+failed
+    need(fetched>0 and healthy>0 and checked==counts["checked"] and healthy==counts["healthy"]
+         and quiet==counts["quiet"] and failed==counts["failed"] and failed/checked<=.10,"strict natural source counts or threshold invalid")
+    need(inserted==0,f"strict natural source receipt refused: observed {inserted} new rows; zero insertion required")
+    return checked
+
 def source_success(job,logs,native):
     need(job.get("name")=="smoke-live-newsroom" and job.get("status")=="completed" and job.get("conclusion")=="success" and integer(job.get("id")),"natural source job not successful")
     ordered=[step(job,name,"success") for name in SOURCE_STEPS]
@@ -159,9 +172,8 @@ def source_success(job,logs,native):
     matches=[m for x in lines if (m:=base.OK_LINE.fullmatch(x))]
     need(len(matches)==1,"missing exact strict source success")
     elapsed,fetched,inserted,healthy,quiet,failed=map(int,matches[0].groups())
-    checked=healthy+quiet+failed;counts=identity["counts"]
-    need(fetched>0 and inserted==0 and healthy>0 and checked==counts["checked"] and healthy==counts["healthy"]
-         and quiet==counts["quiet"] and failed==counts["failed"] and failed/checked<=.10,"strict natural source counts or threshold invalid")
+    counts=identity["counts"]
+    checked=validate_natural_counts(fetched,inserted,healthy,quiet,failed,counts)
     warnings=[m for x in lines if (m:=base.WARN_LINE.fullmatch(x))]
     if failed:
         need(len(warnings)==1 and tuple(map(int,warnings[0].groups()))==(counts["configured"],checked,failed),"source counters disagree")
@@ -257,7 +269,7 @@ def main():
         need(opened<=start+dt.timedelta(seconds=2) and start<=stop and stop<=closed+dt.timedelta(seconds=2),"natural source invocation not bracketed")
         need(base.current_main()==sha and base.cloudflare(native["worker"])==deployment,"current production moved before reader")
         saved.update({"naturalStrictSource":proof,"sourceReceiptArtifact":artifacts[0]["id"],"sourceReceiptDigest":artifacts[0]["digest"],"originalOrdinaryStillFailed":True})
-        base.write_json(sys.argv[3],saved);base.output("worker",native["worker"]);base.output("ordinary_run",native["ordinaryRun"]);base.output("verified","true")
+        pathlib.Path(sys.argv[3]).write_text(validated_composite_json(saved));base.output("worker",native["worker"]);base.output("ordinary_run",native["ordinaryRun"]);base.output("verified","true")
     elif mode=="verify-close":
         original=json.loads(pathlib.Path(sys.argv[2]).read_text());validated=json.loads(pathlib.Path(sys.argv[3]).read_text())
         core_equal(original,native,deployment,source_run,attempt)
@@ -267,11 +279,63 @@ def main():
         verify_reader(json.loads(pathlib.Path(sys.argv[4]).read_text()),deployment,sha,native["ordinaryRun"],source_run,pin,hashes())
         need(base.current_main()==sha and base.cloudflare(native["worker"])==deployment,"current production moved after reader")
         validated.update({"readerClosedAt":base.now(),"readerDeployment":deployment,"actualReaderVerified":True})
-        base.write_json(sys.argv[3],validated)
+        pathlib.Path(sys.argv[3]).write_text(validated_composite_json(validated))
     else:raise ValueError("unknown HD131 recovery mode")
 
 def self_test():
     central.self_test() # unchanged existing source receipt, chronology and strict ratio controls
+    # Recorded natural counts, with a hypothetical zero-new-row positive only.
+    counts={"checked":57,"healthy":48,"quiet":6,"failed":3}
+    assert validate_natural_counts(714,0,48,6,3,counts)==57
+    for actual,expected in (
+        ((714,19,48,6,3,counts),"strict natural source receipt refused: observed 19 new rows; zero insertion required"),
+        ((714,0,47,6,3,counts),"strict natural source counts or threshold invalid"),
+        ((714,19,47,6,3,counts),"strict natural source counts or threshold invalid"),
+        ((714,0,42,6,9,{"checked":57,"healthy":42,"quiet":6,"failed":9}),"strict natural source counts or threshold invalid"),
+        ((0,0,48,6,3,counts),"strict natural source counts or threshold invalid"),
+    ):
+        try:
+            validate_natural_counts(*actual)
+        except ValueError as e:
+            assert str(e)==expected
+        else:
+            raise AssertionError("invalid natural count receipt accepted")
+    # A tiny independent signed-matrix fixture uses the real shared validator.
+    # It exercises the journal's exact ordered round-trip, not live acceptance.
+    def matrix(slot,failed,keys):
+        manifest={"directCore":keys,"directSupplemental":[],"google":[]}
+        selected=[{"key":key,"class":"direct","status":503 if i<failed else 200,
+                   "count":0 if i<failed else 1,"attempts":1} for i,key in enumerate(keys)]
+        counts={"configured":len(keys),"checked":len(keys),"directConfigured":len(keys),
+                "directChecked":len(keys),"directDeferred":0,"directWindows":1,"googleConfigured":0,
+                "googleChecked":0,"healthy":len(keys)-failed,"quiet":0,"failed":failed}
+        proof={"schema":1,"algorithm":"rotated-direct-v1/google-loaded-order-v1","slotMillis":1800000,
+               "directSlot":slot,"googleSlot":None,"supplementalPerRun":12,"googlePerRun":10,
+               "startedAt":slot*1800000+1,"endedAt":slot*1800000+2,"manifest":manifest,
+               "manifestSha256":central.digest_json(manifest),"selected":selected,"counts":counts}
+        return {**proof,"proofSha256":central.digest_json(proof)}
+    keys=["a"*64,"b"*64]
+    original_matrix=matrix(1,1,keys)
+    natural_matrix=matrix(2,0,keys)
+    journal={"ordinary":{"selectionReceipt":original_matrix},
+             "naturalStrictSource":{"selectionReceipt":natural_matrix}}
+    ordered=json.loads(validated_composite_json(journal))
+    assert ordered==journal
+    compatible_selection(ordered["ordinary"]["selectionReceipt"],ordered["naturalStrictSource"]["selectionReceipt"])
+    # The historical sorted writer destroys the exact field order despite equal values.
+    sorted_journal=json.loads(json.dumps(journal,indent=2,sort_keys=True))
+    assert sorted_journal==journal
+    for changed in (
+        sorted_journal["naturalStrictSource"]["selectionReceipt"],
+        {**natural_matrix,"selected":[{**natural_matrix["selected"][0],"count":99},natural_matrix["selected"][1]]},
+        matrix(2,0,["a"*64,"c"*64]),
+    ):
+        try:
+            compatible_selection(original_matrix,changed)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("altered HD131 source matrix accepted")
     pin=load_stage()
     marker={"schema":1,"scope":SCOPE,"parent":PARENT,"stagedOrdinary":STAGED_ORDINARY,"stagedWorker":STAGED_WORKER,"stagedArtifact":STAGED_ARTIFACT,"stagedDigest":STAGED_DIGEST,"pins":PINS,"notes":"test"}
     validate_marker(marker);diff=[v+"\t"+k for k,v in EXPECTED_DIFF.items()];exact_scope(diff)
