@@ -25,7 +25,7 @@ describe("Texas legislative committee index authority", () => {
       "not a certified live roster",
       "No directory records were returned",
       "this does not mean Texas has no committees",
-      'to="/texas-government/reference/how-to-read-a-texas-bill"',
+      'to="/texas-government/reference/$slug" params={{ slug: "how-to-read-a-texas-bill" }}',
       'aria-labelledby="committee-directory-heading"',
     ]) expect(source).toContain(marker);
   });
