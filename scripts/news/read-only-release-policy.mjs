@@ -286,15 +286,69 @@ export function hasOlderReleaseWork(runs,sha) {
       (path===".github/workflows/run-daily-news-now.yml"&&r.event==="workflow_dispatch");
   });
 }
-export function noOlderReleaseWork(sha,load=api,onInventory) {
-  const records=[];
-  for(const state of ["queued","in_progress","requested","waiting","pending"]) {
-    const data=load("actions/runs?per_page=100&status="+state);
-    if(onInventory)onInventory(state,Number.isSafeInteger(data.total_count)?data.total_count:null,Array.isArray(data.workflow_runs)?data.workflow_runs.length:null);
-    need(Number.isSafeInteger(data.total_count)&&Array.isArray(data.workflow_runs)&&data.total_count===data.workflow_runs.length,"Incomplete bounded active workflow inventory");
-    records.push(...data.workflow_runs);
+const ACTIVE_STATES=["queued","in_progress","requested","waiting","pending"];
+const RECOVERY_PAGE_SIZE=2, MAX_RECOVERY_TOTAL=20;
+const KNOWN_RUN_EVENTS=new Set(["branch_protection_rule","check_run","check_suite","create","delete","deployment","deployment_status","discussion","discussion_comment","fork","gollum","issue_comment","issues","label","merge_group","milestone","page_build","project","project_card","project_column","public","pull_request","pull_request_comment","pull_request_review","pull_request_review_comment","pull_request_target","push","registry_package","release","repository_dispatch","schedule","status","watch","workflow_call","workflow_dispatch","workflow_run"]);
+const equalKeys=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function inventoryResponse(data,state,phase,page,onInventory) {
+  const total=Number.isSafeInteger(data?.total_count)?data.total_count:null, rows=Array.isArray(data?.workflow_runs)?data.workflow_runs:null;
+  if(onInventory)onInventory(state,total,rows?.length??null,phase,page);
+  need(total!==null&&total>=0&&total<=100&&rows&&rows.length<=total,"Invalid bounded active workflow inventory");
+  return {total,rows};
+}
+function strictInventoryRow(row,state) {
+  need(Number.isSafeInteger(row?.id)&&row.id>0&&Number.isSafeInteger(row.run_attempt)&&row.run_attempt>0&&
+    Number.isSafeInteger(row.workflow_id)&&row.workflow_id>0&&row.status===state&&row.repository?.full_name===REPO&&
+    typeof row.head_repository?.full_name==="string"&&/^[^/]+\/[^/]+$/.test(row.head_repository.full_name)&&
+    typeof row.path==="string"&&/^\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml(?:@\S+)?$/.test(row.path)&&
+    SHA.test(row.head_sha??"")&&typeof row.head_branch==="string"&&row.head_branch.length>0&&KNOWN_RUN_EVENTS.has(row.event),
+    "Unknown or inconsistent active run metadata");
+  return [row.id,row.run_attempt,row.workflow_id,row.status,row.repository.full_name,row.head_repository.full_name,row.path,row.head_sha,row.head_branch,row.event];
+}
+function canonicalInventory(entries) {
+  const keys=[],seen=new Set();
+  for(const [state,result] of entries)for(const row of result.rows) {
+    const key=strictInventoryRow(row,state);
+    need(!seen.has(row.id),"Duplicate or changed active run identity");
+    seen.add(row.id);keys.push(key);
   }
-  return !hasOlderReleaseWork(records,sha);
+  return keys.sort((a,b)=>a[0]-b[0]);
+}
+function inventoryPage(load,state,total,phase,onInventory) {
+  need(total>0&&total<=MAX_RECOVERY_TOTAL,"Active pagination recovery exceeds exact bounded scope");
+  const rows=[];
+  for(let page=1;page<=Math.ceil(total/RECOVERY_PAGE_SIZE);page++) {
+    const result=inventoryResponse(load("actions/runs?per_page="+RECOVERY_PAGE_SIZE+"&page="+page+"&status="+state),state,phase,page,onInventory);
+    need(result.total===total&&result.rows.length===Math.min(RECOVERY_PAGE_SIZE,total-(page-1)*RECOVERY_PAGE_SIZE),"Incomplete or changing active pagination");
+    rows.push(...result.rows);
+  }
+  canonicalInventory([[state,{total,rows}]]);
+  return {total,rows};
+}
+export function noOlderReleaseWork(sha,load=api,onInventory) {
+  const opening=ACTIVE_STATES.map(state=>[state,inventoryResponse(load("actions/runs?per_page=100&status="+state),state,"opening",1,onInventory)]);
+  const incomplete=opening.filter(([,r])=>r.total!==r.rows.length);
+  if(incomplete.length===0)return !hasOlderReleaseWork(opening.flatMap(([,r])=>r.rows),sha);
+  need(incomplete.length===1,"Multiple incomplete active workflow inventories");
+  // A single bounded alternate page traversal, not a narrower workflow/event filter.
+  // Reconcile every visible initial row and require a complete independent closing snapshot.
+  canonicalInventory(opening);
+  if(hasOlderReleaseWork(opening.flatMap(([,r])=>r.rows),sha))return false;
+  const [target,initial]=incomplete[0];
+  const recovered=inventoryPage(load,target,initial.total,"recovery",onInventory);
+  const recoveredKeys=canonicalInventory([[target,recovered]]);
+  for(const row of initial.rows)need(recoveredKeys.some(key=>equalKeys(key,strictInventoryRow(row,target))),"Initial active run omitted or changed during pagination");
+  const complete=opening.map(([state,result])=>[state,state===target?recovered:result]);
+  const openingKeys=canonicalInventory(complete);
+  if(hasOlderReleaseWork(complete.flatMap(([,r])=>r.rows),sha))return false;
+  const closing=ACTIVE_STATES.map(state=>{
+    if(state===target)return [state,inventoryPage(load,state,initial.total,"closing",onInventory)];
+    const result=inventoryResponse(load("actions/runs?per_page=100&status="+state),state,"closing",1,onInventory);
+    need(result.total===result.rows.length,"Incomplete closing active workflow inventory");
+    return [state,result];
+  });
+  need(equalKeys(openingKeys,canonicalInventory(closing)),"Active workflow inventory changed during bounded recovery");
+  return !hasOlderReleaseWork(closing.flatMap(([,r])=>r.rows),sha);
 }
 export function authorizePRPreflight(facts,manifest,inventoryCheck) {
   if(!changedIntent(facts.diff))return "ordinary";
@@ -322,7 +376,7 @@ export function resolvePRPreflight() {
       baseRepo:pr?.base?.repo?.full_name,baseRef:pr?.base?.ref,headSha:pr?.head?.sha,baseSha:pr?.base?.sha,number:pr?.number}};
   return authorizePRPreflight(facts,manifestOf(),head=>{
     console.log(`Protected PR inventory head=${head} base=${facts.base} number=${facts.number}`);
-    return noOlderReleaseWork(head,api,(state,total,returned)=>console.log(`Active workflow inventory ${state}: total=${total} returned=${returned}`));
+    return noOlderReleaseWork(head,api,(state,total,returned,phase,page)=>console.log(`Active workflow inventory ${phase} ${state} page=${page}: total=${total} returned=${returned}`));
   });
 }
 function manifestOf(){return JSON.parse(readFileSync(MARKER,"utf8"));}

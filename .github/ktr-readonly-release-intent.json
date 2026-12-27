@@ -30,7 +30,7 @@
       "old": null,
       "mode": "100644",
       "status": "A",
-      "post": "58b4c8b802343511c17872fbc64bb6cb4c963a68"
+      "post": "417333495bc81e5d18fbbbaeaa82da9d964f5161"
     },
     {
       "path": "scripts/news/source-read-only-receipt.mjs",
@@ -86,7 +86,7 @@
       "old": null,
       "mode": "100644",
       "status": "A",
-      "post": "2b0b01e5dee7ad2e275e033562a9cebaf3c50832"
+      "post": "d952dcb2df247ede7eaa14dbc2ee7d69769f4a60"
     },
     {
       "path": "scripts/news/source-read-only-receipt.test.mjs",

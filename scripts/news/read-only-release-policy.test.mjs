@@ -81,6 +81,55 @@ describe("exact protected read-only infrastructure",()=>{
     expect(()=>noOlderReleaseWork(head,()=>({total_count:1,workflow_runs:[{...old,head_sha:""}]}))).toThrow();
     expect(()=>noOlderReleaseWork(head,()=>({total_count:1,workflow_runs:[]}))).toThrow();
   });
+  it("recovers only one exhaustively paginated global omission and closes against any observed race",()=>{
+    const states=["queued","in_progress","requested","waiting","pending"],candidate=head;
+    const row=(id,state="in_progress")=>({id,run_attempt:1,workflow_id:327505496,status:state,repository:{full_name:REPO},head_repository:{full_name:REPO},path:".github/workflows/shared-vitest.yml@main",head_sha:"a".repeat(40),head_branch:"main",event:"pull_request"});
+    const all=Array.from({length:6},(_,i)=>row(i+1)),global=all.slice(0,5),calls=[];
+    const run=(mutate=(q,r)=>r)=>{calls.length=0;let inProgressLarge=0,pageHits=0;
+      const load=(path)=>{calls.push(path);const q=Object.fromEntries(new URLSearchParams(path.split("?")[1]));let data;
+        if(q.status==="in_progress"&&q.per_page==="100"){inProgressLarge++;data={total_count:6,workflow_runs:global};}
+        else if(q.status==="in_progress"&&q.per_page==="2"){pageHits++;let start=(Number(q.page)-1)*2;data={total_count:6,workflow_runs:all.slice(start,start+2)};}
+        else data={total_count:0,workflow_runs:[]};
+        return mutate({...q,inProgressLarge,pageHits,calls:calls.length},structuredClone(data));
+      };return noOlderReleaseWork(candidate,load);
+    };
+    expect(run()).toBe(true);
+    expect(calls.length).toBe(15);
+    expect(calls.slice(0,5)).toEqual(states.map(s=>"actions/runs?per_page=100&status="+s));
+    expect(calls.filter(s=>s.includes("per_page=2")).length).toBe(6);
+    const alter=(q,r,fn)=>q.per_page==="2"&&q.page==="3"?fn(r):r;
+    for(const path of ["deploy-cloudflare-after-verify","deploy-cloudflare-production","ensure-cloudflare-production-current","editorial-acceptance","live-newsroom-smoke","research-newsroom-evidence","run-daily-news-now"]){
+      const event=path==="run-daily-news-now"?"workflow_dispatch":["live-newsroom-smoke","research-newsroom-evidence"].includes(path)?"workflow_run":"push";
+      expect(run((q,r)=>alter(q,r,v=>{v.workflow_runs[1].path=".github/workflows/"+path+".yml";v.workflow_runs[1].event=event;return v;}))).toBe(false);
+    }
+    for(const path of ["live-newsroom-smoke","research-newsroom-evidence","run-daily-news-now"]){
+      expect(run((q,r)=>alter(q,r,v=>{v.workflow_runs[1].path=".github/workflows/"+path+".yml";v.workflow_runs[1].event="schedule";return v;}))).toBe(true);
+    }
+    expect(run((q,r)=>q.per_page==="100"&&q.status==="in_progress"?{...r,workflow_runs:[{...r.workflow_runs[0],path:".github/workflows/deploy-cloudflare-production.yml"},...r.workflow_runs.slice(1)]}:r)).toBe(false);
+    expect(calls.length).toBe(5);
+    expect(run((q,r)=>alter(q,r,v=>{v.workflow_runs[1].run_attempt=2;return v;}))).toBe(true);
+    for(const mutation of [
+      (q,r)=>alter(q,r,v=>({...v,total_count:7})),
+      (q,r)=>alter(q,r,v=>({...v,workflow_runs:v.workflow_runs.slice(0,1)})),
+      (q,r)=>alter(q,r,v=>({...v,workflow_runs:[v.workflow_runs[0],row(1)]})),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].status="queued";return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].repository.full_name="fork/repo";return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].workflow_id=0;return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].path="unknown";return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].head_sha="";return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].event="";return v;}),
+      (q,r)=>alter(q,r,v=>{v.workflow_runs[1].event="invented_event";return v;}),
+      (q,r)=>q.per_page==="2"&&q.pageHits===6?alter(q,r,v=>{v.workflow_runs[1].run_attempt=2;return v;}):r,
+      (q,r)=>q.per_page==="2"&&q.page==="1"?{...r,workflow_runs:[row(8),r.workflow_runs[1]]}:r,
+      (q,r)=>q.per_page==="2"&&q.pageHits===6?{...r,workflow_runs:[r.workflow_runs[0],row(8)]}:r,
+      (q,r)=>q.per_page==="2"&&q.pageHits===6?{...r,workflow_runs:[r.workflow_runs[0],{...r.workflow_runs[1],head_sha:"e".repeat(40)}]}:r,
+      (q,r)=>q.status==="pending"&&q.calls>8?{total_count:1,workflow_runs:[row(7,"pending")]}:r,
+      (q,r)=>q.status==="pending"&&q.calls<=5?{total_count:1,workflow_runs:[]}:r,
+      (q,r)=>q.status==="in_progress"&&q.per_page==="100"?{...r,total_count:21}:r,
+      (q,r)=>q.status==="queued"&&q.calls>8?{total_count:1,workflow_runs:[]}:r,
+    ])expect(()=>run(mutation)).toThrow();
+    expect(()=>run((q,r)=>q.per_page==="2"?(()=>{throw Error("denied")})():r)).toThrow();
+  });
   it("authenticates exact successful upstream deploy identity only",()=>{
     const run={workflow_id:334803970,path:".github/workflows/deploy-cloudflare-after-verify.yml",head_sha:sha,head_repository:{full_name:REPO},head_branch:"main",event:"workflow_run",run_attempt:1,status:"completed",conclusion:"success"};
     expect(()=>exactDeployRun(run,sha)).not.toThrow();
