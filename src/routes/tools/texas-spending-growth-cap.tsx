@@ -7,10 +7,13 @@ const PAGE_URL = `${SITE_URL}/tools/texas-spending-growth-cap`;
 export const Route = createFileRoute("/tools/texas-spending-growth-cap")({
   head: () => ({
     meta: [
-      { title: "Texas Spending Growth Calculator | Population + Inflation Benchmark" },
-      { name: "description", content: "Compare a Texas budget or spending proposal with a population-plus-inflation growth benchmark. Enter the prior budget, population growth and inflation to calculate a reference limit." },
+      { title: "Texas Spending Growth Calculator | Keep TX Red" },
+      { name: "description", content: "Compare Texas spending with a population-plus-inflation benchmark using your entered prior budget, population growth and inflation." },
       { property: "og:title", content: "Texas Spending Growth Calculator | Keep TX Red" },
-      { property: "og:description", content: "Test state or local spending growth against a population-plus-inflation benchmark." },
+      { property: "og:description", content: "Compare Texas spending with a population-plus-inflation benchmark using your entered prior budget, population growth and inflation." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Spending Growth Calculator | Keep TX Red" },
+      { name: "twitter:description", content: "Compare Texas spending with a population-plus-inflation benchmark using your entered prior budget, population growth and inflation." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
     ],

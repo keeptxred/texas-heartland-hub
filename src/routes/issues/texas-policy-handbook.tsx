@@ -138,10 +138,13 @@ const primarySources = [
 export const Route = createFileRoute("/issues/texas-policy-handbook")({
   head: () => ({
     meta: [
-      { title: "Texas Policy Handbook: Government, Taxes, Energy, Border & Elections | Keep TX Red" },
-      { name: "description", content: "A source-first Texas policy handbook explaining state government, taxes, energy, border security, schools, public safety, elections, healthcare and local authority." },
+      { title: "Texas Policy Handbook | Keep TX Red" },
+      { name: "description", content: "Source-first Texas policy guide to government, taxes, energy, border security, schools, public safety, elections, healthcare and local authority." },
       { property: "og:title", content: "Texas Policy Handbook | Keep TX Red" },
-      { property: "og:description", content: "The durable framework behind Texas political headlines, with direct paths to laws, agencies, issue guides and civic tools." },
+      { property: "og:description", content: "Source-first Texas policy guide to government, taxes, energy, border security, schools, public safety, elections, healthcare and local authority." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Policy Handbook | Keep TX Red" },
+      { name: "twitter:description", content: "Source-first Texas policy guide to government, taxes, energy, border security, schools, public safety, elections, healthcare and local authority." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: PAGE_URL },
     ],

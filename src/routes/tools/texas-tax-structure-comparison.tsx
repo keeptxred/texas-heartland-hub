@@ -7,9 +7,12 @@ export const Route = createFileRoute("/tools/texas-tax-structure-comparison")({
   head: () => ({
     meta: [
       { title: "Texas Tax Structure Comparison Tool | Keep TX Red" },
-      { name: "description", content: "Estimate how property taxes, sales taxes, fees and a hypothetical income tax affect a household. Enter your own figures instead of relying on a statewide average." },
+      { name: "description", content: "Compare your entered property taxes, sales taxes and fees with a hypothetical income-tax scenario, rather than a statewide average." },
       { property: "og:title", content: "Texas Tax Structure Comparison Tool | Keep TX Red" },
-      { property: "og:description", content: "Compare a household's entered Texas state and local taxes with a hypothetical income-tax scenario." },
+      { property: "og:description", content: "Compare your entered property taxes, sales taxes and fees with a hypothetical income-tax scenario, rather than a statewide average." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Tax Structure Comparison Tool | Keep TX Red" },
+      { name: "twitter:description", content: "Compare your entered property taxes, sales taxes and fees with a hypothetical income-tax scenario, rather than a statewide average." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
     ],

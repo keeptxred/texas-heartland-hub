@@ -115,9 +115,12 @@ export const Route = createFileRoute("/issues/texas-government-accountability-ha
   head: () => ({
     meta: [
       { title: "Texas Government Accountability Handbook | Keep TX Red" },
-      { name: "description", content: "A source-first Texas government accountability handbook covering public records, open meetings, budgets, procurement, campaign finance, audits and evidence timelines." },
+      { name: "description", content: "Trace Texas public records, open meetings, budgets, procurement, campaign finance, audits and evidence timelines." },
       { property: "og:title", content: "Texas Government Accountability Handbook | Keep TX Red" },
-      { property: "og:description", content: "How to follow the record behind Texas government claims: documents, meetings, spending, contracts, ethics, audits and chronology." },
+      { property: "og:description", content: "Trace Texas public records, open meetings, budgets, procurement, campaign finance, audits and evidence timelines." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Government Accountability Handbook | Keep TX Red" },
+      { name: "twitter:description", content: "Trace Texas public records, open meetings, budgets, procurement, campaign finance, audits and evidence timelines." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: PAGE_URL },
     ],
