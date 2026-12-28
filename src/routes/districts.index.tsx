@@ -4,7 +4,7 @@ import { getStateDistrictDirectory } from "@/lib/state-districts.functions";
 import { STATE_DISTRICT_PLANS, partyLabel, stateDistrictSlug, type StateDistrictSummary } from "@/lib/state-districts";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "Texas House & Senate District Directory";
+const TITLE = "Texas Legislative Districts: House & Senate";
 const DESCRIPTION = "Find all 150 Texas House and 31 Senate districts, current member records, official maps, legislative references and election history.";
 const DISTRICT_LIST = [
   ...Array.from({ length: STATE_DISTRICT_PLANS.house.seats }, (_, index) => ({ chamber: "house" as const, district: index + 1 })),

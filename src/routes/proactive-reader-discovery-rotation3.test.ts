@@ -139,7 +139,7 @@ describe("rotation three exact reader metadata", () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
   it("preserves the district canonical and complete metadata input", () => {
-    const title = "Texas House & Senate District Directory";
+    const title = "Texas Legislative Districts: House & Senate";
     const description = "Find all 150 Texas House and 31 Senate districts, current member records, official maps, legislative references and election history.";
     const source = readFileSync(new URL("./districts.index.tsx", import.meta.url), "utf8");
     expect(source).toContain(title);
