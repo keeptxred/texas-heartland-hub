@@ -16,14 +16,17 @@ const rightToWorkBase = requireWave4Tracker("right-to-work");
 const religiousLiberty: PolicyTracker = {
   ...religiousLibertyBase,
   updated: reviewed,
+  currentStatus: "A dated federal school-display case illustrates how religious-liberty claims can turn on the precise relief and legal theory. On April 21, 2026 the en banc Fifth Circuit in Nathan v. Alamo Heights ISD reversed the lower-court judgment, vacated its preliminary injunction and rendered dismissal of the federal Establishment and Free Exercise claims challenging Texas SB 10. On December 14, 2026 the U.S. Supreme Court declined the petition for review (No. 26-257). That leaves the appellate judgment in place in that case; the Supreme Court did not issue a new merits holding.",
   keyFacts: [
     ...religiousLibertyBase.keyFacts,
+    "The Supreme Court's December 14, 2026 denial of certiorari in Nathan, No. 26-257, is a refusal to review, not a new nationwide constitutional ruling or independent decision on every subsequent school implementation dispute.",
     "Texas constitutional protections, the Texas Religious Freedom Restoration Act, and federal free-exercise protections are separate legal authorities. A claimant may rely on more than one, but the elements and remedies should not be collapsed into a single generic religious-liberty rule.",
     "Chapter 110 focuses on burdens imposed by government agencies and includes procedural provisions, defenses, and remedies; whether a private employer, private school, or private business is covered can depend on a different body of law.",
     "The legal analysis generally turns on the challenged government action, the asserted religious exercise, the nature of the burden, and any applicable statutory or constitutional test rather than on whether officials agree with the religious belief itself.",
   ],
   context: [
     ...religiousLibertyBase.context,
+    "SB 10's courtroom history is useful because the legal distinctions matter to families and school officials. The April 21 Fifth Circuit decision addresses the facial federal constitutional challenge to Texas Education Code Section 1.0041. Its judgment vacated the preliminary injunction and dismissed those claims. The subsequent petition was docketed as Supreme Court case 26-257, which records a December 14 denial. The denial does not independently approve every aspect of the appellate reasoning, every school practice, or religious instruction or compelled affirmation. The case also should not be confused with a claim under the separate Texas Chapter 110 substantial-burden framework. To evaluate a later dispute, consult the specific statute, claim, jurisdiction and any subsequent court order. This is informational, not legal advice.",
     "Texas religious-liberty coverage needs to identify the source of the claimed protection before describing the outcome. Article I, Section 6 of the Texas Constitution protects worship and conscience, Section 6-a addresses government measures that prohibit or limit qualifying religious services, and Chapter 110 creates a statutory framework for certain substantial burdens imposed by government. Federal constitutional and statutory protections can apply as well. These authorities overlap, but they are not interchangeable. KTR will name the provision actually invoked in a dispute and distinguish a state-law claim from a federal claim or a purely political argument about religious freedom.",
     "The government-action requirement is especially important. Chapter 110 regulates governmental burdens on religious exercise; it is not a universal code governing every disagreement involving religion. Private employment, private contracts, religious organizations' internal decisions, public accommodations, education, licensing, and government benefits can bring different statutes and constitutional doctrines into play. A story that simply says a person's 'religious liberty was violated' without identifying the actor and legal mechanism leaves readers unable to verify the claim. The tracker will instead identify who acted, under what authority, and which remedy the claimant seeks.",
     "Substantial-burden analysis also requires more precision than a disagreement with a rule. The statutory framework asks whether government substantially burdened a person's free exercise and, if so, whether the government can satisfy the applicable compelling-interest and least-restrictive-means requirements. Courts determine how those standards apply to specific facts. That means KTR should not treat the mere existence of a sincere religious objection as automatic victory, nor should it assume a generally applicable policy automatically defeats the claim. The operative court record, statutory text, and procedural posture matter.",
@@ -33,8 +36,14 @@ const religiousLiberty: PolicyTracker = {
   ],
   watchFor: [
     ...religiousLibertyBase.watchFor,
+    "Any later as-applied or implementation dispute under Education Code Section 1.0041, new court order, or legislative amendment; distinguish the April appellate merits decision from December certiorari denial.",
     "Court decisions clarifying how Chapter 110's substantial-burden and least-restrictive-means standards apply in specific Texas settings",
     "Statutory changes that create, expand, narrow, or procedurally alter conscience protections for defined institutions or professions",
+  ],
+  sources: [
+    ...religiousLibertyBase.sources,
+    { label: "U.S. Court of Appeals for the Fifth Circuit — April 21, 2026 Nathan opinion No. 25-50695", url: "https://www.ca5.uscourts.gov/opinions/pub/25/25-50695-CV0.pdf", primary: true },
+    { label: "U.S. Supreme Court — Nathan v. Alamo Heights ISD docket No. 26-257", url: "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html", primary: true },
   ],
 };
 

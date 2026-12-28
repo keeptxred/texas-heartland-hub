@@ -40,14 +40,17 @@ const regulatoryReformTreo: PolicyTracker = {
 const careerTechnicalWorkforce: PolicyTracker = {
   ...careerTechnicalBase,
   updated: reviewed,
+  currentStatus: "The statewide CTE and workforce-alignment framework continues to distinguish approved instruction, industry-recognized credentials and employment outcomes. TEA's December 3, 2026 notice records 40 newly approved CTE instructional programs in the November SBOE review cycle. The published 2025–2030 industry-based certification list and its program-of-study crosswalk were separately updated in August 2026. An approved instructional program does not establish that a school offers it, that a student earns a credential, or that an employer has a specific job opening.",
   keyFacts: [
     ...careerTechnicalBase.keyFacts,
+    "TEA's December 3, 2026 IMRA notice reports 40 newly approved CTE instructional programs following the November SBOE meeting; the 2026 cycle was the first to include specified CTE courses.",
     "Program enrollment, course completion, industry credential attainment, postsecondary continuation, employment placement, wages, and employer demand are different outcome measures; no single one should stand in for the entire CTE pipeline.",
     "Regional labor-demand alignment is time-sensitive because occupations, wages, vacancies, technology, and local industry investment change, so the biennial assessment should be treated as a dated planning input rather than a permanent list of favored programs.",
     "A credential can be state-approved or industry-recognized without automatically producing a wage premium; outcome reporting should connect the specific credential to completion, employment, and wage evidence where those data are available.",
   ],
   context: [
     ...careerTechnicalBase.context,
+    "For a student or district evaluating a career pathway, use different evidence for materials and credentials. The December 3 TEA notice identifies the November action and describes the $40-per-student entitlement for eligible SBOE-approved materials for the 2027–28 school year, with purchase through an EMAT requisition. A local system still must select and implement a program; approval alone does not establish local availability or student completion. TEA separately publishes the 2025–2030 industry-based certification list and the aligned program-of-study crosswalk, both marked updated August 2026. Those resources help identify an accountability-aligned credential; they do not promise licensing eligibility, a job, wages or reimbursement for any particular person. Compare the school's actual offerings and the relevant certifying authority before enrolling.",
     "Texas CTE policy spans multiple institutions, which makes agency roles important. TEA governs the public-school side, THECB oversees major postsecondary policy functions, and TWC supplies workforce and labor-market functions. HB 120 and SB 1786 connect pieces of that system, but a grant administered by one agency, a high-school program approved by another, and an employer credential recognized in a local labor market are not the same intervention. KTR will identify the responsible institution and funding stream so readers can see where accountability belongs.",
     "The strongest measure of CTE is progression rather than enrollment alone. A student can enroll in a pathway but never complete it, complete coursework without earning a credential, earn a credential without entering the related occupation, or use the program as a bridge to additional education. The tracker will therefore separate participation, completion, credential attainment, dual-credit success, postsecondary enrollment, employment placement, retention, and wages. Enrollment growth is useful evidence of access, but it should not be reported as proof of labor-market success by itself.",
     "Credential quality also varies by occupation and region. An industry credential can signal useful skills, satisfy a legal prerequisite, improve hiring prospects, or have little independent labor-market value depending on employer demand and how the credential is designed. KTR will identify the specific credential or program rather than relying on an aggregate count of credentials earned. Where state data permit, the tracker should compare completion and employment outcomes so policymakers can distinguish pathways that produce durable value from programs that mainly generate activity metrics.",
@@ -57,8 +60,14 @@ const careerTechnicalWorkforce: PolicyTracker = {
   ],
   watchFor: [
     ...careerTechnicalBase.watchFor,
+    "Local adoption of the November 2026 approved CTE materials, the 2027–28 entitlement process and actual credential attainment or employment outcomes; keep approval, funding and student results distinct.",
     "Program-level evidence connecting state-approved credentials to employment, wage, and postsecondary outcomes rather than enrollment alone",
     "Regional access indicators showing whether rural and smaller districts can offer funded pathways, dual credit, equipment, instructors, and work-based learning",
+  ],
+  sources: [
+    ...careerTechnicalBase.sources,
+    { label: "TEA — December 3, 2026 IMRA final decisions and next steps", url: "https://tea.texas.gov/taa-letters/imra-cycle-2026-final-decisions-and-next-steps", primary: true },
+    { label: "TEA — 2025–2030 industry-based certification list and crosswalk", url: "https://tea.texas.gov/student-readiness-and-high-school/college-career-and-military-prep/career-and-technical-education/industry-based-certifications", primary: true },
   ],
 };
 

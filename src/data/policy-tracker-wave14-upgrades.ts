@@ -65,14 +65,18 @@ const onlineAgeVerification: PolicyTracker = {
 const appStoreParentalControls: PolicyTracker = {
   ...appStoreControlsBase,
   updated: reviewed,
+  quickAnswer: "Texas SB 2420 created the App Store Accountability Act in Business & Commerce Code Chapter 121, with a statutory effective date of January 1, 2026. It provides age categorization and parental approval for covered transactions. The June 2026 stay permitted enforcement during appeal; a later merits disposition is not established by this limited update.",
+  currentStatus: "The prior August 2026 review recorded the June 4 Fifth Circuit stay and July 6 Supreme Court emergency disposition in the SB 2420 litigation. Those are not final constitutional rulings, and this targeted update does not establish a later Chapter 121 merits outcome. Separately, on December 10, 2026 the Travis County district court signed a temporary injunction addressing TikTok's app-store descriptions under the Deceptive Trade Practices Act, not SB 2420. Its operative terms expressly include an automatic stay if appealed.",
   keyFacts: [
     ...appStoreControlsBase.keyFacts,
+    "The December 10, 2026 TikTok temporary injunction (D-1-GN-25-003118) concerns representations about app age ratings under the DTPA, not a final determination of Chapter 121 or a finding that the app stores themselves violated SB 2420.",
     "The Fifth Circuit stay concerns whether the preliminary injunction remains in force during appeal; it is procedurally different from a final merits judgment resolving every constitutional challenge to Chapter 121.",
     "App-store age categorization, parent-account linkage, approval of a minor's download or purchase, developer age-rating duties, data use, and privacy safeguards are separate compliance layers and can produce different legal disputes.",
     "A user-age system can affect adults as well as minors because the platform must determine an age category before it knows whether parental approval applies, making minimization and retention practices relevant to the privacy analysis.",
   ],
   context: [
     ...appStoreControlsBase.context,
+    "The Travis County order illustrates a separate legal mechanism: alleged misleading age-rating representations by an app developer. It directs TikTok, beginning 30 calendar days after entry, to stop representing the app as 13+ or Teen in the specified Texas storefront listings and questionnaires, and to notify Texas users of the rating change. It does not prescribe a specific replacement rating, and the order itself says that filing an appeal automatically stays the injunction. Accordingly, the signed order alone is not evidence that the age rating has already changed, that the order is presently operative, or that the federal SB 2420 appeal has ended. Check the relevant case docket and current official storefront information for those distinct questions. This reference is informational, not legal advice.",
     "SB 2420 operates at the platform transaction layer, which distinguishes it from a website law triggered by harmful-to-minors content. Covered app stores must identify age categories and, for minors, connect the account to a parent or guardian process for specified downloads or purchases. Developers can have separate duties connected to ratings, material changes, or information supplied through the platform. KTR will identify whether a dispute concerns the app store, developer, parent-approval workflow, or data practice instead of treating the entire ecosystem as one actor.",
     "The litigation posture remains essential. A district court's preliminary injunction, the Fifth Circuit's stay of that injunction pending appeal, the Supreme Court's decision not to disturb the stay on an emergency application, oral argument, and a later merits opinion are different procedural events. The stay means enforcement can proceed while the appeal continues; it does not by itself resolve every merits issue. KTR will keep that distinction in the current-status language until a binding later decision changes the legal baseline.",
     "Age identification creates a privacy question before parental consent even begins. A platform needs enough information to place a user into a statutory age category, which can involve account data, verification vendors, device signals, identification, or other commercially reasonable methods depending on implementation. The tracker will follow what data is collected, whether it is retained, whether it can be repurposed, and what the law or court orders require. Protecting minors should not be reported as if it makes privacy architecture irrelevant.",
@@ -82,8 +86,14 @@ const appStoreParentalControls: PolicyTracker = {
   ],
   watchFor: [
     ...appStoreControlsBase.watchFor,
+    "Whether the December 10 DTPA temporary injunction is stayed, modified or implemented; track separately from the Chapter 121 federal merits appeal.",
     "A Fifth Circuit merits opinion or later Supreme Court action that changes the current stay posture or resolves specific constitutional challenges to Chapter 121",
     "Implementation records showing age-categorization methods, parent-approval workflows, developer duties, privacy safeguards, false classifications, and data-retention practices",
+  ],
+  sources: [
+    ...appStoreControlsBase.sources,
+    { label: "Fifth Circuit — June 4, 2026 published stay order (25-51073 / 26-50001)", url: "https://www.ca5.uscourts.gov/opinions/pub/26/26-50001-CV0.pdf", primary: true },
+    { label: "250th District Court — December 10, 2026 TikTok temporary injunction", url: "https://www.texasattorneygeneral.gov/sites/default/files/images/press/864718%201.pdf", primary: true },
   ],
 };
 

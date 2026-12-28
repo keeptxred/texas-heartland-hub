@@ -66,14 +66,18 @@ const esgEnergyBoycotts: PolicyTracker = {
 const agricultureFamilyFarms: PolicyTracker = {
   ...agricultureFamilyFarmsBase,
   updated: reviewed,
+  currentStatus: "The constitutional and appraisal protections remain distinct from financial assistance. TDA's AgPro program page now says its application round is closed and notifications were sent by email. Its November 2026 post-award guide sets a project period from November 1, 2026 through October 31, 2028 for approved projects; a later application round depends on future appropriations.",
   keyFacts: [
     ...agricultureFamilyFarmsBase.keyFacts,
+    "AgPro requires recipients to finance eligible expenses before seeking reimbursement. TDA's November 2026 guidance calls for quarterly performance reports and a final report within 30 days after agreement expiration or earlier termination.",
+    "The agency lists awards from $5,000 to $500,000 with a required recipient contribution set by program rules. These ranges and the approval period do not establish the amount disbursed to any individual recipient.",
     "Texas agricultural appraisal is a valuation framework governed by statutory eligibility and use requirements; it is not simply a blanket tax exemption available to every parcel outside a city.",
     "Right-to-farm protections and eminent-domain rules answer different questions. Protection from certain regulatory burdens does not by itself prevent a qualifying public-use acquisition under separate constitutional and statutory procedures.",
     "Water law can affect farms and ranches through different institutions depending on whether the issue involves groundwater, surface water, drought planning, irrigation infrastructure, conservation, or a particular district or river authority.",
   ],
   context: [
     ...agricultureFamilyFarmsBase.context,
+    "For a producer reviewing the 2026 AgPro round, the agency's current program page directs applicants to the TDA-GO system for status and says no notification was issued by text. A recipient must retain records and submit evidence of eligible paid expenses under the approved budget. The guidance describes final-payment and closeout requirements; receiving a notice is not the same as reimbursement, completion, or evidence of a new open round.",
     "Agriculture policy in Texas is unusually dependent on legal category. A working ranch can be affected by constitutional right-to-farm protections, county or municipal regulation, groundwater-district rules, surface-water rights, appraisal standards, transportation projects, utility easements, animal-health rules, environmental permits, and federal farm programs at the same time. KTR will identify which authority controls each dispute instead of treating 'agriculture' as a single regulatory system. That approach is especially important for family operations that may not have legal staff to separate overlapping state, local, and federal requirements.",
     "The constitutional right-to-farm provision protects generally accepted agricultural practices but contains specified areas in which government authority remains relevant. The useful reporting question is therefore not whether Texas has a right to farm—it does—but whether the challenged action falls inside the protected practice, an authorized exception, or another body of law entirely. Court opinions and local enforcement records will become increasingly important as the constitutional language is applied to specific disputes. KTR will avoid presenting the amendment as an unlimited immunity from every health, safety, resource, or public-use rule.",
     "Agricultural appraisal also needs precise language because taxpayers often call it an 'ag exemption.' In practice, Texas law provides special appraisal methods for qualifying agricultural, timber, and wildlife-management land based on statutory criteria. Eligibility, degree of intensity, prior use, rollback or change-of-use consequences, and county appraisal administration can matter. The Comptroller supplies statewide manuals and guidance, while local appraisal districts apply the law to parcels. KTR will distinguish the appraisal method from separate sales-tax exemptions, residence-homestead rules, or other tax benefits that use different eligibility standards.",
@@ -84,8 +88,14 @@ const agricultureFamilyFarms: PolicyTracker = {
   ],
   watchFor: [
     ...agricultureFamilyFarmsBase.watchFor,
+    "Any future appropriation and new AgPro application notice; separate closed 2026 round awards, approved costs and documented reimbursements.",
     "Court opinions and local disputes interpreting the constitutional right-to-farm provision",
     "Comptroller guidance, appraisal-district practices, or statutory changes affecting agricultural, timber, or wildlife-management valuation",
+  ],
+  sources: [
+    ...agricultureFamilyFarmsBase.sources,
+    { label: "Texas Department of Agriculture — AgPro program and closed application status", url: "https://texasagriculture.gov/Grants-Services/Rural-Economic-Development/Texas-Agricultural-Finance-Authority/Texas-Agricultural-Grant/AgPro", primary: true },
+    { label: "Texas Department of Agriculture — AgPro November 2026 post-award guidance", url: "https://texasagriculture.gov/Portals/0/Publications/ER/AgGrant/AgPro/AgPro%20Grantee%20Post%20Award%20Guidance.pdf?ver=kmp7RA3Jjl9RFiXRzoQ-sQ%3D%3D", primary: true },
   ],
 };
 

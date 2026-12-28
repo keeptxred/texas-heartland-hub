@@ -15,14 +15,17 @@ const biometricPrivacyBase = requireWave15Tracker("biometric-privacy");
 const aiGovernance: PolicyTracker = {
   ...aiGovernanceBase,
   updated: reviewed,
+  currentStatus: "TRAIGA took effect January 1, 2026. In addition to HB 149's regulatory sandbox, separate SB 1964 public-sector implementation has produced a DIR program for controlled non-production evaluation. DIR's published program describes eligibility and vendor application steps; this is not evidence that HB 149 private-sector participants have received regulatory relief, or that any AI system is certified compliant.",
   keyFacts: [
     ...aiGovernanceBase.keyFacts,
+    "DIR distinguishes its SB 1964 public-sector AI sandbox from HB 149's regulatory sandbox. The public-sector program permits eligible government entities to evaluate systems temporarily outside production; participating vendors need an active DIR Cooperative Contract.",
     "TRAIGA uses targeted duties, prohibitions, exemptions, enforcement, a sandbox, and an advisory council rather than one universal licensing or preapproval regime for every AI system used in Texas.",
     "An AI developer, deployer, government agency, health-care provider, data controller, and third-party vendor can have different responsibilities; the actor and use case should be identified before a legal conclusion is drawn.",
     "A prohibited intentional use, required disclosure, Attorney General complaint, sandbox participation, council recommendation, and final enforcement order are different legal events and should be tracked separately.",
   ],
   context: [
     ...aiGovernanceBase.context,
+    "Texas now has two relevant sandbox mechanisms that should not be confused. DIR's published SB 1964 public-sector program lets eligible government organizations test systems in a controlled setting before procurement. It asks vendors for intended-use details, risk assessment and mitigation plans, and limits eligibility to vendors already holding an active DIR Cooperative Contract. Government participants remain responsible for legal compliance, data governance and human oversight. The existence of this application process is concrete implementation evidence, not proof of an awarded contract, production deployment, approved private-sector regulatory exemption or measured AI safety. DIR's August 14, 2026 implementation report also identifies Chapter 219 ethics rules and public-sector training resources; these are distinct from HB 149's private-sector enforcement framework.",
     "Texas AI governance should be reported from the specific statutory use case outward rather than from the label 'AI' inward. HB 149 does not treat every model, recommendation system, automated tool, and government deployment identically. Some provisions address prohibited conduct, some require disclosures in defined settings, and others create exemptions or institutional mechanisms. KTR will identify the system, actor, decision or content at issue, and statutory provision before describing conduct as regulated, exempt, prohibited, or merely politically controversial.",
     "Intent and purpose can matter for prohibited-use provisions. A system being capable of generating harmful output is not necessarily the same legal question as intentionally developing or deploying it for a prohibited purpose. Enforcement should therefore be tied to evidence about the use, instructions, design, deployment context, and statutory standard. The tracker will distinguish an allegation, consumer complaint, investigation, notice, settlement, and final court or administrative outcome rather than treating the filing of a complaint as proof of a TRAIGA violation.",
     "Disclosure duties should remain separate from substantive outcome rules. A government agency or covered health-care setting can have an obligation to tell a person that AI is being used even where the underlying use is lawful. Conversely, disclosure does not legalize conduct that another provision prohibits. KTR will track whether the duty concerns notice, automated interaction, a health-care service, decision support, or another covered use and will identify the responsible actor instead of presenting transparency as a blanket safe harbor.",
@@ -32,8 +35,14 @@ const aiGovernance: PolicyTracker = {
   ],
   watchFor: [
     ...aiGovernanceBase.watchFor,
+    "Separate DIR public-sector sandbox applications and testing from HB 149 regulatory-sandbox admissions and any actual relief granted; track participant records and outcomes rather than treating the programs as interchangeable.",
     "Published Attorney General matters identifying the specific AI use, actor, statutory theory, procedural stage, and final outcome",
     "Sandbox participant records and AI Council reports that show measurable implementation results rather than only program creation or recommendations",
+  ],
+  sources: [
+    ...aiGovernanceBase.sources,
+    { label: "DIR — Public Sector AI Sandbox Program", url: "https://dir.texas.gov/ai-and-innovation/public-sector-ai-sandbox-program", primary: true },
+    { label: "DIR — August 14, 2026 AI implementation report", url: "https://dir.texas.gov/news/ai-texas-dir-implementation-laws-89th-legislature", primary: true },
   ],
 };
 

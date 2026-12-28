@@ -15,14 +15,17 @@ const criticalMineralsBase = requireWave11Tracker("critical-minerals-rare-earths
 const dataCentersLargeLoads: PolicyTracker = {
   ...dataCentersBase,
   updated: reviewed,
+  currentStatus: "ERCOT's December 2026 legislative implementation report documents progress in distinct SB 6 workstreams. It lists participation in the large-load interconnection and forecasting rulemakings as complete, while the report still identifies pending operational implementation, reliability curtailment procedures, and demand-management service work. This update does not establish that any individual Batch Zero project is approved to energize or that a newly announced demand figure is operating load.",
   keyFacts: [
     ...dataCentersBase.keyFacts,
+    "ERCOT's December 2026 status report distinguishes completed participation in PUC rulemaking from implementation of large-load cost recovery, interconnection and forecasting requirements, and curtailment or demand-management operations.",
     "A large-load interconnection request, a project accepted into an ERCOT study batch, a signed interconnection or transmission agreement, construction, energization, and sustained operating demand are different milestones; queue megawatts should not be reported as current load.",
     "Grid-cost allocation can involve study deposits, direct interconnection facilities, transmission upgrades, financial commitments, curtailment capability, and broader system costs, so a claim that a project 'pays for the grid' or shifts costs to customers requires the specific tariff and project facts.",
     "Electric demand, backup generation, water use, local tax incentives, employment, capital investment, and curtailment performance are separate project attributes; one favorable metric does not establish the overall public impact of a large data-center development.",
   ],
   context: [
     ...dataCentersBase.context,
+    "To read ERCOT's December implementation table, distinguish completion of one administrative activity from an operational obligation. It lists interconnection rulemaking participation in Project 58481 completed September 16, 2026 for that work item; the applicable implementation steps for the cost-recovery and interconnection rules are still marked not started. Forecasting implementation is marked in progress with a December 2027 target; the large-load demand-management service is also in progress, with implementation timing undetermined. For on-site backup generation, the December table still marks certain curtailment procedures as in progress. These statuses describe specific ERCOT work items, not the date a PUC rule took legal effect, a completed transmission upgrade, or the approval of an individual facility. Reporting on any operational claim should identify the relevant project, rule or procedure, and actual energization evidence.",
     "The most important discipline in large-load reporting is queue maturity. ERCOT can receive requests representing enormous potential demand, but many projects will be early-stage, duplicated, speculative, delayed, downsized, or withdrawn. KTR will distinguish submitted requests, qualified study projects, Batch Zero participation, executed agreements, construction, energization, and actual metered load. That prevents a headline queue total from being presented as electricity Texas must serve today and also prevents a project announcement from being counted as delivered economic investment before it reaches operation.",
     "SB 6 creates a framework for balancing growth with reliability and cost responsibility. Large customers can require new substations, transmission, generation, reactive support, or operational controls depending on location and system conditions. The applicable cost-allocation rules determine which facilities a customer directly funds and which costs enter the wider transmission system. KTR will identify the tariff, study, deposit, or PUCT/ERCOT decision behind a cost claim rather than assuming either that ordinary customers automatically pay every upgrade or that a large-load developer necessarily covers every system consequence.",
     "Curtailment and flexible-load capability can affect reliability but should be measured through enforceable obligations and performance. A data center may propose backup generation, interruptible demand, phased load, or other operational flexibility. Those capabilities can reduce risk only if they are available when the grid needs them and if the governing agreements permit ERCOT to rely on them. The tracker will distinguish a developer's technical claim from a contractual reliability obligation and, where records exist, follow actual curtailment events and performance.",
@@ -32,8 +35,13 @@ const dataCentersLargeLoads: PolicyTracker = {
   ],
   watchFor: [
     ...dataCentersBase.watchFor,
+    "Subsequent ERCOT/PUCT records for Projects 58481 and 58482, actual interconnection and cost-recovery implementation, operational curtailment rules and project-level energization evidence; do not equate report completion with live operations.",
     "Project-level movement from queue request through study, agreement, construction, energization, and actual metered demand so speculative megawatts remain separate from operating load",
     "Enforceable curtailment, financial-security, transmission-cost, backup-generation, and infrastructure obligations rather than voluntary reliability claims alone",
+  ],
+  sources: [
+    ...dataCentersBase.sources,
+    { label: "ERCOT — December 2026 89th Legislature implementation status", url: "https://www.ercot.com/files/docs/2025/09/15/89th-Legislative-Session-PPTX-ERCOT-Status-December-2026-Final.pdf", primary: true },
   ],
 };
 
