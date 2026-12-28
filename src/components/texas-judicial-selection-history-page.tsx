@@ -11,8 +11,8 @@ import {
 
 const SITE_URL = "https://keeptxred.com";
 const CANONICAL = `${SITE_URL}/texas-government/judicial-selection-elections`;
-const TITLE = "Texas Judicial Elections & Selection: How Judges Are Chosen | KeepTXRed";
-const DESCRIPTION = "A comprehensive guide to how Texas chooses judges: partisan elections, vacancy appointments, court-by-court terms and qualifications, the 2021 qualification changes, campaign rules, and the state's long-running judicial-selection reform debate.";
+const TITLE = "Texas Judicial Selection & Elections | Keep TX Red";
+const DESCRIPTION = "Learn how Texas chooses judges by election or appointment, judicial terms and qualifications, campaign rules and historical reform proposals.";
 
 const FAQS = [
   {
@@ -60,7 +60,9 @@ export function texasJudicialSelectionHistoryHead() {
       { property: "og:url", content: CANONICAL },
       { property: "og:type", content: "article" },
       { property: "og:site_name", content: "Keep TX Red" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: CANONICAL }],
     scripts: [

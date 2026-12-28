@@ -40,7 +40,9 @@ export function governmentHistoryAuthorityHead(page: GovernmentHistoryPageData) 
       { property: "og:url", content: canonical },
       { property: "og:type", content: "article" },
       { property: "og:site_name", content: "Keep TX Red" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: page.seoTitle },
+      { name: "twitter:description", content: page.description },
     ],
     links: [{ rel: "canonical", href: canonical }],
     scripts: [
