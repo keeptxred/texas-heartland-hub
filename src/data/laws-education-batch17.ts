@@ -45,6 +45,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "What should a parent ask for after a warning?", a: "The dates and codes, the specific legal or local measure, the class denominator when relevant, and the available prevention, recovery or review steps." },
     ],
     sources: [
+      { label: "Texas Education Code Chapter 25", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm" },
       { label: "TEA current general attendance FAQ", url: "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions" },
       { label: "TEA 2026 parental rights handbook", url: "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf" },
       { label: "TEA SB 991 attendance support guidance", url: "https://tea.texas.gov/taa-letters/sb-991-expansion-risk-student-definition" },
@@ -67,7 +68,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
     dek: "Texas homeschool rules, including the compulsory-attendance exemption, the Leeper standard, required course-of-study elements, lack of TEA registration, and what happens when a homeschooled student enters public school.",
     keyTakeaways: [
       "Under the Texas Supreme Court’s Leeper framework as described by TEA, bona fide home schools qualify as private schooling for compulsory attendance purposes.",
-      "TEA does not register, regulate or accredit home-school programs; required subject coverage and genuine instruction still matter.",
+      "TEA does not regulate, index, monitor, approve, register, or accredit home-school programs; required subject coverage and genuine instruction still matter.",
       "TEA’s official withdrawal letter guidance allows written notice and does not require a personal curriculum review meeting; a district may request written assurance under defined circumstances.",
       "A return to public school and college admission are separate processes. A home-school diploma is not issued by the State of Texas, and specific placement, admissions and program requirements still apply.",
     ],
@@ -96,6 +97,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Does Texas issue a home-school diploma?", a: "No. Successful home-school completion is recognized for the described general Texas undergraduate admissions standards, but the state does not issue that diploma." },
     ],
     sources: [
+      { label: "Texas Education Code § 25.086", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm" },
       { label: "TEA Home Schooling", url: "https://tea2.tea.texas.gov/families-and-students/finding-school-your-child/home-schooling" },
       { label: "TEA official 2019 home school letter", url: "https://tea.texas.gov/administrator-addressed-taa/taa-letters/home-schools" },
       { label: "TEA alternative schooling", url: "https://tea.texas.gov/families-and-students/finding-school-your-child/alternative-schooling" },
@@ -147,6 +149,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "What if the district says I am not eligible?", a: "Ask for the written decision and exact applicable review deadline; special protected categories can have separate procedures." },
     ],
     sources: [
+      { label: "Texas Education Code § 25.001", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm" },
       { label: "TEA public school enrollment", url: "https://tea.texas.gov/about-tea/contact-us/general-inquiry/enrollment-public-school" },
       { label: "TEA district locator FAQ", url: "https://tea.texas.gov/families-and-students/school-district-locator/school-district-locator-faq" },
       { label: "TEA general FAQ student identifiers", url: "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions" },
@@ -201,6 +204,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Can FERPA amendment change the actual grade or punishment?", a: "It addresses records believed inaccurate, misleading or privacy-violating; substantive academic or disciplinary decisions generally require their separate review procedure." },
     ],
     sources: [
+      { label: "Texas Education Code Chapter 26", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm" },
       { label: "TEA August 2026 parental rights handbook", url: "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf" },
       { label: "U.S. Education Department FERPA regulation", url: "https://studentprivacy.ed.gov/ferpa" },
       { label: "U.S. Education Department FERPA legal basics", url: "https://studentprivacy.ed.gov/legal-basics" },
@@ -254,6 +258,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Is a library-book challenge part of HB 1605 classroom review?", a: "No. Texas has a separate library materials framework under SB 13." },
     ],
     sources: [
+      { label: "Texas Education Code Chapter 26", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm" },
       { label: "TEA parental rights handbook", url: "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf" },
       { label: "TEA current Local Classroom Reviews", url: "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/local-classroom-reviews" },
       { label: "TEA HB 1605 questions", url: "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/house-bill-1605/house-bill-1605-faqs" },
@@ -308,6 +313,7 @@ export const EDUCATION_BATCH17_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Can a school grievance replace a FERPA or special education complaint?", a: "No. Those have their own legal procedures, requirements and deadlines." },
     ],
     sources: [
+      { label: "Texas Education Code Chapter 26", url: "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm" },
       { label: "TEA parental rights handbook and options form", url: "https://tea.texas.gov/about-tea/parental-rights-handbook" },
       { label: "TEA August 2026 handbook PDF", url: "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf" },
       { label: "Texas Legislature SB 12 enrolled version", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00012F.htm" },

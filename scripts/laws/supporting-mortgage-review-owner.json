@@ -632,6 +632,7 @@
       "sourceFile": "src/data/laws-business-batch16.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.151.htm",
         "https://comptroller.texas.gov/taxes/sales/faq/permit.php",
         "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
         "https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php",
@@ -669,6 +670,7 @@
       "sourceFile": "src/data/laws-business-batch16.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.171.htm",
         "https://comptroller.texas.gov/taxes/franchise/",
         "https://comptroller.texas.gov/taxes/franchise/filing-requirements.php",
         "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php",
@@ -708,6 +710,7 @@
       "sourceFile": "src/data/laws-business-batch16.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.171.htm",
         "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php",
         "https://comptroller.texas.gov/help/franchise/public-info-report.php",
         "https://comptroller.texas.gov/forms/05-102-a-26.pdf",
@@ -746,6 +749,7 @@
       "sourceFile": "src/data/laws-business-batch16.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.11.htm",
         "https://www.sos.texas.gov/business/form-651-instructions",
         "https://www.sos.texas.gov/business/terminate-or-withdraw-a-business-entity-or-registration",
         "https://comptroller.texas.gov/taxes/franchise/reinstate-terminate.php/",
@@ -784,6 +788,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm",
         "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions",
         "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
         "https://tea.texas.gov/taa-letters/sb-991-expansion-risk-student-definition",
@@ -821,6 +826,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm",
         "https://tea2.tea.texas.gov/families-and-students/finding-school-your-child/home-schooling",
         "https://tea.texas.gov/administrator-addressed-taa/taa-letters/home-schools",
         "https://tea.texas.gov/families-and-students/finding-school-your-child/alternative-schooling",
@@ -858,6 +864,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.25.htm",
         "https://tea.texas.gov/about-tea/contact-us/general-inquiry/enrollment-public-school",
         "https://tea.texas.gov/families-and-students/school-district-locator/school-district-locator-faq",
         "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions",
@@ -897,6 +904,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm",
         "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
         "https://studentprivacy.ed.gov/ferpa",
         "https://studentprivacy.ed.gov/legal-basics",
@@ -936,6 +944,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm",
         "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
         "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/local-classroom-reviews",
         "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/house-bill-1605/house-bill-1605-faqs",
@@ -976,6 +985,7 @@
       "sourceFile": "src/data/laws-education-batch17.ts",
       "reviewReceipt": null,
       "sources": [
+        "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.26.htm",
         "https://tea.texas.gov/about-tea/parental-rights-handbook",
         "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
         "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00012F.htm",

@@ -305,7 +305,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
       "Tax registration depends on what is sold and where the seller does business, not simply whether it is organized as an LLC.",
       "Texas-based marketplace sellers ordinarily need a permit even when a certified platform handles tax on marketplace sales. A remote marketplace-only seller has a separate rule.",
       "Remote seller safe harbor is based on total Texas revenue, including exempt and marketplace transactions, not just taxable receipts; the official permit FAQ places $500,000 or more outside the less-than-$500,000 safe harbor.",
-      "The permit has no application fee; active permits carry filing, collection and recordkeeping duties.",
+      "There is no fee to apply for the permit; active permits carry filing, collection and recordkeeping duties.",
     ],
     intro: [
       "Start with the legal seller, sales channels and locations, then classify the actual transaction. A state formation certificate, assumed name or federal identification number is not the sales tax permit. The examples here are illustrative and not a determination of tax liability.",
@@ -332,6 +332,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Can I take over the seller’s existing permit?", a: "No. The permit is tied to its holder and business address; verify new registration and closure requirements." },
     ],
     sources: [
+      { label: "Texas Tax Code Chapter 151", url: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.151.htm" },
       { label: "Texas Comptroller permit FAQ", url: "https://comptroller.texas.gov/taxes/sales/faq/permit.php" },
       { label: "Texas Comptroller remote sellers", url: "https://comptroller.texas.gov/taxes/sales/remote-sellers.php" },
       { label: "Texas Comptroller marketplace seller FAQ", url: "https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php" },
@@ -383,6 +384,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "When is the normal annual report due?", a: "May 15 adjusted to the next business day when necessary; confirm the report-year calendar and applicable exception." },
     ],
     sources: [
+      { label: "Texas Tax Code Chapter 171", url: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.171.htm" },
       { label: "Texas Comptroller franchise tax rates and due dates", url: "https://comptroller.texas.gov/taxes/franchise/" },
       { label: "Texas Comptroller filing requirements", url: "https://comptroller.texas.gov/taxes/franchise/filing-requirements.php" },
       { label: "Texas Comptroller 2026 report forms", url: "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php" },
@@ -407,7 +409,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
     dek: "Which Texas entities file the annual Public Information Report, what management and ownership information it carries, the filing deadline, and why the PIR can still be required when no franchise tax is due.",
     keyTakeaways: [
       "A covered LLC ordinarily files the Public Information Report, Form 05-102; other covered entity categories may use the confidential Ownership Information Report, Form 05-167.",
-      "Annual information reporting is separate from payment of franchise tax. For 2026 and 2027, ordinary below-threshold taxpayers may owe no tax and still need an information report.",
+      "Annual information reporting is separate from payment of franchise tax. For 2026 and 2027, ordinary taxpayers below the no-tax-due threshold may owe no tax and still need an information report.",
       "The PIR reports applicable people and specified related entity interests as of the filing date, not a complete beneficial ownership ledger or universal proof of signing authority.",
       "Changes to registered agent or office belong in the separate Secretary of State filing, not the PIR.",
     ],
@@ -436,6 +438,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "How can I correct an incorrectly filed PIR?", a: "Use the official amended-report process and explanation when applicable; later ordinary officer changes are generally reflected on the next annual PIR." },
     ],
     sources: [
+      { label: "Texas Tax Code Chapter 171", url: "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.171.htm" },
       { label: "Texas Comptroller PIR and OIR requirements", url: "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php" },
       { label: "Texas Comptroller information report field instructions", url: "https://comptroller.texas.gov/help/franchise/public-info-report.php" },
       { label: "Texas Comptroller 2026 PIR form", url: "https://comptroller.texas.gov/forms/05-102-a-26.pdf" },
@@ -489,6 +492,7 @@ export const BUSINESS_BATCH16_GUIDES: Record<string, CornerstoneGuide> = {
       { q: "Do non-Texas entities use Form 651?", a: "Generally no. A foreign registration withdrawal or termination has separate procedures; confirm the actual entity category." },
     ],
     sources: [
+      { label: "Texas Business Organizations Code Chapter 11", url: "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.11.htm" },
       { label: "Texas SOS Form 651 current instructions", url: "https://www.sos.texas.gov/business/form-651-instructions" },
       { label: "Texas SOS termination or withdrawal decision guide", url: "https://www.sos.texas.gov/business/terminate-or-withdraw-a-business-entity-or-registration" },
       { label: "Texas Comptroller reinstating or terminating business", url: "https://comptroller.texas.gov/taxes/franchise/reinstate-terminate.php/" },
