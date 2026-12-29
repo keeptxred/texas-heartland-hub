@@ -10,6 +10,27 @@ test("recognized upstream codes only; no body, URL, statusText, or auth disclosu
     assert.equal((await subjectFirstReadFailure(response)).message,`${prefix} status=${status} code=${code}`);
   }
 });
+test("exact proxy denial envelope is distinguished without revealing provider body", async () => {
+  const json = (body, status = 401, type = "application/json") =>
+    new Response(body, {status, headers:{"content-type":type}});
+  const exact = '{"error":"Unauthorized GitHub Actions run"}';
+  assert.equal((await subjectFirstReadFailure(json(exact))).message, prefix+" status=401 code=proxy_denial_envelope");
+  for (const response of [
+    json(exact, 403), json(exact, 401, "text/html"),
+    json('{"error":"Unauthorized GitHub Actions run","details":"private"}'),
+    json('{"error":"Unauthorized GitHub Actions run private"}'),
+    json('{"error":"different secret"}'),
+    json('["Unauthorized GitHub Actions run"]'),
+    json('{"error":"Unauthorized GitHub Actions run","code":"PRIVATE"}'),
+  ]) {
+    const error = await subjectFirstReadFailure(response);
+    assert.match(error.message, /code=unclassified$/);
+    assert.doesNotMatch(error.message, /private|Unauthorized GitHub Actions run|secret/i);
+  }
+  assert.equal((await subjectFirstReadFailure(json('{"code":"PGRST301","error":"Unauthorized GitHub Actions run"}'))).message,
+    prefix+" status=401 code=PGRST301");
+});
+
 test("unrecognized, malformed, HTML, absent, wrong-typed, and oversized bodies fail closed", async () => {
   for (const [body,type] of [
     ['{"code":"SECRET-TOKEN"}',"application/json"],
