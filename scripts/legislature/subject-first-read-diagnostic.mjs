@@ -25,7 +25,14 @@ async function readBoundedCode(response) {
         length += value.length;
       }
       const parsed = JSON.parse(new TextDecoder("utf-8", {fatal: true}).decode(bytes.subarray(0, length)));
-      return parsed && typeof parsed.code === "string" && KNOWN_CODES.has(parsed.code) ? parsed.code : "unclassified";
+      if (parsed && typeof parsed.code === "string" && KNOWN_CODES.has(parsed.code)) return parsed.code;
+      // This is the exact wildcard proxy denial envelope, not proof of why
+      // Github verification denied the request. Do not expose arbitrary error text.
+      if (response.status === 401 && parsed && !Array.isArray(parsed) &&
+          Object.keys(parsed).length === 1 && parsed.error === "Unauthorized GitHub Actions run") {
+        return "proxy_denial_envelope";
+      }
+      return "unclassified";
     };
     return await Promise.race([classify(), new Promise(resolve => { timeout = setTimeout(() => resolve("unclassified"), MAX_DIAGNOSTIC_MS); })]);
   } catch {
