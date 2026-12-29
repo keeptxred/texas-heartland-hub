@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Owner-requested main section URL schedule. A GitHub cron audits each path daily, with per-path editorial/source reviewDays. These classifications are intended policy, not proof of live HTTP or a source-backed review. Suppressed Election Central paths must not be revived by the audit. A per-path source review is only certified where indexed-reference-review.json has a reviewed date; do not invent missing evidence.",
+  "note": "Owner-requested main section URL schedule. A GitHub cron audits each path daily, with per-path editorial/source reviewDays. Five cross-site 301 redirects have exact intended targets; the remaining 39 active and ten suppressed classifications are intended policy, not proof of live HTTP or source-backed review. Suppressed Election Central paths must not be revived by the audit. A per-path source review is only certified where indexed-reference-review.json has a reviewed date; do not invent missing evidence.",
   "routes": [
     {
       "path": "/",
@@ -10,7 +10,8 @@
     {
       "path": "/austin",
       "disposition": "redirect",
-      "reviewDays": 30
+      "reviewDays": 30,
+      "destination": "https://texasdefined.com/article/moving-to-austin-guide"
     },
     {
       "path": "/authors",
@@ -34,8 +35,9 @@
     },
     {
       "path": "/dallas-fort-worth",
-      "disposition": "active",
-      "reviewDays": 7
+      "disposition": "redirect",
+      "reviewDays": 30,
+      "destination": "https://texasdefined.com/article/moving-to-dallas-fort-worth-guide"
     },
     {
       "path": "/data",
@@ -49,8 +51,9 @@
     },
     {
       "path": "/el-paso",
-      "disposition": "active",
-      "reviewDays": 7
+      "disposition": "redirect",
+      "reviewDays": 30,
+      "destination": "https://texasdefined.com/article/moving-to-el-paso-guide"
     },
     {
       "path": "/elections/2026",
@@ -144,8 +147,9 @@
     },
     {
       "path": "/san-antonio",
-      "disposition": "active",
-      "reviewDays": 7
+      "disposition": "redirect",
+      "reviewDays": 30,
+      "destination": "https://texasdefined.com/article/moving-to-san-antonio-guide"
     },
     {
       "path": "/shop",
@@ -255,7 +259,8 @@
     {
       "path": "/texas-sports",
       "disposition": "redirect",
-      "reviewDays": 30
+      "reviewDays": 30,
+      "destination": "https://texasdefined.com/sports"
     },
     {
       "path": "/texas-veterans",

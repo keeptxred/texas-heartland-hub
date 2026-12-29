@@ -12,22 +12,36 @@ const sourceByPath = new Map(sourceRecords.map(r => [r.path, r]));
 const origin = "https://keeptxred.com";
 const validDisposition = new Set(["active", "redirect", "suppressed"]);
 const validCadence = new Set([1, 7, 30, 90]);
+const exactRedirectTargets = new Map(Object.entries({
+  "/austin": "https://texasdefined.com/article/moving-to-austin-guide",
+  "/dallas-fort-worth": "https://texasdefined.com/article/moving-to-dallas-fort-worth-guide",
+  "/el-paso": "https://texasdefined.com/article/moving-to-el-paso-guide",
+  "/san-antonio": "https://texasdefined.com/article/moving-to-san-antonio-guide",
+  "/texas-sports": "https://texasdefined.com/sports"
+}));
+function redirectIssues(route, status, location) {
+  return status === 301 && location === route.destination ? [] : ["intended-exact-301-redirect-not-observed"];
+}
 if (!Array.isArray(routes) || routes.length !== 54) throw Error("Expected exact 54 main-section paths");
 const paths = new Set();
 for (const row of routes) {
   if (!/^\/[a-z0-9/-]*$/.test(row.path) || paths.has(row.path) ||
-      !validDisposition.has(row.disposition) || !validCadence.has(row.reviewDays)) {
+      !validDisposition.has(row.disposition) || !validCadence.has(row.reviewDays) ||
+      (row.disposition === "redirect" ? row.destination !== exactRedirectTargets.get(row.path) || row.reviewDays !== 30 || !exactRedirectTargets.has(row.path) : row.destination !== undefined || exactRedirectTargets.has(row.path))) {
     throw Error("Invalid main-section registration: " + JSON.stringify(row));
   }
   paths.add(row.path);
 }
-if (routes.filter(r => r.disposition === "active").length !== 42 ||
-    routes.filter(r => r.disposition === "redirect").length !== 2 ||
+if (routes.filter(r => r.disposition === "active").length !== 39 ||
+    routes.filter(r => r.disposition === "redirect").length !== 5 ||
     routes.filter(r => r.disposition === "suppressed").length !== 10) {
-  throw Error("The 42/2/10 policy inventory changed without explicit disposition review");
+  throw Error("The 39/5/10 policy inventory changed without explicit disposition review");
 }
 if (process.argv.includes("--validate")) {
-  console.log("Valid refresh registry: " + routes.length + " main sections, 42 candidate active");
+  for (const route of routes.filter(r => r.disposition === "redirect")) {
+    if (redirectIssues(route, 301, route.destination).length || !redirectIssues(route, 302, route.destination).length || !redirectIssues(route, 301, "https://texasdefined.com/").length || !redirectIssues(route, 301, null).length || !redirectIssues(route, 301, route.destination + "?unexpected=1").length || !redirectIssues(route, 200, route.destination).length) throw Error("Exact redirect fixture failed");
+  }
+  console.log("Valid refresh registry: " + routes.length + " main sections, 39 candidate active; five exact-target redirect controls passed");
   process.exit(0);
 }
 const today = new Date().toISOString().slice(0, 10);
@@ -81,7 +95,7 @@ async function inspect(route) {
         } else issues.push("missing-canonical");
       }
     } else if (route.disposition === "redirect") {
-      if (response.status < 300 || response.status >= 400 || !item.location) issues.push("intended-redirect-not-observed");
+      issues.push(...redirectIssues(route, response.status, item.location));
     } else {
       // Suppressed Election Central routes must not be made indexable just to pass a refresh test.
       if (response.status === 200 && !noindex) issues.push("suppressed-election-route-indexable");
@@ -107,8 +121,8 @@ const markdown = [
   "## KTR mandatory main-section refresh action queue (#4475)",
   "",
   "This GitHub scheduled audit checks live route health and source-review due status, NOT factual correctness, editorial changes, protected deployment or 95+ certification.",
-  "Tracked: " + routes.length + " paths (42 candidate active, 2 intended redirects, 10 suppressed Election Central).",
-  "Source-backed registry coverage: " + sourceMapped + "/42 active candidate paths; missing entries require verified primary sources, per-route review, and protected updates.",
+  "Tracked: " + routes.length + " paths (39 candidate active, 5 intended exact cross-site redirects, 10 suppressed Election Central).",
+  "Source-backed registry coverage: " + sourceMapped + "/39 active candidate paths; missing entries require verified primary sources, per-route review, and protected updates.",
   "Next action: verify affected primary records, correct material facts/links, run protected CI and live acceptance, then record honest review dates and per-dimension >=95 scores. Never revive intentionally retired routes.",
   "",
   ...actionable.map(r => "- " + origin + r.path + " [" + r.disposition + ", cadence " + r.reviewDays + "d]: " + r.issues.join(", "))
