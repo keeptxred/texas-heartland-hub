@@ -3,6 +3,7 @@ import { SUPPORTING_GUIDES } from "@/data/all-guides";
 import { LAW_GUIDES } from "@/lib/law-guides";
 import {
   MIN_SUPPORTING_GUIDE_FAQS,
+  isSupportingGuideEditoriallyStaged,
   MIN_SUPPORTING_GUIDE_SOURCES,
   MIN_SUPPORTING_GUIDE_WORDS,
   isSupportingGuideIndexable,
@@ -33,7 +34,7 @@ describe("AdSense Texas law library readiness contract", () => {
       expect(
         isSupportingGuideIndexable(guide),
         `${meta.slug}: indexability must require both verified metadata and substantive content`,
-      ).toBe(hasVerifiedMetadata && meetsContentReadiness);
+      ).toBe(hasVerifiedMetadata && meetsContentReadiness && !isSupportingGuideEditoriallyStaged(meta.slug));
     }
   });
 
