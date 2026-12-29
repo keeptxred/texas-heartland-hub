@@ -63,7 +63,7 @@ describe("AdSense supporting guide indexability", () => {
   });
 
   it("currently keeps every known sub-1200-word supporting guide out of the index", () => {
-    const unready = Object.values(SUPPORTING_GUIDES).filter((guide) => !isSupportingGuideIndexable(guide));
+    const unready = Object.values(SUPPORTING_GUIDES).filter((guide): boolean => !isSupportingGuideIndexable(guide));
     expect(unready.length).toBeGreaterThan(0);
     expect(unready.every((guide) => supportingGuideWordCount(guide) < MIN_SUPPORTING_GUIDE_WORDS || isSupportingGuideEditoriallyStaged(guide.slug))).toBe(true);
   });
