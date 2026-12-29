@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": 1,
+  "issue": 2938,
+  "scope": "Twenty-six existing supporting law guide canonicals in seven source modules; ten consumer-law, ten business-law and six education-law guides. Existing monthly source-claim review owner, separate from 18 topic authority modules.",
+  "reviewAgeDays": 90,
+  "upcomingDays": 35,
+  "rows": [
+    {
+      "slug": "texas-mortgage-foreclosure-notice-law",
+      "path": "/guides/texas-mortgage-foreclosure-notice-law",
+      "sourceFile": "src/data/laws-consumer-batch15-mortgage.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=51.002&chapter=PR.51&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.51.htm",
+        "https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-happens-after-i-complete-an-application-to-determine-my-options-to-avoid-foreclosure-en-1851/",
+        "https://files.consumerfinance.gov/f/documents/cfpb_Executive_Summary_of_Mortgage_Servicing_Rule_12.14.26.pdf",
+        "https://www.consumerfinance.gov/rules-policy/final-rules/streamlining-mortgage-servicing-for-borrowers-experiencing-payment-difficulties-regulation-x/",
+        "https://statutes.capitol.texas.gov/?artSec=16.50&chapter=CN.16&code=CN&tab=1",
+        "https://www.consumerfinance.gov/mortgagehelp/"
+      ],
+      "claims": [
+        {
+          "id": "texas-notices",
+          "label": "Separate residential cure and advance sale-notice requirements, statutory service, first-Tuesday/holiday timing and sale location."
+        },
+        {
+          "id": "regulation-x-current",
+          "label": "Federal foreclosure first-notice timing, timely complete application response/appeal, coverage and exceptions as applicable on the relevant date."
+        },
+        {
+          "id": "regulation-x-transition",
+          "label": "Actual final rule, current effective/mandatory dates, early-compliance conditions and what changed versus existing law."
+        },
+        {
+          "id": "loan-type",
+          "label": "Home-equity court-order distinction, special liens and applicable notice procedures; no universal foreclosure timeline."
+        },
+        {
+          "id": "practical-guidance",
+          "label": "Dated notice/document checklist, HUD-approved counseling, scam warnings, non-advice disclaimer, source and reciprocal link accuracy."
+        }
+      ],
+      "events": [
+        {
+          "id": "reg-x-effective",
+          "date": "2027-03-01",
+          "label": "Regulation X final-rule effectiveness and conditional early-compliance period",
+          "source": "https://files.consumerfinance.gov/f/documents/cfpb_Executive_Summary_of_Mortgage_Servicing_Rule_12.14.26.pdf"
+        },
+        {
+          "id": "reg-x-mandatory",
+          "date": "2027-12-13",
+          "label": "Regulation X final-rule mandatory compliance",
+          "source": "https://files.consumerfinance.gov/f/documents/cfpb_Executive_Summary_of_Mortgage_Servicing_Rule_12.14.26.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "texas-foreclosure-deficiency-law",
+      "path": "/guides/texas-foreclosure-deficiency-law",
+      "sourceFile": "src/data/laws-consumer-batch15-mortgage.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=51.003&chapter=PR.51&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.51.htm",
+        "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=PR&Value=51.004",
+        "https://statutes.capitol.texas.gov/?artSec=16.50&chapter=CN.16&code=CN&tab=1"
+      ],
+      "claims": [
+        {
+          "id": "recovery-timing",
+          "label": "Qualifying section 51.002 sale and 51.003 recovery deadline; distinguish the summons response date."
+        },
+        {
+          "id": "valuation-evidence",
+          "label": "Sale-date competent evidence and procedural motion; keep actual sale price distinct from appraisal/listing."
+        },
+        {
+          "id": "offset-example",
+          "label": "Statutory offset, qualifying surviving lien subtraction, insurer subrogation exception and exact worked examples."
+        },
+        {
+          "id": "valuation-action",
+          "label": "Separate section 51.004 procedure, conditions and 90-day/guarantor notice exception."
+        },
+        {
+          "id": "personal-liability",
+          "label": "Constitutional home-equity nonrecourse/actual-fraud distinction; underlying obligation, legal disclaimer and official sources."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-credit-repair-organization-law",
+      "path": "/guides/texas-credit-repair-organization-law",
+      "sourceFile": "src/data/laws-consumer-batch15-credit-services.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/FI/htm/FI.393.htm",
+        "https://statutes.capitol.texas.gov/?artSec=393.105&chapter=FI.393&code=FI&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=393.201&chapter=FI.393&code=FI&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=393.202&chapter=FI.393&code=FI&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=393.203&chapter=FI.393&code=FI&tab=1",
+        "https://uscode.house.gov/us/usc/119-162not155/t15/s1679b/",
+        "https://uscode.house.gov/us/usc/t15/s1679d/",
+        "https://uscode.house.gov/us/usc/t15/s1679e/",
+        "https://consumer.ftc.gov/consumer-alerts/2026/01/spot-scams-when-fixing-your-credit"
+      ],
+      "claims": [
+        {
+          "id": "texas-coverage-disclosure",
+          "label": "Verify coverage, disclosure, retention, actual signed contract and copies."
+        },
+        {
+          "id": "texas-cancellation",
+          "label": "Verify state timing, form, delivery and refund receipt."
+        },
+        {
+          "id": "federal-croa",
+          "label": "Verify federal business day and completed-service payment distinctions."
+        },
+        {
+          "id": "credit-dispute",
+          "label": "Verify FTC direct dispute and documentary advice."
+        },
+        {
+          "id": "complaint-guidance",
+          "label": "Verify consumer warning sources, links and disclaimer."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-payday-title-loan-law",
+      "path": "/guides/texas-payday-title-loan-law",
+      "sourceFile": "src/data/laws-consumer-batch15-credit-services.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/FI/htm/FI.393.htm",
+        "https://statutes.capitol.texas.gov/?artSec=393.201&chapter=FI.393&code=FI&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=393.602&chapter=FI.393&code=FI&tab=1",
+        "https://occc.texas.gov/industry/cab/",
+        "https://occc.texas.gov/industry/cab/bulletins-disclosures/",
+        "https://occc.texas.gov/consumers/file-a-complaint/complaint-portal/",
+        "https://occc.texas.gov/sites/default/files/2024-03/cab-disclosure-title-multi-rev2024.pdf#page=1",
+        "https://www.consumerfinance.gov/ask-cfpb/what-does-it-mean-to-renew-or-roll-over-a-payday-loan-en-1573/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-are-the-costs-and-fees-for-a-payday-loan-en-1589/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-an-annual-percentage-rate-apr-and-why-is-it-higher-than-the-interest-rate-for-my-payday-loan-en-1625/",
+        "https://www.consumerfinance.gov/ask-cfpb/should-i-get-a-payday-loan-if-i-need-money-now-en-1583/"
+      ],
+      "claims": [
+        {
+          "id": "cab-model",
+          "label": "Verify independent lender, broker and license lookup."
+        },
+        {
+          "id": "cab-disclosures",
+          "label": "Verify correct product-specific disclosures, fee and local jurisdiction."
+        },
+        {
+          "id": "rollover-example",
+          "label": "Recompute hypothetical repayment and principal treatment."
+        },
+        {
+          "id": "title-collateral",
+          "label": "Verify collateral risk and no individualized legal conclusion."
+        },
+        {
+          "id": "consumer-options",
+          "label": "Verify CFPB comparison, options and OCCC complaint information."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-vehicle-repossession-law",
+      "path": "/guides/texas-vehicle-repossession-law",
+      "sourceFile": "src/data/laws-consumer-batch15-repossession.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.9.htm",
+        "https://statutes.capitol.texas.gov/?artSec=9.609&chapter=BC.9&code=BC&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=9.623&chapter=BC.9&code=BC&tab=1",
+        "https://occc.texas.gov/consumers/debt-collection-practices/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-my-car-is-repossessed-en-865/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-make-my-car-payments-en-849/",
+        "https://uscode.house.gov/us/usc/t50/chapter50-subchapterIII.html"
+      ],
+      "claims": [
+        {
+          "id": "default-status",
+          "label": "Contractual default, current payment evidence, disputed repossession and written cancellation records."
+        },
+        {
+          "id": "peace-and-property",
+          "label": "Peaceful self-help limits, safety, documented belongings and CFPB guidance."
+        },
+        {
+          "id": "servicemember",
+          "label": "50 U.S.C. § 3952 contract and pre-service deposit or installment, breach timing and court-order protection."
+        },
+        {
+          "id": "redemption",
+          "label": "Section 9.623 redemption cutoff and tender distinguished from reinstatement and surrender."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Safe document workflow, verified contact, disclaimer and reciprocal deficiency guide."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-repossession-sale-deficiency-law",
+      "path": "/guides/texas-repossession-sale-deficiency-law",
+      "sourceFile": "src/data/laws-consumer-batch15-repossession.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=9.610&chapter=BC.9&code=BC&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=9.611&chapter=BC.9&code=BC&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=9.614&chapter=BC.9&code=BC&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=9.615&chapter=BC.9&code=BC&tab=1",
+        "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.9.htm",
+        "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-my-car-is-repossessed-en-865/"
+      ],
+      "claims": [
+        {
+          "id": "notice",
+          "label": "Consumer-goods Section 9.614 and nonconsumer Section 9.612 distinction, notification exceptions and delivery records."
+        },
+        {
+          "id": "sale-accounting",
+          "label": "Section 9.615 ordering, hypothetical deficiency and surplus arithmetic, no duplicated costs."
+        },
+        {
+          "id": "explanation",
+          "label": "Section 9.616 surplus and first deficiency demand, authenticated post-sale requests, waiver and 14-day timing."
+        },
+        {
+          "id": "commercial-reasonableness",
+          "label": "Sections 9.625 through 9.627 actual sale process, consumer-transaction distinction and available remedies."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Accurate redemption/accounting evidence, legal disclaimer and reciprocal repossession guide."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-time-barred-debt-law",
+      "path": "/guides/texas-time-barred-debt-law",
+      "sourceFile": "src/data/laws-consumer-batch15-debt.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=392.307&chapter=FI.392&code=FI&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=16.004&chapter=CP.16&code=CP&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=3.118&chapter=BC.3&code=BC&tab=1",
+        "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB00996F.HTM",
+        "https://www.consumerfinance.gov/rules-policy/regulations/1006/26/",
+        "https://www.consumerfinance.gov/ask-cfpb/what-information-does-a-debt-collector-have-to-give-me-about-the-debt-en-331/",
+        "https://www.texasattorneygeneral.gov/consumer-protection/financial-and-insurance-scams/debt-collection-and-relief/your-debt-collection-rights",
+        "https://www.consumerfinance.gov/ask-cfpb/can-debt-collectors-collect-a-debt-thats-several-years-old-en-1423/"
+      ],
+      "claims": [
+        {
+          "id": "limitations",
+          "label": "Four-year accrual versus section 3.118 instrument rules and relevant records."
+        },
+        {
+          "id": "buyer-definition",
+          "label": "Section 392.307 coverage, post-limitations suit, arbitration and nonrevival."
+        },
+        {
+          "id": "notice-reporting",
+          "label": "Initial written notice branches and separate credit reporting duration."
+        },
+        {
+          "id": "regulation-f",
+          "label": "Time-barred legal actions, proof-of-claim exception and validation procedure."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Court deadlines, dated documentation and referral to legal help."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-wage-garnishment-law",
+      "path": "/guides/texas-wage-garnishment-law",
+      "sourceFile": "src/data/laws-consumer-batch15-debt.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=42.001&chapter=PR.42&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/Docs/CP/htm/CP.63.htm",
+        "https://statutes.capitol.texas.gov/Docs/FA/htm/FA.158.htm",
+        "https://www.texasattorneygeneral.gov/child-support/paying-and-receiving-child-support/wage-withholding",
+        "https://www.dol.gov/agencies/whd/fact-sheets/30-cppa",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/information-about-wage-levies",
+        "https://studentaid.gov/articles/default/",
+        "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-my-social-security-or-va-benefits-en-1157/"
+      ],
+      "claims": [
+        {
+          "id": "texas-wages",
+          "label": "Sections 42.001 and Chapter 63 current wages, distinct ordinary judgment and property collection."
+        },
+        {
+          "id": "support",
+          "label": "Texas Family Code withholding, verified order and separate support procedures."
+        },
+        {
+          "id": "federal-collection",
+          "label": "IRS levies and federal student loan withholding authority, current notice and status."
+        },
+        {
+          "id": "benefit-accounts",
+          "label": "CFPB two-month federal direct deposit protection and exceptions."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Document classification and legal-help workflow, separate bank and payroll processes."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-judgment-exempt-property-law",
+      "path": "/guides/texas-judgment-exempt-property-law",
+      "sourceFile": "src/data/laws-consumer-batch15-exemptions.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.42.htm",
+        "https://statutes.capitol.texas.gov/?artSec=42.001&chapter=PR.42&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=42.002&chapter=PR.42&code=PR&tab=1",
+        "https://www.txcourts.gov/forms/",
+        "https://txcourts.gov/media/1454133/claim-form-bilingual.pdf",
+        "https://statutes.capitol.texas.gov/?artSec=16.50&chapter=CN.16&code=CN&tab=1",
+        "https://www.txcourts.gov/programs-services/legal-aid/"
+      ],
+      "claims": [
+        {
+          "id": "value-basket",
+          "label": "Chapter 42 qualifying categories, household status, current aggregate net value and worked illustration."
+        },
+        {
+          "id": "separate-property",
+          "label": "Separate current wages, bank deposits, protected benefits and property collection procedures."
+        },
+        {
+          "id": "secured-exceptions",
+          "label": "Secured liens and other specific collection exceptions, and transfers subject to separate rules."
+        },
+        {
+          "id": "claim-form",
+          "label": "Current official Texas court form, filing and service instructions, and evidence preparation."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Worksheet, practical documents, no individualized legal determination or guarantees."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-judgment-lien-homestead-law",
+      "path": "/guides/texas-judgment-lien-homestead-law",
+      "sourceFile": "src/data/laws-consumer-batch15-exemptions.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.52.htm",
+        "https://statutes.capitol.texas.gov/?artSec=52.001&chapter=PR.52&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=52.0012&chapter=PR.52&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/?artSec=41.001&chapter=PR.41&code=PR&tab=1",
+        "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=PR&Value=52.006",
+        "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=PR&Value=41.002",
+        "https://statutes.capitol.texas.gov/?artSec=16.50&chapter=CN.16&code=CN&tab=1",
+        "https://www.txcourts.gov/programs-services/legal-aid/"
+      ],
+      "claims": [
+        {
+          "id": "recorded-abstract",
+          "label": "Nondormant judgment abstract recording, county scope, qualifying after-acquired property and duration."
+        },
+        {
+          "id": "homestead-status",
+          "label": "Chapter 41 and constitutional exemption, distinction from property tax designation and special liens."
+        },
+        {
+          "id": "affidavit-mailing",
+          "label": "Section 52.0012 affidavit, certificate, required recipients, notice and 30-day contradiction timing."
+        },
+        {
+          "id": "sale-proceeds",
+          "label": "Section 41.001(c) six-month sale proceeds provision and distinctions from other funds."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Records, closing and disputed title workflow, release not equivalent to debt cancellation."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-llc-formation-law",
+      "path": "/guides/texas-llc-formation-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.101.htm",
+        "https://www.sos.state.tx.us/corp/instructions/205.shtml",
+        "https://www.sos.texas.gov/business/form-205-instructions",
+        "https://www.sos.texas.gov/business/fee-schedule",
+        "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.3.htm",
+        "https://www.irs.gov/businesses/employer-identification-number"
+      ],
+      "claims": [
+        {
+          "id": "formation",
+          "label": "Current Form 205 required filing identity, organizer role, initial management and address distinctions."
+        },
+        {
+          "id": "fees-and-dates",
+          "label": "Current official base and payment convenience fee, statutory filing and delayed-effectiveness evidence."
+        },
+        {
+          "id": "name-and-purpose",
+          "label": "Distinguishability, professional entity suitability and trademark limitations."
+        },
+        {
+          "id": "postformation",
+          "label": "State confirmation, exact federal EIN identity and independent tax and permit requirements."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical preparatory records, privacy and legal or tax professional review."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-registered-agent-law",
+      "path": "/guides/texas-registered-agent-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=5.201&chapter=BO.5&code=BO&tab=1",
+        "https://www.sos.state.tx.us/corp/registeredagents.shtml",
+        "https://www.sos.texas.gov/business/form-401-instructions",
+        "https://www.sos.texas.gov/business/form-408-instructions",
+        "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.5.htm",
+        "https://www.sos.texas.gov/business/update-a-business-entity-record"
+      ],
+      "claims": [
+        {
+          "id": "agent-eligibility",
+          "label": "Resident or authorized organization eligibility, consent, office and duty distinction."
+        },
+        {
+          "id": "entity-change",
+          "label": "Current Form 401 and section 5.202 records, fee and authorized effective date."
+        },
+        {
+          "id": "agent-change",
+          "label": "Section 5.203 and Form 408 notice, continuing consent after qualifying ownership transfer."
+        },
+        {
+          "id": "resignation",
+          "label": "Section 5.204 notice and effective resignation dates, replacement obligations."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Recordkeeping and prompt legal notice routing, distinction from management and mailing address."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-business-name-availability-law",
+      "path": "/guides/texas-business-name-availability-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=5.053&chapter=BO.5&code=BO&tab=1",
+        "https://www.sos.texas.gov/resource-hub/faq-library?search=name+availability",
+        "https://www.sos.texas.gov/business/form-501-instructions",
+        "https://www.sos.texas.gov/business/form-509-instructions",
+        "https://www.sos.texas.gov/business/start-a-texas-business",
+        "https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks"
+      ],
+      "claims": [
+        {
+          "id": "name-distinguishability",
+          "label": "Section 5.053 and current SOS name-rule categories, distinguishability and exact state record comparison."
+        },
+        {
+          "id": "consent-filing",
+          "label": "Exact consent exception, Form 509 authority and distinction from private legal rights."
+        },
+        {
+          "id": "reservation",
+          "label": "Name reservation versus preliminary inquiry and actual formation, no automatic approval."
+        },
+        {
+          "id": "trademark-clearance",
+          "label": "Separate federal, state and actual-market search and related goods or services; no exclusivity promise."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Actual updated SOS destinations, practical decision worksheet, informational disclaimer and reciprocal links."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-assumed-name-dba-law",
+      "path": "/guides/texas-assumed-name-dba-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=71.052&chapter=BC.71&code=BC&tab=1",
+        "https://www.sos.texas.gov/business/form-503-instructions",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/503_boc_1.pdf",
+        "https://www.sos.texas.gov/business/start-a-texas-business",
+        "https://www.sos.texas.gov/resource-hub/faq-library?journey=Start+a+business",
+        "https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks"
+      ],
+      "claims": [
+        {
+          "id": "filing-authority",
+          "label": "Chapter 71 Subchapters B/C and 2019 elimination of county requirement for covered entities; county process for certain unincorporated persons."
+        },
+        {
+          "id": "certificate-contents",
+          "label": "Current Form 503, entity identity, duration, counties, authorized signer and separate trade names."
+        },
+        {
+          "id": "term-renewal",
+          "label": "Section 71.151 maximum term, six-month renewal window, changed facts and distinct legal-name amendment."
+        },
+        {
+          "id": "legal-effect",
+          "label": "Section 71.157 limited notice/priority, and Section 71.201 contract and litigation distinction, no legal conclusion."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical entity versus sole proprietor examples, current sources, trademark and filing advice limits."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-llc-management-company-agreement-law",
+      "path": "/guides/texas-llc-management-company-agreement-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=101.252&chapter=BO.101&code=BO&tab=1",
+        "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=BO&Value=101.054",
+        "https://www.sos.texas.gov/business/start-a-texas-business/selecting-a-business-structure",
+        "https://www.sos.texas.gov/business/update-a-business-entity-record",
+        "https://www.sos.texas.gov/business/form-424-instructions",
+        "https://comptroller.texas.gov/help/franchise/public-info-report.php?category=taxes"
+      ],
+      "claims": [
+        {
+          "id": "governing-structure",
+          "label": "Initial certificate, members and managers, authority and nonmember manager distinction."
+        },
+        {
+          "id": "company-agreement",
+          "label": "Sections 101.052 and 101.054 statutory limits, binding effect and internal governance."
+        },
+        {
+          "id": "records",
+          "label": "Company records and dated signing authority/consent documentation, no public ownership inference."
+        },
+        {
+          "id": "filing-boundary",
+          "label": "Separate internal decisions, certificate amendments, management PIR and agent filings."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Illustrative structures and comparative workflow, current official source and non-advice safeguards."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-business-ownership-change-law",
+      "path": "/guides/texas-business-ownership-change-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://statutes.capitol.texas.gov/?artSec=101.103&chapter=BO.101&code=BO&tab=1",
+        "https://www.sos.texas.gov/business/update-a-business-entity-record",
+        "https://www.sos.texas.gov/business/form-424-instructions",
+        "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php",
+        "https://ssb.texas.gov/securities-professionals/regulation-securities/change-ownership",
+        "https://ssb.texas.gov/securities-professionals/regulation-securities"
+      ],
+      "claims": [
+        {
+          "id": "ownership-transfer",
+          "label": "Chapter 101 economic assignment and admission/consent, distinguish management appointments."
+        },
+        {
+          "id": "transaction-type",
+          "label": "LLC interests, corporate shares, asset transfer and merger distinction, limited partnership exception."
+        },
+        {
+          "id": "related-filings",
+          "label": "Current SOS ownership and management records, certificate/agent and independent reporting obligations."
+        },
+        {
+          "id": "securities",
+          "label": "State Securities Board registration, notice or exemption and resale/disclosure distinction; no eligibility conclusions."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical transaction record checklist, tax/contract/license caveats and attorney guidance."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-sales-tax-permit-law",
+      "path": "/guides/texas-sales-tax-permit-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://comptroller.texas.gov/taxes/sales/faq/permit.php",
+        "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+        "https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php",
+        "https://comptroller.texas.gov/taxes/sales/",
+        "https://comptroller.texas.gov/taxes/sales/faq/records.php",
+        "https://comptroller.texas.gov/taxes/sales/marketplace-providers-sellers.php"
+      ],
+      "claims": [
+        {
+          "id": "permit-classification",
+          "label": "Taxable transaction classification, Texas physical activity, permit fee, bonds and exact taxpayer/outlet."
+        },
+        {
+          "id": "remote-marketplace",
+          "label": "Rolling Texas gross revenue threshold, crossing date, marketplace-certified-only exception and Texas seller permit distinction."
+        },
+        {
+          "id": "return-reconciliation",
+          "label": "Marketplace versus direct sales reporting, illustrative arithmetic, sourcing and state/local rate."
+        },
+        {
+          "id": "filing-records",
+          "label": "Assigned filing dates, zero return, record retention, ownership and account closure."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Dated decision checklist, official sources, no personalized advice and reciprocal links."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-franchise-tax-filing-law",
+      "path": "/guides/texas-franchise-tax-filing-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://comptroller.texas.gov/taxes/franchise/filing-requirements.php",
+        "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php",
+        "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php",
+        "https://comptroller.texas.gov/help/franchise/long-form.php",
+        "https://comptroller.texas.gov/taxes/franchise/filing-extensions.php",
+        "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+        "https://comptroller.texas.gov/forms/05-915.pdf"
+      ],
+      "claims": [
+        {
+          "id": "report-year-threshold",
+          "label": "Exact report-year annualized threshold, EZ limits and rates, and changed year schedule."
+        },
+        {
+          "id": "filing-category",
+          "label": "Post-2024 no-tax-due report removal, information report and special category/zero Texas receipts distinctions."
+        },
+        {
+          "id": "accounting-method",
+          "label": "Annualization arithmetic, combined group/member scope, EZ and Long Form restrictions."
+        },
+        {
+          "id": "deadline-extensions",
+          "label": "Annual calendar, filing/payment extension conditions, forfeiture and ending nexus or legal entity."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Dated records, separate franchise and sales tax obligations, official guidance and reciprocal links."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-public-information-report-law",
+      "path": "/guides/texas-public-information-report-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php",
+        "https://comptroller.texas.gov/help/franchise/public-info-report.php",
+        "https://comptroller.texas.gov/forms/05-102-a-26.pdf",
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://comptroller.texas.gov/taxes/franchise/notices.php",
+        "https://comptroller.texas.gov/forms/05-915.pdf",
+        "https://comptroller.texas.gov/taxes/franchise/filing-extensions.php"
+      ],
+      "claims": [
+        {
+          "id": "report-classification",
+          "label": "Correct PIR/OIR entity type and exceptions, group member obligation, report year and zero-tax distinction."
+        },
+        {
+          "id": "reported-fields",
+          "label": "Current manager/member/officer scope, related entities at ten percent, declaration and dated documentation."
+        },
+        {
+          "id": "record-limits",
+          "label": "Public PIR versus confidential OIR, processed records and no unsupported beneficial ownership inference."
+        },
+        {
+          "id": "corrections-and-deadline",
+          "label": "Annual due date, amendments, later officer changes, separate SOS agent filing, notices and forfeiture."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical reporting checklist, official fraud precautions, source/reciprocal links and non-advice caveat."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-business-termination-law",
+      "path": "/guides/texas-business-termination-law",
+      "sourceFile": "src/data/laws-business-batch16.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://www.sos.texas.gov/business/form-651-instructions",
+        "https://www.sos.texas.gov/business/terminate-or-withdraw-a-business-entity-or-registration",
+        "https://comptroller.texas.gov/taxes/franchise/reinstate-terminate.php/",
+        "https://comptroller.texas.gov/taxes/franchise/certificate-letter-request.php",
+        "https://comptroller.texas.gov/forms/05-359.pdf",
+        "https://comptroller.texas.gov/forms/05-915.pdf",
+        "https://www.sos.texas.gov/sites/default/files/form-library/documents/651_boc_1.pdf"
+      ],
+      "claims": [
+        {
+          "id": "winding-up",
+          "label": "Actual entity identity, statutory basis, authorized event, wind-up completion and obligations."
+        },
+        {
+          "id": "tax-closeout",
+          "label": "Outstanding annual and applicable final reporting, payment, other accounts, special categories and timing."
+        },
+        {
+          "id": "termination-certificate",
+          "label": "Purpose-specific certificate versus request or public status, eligibility, validity and year-end implications."
+        },
+        {
+          "id": "form-and-effectiveness",
+          "label": "Form 651 scope, September 2026 fee, authorized signatory, address privacy and effective-date options."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Dated closure workflow, evidence record and disputed claims limits, official reciprocal links and non-advice."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-compulsory-school-attendance-law",
+      "path": "/guides/texas-compulsory-school-attendance-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions",
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
+        "https://tea.texas.gov/taa-letters/sb-991-expansion-risk-student-definition",
+        "https://tea.texas.gov/data-reports/financial-compliance/student-attendance-accounting-handbook",
+        "https://tea.texas.gov/administrator-addressed-taa/taa-letters/attendance-admission-enrollment-records-and-tuition-august-2017",
+        "https://tea.texas.gov/about-tea/contact-us/general-inquiry/enrollment-public-school"
+      ],
+      "claims": [
+        {
+          "id": "attendance-age",
+          "label": "General under-19 attendance age, younger enrolled student and older voluntary enrollment distinctions."
+        },
+        {
+          "id": "excuses-and-credit",
+          "label": "Required and local excuses, distinct course-credit thresholds, applicable restoration and review."
+        },
+        {
+          "id": "truancy-and-support",
+          "label": "Unexcused truancy threshold, SB 991 strict more-than-10 percent chronic criterion, enrollment and funding exceptions."
+        },
+        {
+          "id": "records-and-notices",
+          "label": "School-year attendance coding, warning and prevention, transfers and record correction."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Original examples, dated parent checklist and reciprocal evidence boundaries, no legal advice."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-homeschool-law",
+      "path": "/guides/texas-homeschool-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea2.tea.texas.gov/families-and-students/finding-school-your-child/home-schooling",
+        "https://tea.texas.gov/administrator-addressed-taa/taa-letters/home-schools",
+        "https://tea.texas.gov/families-and-students/finding-school-your-child/alternative-schooling",
+        "https://tea.texas.gov/about-tea/contact-us/general-inquiry/enrollment-public-school",
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
+        "https://tea.texas.gov/about-tea/contact-us/complaints/information-about-homeschool"
+      ],
+      "claims": [
+        {
+          "id": "legal-framework",
+          "label": "Leeper exemption, bona fide visual/written curriculum categories and no public-school mandate."
+        },
+        {
+          "id": "withdrawal-and-assurance",
+          "label": "Documented withdrawal notice, effective start, no review meeting, written assurance not annual."
+        },
+        {
+          "id": "recordkeeping",
+          "label": "State no accreditation/registration/diploma, practical records distinct from legal mandates."
+        },
+        {
+          "id": "transfers-and-admission",
+          "label": "District transfer assessment and course credit, general undergraduate admissions rule and program limits."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical transition examples, distinction from public virtual enrollment, source/reciprocal and non-advice boundaries."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-public-school-enrollment-residency-law",
+      "path": "/guides/texas-public-school-enrollment-residency-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea.texas.gov/about-tea/contact-us/general-inquiry/enrollment-public-school",
+        "https://tea.texas.gov/families-and-students/school-district-locator/school-district-locator-faq",
+        "https://tea.texas.gov/about-tea/contact-us/general-inquiry/general-frequently-asked-questions",
+        "https://tea.texas.gov/school-and-district-leaders/support-risk-schools-and-students/texas-education-homeless-children-and-youth-tehcy-program",
+        "https://tea.texas.gov/school-and-district-leaders/support-risk-schools-and-students/mckinney-vento-homeless-education-dispute-resolution-process",
+        "https://tea.texas.gov/data-reports/grants/essa-program/foster-care-and-student-success-guide-2026.pdf",
+        "https://tea.texas.gov/special-populations-and-support/foster-care-and-student-success/foster-care-information-and-resources",
+        "https://tea.texas.gov/about-tea/contact-us/complaints/enrollment-questions"
+      ],
+      "claims": [
+        {
+          "id": "eligibility-boundaries",
+          "label": "Residence and statutory admission pathways, approximate district map versus campus assignment."
+        },
+        {
+          "id": "documents-and-identifiers",
+          "label": "Ordinary local documents, immunization/exemptions, alternative identifier and no blanket admission denial."
+        },
+        {
+          "id": "protected-enrollment",
+          "label": "McKinney-Vento and current December 2026 DFPS conservatorship immediate enrollment, deadlines and separate dispute paths."
+        },
+        {
+          "id": "transfers-and-review",
+          "label": "Discretionary transfer, charter and placement distinction, local grievance and protected special procedures."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical address/evidence timeline and reciprocal links with privacy, no advice."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-parent-access-student-records-law",
+      "path": "/guides/texas-parent-access-student-records-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
+        "https://studentprivacy.ed.gov/ferpa",
+        "https://studentprivacy.ed.gov/legal-basics",
+        "https://studentprivacy.ed.gov/faq/may-parents-or-eligible-students-be-provided-access-education-records-contain-information-more",
+        "https://tea.texas.gov/taa-letters/house-bill-3-transfer-student-records",
+        "https://tea.texas.gov/taa-letters/school-safety-89th-legislative-updates",
+        "https://tea.texas.gov/about-tea/contact-us/complaints/concerns-about-denial-parental-rights",
+        "https://studentprivacy.ed.gov/file-a-complaint"
+      ],
+      "claims": [
+        {
+          "id": "rights-and-eligibility",
+          "label": "Texas and federal access scope, maintained record definition, eligible student transition and applicable exceptions."
+        },
+        {
+          "id": "timing-and-copies",
+          "label": "Reasonable access at most 45 days, other faster laws, copy conditions and fee boundaries."
+        },
+        {
+          "id": "privacy-and-amendment",
+          "label": "Multi-student protections, directory notice and lawful disclosure, amendment/hearing vs decision review."
+        },
+        {
+          "id": "record-transfer",
+          "label": "Historical HB 3 cumulative retained formal discipline, Aug 2025 BTA Sentinel transfer and confidentiality."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Specific record request, secure evidence, Texas and federal complaints with 180-day federal deadline and no advice."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-parent-access-instructional-materials-law",
+      "path": "/guides/texas-parent-access-instructional-materials-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
+        "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/local-classroom-reviews",
+        "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/house-bill-1605/house-bill-1605-faqs",
+        "https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-adopted/25-05-67-69.pdf",
+        "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/publishers/imra-publisher-handbook/phase-5-post-approval-submission",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00012F.htm",
+        "https://tea.texas.gov/taa-letters/senate-bill-13-requirements-related-school-library-materials",
+        "https://tea.texas.gov/about-tea/contact-us/general-education-complaints/raising-concerns-your-school-local-grievance-process",
+        "https://tea.texas.gov/curriculum-and-instruction/instructional-materials/lea-webinar-lcr-june-2025-slidedeck.pdf"
+      ],
+      "claims": [
+        {
+          "id": "access-and-syllabus",
+          "label": "Ordinary materials and test access, course plan/syllabus and correct current semester evidence."
+        },
+        {
+          "id": "approved-portal",
+          "label": "Actual adoption versus state approval, approved components, 30-day school-year boundaries, 60-day integration and safe access."
+        },
+        {
+          "id": "classroom-review",
+          "label": "Individual and petition paths, statutory 25/50 percent rules, adopted statewide window and rubric."
+        },
+        {
+          "id": "library-and-remedy",
+          "label": "Distinct library and records rules, appeal procedure, no broad removal or funding promise."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Original examples, dates, secure records and reciprocal links; informational only."
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "texas-public-school-parental-rights-law",
+      "path": "/guides/texas-public-school-parental-rights-law",
+      "sourceFile": "src/data/laws-education-batch17.ts",
+      "reviewReceipt": null,
+      "sources": [
+        "https://tea.texas.gov/about-tea/parental-rights-handbook",
+        "https://tea2.tea.texas.gov/about-tea/government-relations-and-legal/government-relations/parental-rights-handbook-final-08-06-26.pdf",
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00012F.htm",
+        "https://tea.texas.gov/about-tea/government-relations-and-legal/government-relations/89thlege-faqs-june-2026.pdf",
+        "https://tea.texas.gov/about-tea/contact-us/general-education-complaints/raising-concerns-your-school-local-grievance-process",
+        "https://tea.texas.gov/about-tea/contact-us/complaints/concerns-about-denial-parental-rights",
+        "https://tea.texas.gov/taa-letters/updated-sb-12-guidance-required-parental-rights-form-and-right-health-related-services",
+        "https://tea.texas.gov/taa-letters/new-grievance-data-reporting-requirement"
+      ],
+      "claims": [
+        {
+          "id": "rights-and-notice",
+          "label": "Current handbook, first/annual enrollment form, access/participation and specific legal exceptions."
+        },
+        {
+          "id": "consent-distinction",
+          "label": "Notice and ability to decline versus active informed consent, health-related care, draft vs adopted procedure, qualified safeguards."
+        },
+        {
+          "id": "grievance-deadlines",
+          "label": "Exact enacted Chapter 26A 60/90/later30 day parent clock, at least20 appeal, hearing and board separate clocks."
+        },
+        {
+          "id": "local-and-special-scope",
+          "label": "Electronic filing, district vs charter/DOI, special education and separate FERPA/complaint processes."
+        },
+        {
+          "id": "reader-guidance",
+          "label": "Practical dated evidence log, forms and reciprocal links, no broad legal advice or contested enforcement inference."
+        }
+      ],
+      "events": []
+    }
+  ]
+}

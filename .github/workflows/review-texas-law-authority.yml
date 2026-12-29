@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Validate all source-only law review checks without network
         run: |
-          node --test scripts/laws/test-review-authority-guides.mjs scripts/laws/test-check-authority-source-links.mjs scripts/laws/test-reconcile-statute-digests.mjs
+          node --test scripts/laws/test-review-authority-guides.mjs scripts/laws/test-check-authority-source-links.mjs scripts/laws/test-reconcile-statute-digests.mjs scripts/laws/test-review-supporting-mortgage-guides.mjs
           node --check scripts/laws/check-authority-source-links.mjs
 
       # Validate actual official-law URL fetches on review-workflow/code PRs.
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Verify zero-dependency review logic
-        run: node --test scripts/laws/test-review-authority-guides.mjs scripts/laws/test-check-authority-source-links.mjs scripts/laws/test-reconcile-statute-digests.mjs
+        run: node --test scripts/laws/test-review-authority-guides.mjs scripts/laws/test-check-authority-source-links.mjs scripts/laws/test-reconcile-statute-digests.mjs scripts/laws/test-review-supporting-mortgage-guides.mjs
 
       - name: Inventory and report unreviewed laws
         id: review
@@ -73,6 +73,34 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/laws/review-authority-guides.mjs | tee /tmp/texas-law-review.md
+
+      # Separate source-claim owner for the 26 scoped supporting consumer, business, and education guides.
+      # The same monthly review job handles these tasks before the existing
+      # source network fence, without additional official-source requests.
+      - name: Queue supporting guide source-claim reviews
+        id: supporting
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/laws/review-supporting-mortgage-guides.mjs | tee /tmp/texas-law-supporting-mortgage-review.md
+
+      - name: Post due supporting-guide corrective actions to the existing tracker
+        if: ${{ steps.supporting.outputs.due_count != '0' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_MONTH: ${{ steps.supporting.outputs.month_key }}
+        run: |
+          set -euo pipefail
+          marker="law-supporting-mortgage-review:${REVIEW_MONTH}"
+          gh api --method GET --paginate \
+            "repos/${GITHUB_REPOSITORY}/issues/2938/comments?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > /tmp/texas-law-supporting-mortgage-comments.txt
+          if grep -Fq "${marker}" /tmp/texas-law-supporting-mortgage-comments.txt; then
+            echo "Supporting mortgage-guide review already recorded for ${REVIEW_MONTH}."
+            exit 0
+          fi
+          gh issue comment 2938 --body-file /tmp/texas-law-supporting-mortgage-review.md
 
       - name: Check official guide source URLs with a bounded request budget
         id: sourcecheck
