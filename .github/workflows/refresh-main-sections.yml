@@ -1,0 +1,61 @@
+name: KTR all-main-section refresh and source action queue
+# A single daily cron explicitly covers all 54 registered main-section routes.
+# Per-route editorial/source cadence is in scripts/authority/main-section-refresh.json.
+# This job is read-only: a cron cannot independently substantiate or rewrite legal/current facts.
+on:
+  schedule:
+    - cron: '11 12 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/authority/main-section-refresh.json'
+      - 'scripts/authority/review-main-sections.mjs'
+      - 'scripts/authority/indexed-reference-review.json'
+      - '.github/workflows/refresh-main-sections.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ktr-main-sections-refresh-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Validate that all 54 routes have an explicit cadence and disposition
+        run: node scripts/authority/review-main-sections.mjs --validate
+      - name: Audit live routes, source review coverage and due dates
+        id: audit
+        if: github.event_name != 'pull_request'
+        run: node scripts/authority/review-main-sections.mjs
+      - name: Retain individual live evidence for each section
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktr-main-section-refresh
+          path: artifacts/main-section-refresh.*
+          if-no-files-found: error
+          retention-days: 30
+      - name: Add newly actionable work to authority-gate-5 issue
+        if: github.event_name != 'pull_request' && steps.audit.outputs.actionable != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(sha256sum artifacts/main-section-refresh.md | cut -d' ' -f1)"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          marker="main-section-refresh:$digest"
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/4475/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > /tmp/ktr-main-section-review-comments
+          if ! grep -Fq "$marker" /tmp/ktr-main-section-review-comments; then
+            printf '\n<!-- %s -->\n' "$marker" >> artifacts/main-section-refresh.md
+            gh issue comment 4475 --body-file artifacts/main-section-refresh.md
+          fi

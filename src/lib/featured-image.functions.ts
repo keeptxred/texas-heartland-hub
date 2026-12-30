@@ -223,6 +223,19 @@ export function buildGenerationSafeSubject(subject: SubjectExtract): SubjectExtr
  */
 export function newsroomAbstractPolicyVisualSubject(row: Pick<ArticleRow, "slug" | "title">, subject: SubjectExtract): SubjectExtract {
   const visualAssignments: Record<string, { domain: Domain; scene: string }> = {
+    // December 29 strict vision rejections; grounded representative physical targets, not generic Capitol or produce aisles.
+    "2026-12-29-texas-bill-introduced-to-require-immigration-status-verification-for-healthcare-": {
+      domain: "politics",
+      scene: "Proposed HB 1629 policy only. Anonymous empty clinic intake counter: a document scanner, blank sample identity card turned back-side up, closed document folder and unfilled medical intake checklist dominate the foreground; clinical examination doorway and patient check-in workstation in background. No actual patient, recognizable person, readable immigration or health records, official seals, logos or fabricated medical eligibility decision. Illustrative proposed verification workflow, NOT a photograph of enacted practice or a denial of care.",
+    },
+    "2026-12-25-texas-attorney-general-secures-settlement-with-ecolab-over-producemaxx-pesticide": {
+      domain: "general",
+      scene: "Illustrative produce-misting settlement subject only: close wide-angle photograph of an anonymous grocery produce display showing the clearly visible inactive overhead misting nozzles and dry supply tubing above fresh vegetables, an unbranded closed product container and plain unreadable corrective-guidance papers beside the equipment. Misting equipment, produce and guidance are jointly dominant, not a generic produce aisle. No active spraying, fabricated brand label, actual store, employee, official settlement signature, chemical demonstration or claim of a specific violation.",
+    },
+    "2026-12-23-hb-1589-introduced-to-redefine-primary-elections-and-update-voter-registration-f": {
+      domain: "politics",
+      scene: "Proposed HB 1589 nonpartisan primary and voter registration provisions only. An anonymous empty election-administration desk with a blank sample ballot layout showing indistinguishable rows and empty selection boxes, a separate unfilled voter-registration form with blank party-affiliation field, ordinary paper trays and envelopes. Both distinct paper formats dominate. No real candidate names, readable affiliations, logos, vote totals, government seals, actual ballot, identifiable voter or claim that a proposed procedure is in effect.",
+    },
     // December 24 strict vision rejections: exact introduced bill subjects, not generic same-domain scenes.
     "2026-12-23-proposed-texas-legislation-would-require-bleeding-control-stations-in-public-sch": {
       domain: "politics",
@@ -235,6 +248,18 @@ export function newsroomAbstractPolicyVisualSubject(row: Pick<ArticleRow, "slug"
     "2026-12-19-hb-1558-proposed-legislation-would-establish-online-voter-registration-in-texas": {
       domain: "politics",
       scene: "Proposed registration process only, NOT an actual state website or evidence of program operation. Photorealistic anonymous workspace: foreground laptop with deliberately nonfunctional generic blank application layout, empty form fields and consent checkbox; electronic signature pad and stylus, blank unbranded sample ID card back-side up, blank paper voter-registration form nearby. These objects dominate, not an unrelated computer user or ballot box. No person, actual personal information, readable words, official portal branding, agency seals or invented ID details.",
+    },
+    "2026-12-16-tsmc-selects-brazos-county-for-22-6-billion-semiconductor-campus": {
+      domain: "general",
+      scene: "Close illustrative documentary view of semiconductor manufacturing equipment in an anonymous generic cleanroom: a prominent circular patterned silicon wafer on a wafer-inspection stage, stainless steel wafer-handling equipment and sealed wafer carriers. The wafer fabrication equipment must dominate the frame. This represents the type of semiconductor manufacturing discussed in the announced investment, NOT the actual planned Brazos County campus, TSMC equipment, construction progress, or the governor signing the Texas CHIPS Act. No people, named facilities, company branding, readable text, podium, government building or fabricated official event.",
+    },
+    "2026-12-15-texas-secures-1-billion-settlement-with-meta-over-child-safety-reforms": {
+      domain: "general",
+      scene: "An object-only illustrative editorial photograph of a parent's anonymous home device-supervision workspace. Foreground: a smartphone showing a generic settings panel with simple abstract time-control and lock controls, an ordinary bedside alarm clock, and a paper screen-time schedule with every word and number unreadable. The phone and physical time-control objects fill the frame. This illustrates social-media time limits and parental oversight addressed in the settlement, NOT an actual Meta app interface, implemented feature, signed settlement, identified teen, or evidence of compliance. No children, people, faces, names, logos, readable text, government building or official-event reenactment.",
+    },
+    "2026-12-11-texas-senate-bill-503-proposes-new-requirements-for-medical-board-complaints": {
+      domain: "general",
+      scene: "Introduced SB 503 only: NOT an actual Texas Medical Board filing, notarized affidavit, enacted requirement, physician investigation, or patient record. Object-only illustrative photograph of an anonymous medical-regulatory complaint intake desk: prominent blank complaint form and separate blank affidavit sheet with signature lines, black redaction bar over a blank name field on another copy, closed document scanner and plain file folder. Complaint and affidavit paperwork dominate, not a gavel or law book. No personal or medical data, readable text, people, agency seals, notary stamps, named facilities or fabricated documents.",
     },
     "2026-10-15-texas-appeals-order-requiring-prison-air-conditioning": {
       domain: "general",

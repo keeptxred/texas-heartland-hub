@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "note": "Owner-requested main section URL schedule. A GitHub cron audits each path daily, with per-path editorial/source reviewDays. These classifications are intended policy, not proof of live HTTP or a source-backed review. Suppressed Election Central paths must not be revived by the audit. A per-path source review is only certified where indexed-reference-review.json has a reviewed date; do not invent missing evidence.",
+  "routes": [
+    {
+      "path": "/",
+      "disposition": "active",
+      "reviewDays": 1
+    },
+    {
+      "path": "/austin",
+      "disposition": "redirect",
+      "reviewDays": 30
+    },
+    {
+      "path": "/authors",
+      "disposition": "active",
+      "reviewDays": 90
+    },
+    {
+      "path": "/bills",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/civic-tools",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/contact-legislators",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/dallas-fort-worth",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/data",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/districts",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/el-paso",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/elections/2026",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/candidates",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/districts",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/forecast",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/legislative",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/polls",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/races",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/results",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/statewide",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/elections/voting",
+      "disposition": "suppressed",
+      "reviewDays": 30
+    },
+    {
+      "path": "/find-representative",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/happening-now",
+      "disposition": "active",
+      "reviewDays": 1
+    },
+    {
+      "path": "/houston",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/issues",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/laws",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/news",
+      "disposition": "active",
+      "reviewDays": 1
+    },
+    {
+      "path": "/policy",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/representatives",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/san-antonio",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/shop",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-agriculture",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-border-security",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-business",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-case",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-case/facts",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-courts",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-economy",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-energy",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-government",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-government/agencies",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-law-enforcement",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-legislature",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-legislature/committees",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-legislature/current-session",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-legislature/house",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-legislature/senate",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-legislature/sessions",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-political-reference",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-politics",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/texas-politics/figures",
+      "disposition": "active",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-sports",
+      "disposition": "redirect",
+      "reviewDays": 30
+    },
+    {
+      "path": "/texas-veterans",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/tools",
+      "disposition": "active",
+      "reviewDays": 7
+    },
+    {
+      "path": "/topics",
+      "disposition": "active",
+      "reviewDays": 7
+    }
+  ]
+}

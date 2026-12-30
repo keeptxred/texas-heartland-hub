@@ -75,6 +75,33 @@ describe("newsroom exact image recovery for October failed visual topics", () =>
     expect(source).toContain("buildGenerationOnlyImagePrompt(generationSubject");
   });
 
+  it("keeps the three December image-rejection topics physically specific through the actual Flux prompt", () => {
+    for (const [slug, title, objects, caveat] of [
+      ["2026-12-16-tsmc-selects-brazos-county-for-22-6-billion-semiconductor-campus", "TSMC selects Brazos County for $22.6 billion semiconductor campus", ["silicon wafer", "wafer-inspection stage", "wafer carriers"], "NOT the actual planned Brazos County campus"],
+      ["2026-12-15-texas-secures-1-billion-settlement-with-meta-over-child-safety-reforms", "Texas secures $1 billion settlement with Meta over child safety reforms", ["smartphone", "time-control", "alarm clock"], "NOT an actual Meta app interface"],
+      ["2026-12-11-texas-senate-bill-503-proposes-new-requirements-for-medical-board-complaints", "Texas Senate Bill 503 proposes new requirements for medical board complaints", ["blank complaint form", "blank affidavit sheet", "redaction bar"], "NOT an actual Texas Medical Board filing"],
+    ] as const) {
+      const subject = newsroomAbstractPolicyVisualSubject({ slug, title }, base);
+      expect(subject.title).toBe(title);
+      expect(subject.domain).toBe("general");
+      expect(subject.imageGroundingMode).toBe("verified_symbolic");
+      for (const correction of [
+        "Discard the prior composition entirely and start from a new physical-camera viewpoint centered on the concrete real-world subject.",
+        "Retry 3. Discard the prior composition completely. Create a new physical-camera news photograph from a different camera position, with the concrete physical subject filling the frame in a believable real-world setting.",
+      ]) {
+        const prompt = buildImagePrompt(subject, correction);
+        for (const modelPrompt of [buildFlux2ImagePrompt(prompt), buildFluxImagePrompt(prompt, buildNegativeImagePrompt(subject))]) {
+          for (const marker of [...objects, caveat, "No fabricated"]) expect(modelPrompt).toContain(marker);
+          expect(modelPrompt).not.toContain("PRIMARY SUBJECT: a believable real Texas courthouse");
+        }
+      }
+      expect(newsroomAbstractPolicyVisualSubject({ slug: slug + "-other", title }, base)).toBe(base);
+    }
+    const publisher = readFileSync("src/lib/featured-image.functions.ts", "utf8");
+    expect(publisher).toContain("validateImageMatchesArticle(bytes, subject)");
+    expect(publisher).toContain("if (!verdict.matches) throw new Error");
+  });
+
   it("does not alter unrelated newsroom image criteria", () => {
     expect(newsroomAbstractPolicyVisualSubject({ slug: "2026-10-01-unrelated", title: "Other story" }, base)).toBe(base);
   });
@@ -92,6 +119,42 @@ describe("newsroom exact image recovery for October failed visual topics", () =>
 // Test the actual subject and final FLUX2 prompt without calling a generation endpoint.
 describe("December legislative image recovery uses verified physical policy targets", () => {
   const decemberCases = [
+    {
+      "slug": "2026-12-29-texas-bill-introduced-to-require-immigration-status-verification-for-healthcare-",
+      "title": "Texas bill introduced to require immigration status verification for healthcare",
+      "required": [
+        "clinic intake counter",
+        "document scanner",
+        "sample identity card",
+        "medical intake checklist",
+        "Proposed HB 1629 policy only",
+        "NOT a photograph of enacted practice"
+      ]
+    },
+    {
+      "slug": "2026-12-25-texas-attorney-general-secures-settlement-with-ecolab-over-producemaxx-pesticide",
+      "title": "Texas attorney general secures settlement with Ecolab over ProduceMaxx pesticide",
+      "required": [
+        "inactive overhead misting nozzles",
+        "dry supply tubing",
+        "fresh vegetables",
+        "corrective-guidance papers",
+        "No active spraying",
+        "not a generic produce aisle"
+      ]
+    },
+    {
+      "slug": "2026-12-23-hb-1589-introduced-to-redefine-primary-elections-and-update-voter-registration-f",
+      "title": "HB 1589 introduced to redefine primary elections and update voter registration",
+      "required": [
+        "blank sample ballot layout",
+        "voter-registration form",
+        "blank party-affiliation field",
+        "Proposed HB 1589 nonpartisan primary",
+        "No real candidate names",
+        "proposed procedure is in effect"
+      ]
+    },
     {
       "slug": "2026-12-23-proposed-texas-legislation-would-require-bleeding-control-stations-in-public-sch",
       "title": "Proposed Texas legislation would require bleeding control stations in public schools",

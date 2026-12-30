@@ -44,6 +44,15 @@ describe("news article SEO/AEO contract", () => {
     expect(hub).toContain('href: "/news/texas-border-policy-full-guide"');
   });
 
+  it("retains archived metadata precedence and exact reviewed proposal identity", () => {
+    expect(source).toContain('import { reviewedNewsMetadata } from "@/lib/reviewed-news-metadata"');
+    expect(source).toContain('const reviewedMetadata = reviewedNewsMetadata(article)');
+    expect(source).toContain('title: article.legacyPublicNoindexArchive ? "Texas Soccer and the 2026 World Cup Archive" : reviewedMetadata?.title ?? indexedGuideTitle[article.slug] ?? article.title');
+    expect(source).toContain('description: article.legacyPublicNoindexArchive ? "Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report." : reviewedMetadata?.description ?? article.dek');
+    expect(source).toContain('headline: article.title');
+    expect(source).toContain('scripts: article.noindex ? [] : [');
+  });
+
   it("keeps visible evidence and answer-oriented article fields", () => {
     expect(source).toContain(">Sources</h2>");
     expect(source).not.toContain("Official Sources");
