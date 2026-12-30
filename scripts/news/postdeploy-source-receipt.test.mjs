@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {selectRotatedSourceWindow} from "../../src/lib/ingest-source-window.ts";
 import {buildIngestionSelectionIdentity} from "../../src/lib/ingest-selection-identity.ts";
 import {buildLoggedSelectionIdentity} from "./ingestion-selection-identity.mjs";
-import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,classifyContentOnly,expectedReadOnlySmoke,REPOSITORY,NATURAL_WORKFLOW,ORDINARY_WORKFLOW} from "./postdeploy-source-receipt.mjs";
+import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,proveSignedContentReceipt,classifyContentOnly,CONTENT_PLAN_PATH,expectedReadOnlySmoke,REPOSITORY,NATURAL_WORKFLOW,ORDINARY_WORKFLOW} from "./postdeploy-source-receipt.mjs";
 
 const old="a".repeat(40),target="b".repeat(40),worker="11111111-1111-1111-1111-111111111111",next="22222222-2222-2222-2222-222222222222";
 const time=Date.UTC(2026,11,30,13,17,0),iso=t=>new Date(t).toISOString();
@@ -43,22 +43,70 @@ describe("authenticated natural source receipt and exact release class",()=>{
   const cf=[{created_on:iso(time-100000),versions:[{version_id:worker,percentage:100}]}];
   expect(proveCloudflareContinuity({source,receipt,deployments:cf}).sourceVersion).toBe(worker);
   const targetCF={created_on:iso(time+100000),versions:[{version_id:next,percentage:100}]};
-  expect(proveCloudflareContinuity({source,receipt,deployments:[targetCF,...cf],target:newDeploy}).targetVersion).toBe(next);
+  expect(proveCloudflareContinuity({source,receipt,deployments:[targetCF,...cf],target:{...newDeploy,previousSha:old}}).targetVersion).toBe(next);
   expect(()=>proveCloudflareContinuity({source,receipt,deployments:[targetCF,...cf]})).toThrow();
   expect(()=>proveCloudflareContinuity({source:{...source,sha:target},receipt,deployments:cf})).toThrow();
-  expect(()=>proveCloudflareContinuity({source,receipt,deployments:[targetCF,{created_on:iso(time+2000),versions:[{version_id:next,percentage:100}]},...cf],target:newDeploy})).toThrow();
+  expect(()=>proveCloudflareContinuity({source,receipt,deployments:[targetCF,{created_on:iso(time+2000),versions:[{version_id:next,percentage:100}]},...cf],target:{...newDeploy,previousSha:old}})).toThrow();
   const d=deployFixture();expect(()=>proveDeployment({...d,status:{...d.status,target_url:"https://github.com/"+REPOSITORY+"/actions/runs/99"}})).toThrow();
   expect(()=>proveDeployment({...d,log:d.log.replace(worker,next)+d.log})).toThrow();
  });
- it("exact reviewed content-only catalog pin passes; mixed, unknown, changed central bytes and incomplete bootstrap fail closed",()=>{
-  const path="src/lib/original-value-holds.ts",compare={status:"ahead",behind_by:0,merge_base_commit:{sha:old},files:[{filename:path,status:"added"}]},natural=readFileSync("scripts/news/smoke-live-newsroom.mjs","utf8"),readOnly=readFileSync("scripts/news/smoke-readonly-newsroom.mjs","utf8"),base={sourceSha:old,targetSha:target,compare,blobs:{[path]:"e9a12e2f0c41707fb2baf82b84e74307c0cdd06d"},sourceSmokeBefore:natural,sourceSmokeAfter:natural,readOnlySmoke:readOnly};
-  expect(classifyContentOnly(base).class).toBe("verified-content-only");
-  expect(()=>classifyContentOnly({...base,blobs:{[path]:"0".repeat(40)}})).toThrow();
-  for(const filename of ["src/routes/api/public/hooks/ingest-feeds.ts","src/lib/new-source.ts",".github/reconcile-news-history-once",".github/workflows/live-newsroom-smoke.yml"])expect(()=>classifyContentOnly({...base,compare:{...compare,files:[...compare.files,{filename,status:"modified"}]}})).toThrow();
-  expect(()=>classifyContentOnly({...base,compare:{...compare,status:"diverged",behind_by:1}})).toThrow();
-  expect(()=>classifyContentOnly({...base,targetSha:old})).toThrow();
-  expect(()=>classifyContentOnly({...base,readOnlySmoke:readOnly+" altered"})).toThrow();
-  expect(()=>classifyContentOnly({...base,sourceSmokeAfter:natural+" altered"})).toThrow();
+ it("requires a separate exact plan and permits later hold/restoration with fresh source evidence",()=>{
+  const path="src/lib/original-value-holds.ts",before="c".repeat(40),after="d".repeat(40),planSha="e".repeat(40);
+  const natural=readFileSync("scripts/news/smoke-live-newsroom.mjs","utf8"),readOnly=readFileSync("scripts/news/smoke-readonly-newsroom.mjs","utf8");
+  const plan=JSON.stringify({schema:1,baseSha:old,entries:[{path,before,after}]});
+  const compare=(source,files)=>({status:"ahead",behind_by:0,merge_base_commit:{sha:source},files});
+  const generic={sourceSmokeBefore:natural,sourceSmokeAfter:natural,readOnlySmoke:readOnly};
+  const planArgs={...generic,sourceSha:old,targetSha:planSha,compare:compare(old,[{filename:CONTENT_PLAN_PATH,status:"added"}]),blobs:{[CONTENT_PLAN_PATH]:"f".repeat(40)},beforeBlobs:{[path]:before},targetPlan:plan};
+  expect(classifyContentOnly(planArgs).phase).toBe("plan");
+  const content={...generic,sourceSha:planSha,targetSha:target,compare:compare(planSha,[{filename:path,status:"modified"}]),blobs:{[path]:after},beforeBlobs:{[path]:before},priorPlan:plan,targetPlan:plan,priorPlanBaseSha:old};
+  expect(classifyContentOnly(content).phase).toBe("content");
+  expect(()=>classifyContentOnly({...content,priorPlan:null})).toThrow();
+  expect(()=>classifyContentOnly({...content,priorPlanBaseSha:target})).toThrow();
+  expect(()=>classifyContentOnly({...content,blobs:{[path]:"0".repeat(40)}})).toThrow();
+  expect(()=>classifyContentOnly({...content,beforeBlobs:{[path]:"0".repeat(40)}})).toThrow();
+  expect(()=>classifyContentOnly({...content,readOnlySmoke:readOnly+" altered"})).toThrow();
+  expect(()=>classifyContentOnly({...content,sourceSmokeAfter:natural+" altered"})).toThrow();
+  expect(()=>classifyContentOnly({...content,compare:compare(planSha,[{filename:path,status:"modified"},{filename:CONTENT_PLAN_PATH,status:"modified"}])})).toThrow();
+  for(const path of ["src/routes/api/public/hooks/ingest-feeds.ts","src/lib/new-source.ts",".github/workflows/live-newsroom-smoke.yml","scripts/news/postdeploy-source-receipt.mjs","src/lib/newsroom-research-rescue.ts"]){
+    const malicious=JSON.stringify({schema:1,baseSha:old,entries:[{path,before,after}]});
+    expect(()=>classifyContentOnly({...planArgs,targetPlan:malicious,beforeBlobs:{[path]:before}})).toThrow();
+  }
+  const restorePlan=JSON.stringify({schema:1,baseSha:target,entries:[{path,before:after,after:before}]});
+  expect(classifyContentOnly({...planArgs,sourceSha:target,targetSha:"0".repeat(40),compare:compare(target,[{filename:CONTENT_PLAN_PATH,status:"modified"}]),beforeBlobs:{[path]:after},priorPlan:plan,targetPlan:restorePlan}).phase).toBe("plan");
+  expect(()=>classifyContentOnly({...content,compare:{...content.compare,status:"diverged",behind_by:1}})).toThrow();
+  expect(()=>classifyContentOnly({...content,targetSha:planSha})).toThrow();
+ });
+ it("authenticates a second content-only deployment against actual exact ordered Worker-chain evidence",async()=>{
+  const source=proveDeployment(deployFixture()),receipt=proveNaturalSource(await naturalFixture()),second="c".repeat(40),last="33333333-3333-3333-3333-333333333333";
+  const first={...proveDeployment(deployFixture(target,next,20,time+100000)),previousSha:old};
+  const nextTarget={...proveDeployment(deployFixture(second,last,30,time+200000)),previousSha:target};
+  const cf=[{created_on:iso(time+200000),versions:[{version_id:last,percentage:100}]},{created_on:iso(time+100000),versions:[{version_id:next,percentage:100}]},{created_on:iso(time-100000),versions:[{version_id:worker,percentage:100}]}];
+  expect(proveCloudflareContinuity({source,receipt,deployments:cf,verifiedHistory:[first],target:nextTarget}).targetVersion).toBe(last);
+  expect(()=>proveCloudflareContinuity({source,receipt,deployments:cf,verifiedHistory:[],target:nextTarget})).toThrow();
+  expect(()=>proveCloudflareContinuity({source,receipt,deployments:cf,verifiedHistory:[{...first,previousSha:second}],target:nextTarget})).toThrow();
+  expect(()=>proveCloudflareContinuity({source,receipt,deployments:[...cf,{created_on:iso(time+150000),versions:[{version_id:next,percentage:100}]}],verifiedHistory:[first],target:nextTarget})).toThrow();
+ });
+ it("rejects forged, stale, failed or alternate-job intermediate reader receipts",async()=>{
+  const receipt=proveNaturalSource(await naturalFixture()),source=proveDeployment(deployFixture()),proof=proveDeployment(deployFixture(target,next,20,time+100000));
+  const classification={sourceSha:old,targetSha:target,phase:"content",paths:["src/lib/original-value-holds.ts"]};
+  const pre={...receipt,...classification,naturalSourceSha:receipt.sourceSha,sourceVersion:source.version,previousVersion:source.version};
+  const post={...pre,targetVersion:next,targetOrdinaryRun:20};
+  const f=deployFixture(target,next,20,time+100000);
+  const run={...f.run,status:"completed",conclusion:"success"};
+  const status={context:"keeptxred-content-only-source",state:"success",target_url:"https://github.com/"+REPOSITORY+"/actions/runs/20"};
+  const smokeJob={name:"Post-deploy newsroom smoke",conclusion:"success",status:"completed",run_id:20,run_attempt:1};
+  const deployLog=iso(time+1)+" CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT "+JSON.stringify(pre);
+  const smokeLog=iso(time+200000)+" CONTENT_ONLY_POSTDEPLOY_SOURCE_RECEIPT "+JSON.stringify(post);
+  const args={run,status,deployLog,smokeJob,smokeLog,receipt,classification,source,previous:source,proof};
+  expect(proveSignedContentReceipt(args).previousSha).toBe(old);
+  for(const x of [
+    {...args,status:{...status,state:"pending"}},{...args,status:{...status,target_url:status.target_url+"0"}},
+    {...args,run:{...run,conclusion:"failure"}},{...args,smokeJob:{...smokeJob,conclusion:"failure"}},
+    {...args,smokeJob:{...smokeJob,run_attempt:2}},{...args,smokeLog:smokeLog.replace(next,worker)},
+    {...args,smokeLog:smokeLog.replace(receipt.proofSha256,"0".repeat(64))},
+    {...args,deployLog:deployLog+"\n"+deployLog},{...args,receipt:{...receipt,sourceRun:999}},
+    {...args,classification:{...classification,paths:[]}},
+  ])expect(()=>proveSignedContentReceipt(x)).toThrow();
  });
  it("actual workflow source leaves natural ingestion, scheduled publisher and research unchanged; no content-only postdeploy writers or legacy fallback",()=>{
   const read=p=>readFileSync(p,"utf8"),ordinary=read(".github/workflows/deploy-cloudflare-after-verify.yml"),live=read(".github/workflows/live-newsroom-smoke.yml"),research=read(".github/workflows/research-newsroom-evidence.yml"),ensure=read(".github/workflows/ensure-cloudflare-production-current.yml"),publisher=read(".github/workflows/run-daily-news-now.yml"),smoke=read("scripts/news/smoke-live-newsroom.mjs");
@@ -83,7 +131,13 @@ describe("authenticated natural source receipt and exact release class",()=>{
   const cli=read("scripts/news/postdeploy-content-smoke.mjs");
   expect(cli).toContain("checkMain(targetSha)");
   expect(cli).toContain("proveCloudflareContinuity");
-  expect(cli).toContain("preflight natural proof does not match independently verified original");
+  expect(read("scripts/news/postdeploy-source-receipt.mjs")).toContain("preflight natural proof does not match independently verified original");
+  expect(cli).toContain("previous main is not an independent plan-only commit");
+  expect(cli).toContain("proveSignedContentReceipt");
+  expect(cli).toContain("parent(targetSha)===sourceSha");
+  expect(cli).toContain("release_class=verified-content-only");
+  expect(cli).not.toContain("release_class=explicitly-authorized-newsroom-write");
+  expect(ordinary).toContain("test \"$RELEASE_CLASS\" = verified-content-only");
   expect(cli).not.toContain("SKIP_INGEST");
   expect(readOnly).toContain('no ingestion was invoked.');
  });

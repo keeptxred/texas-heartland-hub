@@ -1,6 +1,6 @@
 import {execFileSync} from "node:child_process";
 import {appendFileSync} from "node:fs";
-import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,classifyContentOnly,REPOSITORY,NATURAL_WORKFLOW} from "./postdeploy-source-receipt.mjs";
+import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,classifyContentOnly,readContentReceipt,verifyBoundContentReceipt,proveSignedContentReceipt,CONTENT_PLAN_PATH,REPOSITORY,NATURAL_WORKFLOW} from "./postdeploy-source-receipt.mjs";
 const api=path=>JSON.parse(execFileSync("gh",["api",path],{encoding:"utf8",maxBuffer:32*1024*1024,timeout:60_000}));
 const raw=path=>execFileSync("gh",["api",path],{encoding:"utf8",maxBuffer:32*1024*1024,timeout:60_000});
 const gh=path=>"repos/"+REPOSITORY+"/"+path;
@@ -33,13 +33,43 @@ function ordinary(sha,expectedRun){
  const run=runAt(Number(m[1]));const job=exact(jobs(run).filter(x=>x.name==="deploy"),"missing exact ordinary deploy job");
  const log=jobLog(job);return {run,job,log,proof:proveDeployment({sha,status,run,job,log})};
 }
+function maybeBlob(sha,path){
+ try{return blob(sha,path)}catch(e){const msg=String(e.stderr||e.message||"");fail(/HTTP 404|404 Not Found/.test(msg),"unable to read exact prior/target blob "+path);return null;}
+}
+const maybeText=(sha,path)=>{const b=maybeBlob(sha,path);return b?Buffer.from(b.content,"base64").toString("utf8"):null;};
+const parent=sha=>{const ps=api(gh("commits/"+sha)).parents;fail(ps?.length===1,"release requires exactly one protected squash parent");return ps[0].sha;};
 function classify(sourceSha,targetSha){
  const commit=api(gh("commits/"+targetSha));
  fail(!/\[run-image-backlog\]|\[run-openai-article-image\]|Run Phase 13 AI shadow canary/i.test(commit.commit?.message||""),"content-only target has a write/paid incident sentinel");
+ fail(parent(targetSha)===sourceSha,"release must be a single exact protected squash descendant");
  const compare=api(gh("compare/"+sourceSha+"..."+targetSha));
  const blobs=Object.fromEntries((compare.files??[]).map(x=>[x.filename,x.sha]));
  const p="scripts/news/smoke-live-newsroom.mjs",w=".github/workflows/live-newsroom-smoke.yml";
- return classifyContentOnly({sourceSha,targetSha,compare,blobs,sourceSmokeBefore:text(sourceSha,p),sourceSmokeAfter:text(targetSha,p),readOnlySmoke:text(targetSha,"scripts/news/smoke-readonly-newsroom.mjs"),sourceWorkflowBefore:text(sourceSha,w),sourceWorkflowAfter:text(targetSha,w)});
+ const priorPlan=maybeText(sourceSha,CONTENT_PLAN_PATH),targetPlan=maybeText(targetSha,CONTENT_PLAN_PATH);
+ let priorPlanBaseSha=null,beforeBlobs={};
+ if(priorPlan!==null&&priorPlan===targetPlan){
+   const prior=parent(sourceSha),priorDiff=api(gh("compare/"+prior+"..."+sourceSha));
+   fail(priorDiff.files?.length===1&&priorDiff.files[0].filename===CONTENT_PLAN_PATH,"previous main is not an independent plan-only commit");
+   priorPlanBaseSha=prior;
+ }
+ const planJson=targetPlan!==null?JSON.parse(targetPlan):null;
+ if(planJson?.entries){
+   fail(Array.isArray(planJson.entries)&&planJson.entries.length<=30,"unbounded content plan");
+   for(const e of planJson.entries){fail(typeof e.path==="string"&&e.path.length<300&&!e.path.includes(".."),"malformed plan path");beforeBlobs[e.path]=maybeBlob(sourceSha,e.path)?.sha??null;}
+ }
+ return classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs,priorPlan,targetPlan,priorPlanBaseSha,bootstrapAllowed:sourceSha==="bea059a391baea7e359ed533d9a0c348ba64f5da",sourceSmokeBefore:text(sourceSha,p),sourceSmokeAfter:text(targetSha,p),readOnlySmoke:text(targetSha,"scripts/news/smoke-readonly-newsroom.mjs"),sourceWorkflowBefore:text(sourceSha,w),sourceWorkflowAfter:text(targetSha,w)});
+}
+function signedHistory(receipt,source,targetParent){
+ const rev=[];let cursor=targetParent;
+ while(cursor!==source.sha){fail(rev.length<20,"unbounded intervening release chain");rev.push(cursor);cursor=parent(cursor);}
+ const history=[];let previous=source;
+ for(const sha of rev.reverse()){
+   const release=ordinary(sha),classification=classify(previous.sha,sha),run=release.run;
+   const status=exact(api(gh("commits/"+sha+"/status")).statuses.filter(x=>x.context==="keeptxred-content-only-source"),"previous content-only receipt unavailable");
+   const smoke=exact(jobs(run).filter(x=>x.name==="Post-deploy newsroom smoke"),"missing prior exact read-only job");
+   const entry=proveSignedContentReceipt({run,status,deployLog:release.log,smokeJob:smoke,smokeLog:jobLog(smoke),receipt,classification,source,previous,proof:release.proof});history.push(entry);previous=entry;
+ }
+ return{history,previous};
 }
 const mode=process.argv[2],targetSha=process.argv[3],ordinaryRun=Number(process.argv[4]||0);
 fail(["preflight","postdeploy"].includes(mode)&&/^[0-9a-f]{40}$/.test(targetSha),"explicit phase and exact SHA required");
@@ -47,27 +77,29 @@ checkMain(targetSha);
 if(mode==="preflight"){
  const {receipt}=natural();
  const source=ordinary(receipt.sourceSha).proof;
- const classification=classify(receipt.sourceSha,targetSha);
- const continuity=proveCloudflareContinuity({source,receipt,deployments:await deployments()});
- const proof={...receipt,...classification,sourceVersion:continuity.sourceVersion};
+ const {history,previous}=signedHistory(receipt,source,parent(targetSha));
+ const classification=classify(previous.sha,targetSha);
+ const continuity=proveCloudflareContinuity({source,receipt,deployments:await deployments(),verifiedHistory:history});
+ const proof={...receipt,...classification,naturalSourceSha:receipt.sourceSha,sourceVersion:continuity.sourceVersion,previousVersion:continuity.previousVersion};
  console.log("CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT "+JSON.stringify(proof));
  fail(process.env.GITHUB_OUTPUT,"missing protected deploy step output");
  appendFileSync(process.env.GITHUB_OUTPUT,"release_class=verified-content-only\n");
 }else{
  fail(Number.isSafeInteger(ordinaryRun)&&ordinaryRun>0,"missing exact triggering ordinary run");
  const target=ordinary(targetSha,ordinaryRun);
- const line=exact(clean(target.log).split(/\r?\n/).filter(x=>/Z CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT \{/.test(x)),"missing original preflight source proof");
- const bound=JSON.parse(line.split("CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT ")[1]);
+ const bound=readContentReceipt(target.log,"CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT");
  const {receipt}=natural(bound.sourceRun);
  const source=ordinary(receipt.sourceSha).proof;
- const classification=classify(receipt.sourceSha,targetSha);
- fail(bound.targetSha===targetSha&&bound.sourceSha===receipt.sourceSha&&bound.sourceRun===receipt.sourceRun&&bound.sourceJob===receipt.sourceJob&&bound.proofSha256===receipt.proofSha256&&bound.logSha256===receipt.logSha256&&bound.sourceVersion===source.version&&JSON.stringify(bound.paths)===JSON.stringify(classification.paths),"preflight natural proof does not match independently verified original");
- const continuity=proveCloudflareContinuity({source,receipt,deployments:await deployments(),target:target.proof});
- const proof={...receipt,...classification,...continuity,targetOrdinaryRun:ordinaryRun};
+ const {history,previous}=signedHistory(receipt,source,parent(targetSha));
+ const classification=classify(previous.sha,targetSha);
+ verifyBoundContentReceipt(bound,receipt,classification,source,previous);
+ const targetProof={...target.proof,previousSha:previous.sha};
+ const continuity=proveCloudflareContinuity({source,receipt,deployments:await deployments(),verifiedHistory:history,target:targetProof});
+ const proof={...receipt,...classification,...continuity,naturalSourceSha:receipt.sourceSha,targetOrdinaryRun:ordinaryRun};
  console.log("CONTENT_ONLY_POSTDEPLOY_SOURCE_RECEIPT "+JSON.stringify(proof));
  checkMain(targetSha);
  const {runReadOnlySmoke}=await import("./smoke-readonly-newsroom.mjs");
  await runReadOnlySmoke(proof);
  checkMain(targetSha);
- proveCloudflareContinuity({source,receipt,deployments:await deployments(),target:target.proof});
+ proveCloudflareContinuity({source,receipt,deployments:await deployments(),verifiedHistory:history,target:targetProof});
 }

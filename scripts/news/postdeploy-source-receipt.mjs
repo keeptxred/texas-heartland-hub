@@ -42,21 +42,42 @@ export function proveDeployment({sha,status,run,job,log}){
   fail(UUID.test(version),"Worker ID invalid");
   return{sha,run:run.id,job:job.id,version,startedAt:ms(job.started_at),completedAt:ms(job.completed_at)};
 }
+export function readContentReceipt(log,marker){
+ const row=exactOne(logLines(log).filter(x=>x.includes("Z "+marker+" {")),"missing or duplicate "+marker);
+ return JSON.parse(row.split(marker+" ")[1]);
+}
+export function verifyBoundContentReceipt(bound,receipt,classification,source,previous){
+ fail(bound?.targetSha===classification.targetSha&&bound.sourceSha===classification.sourceSha&&bound.naturalSourceSha===receipt.sourceSha&&bound.sourceRun===receipt.sourceRun&&bound.sourceJob===receipt.sourceJob&&bound.proofSha256===receipt.proofSha256&&bound.logSha256===receipt.logSha256&&bound.sourceVersion===source.version&&bound.previousVersion===previous.version&&bound.phase===classification.phase&&JSON.stringify(bound.paths)===JSON.stringify(classification.paths),"preflight natural proof does not match independently verified original");
+}
+export function proveSignedContentReceipt({run,status,deployLog,smokeJob,smokeLog,receipt,classification,source,previous,proof}){
+ fail(run?.status==="completed"&&run.conclusion==="success"&&run.workflow_id===ORDINARY_WORKFLOW&&repoOK(run)&&Number.isSafeInteger(run.id)&&run.id===proof.run,"previous exact deployment did not complete successfully");
+ fail(status?.context==="keeptxred-content-only-source"&&status.state==="success"&&status.target_url==="https://github.com/"+REPOSITORY+"/actions/runs/"+run.id,"previous content-only status not signed by exact ordinary run");
+ fail(smokeJob?.name==="Post-deploy newsroom smoke"&&smokeJob.conclusion==="success"&&smokeJob.status==="completed"&&smokeJob.run_id===run.id&&smokeJob.run_attempt===run.run_attempt,"prior exact read-only job did not pass");
+ const bound=readContentReceipt(deployLog,"CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT"),post=readContentReceipt(smokeLog,"CONTENT_ONLY_POSTDEPLOY_SOURCE_RECEIPT");
+ verifyBoundContentReceipt(bound,receipt,classification,source,previous);verifyBoundContentReceipt(post,receipt,classification,source,previous);
+ fail(post.targetVersion===proof.version&&post.targetOrdinaryRun===run.id&&proof.sha===classification.targetSha,"previous reader proof not bound to exact Worker/run");
+ return{...proof,previousSha:previous.sha};
+}
 function oneWorker(deployment){const v=deployment?.versions;fail(Array.isArray(v)&&v.length===1&&v[0].percentage===100&&UUID.test(v[0].version_id),"not a single active 100% Worker");return v[0].version_id}
-export function proveCloudflareContinuity({source,receipt,deployments,target=null}){
+export function proveCloudflareContinuity({source,receipt,deployments,target=null,verifiedHistory=[]}){
   fail(source?.sha===receipt.sourceSha,"source deployment SHA differs from authenticated receipt");
   fail(Array.isArray(deployments)&&deployments.length>0,"missing Cloudflare deployment history");
   const sorted=[...deployments].sort((a,b)=>ms(b.created_on)-ms(a.created_on));
   const before=sorted.find(d=>ms(d.created_on)<=receipt.startedAt);
   fail(before&&oneWorker(before)===source.version&&ms(before.created_on)>=source.startedAt-1000&&ms(before.created_on)<=source.completedAt+1000,"source receipt not tied to exact active ordinary Worker");
   fail(!sorted.some(d=>ms(d.created_on)>receipt.startedAt&&ms(d.created_on)<=receipt.endedAt),"Worker changed during scheduled source request");
-  if(!target)fail(oneWorker(sorted[0])===source.version,"predeploy active Worker differs from source proof");
-  else{
-    fail(oneWorker(sorted[0])===target.version&&ms(sorted[0].created_on)>=target.startedAt-1000&&ms(sorted[0].created_on)<=target.completedAt+1000,"postdeploy active Worker not the exact signed target");
-    const intervening=sorted.filter(d=>ms(d.created_on)>receipt.endedAt);
-    fail(intervening.length===1&&oneWorker(intervening[0])===target.version,"unverified intervening Worker deployment");
+  fail(Array.isArray(verifiedHistory)&&verifiedHistory.length<=20,"invalid or excessive verified content-only chain");
+  const chain=[...verifiedHistory,...(target?[target]:[])];
+  const intervening=sorted.filter(d=>ms(d.created_on)>receipt.endedAt).reverse();
+  fail(intervening.length===chain.length,"unverified intervening Worker deployment");
+  let prior=source;
+  for(let i=0;i<chain.length;i++){
+    const entry=chain[i],cf=intervening[i];
+    fail(entry.previousSha===prior.sha&&entry.version!==prior.version&&oneWorker(cf)===entry.version&&ms(cf.created_on)>=entry.startedAt-1000&&ms(cf.created_on)<=entry.completedAt+1000&&entry.startedAt>=prior.completedAt,"signed content-only deployment chain does not match Worker history");
+    prior=entry;
   }
-  return{sourceVersion:source.version,targetVersion:target?.version??null};
+  fail(oneWorker(sorted[0])===prior.version,"active Worker differs from exact proof chain");
+  return{sourceVersion:source.version,targetVersion:target?.version??null,previousVersion:verifiedHistory.at(-1)?.version??source.version,verifiedHistory:verifiedHistory.map(x=>({sha:x.sha,version:x.version,run:x.run}))};
 }
 
 // Exact reviewed sensitive bytes from #4483. Unknown shared middleware,
@@ -94,15 +115,48 @@ export function expectedReadOnlySmoke(original){
   fail(!/method:\s*["']POST["']/.test(s)&&!s.includes("checkIngestion"),"read-only derivative unexpectedly has writer");
   return s;
 }
-export function classifyContentOnly({sourceSha,targetSha,compare,blobs,sourceSmokeBefore,sourceSmokeAfter,readOnlySmoke,sourceWorkflowBefore,sourceWorkflowAfter}){
+export const CONTENT_PLAN_PATH="ops/authority/content-only-release-plan.json";
+const STATIC_READER_PATHS=new Set([
+  "src/lib/original-value-holds.ts","src/lib/original-value-holds.test.ts","src/lib/truncated-indexed-product-copy.ts","src/lib/truncated-indexed-product-copy.test.ts","src/routes/shop.$productId.tsx",
+  "src/routes/laws_.constitutional-amendments.tsx","src/lib/constitutional-amendment-history.ts","src/lib/constitutional-amendment-history.test.ts",
+  "scripts/authority/indexed-reference-review.json",
+  "src/data/laws-outdoors-batch22.ts",
+]);
+const forbiddenPath=path=>path.includes("..")||path.startsWith(".github/")||path.startsWith("src/routes/api/")||path.startsWith("scripts/news/")||/ingest|newsroom|publisher|research-rescue|supabase|worker|wrangler|package\.json|lockfile|routeTree\.gen/i.test(path);
+function allowedPlannedPath(path){
+  return !forbiddenPath(path)&&(STATIC_READER_PATHS.has(path)||/^src\/data\/laws-[a-z-]+-batch\d+\.ts$/.test(path)||/^src\/data\/law-guides\/[a-z0-9-]+\.mdx$/.test(path));
+}
+function parsedPlan(raw){
+  let plan;try{plan=JSON.parse(raw)}catch{throw Error("content-only release source proof: malformed release plan");}
+  fail(plan&&Object.keys(plan).sort().join(",")==="baseSha,entries,schema"&&plan.schema===1&&SHA.test(plan.baseSha)&&Array.isArray(plan.entries)&&plan.entries.length>0&&plan.entries.length<=30,"invalid exact release plan");
+  const seen=new Set();
+  for(const e of plan.entries){
+    fail(e&&Object.keys(e).sort().join(",")==="after,before,path"&&typeof e.path==="string"&&allowedPlannedPath(e.path)&&!seen.has(e.path)&&(e.before===null||SHA.test(e.before))&&SHA.test(e.after)&&e.before!==e.after,"unapproved, duplicate or invalid planned path");
+    seen.add(e.path);
+  }
+  return plan;
+}
+export function classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs={},sourceSmokeBefore,sourceSmokeAfter,readOnlySmoke,sourceWorkflowBefore,sourceWorkflowAfter,priorPlan=null,targetPlan=null,priorPlanBaseSha=null,bootstrapAllowed=false}){
   fail(SHA.test(sourceSha)&&SHA.test(targetSha)&&sourceSha!==targetSha,"invalid or identical source/target");
   fail(compare?.status==="ahead"&&compare.behind_by===0&&compare.merge_base_commit?.sha===sourceSha&&Array.isArray(compare.files)&&compare.files.length>0&&compare.files.length<=32,"not an exact bounded source-descendant diff");
   const names=compare.files.map(x=>x.filename);
   fail(new Set(names).size===names.length&&compare.files.every(x=>["added","modified"].includes(x.status)),"unknown/deleted/renamed paths");
   const hasBootstrap=names.some(x=>BOOTSTRAP_PATHS.has(x));
-  for(const path of names){
-    if(BOOTSTRAP_PATHS.has(path))continue;
-    fail(Object.hasOwn(CATALOG_PINS,path)&&blobs[path]===CATALOG_PINS[path],"mixed or unapproved content path "+path);
+  const hasPlan=names.includes(CONTENT_PLAN_PATH);
+  if(hasBootstrap){
+    fail(bootstrapAllowed&&sourceSha==="bea059a391baea7e359ed533d9a0c348ba64f5da","bootstrap paths are permanently excluded beyond exact reviewed starting main");
+    fail(names.length===BOOTSTRAP_PATHS.size+Object.keys(CATALOG_PINS).length&&Object.keys(CATALOG_PINS).every(x=>names.includes(x)),"bootstrap must include exact original reviewed catalog cohort");
+    for(const path of names)if(!BOOTSTRAP_PATHS.has(path))fail(Object.hasOwn(CATALOG_PINS,path)&&blobs[path]===CATALOG_PINS[path],"mixed or unapproved bootstrap catalog path "+path);
+  }else if(hasPlan){
+    fail(names.length===1&&typeof targetPlan==="string"&&priorPlan!==targetPlan,"release plan cannot authorize co-committed content or source changes");
+    const plan=parsedPlan(targetPlan);
+    fail(plan.baseSha===sourceSha,"release plan must bind exact preceding signed main");
+    for(const e of plan.entries)fail(beforeBlobs[e.path]===e.before,"planned before pin differs for "+e.path);
+  }else{
+    fail(typeof priorPlan==="string"&&priorPlan===targetPlan&&SHA.test(priorPlanBaseSha),"prior independently committed exact release plan required");
+    const plan=parsedPlan(priorPlan);
+    fail(plan.baseSha===priorPlanBaseSha&&plan.entries.length===names.length,"plan does not bind immediately preceding plan-only release");
+    for(const e of plan.entries)fail(names.includes(e.path)&&beforeBlobs[e.path]===e.before&&blobs[e.path]===e.after,"exact approved path/pre/post pin mismatch "+e.path);
   }
   // The original strict source script is byte-identical on every recognized
   // content-only release. The read-only sibling must remain its exact derivative.
@@ -116,5 +170,5 @@ export function classifyContentOnly({sourceSha,targetSha,compare,blobs,sourceSmo
     fail(sourceWorkflowBefore.includes("cron: '17 13 * * *'")&&sourceWorkflowAfter.includes("cron: '17 13 * * *'"),"natural schedule changed");
 
   }
-  return{class:"verified-content-only",paths:names.sort(),sourceSha,targetSha};
+  return{class:"verified-content-only",phase:hasBootstrap?"bootstrap":hasPlan?"plan":"content",paths:names.sort(),sourceSha,targetSha};
 }
