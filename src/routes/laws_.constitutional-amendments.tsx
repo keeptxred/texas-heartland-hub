@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { AMENDMENT_2025_LOOKUP, AMENDMENT_TO_FOLLOWUP } from '@/lib/constitutional-amendment-history';
 import { CitationTrustPanel } from '@/components/authority/CitationTrustPanel';
 
 const SITE_URL = 'https://keeptxred.com';
@@ -102,6 +103,28 @@ function ConstitutionalAmendmentsTracker() {
         </div>
       </section>
 
+      <section className="mt-8" aria-labelledby="amendment-2025-comparison">
+        <h2 id="amendment-2025-comparison" className="text-3xl font-bold">2025 amendments: compare all 17 measures and their official records</h2>
+        <p className="mt-3 leading-7 text-muted-foreground">This KeepTXRed reference groups the 17 measures by the legal question a reader should investigate next. It reconciles the Legislative Council's pre-election analysis with the November 19 signed proclamation, not a live election feed. A proclamation entry establishes that measure was certified in that document; it does not establish every implementation detail. Proposition 14 is deliberately separate because the proclamation omitted it.</p>
+        <div className="mt-4 rounded-2xl border bg-muted/30 p-5">
+          <h3 className="font-bold">How to read the tax measures together</h3>
+          <p className="mt-2 leading-7">Seven propositions concerned property-tax treatment (5, 7, 9, 10, 11, 13 and 17). Of those, six were framed as authority for the Legislature to provide or increase relief; Proposition 13 specified the increase itself. Three different propositions (2, 6 and 8) constrained specified taxes rather than creating property-tax exemptions. This is KeepTXRed's classification of the ballot proposals, not a classification used by the state. For an actual tax bill or exemption, check the current Tax Code and applicable local taxing unit, rather than inferring a dollar benefit from a ballot title.</p>
+          <p className="mt-3 leading-7">Three measures involved public funding (1, 4 and 14), but the special record for Proposition 14 means they cannot all be treated as certified by the same proclamation. The remaining four concern criminal procedure, judicial oversight, parental decision-making and voter qualifications.</p>
+        </div>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+          {AMENDMENT_2025_LOOKUP.map(([number, resolution, label, category, certification, printedPage]) => (
+            <li key={number} className="rounded-2xl border p-5">
+              <h3 className="font-bold">Proposition {number} · {resolution}</h3>
+              <p className="mt-2 font-semibold">{label}</p>
+              <p className="mt-2 text-sm leading-6">{certification === 'certified' ? 'Listed in November 19, 2025 canvass' : 'Not listed in that canvass; see the separate Proposition 14 court-record discussion below.'}</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground"><strong>What to check:</strong> {AMENDMENT_TO_FOLLOWUP[category]}</p>
+              <a className="mt-3 inline-block font-semibold text-primary underline" href={TLC_2025_ANALYSIS_URL + '#page=' + (printedPage + 9)}>Official analysis, Proposition {number} (printed page {printedPage})</a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">Primary records: <a href={TLC_2025_ANALYSIS_URL} className="text-primary underline">Texas Legislative Council's 2025 analysis</a> and <a href={LAST_CANVASS_URL} className="text-primary underline">Governor's Proclamation 41-4245</a>. These historical labels are editorial summaries, not official ballot wording or individual legal advice.</p>
+      </section>
+
       <section className="mt-8 rounded-2xl border p-6" aria-labelledby="prop13-timing">
         <h2 id="prop13-timing" className="text-2xl font-bold">Proposition 13: the election date, canvass and tax year</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7">
@@ -176,7 +199,7 @@ function ConstitutionalAmendmentsTracker() {
           { name: 'Fifteenth Court of Appeals — 15-26-00074-CV', url: PROP14_APPEAL_URL },
           { name: 'Texas Election Code — Chapter 233, contests on measures', url: ELECTION_CONTEST_URL },
         ]}
-        methodology="KeepTXRed checks the Secretary of State’s current election calendar for a published statewide amendment election, uses Article XVII for the constitutional proposal and voter-approval requirements, uses the official legislative archive, enrolled text and signed certification for prior elections and applicable dates, and uses the Texas Legislative Council, official canvass proclamation, legislative library vote record and court docket to distinguish 2025 voter approval, certification and implementation. Local propositions are kept separate from statewide constitutional amendments."
+        methodology="KeepTXRed checks the Secretary of State’s current election calendar for a published statewide amendment election, uses Article XVII for the constitutional proposal and voter-approval requirements, uses the official legislative archive, enrolled text and signed certification for prior elections and applicable dates, and uses the Texas Legislative Council, official canvass proclamation, legislative library vote record and court docket to distinguish 2025 voter approval, certification and implementation. The 17-row historical comparison groups proposals by the next legal research question, independently reconciling the printed legislative analysis with the proclamation rather than claiming every certified measure is immediately operative. Local propositions are kept separate from statewide constitutional amendments."
         lastVerified={REVIEWED_DATE}
         title="Constitutional amendment sources and methodology"
       />
