@@ -7,6 +7,7 @@ import { resolveInternalRedirectDestination } from "@/lib/canonical-internal-red
 import { isRetiredElectionCentralPath } from "@/lib/retired-election-central";
 import { isRetiredBillDocumentPath } from "@/lib/retired-bill-documents";
 import { hasUnresolvedPublicRouteParameter } from "@/lib/unresolved-route-parameter";
+import { applyOriginalValueHoldResponse } from "@/lib/original-value-holds";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -342,6 +343,10 @@ const seoUrlCleanup = createMiddleware().server(async ({ next, request }) => {
 
   const result = await next();
 
+  // Only exact public HTML readers that still exist are affected. Redirects,
+  // retired routes, non-document responses and other noindex policies are unchanged.
+  const heldResponse = applyOriginalValueHoldResponse(url.pathname, result.response, canRedirect);
+  if (heldResponse !== result.response) return { ...result, response: heldResponse };
   const shouldNoindex = hasNoindexState(url) || result.response.status === 404 || result.response.status === 410;
   if (shouldNoindex) {
     try {

@@ -1,4 +1,5 @@
 import { ELECTION_FEATURE_FLAGS } from "./elections/featureFlags";
+import { isOriginalValueHeld } from "./original-value-holds";
 
 /**
  * Shared helpers for XML sitemap generation. Keep pure — no side effects.
@@ -136,7 +137,7 @@ export function renderUrlset(entries: UrlEntry[], opts?: { image?: boolean }): s
   for (const entry of entries) {
     const loc = canonicalize(entry.loc);
     const lastmod = toIsoDate(entry.lastmod);
-    if (!loc || isSearchScopeExcludedUrl(loc) || seen.has(loc)) continue;
+    if (!loc || isSearchScopeExcludedUrl(loc) || isOriginalValueHeld(new URL(loc).pathname) || seen.has(loc)) continue;
     // Google image sitemap only advertises verified, same-origin assets.
     // An unverified remote image must not turn this derivative feed into a
     // duplicate ordinary URL sitemap. The primary page sitemap owns discovery.

@@ -11,6 +11,7 @@ import {
   isArticleSlugDateConsistent,
 } from "@/lib/sitemap-shared";
 import { SITE_NAME } from "@/lib/seo";
+import { isOriginalValueHeld } from "@/lib/original-value-holds";
 import { ARTICLES, isPublished } from "@/data/articles";
 import { ARTICLE_BODIES } from "@/data/article-bodies";
 import { listSitemapArticles } from "@/lib/evergreen.functions";
@@ -108,7 +109,7 @@ export const Route = createFileRoute("/sitemap-news.xml")({
         for (const it of items) {
           if (rows.length >= MAX_NEWS_URLS) break;
           const key = canonicalize(it.loc);
-          if (!key || seen.has(key)) continue;
+          if (!key || isOriginalValueHeld(new URL(key).pathname) || seen.has(key)) continue;
           seen.add(key);
           rows.push(
             `  <url>\n    <loc>${xmlEscape(key)}</loc>\n    <lastmod>${it.lastmod}</lastmod>\n    <news:news>\n      <news:publication>\n        <news:name>${xmlEscape(SITE_NAME)}</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${it.pubDate}</news:publication_date>\n      <news:title>${xmlEscape(it.title)}</news:title>\n    </news:news>\n  </url>`,

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { queryOptions } from "@tanstack/react-query";
 import { SITE_URL } from "@/lib/seo";
+import { isOriginalValueHeld } from "@/lib/original-value-holds";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { buildAddPayload, useCart } from "@/lib/cart-context";
 import { availableProductVariants, initialProductVariant, variantPrice, variantOptions, chooseVariant, productOfferImage } from "@/lib/shop-product-offers";
@@ -77,6 +78,7 @@ export const Route = createFileRoute("/shop/$productId")({
       meta: [
         { title },
         { name: "description", content: description },
+        ...(isOriginalValueHeld(`/shop/${p.id}`) ? [{ name: "robots", content: "noindex,follow" }] : []),
         { property: "og:title", content: displayTitle },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
