@@ -32,6 +32,8 @@ jobs:
     outputs:
       deployed: ${{ steps.revision.outputs.deploy }}
       deployed_sha: ${{ steps.revision.outputs.sha }}
+      release_mode: ${{ steps.release_policy.outputs.mode }}
+      worker: ${{ steps.promote.outputs.worker }}
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -96,6 +98,20 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: ${{ steps.revision.outputs.sha }}
+          fetch-depth: 2
+
+      - name: Resolve exact read-only release intention before deployment
+        id: release_policy
+        if: steps.revision.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.revision.outputs.sha }}
+          UPSTREAM_VERIFY_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mode="$(node scripts/news/read-only-release-policy.mjs deploy "$VERIFIED_SHA" "$GITHUB_EVENT_NAME" "$UPSTREAM_VERIFY_RUN")"
+          [[ "$mode" == ordinary || "$mode" == read-only ]]
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
       - uses: oven-sh/setup-bun@v2
         if: steps.revision.outputs.deploy == 'true'
@@ -150,8 +166,13 @@ jobs:
           bunx wrangler deploy --dry-run
 
       - name: Deploy verified revision
+        id: promote
         if: steps.revision.outputs.deploy == 'true'
         shell: bash
+        env:
+          KTR_SOURCE_RELEASE_MODE: ${{ steps.release_policy.outputs.mode }}
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.revision.outputs.sha }}
         run: |
           set -euo pipefail
           secrets_file="$(mktemp)"
@@ -165,7 +186,19 @@ jobs:
                   "SUPABASE_SERVICE_ROLE_KEY": os.environ["SUPABASE_SERVICE_ROLE_KEY"],
               }, fh)
           PY
-          bunx wrangler deploy --secrets-file "$secrets_file"
+          if [[ "$KTR_SOURCE_RELEASE_MODE" == read-only ]]; then
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" == "$VERIFIED_SHA" ]]
+            log_file="$(mktemp)"
+            trap 'rm -f "$secrets_file" "$log_file"' EXIT
+            bunx wrangler deploy --secrets-file "$secrets_file" | tee "$log_file"
+            worker="$(grep -Eo 'Current Version ID: [0-9a-f-]{36}' "$log_file" | cut -d' ' -f4)"
+            [[ "$worker" =~ ^[0-9a-f-]{36}$ ]]
+            echo "worker=$worker" >> "$GITHUB_OUTPUT"
+          elif [[ "$KTR_SOURCE_RELEASE_MODE" == ordinary ]]; then
+            bunx wrangler deploy --secrets-file "$secrets_file"
+          else
+            exit 1
+          fi
 
       - name: Verify workers.dev health
         if: steps.revision.outputs.deploy == 'true'
@@ -639,6 +672,10 @@ jobs:
     if: needs.deploy.result == 'success' && needs.deploy.outputs.deployed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     env:
       AUTOMATION_ORIGIN: https://keeptxred-site.freddy-coppola.workers.dev
       KTR_BASE_URL: https://keeptxred-site.freddy-coppola.workers.dev
@@ -675,7 +712,36 @@ jobs:
           NODE
 
       - name: Run deployed newsroom smoke
-        run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+        env:
+          KTR_SOURCE_RELEASE_MODE: ${{ needs.deploy.outputs.release_mode }}
+          KTR_RELEASE_SOURCE_SHA: ${{ needs.deploy.outputs.deployed_sha }}
+          KTR_RELEASE_WORKER: ${{ needs.deploy.outputs.worker }}
+          KTR_RELEASE_SOURCE_WORKFLOW: .github/workflows/deploy-cloudflare-after-verify.yml
+          KTR_SOURCE_EVIDENCE_PATH: /tmp/ktr-readonly-source-evidence.json
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "$KTR_SOURCE_RELEASE_MODE" == read-only ]]; then
+            node scripts/news/source-read-only-receipt.mjs open /tmp/ktr-readonly-opening.json
+            KTR_SOURCE_READ_ONLY_TOKEN="$(curl -fsS --max-time 15 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=keeptxred-source-readonly-v1" | jq -er '.value')"
+            echo "::add-mask::$KTR_SOURCE_READ_ONLY_TOKEN"
+            export KTR_SOURCE_READ_ONLY_TOKEN
+          elif [[ "$KTR_SOURCE_RELEASE_MODE" != ordinary ]]; then
+            exit 1
+          fi
+          node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+          if [[ "$KTR_SOURCE_RELEASE_MODE" == read-only ]]; then
+            node scripts/news/source-read-only-receipt.mjs close /tmp/ktr-readonly-opening.json "$KTR_SOURCE_EVIDENCE_PATH" /tmp/ktr-read-only-source-receipt.json
+          fi
+      - name: Upload exact read-only strict source receipt
+        if: needs.deploy.outputs.release_mode == 'read-only'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktr-read-only-strict-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ktr-read-only-source-receipt.json
+          if-no-files-found: error
 
 
   # GitHub does not reliably propagate a workflow_run event across deep
@@ -689,7 +755,8 @@ jobs:
     if: >-
       needs.deploy.result == 'success' &&
       needs.newsroom-smoke.result == 'success' &&
-      needs.deploy.outputs.deployed == 'true'
+      needs.deploy.outputs.deployed == 'true' &&
+      needs.deploy.outputs.release_mode == 'ordinary'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

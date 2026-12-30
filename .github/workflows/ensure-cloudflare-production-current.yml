@@ -27,6 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 2
+          persist-credentials: false
       - name: Resolve verified current main and production state
         id: gate
         env:
@@ -40,6 +45,14 @@ jobs:
           main_sha="$(gh api "repos/$REPOSITORY/commits/main" --jq '.sha')"
           echo "main_sha=$main_sha" >> "$GITHUB_OUTPUT"
           echo "main_sha=$main_sha"
+          if [[ "$(git rev-parse HEAD)" != "$main_sha" ]]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "verified=false" >> "$GITHUB_OUTPUT"
+            echo "Main advanced; defer reconciliation."
+            exit 0
+          fi
+          mode="$(node scripts/news/read-only-release-policy.mjs intent "$main_sha")"
+          [[ "$mode" == ordinary || "$mode" == read-only-intent ]]
 
           # A scheduled recovery performs one state read; never wait/poll for
           # verification that the primary deployment is already responsible for.
@@ -113,6 +126,10 @@ jobs:
             expected_canonical='https://keeptxred.com/texas-government/fifteenth-court-of-appeals'
             canonical_count="$(printf '%s' "$court_html" | grep -Fo "rel=\"canonical\" href=\"$expected_canonical\"" | wc -l | tr -d ' ')"
             if ! printf '%s' "$court_html" | grep -Fq "$expected_h1" || [[ "$canonical_count" != '1' ]]; then
+              if [[ "$mode" == read-only-intent ]]; then
+                echo "Exact read-only release cannot use unbound legacy fallback." >&2
+                exit 1
+              fi
               echo "Recorded production-current status disagrees with the live Fifteenth Court smoke; redeployment is required."
               echo "deploy=true" >> "$GITHUB_OUTPUT"
               echo "production_current=false" >> "$GITHUB_OUTPUT"
@@ -149,6 +166,10 @@ jobs:
             exit 0
           fi
 
+          if [[ "$mode" == read-only-intent ]]; then
+            echo "Exact read-only release cannot use unbound legacy fallback." >&2
+            exit 1
+          fi
           echo "deploy=true" >> "$GITHUB_OUTPUT"
           echo "Verified main $main_sha is not recorded as current in production; deployment is required."
 

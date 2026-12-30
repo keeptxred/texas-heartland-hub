@@ -61,6 +61,146 @@ let e=await make(6,11);assert.throws(()=>compatibleSelectionIdentities(a.r,e.r))
 console.log("Exact independent rotated source identity 48→57, three positive states and "+(reject.length+2)+" adversarial controls passed");
 
 // Reconstruct both original source files by undoing precisely the diagnostic delta.
+// First reverse the exact separately reviewed read-only mode wiring; the original
+// historical receipt parity assertions below remain unchanged and still hash the old bytes.
+const readOnlyReverseChecks=[
+  {
+    "path": "src/routes/api/public/hooks/ingest-feeds.ts",
+    "pin": "9c8ccc2a1b745d5e9c215b19bd1a65d3679f9889",
+    "edits": [
+      {
+        "index": 1000,
+        "newLines": [
+          "async function handler() {",
+          "  return runFeedDiscovery(\"ingest\");",
+          "}",
+          "",
+          "/** Only the separately signed source inspector invokes this capability. */",
+          "export async function inspectFeedSources() {",
+          "  return runFeedDiscovery(\"read-only\");",
+          "}",
+          ""
+        ],
+        "oldLines": []
+      },
+      {
+        "index": 996,
+        "newLines": [
+          "    ...(mode === \"read-only\" ? { mode: \"source-read-only-v1\", verificationOnly: true, databaseWritesAttempted: 0 } : {}),"
+        ],
+        "oldLines": []
+      },
+      {
+        "index": 821,
+        "newLines": [
+          "  if (mode === \"ingest\" && rows.length > 0) {",
+          "    const { supabaseAdmin } = await import(\"@/integrations/supabase/client.server\");"
+        ],
+        "oldLines": [
+          "  if (rows.length > 0) {"
+        ]
+      },
+      {
+        "index": 778,
+        "newLines": [
+          "async function runFeedDiscovery(mode: \"ingest\" | \"read-only\") {",
+          "  if (mode !== \"ingest\" && mode !== \"read-only\") throw new Error(\"Invalid source mode\");",
+          "  const { sources, skippedLegacyYoutube } = await loadSources(mode === \"read-only\");"
+        ],
+        "oldLines": [
+          "async function handler() {",
+          "  const { supabaseAdmin } = await import(\"@/integrations/supabase/client.server\");",
+          "  const { sources, skippedLegacyYoutube } = await loadSources();"
+        ]
+      },
+      {
+        "index": 420,
+        "newLines": [
+          "  if (error && requireComplete) throw new Error(\"Complete configured source read required for read-only verification\");"
+        ],
+        "oldLines": []
+      },
+      {
+        "index": 414,
+        "newLines": [
+          "async function loadSources(requireComplete = false): Promise<{ sources: Source[]; skippedLegacyYoutube: number }> {"
+        ],
+        "oldLines": [
+          "async function loadSources(): Promise<{ sources: Source[]; skippedLegacyYoutube: number }> {"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "scripts/news/smoke-live-newsroom.mjs",
+    "pin": "3b8cbd4d43c87fa0e98d7e879de349ea8e9f8504",
+    "edits": [
+      {
+        "index": 505,
+        "newLines": [
+          "  if (readOnly) writeFileSync(process.env.KTR_SOURCE_EVIDENCE_PATH, JSON.stringify(inspectPayload(payload, startedAt, Date.now())) + \"\\n\");"
+        ],
+        "oldLines": []
+      },
+      {
+        "index": 467,
+        "newLines": [
+          "      redirect: readOnly ? \"error\" : \"follow\",",
+          "      headers: { Accept: \"application/json\", \"User-Agent\": \"KeepTXRed-Newsroom-Smoke/1.0\", ...(readOnly ? {",
+          "        Authorization: `Bearer ${token}`,",
+          "        \"x-ktr-release-source-sha\": process.env.KTR_RELEASE_SOURCE_SHA,",
+          "        \"x-ktr-release-source-workflow\": process.env.KTR_RELEASE_SOURCE_WORKFLOW,",
+          "        \"x-ktr-release-source-run\": process.env.GITHUB_RUN_ID,",
+          "      } : {}) },"
+        ],
+        "oldLines": [
+          "      redirect: \"follow\",",
+          "      headers: { Accept: \"application/json\", \"User-Agent\": \"KeepTXRed-Newsroom-Smoke/1.0\" },"
+        ]
+      },
+      {
+        "index": 464,
+        "newLines": [
+          "    const sourceUrl = readOnly ? `${baseUrl}/api/public/hooks/inspect-feed-sources` : `${baseUrl}/api/public/hooks/ingest-feeds`;",
+          "    response = await fetchWithTimeout(sourceUrl, {"
+        ],
+        "oldLines": [
+          "    response = await fetchWithTimeout(`${baseUrl}/api/public/hooks/ingest-feeds`, {"
+        ]
+      },
+      {
+        "index": 457,
+        "newLines": [
+          "  const releaseMode = process.env.KTR_SOURCE_RELEASE_MODE ?? \"ordinary\";",
+          "  if (![\"ordinary\", \"read-only\"].includes(releaseMode)) throw new Error(\"Invalid source release mode\");",
+          "  const readOnly = releaseMode === \"read-only\";",
+          "  const token = process.env.KTR_SOURCE_READ_ONLY_TOKEN;",
+          "  if (readOnly && (!token || !process.env.KTR_RELEASE_SOURCE_SHA || !process.env.KTR_RELEASE_SOURCE_WORKFLOW || !process.env.GITHUB_RUN_ID || !process.env.KTR_SOURCE_EVIDENCE_PATH)) throw new Error(\"Missing protected read-only source identity\");"
+        ],
+        "oldLines": []
+      },
+      {
+        "index": 2,
+        "newLines": [
+          "import { inspectPayload } from \"./source-read-only-receipt.mjs\";",
+          "import { writeFileSync } from \"node:fs\";"
+        ],
+        "oldLines": []
+      }
+    ]
+  }
+];
+const restored=new Map();
+for(const c of readOnlyReverseChecks){
+  const lines=readFileSync(c.path,"utf8").split("\n");
+  for(const e of c.edits){
+    assert.deepEqual(lines.slice(e.index,e.index+e.newLines.length),e.newLines);
+    lines.splice(e.index,e.newLines.length,...e.oldLines);
+  }
+  const bytes=Buffer.from(lines.join("\n"),"utf8");
+  assert.equal(createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),c.pin);
+  restored.set(c.path,lines.join("\n"));
+}
 const reverseChecks=[
   {
     "path": "src/routes/api/public/hooks/ingest-feeds.ts",
@@ -170,7 +310,7 @@ const reverseChecks=[
   }
 ];
 for(const c of reverseChecks){
-  const lines=readFileSync(c.path,"utf8").split("\n");
+  const lines=restored.get(c.path).split("\n");
   for(const e of c.edits){
     assert.deepEqual(lines.slice(e.index,e.index+e.newLines.length),e.newLines);
     lines.splice(e.index,e.newLines.length,...e.oldLines);

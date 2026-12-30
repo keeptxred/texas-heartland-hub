@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "intent": "one-shot-bootstrap",
+  "parent": "72e6fc6a4fe72fff64da7c0a258dc4cdbe27ae62",
+  "reviewedPr": 4467,
+  "files": [
+    {
+      "path": "src/routes/api/public/hooks/ingest-feeds.ts",
+      "old": "9c8ccc2a1b745d5e9c215b19bd1a65d3679f9889",
+      "mode": "100644",
+      "status": "M",
+      "post": "e652b82e9c8cb7de7aca3a82c1ec90eb37e4d100"
+    },
+    {
+      "path": "src/routes/api/public/hooks/inspect-feed-sources.ts",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "56fe5e6adfd25f3842dc7f136de9ca7a3ecbb88b"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "old": "26ea937895a08f6310814bc9a2a2cb244987fda4",
+      "mode": "100644",
+      "status": "M",
+      "post": "ad1c15e902e64cc2ddb2bed777f78ca093d0f64e"
+    },
+    {
+      "path": "scripts/news/read-only-release-policy.mjs",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "ec024bec3a1d14e7686da2289aebb7b38f1c9dff"
+    },
+    {
+      "path": "scripts/news/source-read-only-receipt.mjs",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "95bba6a3e1003f6c3bb56adb271c58192638b00f"
+    },
+    {
+      "path": "scripts/news/smoke-live-newsroom.mjs",
+      "old": "3b8cbd4d43c87fa0e98d7e879de349ea8e9f8504",
+      "mode": "100644",
+      "status": "M",
+      "post": "19775482033e75794cc5013be0898e173d0c3937"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare-after-verify.yml",
+      "old": "bbbb476abbe80892b04009cff9830625655787bd",
+      "mode": "100644",
+      "status": "M",
+      "post": "137f74f4191a2df04ecb2ec118d0264d57b7848b"
+    },
+    {
+      "path": ".github/workflows/live-newsroom-smoke.yml",
+      "old": "0f9e31e5117844a424ccfb6ee320d564b1c8c69d",
+      "mode": "100644",
+      "status": "M",
+      "post": "3b8c986c193fc52715b38f15b1a5a23fdc925e2c"
+    },
+    {
+      "path": ".github/workflows/research-newsroom-evidence.yml",
+      "old": "e54701ae89bfcf05f7dc9fc7b71c28572c2dd69f",
+      "mode": "100644",
+      "status": "M",
+      "post": "e57681d183cb6523ab036ae08e7b01b185413635"
+    },
+    {
+      "path": ".github/workflows/ensure-cloudflare-production-current.yml",
+      "old": "aa7c136557e6475dcbb77256f335a0fc88d755ca",
+      "mode": "100644",
+      "status": "M",
+      "post": "a7f3075c261b9c7299598ce2da4ad07badedd5cd"
+    },
+    {
+      "path": ".github/workflows/editorial-acceptance.yml",
+      "old": "5e0f419b064fac2502207593c29592957ea37be4",
+      "mode": "100644",
+      "status": "M",
+      "post": "6b622e69c004e417db6aa746fa647bf6f3e72c51"
+    },
+    {
+      "path": "scripts/news/read-only-release-policy.test.mjs",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "63325be29b8948d7ba3e43e1c291d26bbb7126a7"
+    },
+    {
+      "path": "scripts/news/source-read-only-receipt.test.mjs",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "9d18fb18638ad819a1d672d45a6903e2bff16f8f"
+    },
+    {
+      "path": "src/lib/ingest-read-only-contract.test.ts",
+      "old": null,
+      "mode": "100644",
+      "status": "A",
+      "post": "37e19bc796b3b208839b803243825ca348aba3c6"
+    },
+    {
+      "path": "scripts/news/live-newsroom-smoke-deploy-order.test.mjs",
+      "old": "5f00ab217575ba8cf1f01f2bea18ad3a92906c91",
+      "mode": "100644",
+      "status": "M",
+      "post": "5a2218982652d8602a9b7198b13c1ea0c91b8dfc"
+    },
+    {
+      "path": "src/lib/verified-deploy-dedup-contract.test.ts",
+      "old": "4196683f02f569fe45dfbad7fecf9ab883618aa2",
+      "mode": "100644",
+      "status": "M",
+      "post": "4f6f6d4c873f48ee4dbfe754bbb06d8618cd7e87"
+    },
+    {
+      "path": "scripts/news/ingestion-selection-identity.check.mjs",
+      "old": "4d046cf475c19ef75ebc049d05490bcd2c01e28a",
+      "mode": "100644",
+      "status": "M",
+      "post": "63551a55a05299a9b003b311e1876a7736a19260"
+    },
+    {
+      "path": ".github/workflows/publication-writers.yml",
+      "old": "17980d110991d64dc1e957e2b50529fbdb32711a",
+      "mode": "100644",
+      "status": "M",
+      "post": "454425f12d7c92efdf5811cab9b116e77760d2ed"
+    }
+  ]
+}

@@ -22,10 +22,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Authenticate exact marked read-only editorial intent before scoring
+        id: release_policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mode="$(node scripts/news/read-only-release-policy.mjs editorial "$VERIFIED_SHA")"
+          [[ "$mode" == ordinary || "$mode" == read-only ]]
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == read-only ]]; then
+            echo "Exact reviewed read-only release: editorial write acceptance not requested; no scoring or publishing POST."
+          fi
       - name: Wait for production deployment
+        if: steps.release_policy.outputs.mode == 'ordinary'
         run: sleep 90
 
       - name: Trigger editorial scoring and auto-publish
+        if: steps.release_policy.outputs.mode == 'ordinary'
         shell: bash
         run: |
           set -euo pipefail
@@ -52,6 +72,7 @@ jobs:
           jq -e '(.autoPublishResults | type) == "array"' "$response_file" >/dev/null
 
       - name: Verify production site still responds
+        if: steps.release_policy.outputs.mode == 'ordinary'
         run: |
           set -euo pipefail
           curl -fsS --retry 3 --max-time 60 'https://keeptxred.com/' >/dev/null
