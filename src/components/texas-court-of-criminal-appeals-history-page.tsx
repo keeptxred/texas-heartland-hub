@@ -13,8 +13,8 @@ import {
 
 const SITE_URL = "https://keeptxred.com";
 const CANONICAL = `${SITE_URL}/texas-government/court-of-criminal-appeals-history`;
-const TITLE = "Texas Court of Criminal Appeals History: Judges, Elections & Landmark Cases | KeepTXRed";
-const DESCRIPTION = "A comprehensive, source-backed history of the Texas Court of Criminal Appeals: the current nine judges, presiding-judge lineage, elections, jurisdiction, landmark criminal cases, historic firsts, and the Court's development since 1876.";
+const TITLE = "Texas Court of Criminal Appeals History | Keep TX Red";
+const DESCRIPTION = "Trace the Texas Court of Criminal Appeals, its judges, presiding-judge lineage, criminal jurisdiction, elections and landmark cases.";
 
 const FAQS = [
   {
@@ -58,7 +58,9 @@ export function texasCourtOfCriminalAppealsHistoryHead() {
       { property: "og:url", content: CANONICAL },
       { property: "og:type", content: "article" },
       { property: "og:site_name", content: "Keep TX Red" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: CANONICAL }],
     scripts: [

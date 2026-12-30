@@ -16,8 +16,8 @@ import {
 
 const SITE_URL = "https://keeptxred.com";
 const CANONICAL = `${SITE_URL}/texas-government/texas-supreme-court-history`;
-const TITLE = "Texas Supreme Court History: Justices, Elections & Landmark Cases | KeepTXRed";
-const DESCRIPTION = "A comprehensive, source-backed history of the Supreme Court of Texas: every documented justice era, the current nine-member court, judicial elections, appointments, landmark cases, historic firsts, and the Court's constitutional role.";
+const TITLE = "Texas Supreme Court History | Keep TX Red";
+const DESCRIPTION = "Explore the history of the Texas Supreme Court, its justices, constitutional jurisdiction, judicial elections, appointments and landmark cases.";
 
 const FAQS = [
   {
@@ -61,7 +61,9 @@ export function texasSupremeCourtHistoryHead() {
       { property: "og:url", content: CANONICAL },
       { property: "og:type", content: "article" },
       { property: "og:site_name", content: "Keep TX Red" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: CANONICAL }],
     scripts: [
