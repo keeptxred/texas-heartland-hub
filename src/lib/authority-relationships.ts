@@ -74,18 +74,67 @@ const fallback = (row: any): RelatedAuthorityItem => {
   };
 };
 
-export async function getRelatedAuthorityContent(
-  sourceType: AuthorityRelationshipType,
-  sourceKey: string,
-  limit = 12,
-): Promise<RelatedAuthorityItem[]> {
+// Only the public, SECURITY INVOKER graph edges are cached (not hydrated bills
+// or articles). The latter still pass their current readership/quality checks
+// on every request, including on a graph hit. This small cache is independent
+// of the bill-directory/point-read caches so graph traversal cannot evict them.
+const AUTHORITY_GRAPH_TTL_MS = 60_000;
+const AUTHORITY_GRAPH_MAX_ENTRIES = 128;
+type GraphEntry = { expiresAt: number; promise: Promise<any> };
+const publicGraphRows = new Map<string, GraphEntry>();
+
+async function loadAuthorityGraphRows(sourceType: AuthorityRelationshipType, sourceKey: string, limit: number) {
   const { data, error } = await db.rpc('related_authority_content', {
     p_source_type: sourceType,
     p_source_key: sourceKey,
     p_limit: limit,
   });
   if (error) throw error;
-  const rows = data ?? [];
+  return data;
+}
+
+async function getAuthorityGraphRows(sourceType: AuthorityRelationshipType, sourceKey: string, limit: number) {
+  // Scope to the existing public route callers and valid slug/limit identities.
+  // Unusual inputs keep their original direct read semantics, never alias keys.
+  if (!['committee', 'government', 'representative', 'district'].includes(sourceType)
+    || !/^[a-z0-9][a-z0-9-]{0,127}$/.test(sourceKey)
+    || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
+    return loadAuthorityGraphRows(sourceType, sourceKey, limit);
+  }
+  const key = JSON.stringify([sourceType, sourceKey, limit]);
+  const now = Date.now();
+  const previous = publicGraphRows.get(key);
+  if (previous && previous.expiresAt > now) return previous.promise;
+  if (previous) publicGraphRows.delete(key);
+
+  const entry: GraphEntry = {
+    expiresAt: now + AUTHORITY_GRAPH_TTL_MS,
+    promise: Promise.resolve().then(() => loadAuthorityGraphRows(sourceType, sourceKey, limit)),
+  };
+  publicGraphRows.set(key, entry);
+  while (publicGraphRows.size > AUTHORITY_GRAPH_MAX_ENTRIES) {
+    const oldest = publicGraphRows.keys().next().value;
+    if (oldest === undefined) break;
+    publicGraphRows.delete(oldest);
+  }
+  try {
+    const rows = await entry.promise;
+    // Successful [] is authoritative. Null or malformed payloads are not
+    // retained; preserve the existing caller behavior for the current result.
+    if (!Array.isArray(rows) && publicGraphRows.get(key) === entry) publicGraphRows.delete(key);
+    return rows;
+  } catch (error) {
+    if (publicGraphRows.get(key) === entry) publicGraphRows.delete(key);
+    throw error;
+  }
+}
+
+export async function getRelatedAuthorityContent(
+  sourceType: AuthorityRelationshipType,
+  sourceKey: string,
+  limit = 12,
+): Promise<RelatedAuthorityItem[]> {
+  const rows = (await getAuthorityGraphRows(sourceType, sourceKey, limit)) ?? [];
   const billIds = rows
     .filter((row: any) => row.target_type === 'bill')
     .map((row: any) => row.target_key);
