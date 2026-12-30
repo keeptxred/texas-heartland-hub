@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - name: Validate review inventory
         run: node scripts/authority/review-indexed-reference.mjs --validate
+      - name: Validate border source-health contract offline
+        run: node --experimental-strip-types scripts/authority/review-border-spending.mjs --self-test
       - name: Review due dates and official source availability
         if: github.event_name != 'pull_request'
         id: review
@@ -84,14 +86,18 @@ jobs:
           path: artifacts/border-spending-review.*
           if-no-files-found: warn
           retention-days: 30
-      - name: Flag actionable source review once per month
+      - name: Flag changed actionable source review and deduplicate within month
         if: steps.border.outputs.actionable == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          marker="border-spending-review:$(date -u +%Y-%m)"
+          # The stable summary has no run timestamps or raw transport errors.
+          # Preserve the monthly reminder, but do not hide changed source outcomes.
+          digest="$(sha256sum artifacts/border-spending-review.md | cut -d" " -f1)"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          marker="border-spending-review:$(date -u +%Y-%m):$digest"
           gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/4138/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > /tmp/ktr-border-review-comments
           if ! grep -Fq "$marker" /tmp/ktr-border-review-comments; then
             printf '\n<!-- %s -->\n' "$marker" >> artifacts/border-spending-review.md

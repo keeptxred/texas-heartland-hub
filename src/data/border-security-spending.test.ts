@@ -80,6 +80,18 @@ describe("Texas border security funding dataset", () => {
     expect(BORDER_SECURITY_REIMBURSEMENT_CONTEXT_URL).toMatch(/^https:\/\/comptroller\.texas\.gov\//);
   });
 
+  it("links the named-plaintiff and provisional-class May 14 order directly while retaining appellate stay provenance", () => {
+    const policy = readFileSync(new URL("./policy-tracker-upgrades.ts", import.meta.url), "utf8");
+    const review = readFileSync(new URL("../../scripts/authority/review-border-spending.mjs", import.meta.url), "utf8");
+    const districtOrder = "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/170803.pdf#page=1";
+    expect(policy).toContain("ECF 55");
+    expect(policy).toContain("as to the named plaintiffs and provisional class, leaving the illegal-entry offense outside that injunction.");
+    expect(policy).toContain(districtOrder);
+    expect(policy).toContain("https://storage.courtlistener.com/recap/gov.uscourts.ca5.230230/gov.uscourts.ca5.230230.50.1.pdf");
+    expect(review).toContain(districtOrder);
+    expect(review).not.toContain("https://lrl.texas.gov/currentissues/clips/resultsLinkclip.cfm?clipID=449789");
+  });
+
   it("genuinely clears the canonical Data Center readiness gate", () => {
     const dataset = getAccountabilityDataSet("border-security");
     expect(dataset).toBeDefined();
