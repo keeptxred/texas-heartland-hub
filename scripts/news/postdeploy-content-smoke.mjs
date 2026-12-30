@@ -46,7 +46,7 @@ function classify(sourceSha,targetSha){
  const blobs=Object.fromEntries((compare.files??[]).map(x=>[x.filename,x.sha]));
  const p="scripts/news/smoke-live-newsroom.mjs",w=".github/workflows/live-newsroom-smoke.yml";
  const priorPlan=maybeText(sourceSha,CONTENT_PLAN_PATH),targetPlan=maybeText(targetSha,CONTENT_PLAN_PATH);
- let priorPlanBaseSha=null,beforeBlobs={};
+ let priorPlanBaseSha=null,beforeBlobs={},sourceOwners=[],targetStaticData={};
  if(priorPlan!==null&&priorPlan===targetPlan){
    const prior=parent(sourceSha),priorDiff=api(gh("compare/"+prior+"..."+sourceSha));
    fail(priorDiff.files?.length===1&&priorDiff.files[0].filename===CONTENT_PLAN_PATH,"previous main is not an independent plan-only commit");
@@ -55,9 +55,18 @@ function classify(sourceSha,targetSha){
  const planJson=targetPlan!==null?JSON.parse(targetPlan):null;
  if(planJson?.entries){
    fail(Array.isArray(planJson.entries)&&planJson.entries.length<=30,"unbounded content plan");
-   for(const e of planJson.entries){fail(typeof e.path==="string"&&e.path.length<300&&!e.path.includes(".."),"malformed plan path");beforeBlobs[e.path]=maybeBlob(sourceSha,e.path)?.sha??null;}
+   if(planJson.entries.some(e=>Object.hasOwn(e,"ownerPath"))){
+     const registry=JSON.parse(text(sourceSha,"scripts/authority/indexed-reference-review.json"));
+     fail(Array.isArray(registry.records),"trusted current source-owner registry unavailable");
+     sourceOwners=registry.records;
+   }
+   for(const e of planJson.entries){
+     fail(typeof e.path==="string"&&e.path.length<300&&!e.path.includes(".."),"malformed plan path");
+     beforeBlobs[e.path]=maybeBlob(sourceSha,e.path)?.sha??null;
+     if(priorPlan===targetPlan&&typeof e.ownerPath==="string"&&e.path.endsWith(".json"))targetStaticData[e.path]=text(targetSha,e.path);
+   }
  }
- return classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs,priorPlan,targetPlan,priorPlanBaseSha,bootstrapAllowed:sourceSha==="bea059a391baea7e359ed533d9a0c348ba64f5da",sourceSmokeBefore:text(sourceSha,p),sourceSmokeAfter:text(targetSha,p),readOnlySmoke:text(targetSha,"scripts/news/smoke-readonly-newsroom.mjs"),sourceWorkflowBefore:text(sourceSha,w),sourceWorkflowAfter:text(targetSha,w)});
+ return classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs,sourceOwners,targetStaticData,priorPlan,targetPlan,priorPlanBaseSha,bootstrapAllowed:sourceSha==="bea059a391baea7e359ed533d9a0c348ba64f5da",sourceSmokeBefore:text(sourceSha,p),sourceSmokeAfter:text(targetSha,p),readOnlySmoke:text(targetSha,"scripts/news/smoke-readonly-newsroom.mjs"),sourceWorkflowBefore:text(sourceSha,w),sourceWorkflowAfter:text(targetSha,w)});
 }
 function signedHistory(receipt,source,targetParent){
  const rev=[];let cursor=targetParent;

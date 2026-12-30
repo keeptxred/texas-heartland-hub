@@ -108,11 +108,55 @@ describe("authenticated natural source receipt and exact release class",()=>{
     {...args,classification:{...classification,paths:[]}},
   ])expect(()=>proveSignedContentReceipt(x)).toThrow();
  });
+ it("admits all exact reviewed pending reader families without admitting protected deployment or source plumbing",()=>{
+  const natural=readFileSync("scripts/news/smoke-live-newsroom.mjs","utf8"),readOnly=readFileSync("scripts/news/smoke-readonly-newsroom.mjs","utf8"),g={sourceSmokeBefore:natural,sourceSmokeAfter:natural,readOnlySmoke:readOnly},before="c".repeat(40),after="d".repeat(40);
+  const paths=["src/routes/laws.index.tsx","src/lib/texas-law-research-paths.ts","src/lib/texas-law-research-paths.test.ts","scripts/authority/review-indexed-reference.mjs","src/routes/shop.index.tsx","src/routes/shipping-policy.tsx","src/lib/shop-product-offers.test.ts","src/data/article-bodies.ts","src/data/texas-border-policy-authority.test.ts","scripts/authority/indexed-authority-content-evidence.json","src/routes/civic-tools.tsx","src/routes/civic-tools.bill-finder.tsx","src/routes/civic-tools.compare-legislators.tsx","src/lib/civic-tools-original-value.test.ts","src/routes/texas-legislature.committees.index.tsx","src/routes/texas-legislature.committees.$committeeSlug.tsx","src/lib/committee-directory-reader.ts","src/lib/committee-directory-reader.test.ts","src/components/authority/CitationCollectionTrustRouter.tsx","scripts/authority/main-section-refresh.json","scripts/authority/review-main-sections.mjs","scripts/ci/original-value-audit.mjs","scripts/ci/original-value-audit.test.mjs","scripts/authority/original-value-known-inventory.json","scripts/ci/audit-sitemap-page-indexability.mjs"];
+  const planArgs=entries=>({...g,sourceSha:old,targetSha:target,compare:{status:"ahead",behind_by:0,merge_base_commit:{sha:old},files:[{filename:CONTENT_PLAN_PATH,status:"added"}]},beforeBlobs:Object.fromEntries(entries.map(x=>[x.path,x.before])),targetPlan:JSON.stringify({schema:1,baseSha:old,entries})});
+  expect(classifyContentOnly(planArgs(paths.map(path=>({path,before,after})))).phase).toBe("plan");
+  const audit={path:".github/workflows/audit-sitemap-page-indexability.yml",before:"8563d1e94b208bf26a1dcd3fbde04d2330676899",after:"e4d2b36d17e7cb40bfb3531791fcefb4f61b52ff"};
+  expect(classifyContentOnly(planArgs([audit])).phase).toBe("plan");
+  expect(()=>classifyContentOnly(planArgs([{...audit,after}]))).toThrow();
+  const representatives=[
+    {path:"src/lib/representative-quality-gates.ts",before:"8d7acc315b31b059d86c38f0d456dea5010237d5",after:"deb57a7842cb33f5e7ba92180bda388997b33822"},
+    {path:"src/lib/representative-profile-fact-reconciliation.ts",before:null,after:"d184c7f9a0b5aea384965aa9c27ec4ecef7d8b01"},
+    {path:"src/lib/representative-profile-fact-reconciliation.test.ts",before:null,after:"4a1c7797cc9d1719626c5163f6069d38028f2da4"},
+  ];
+  expect(classifyContentOnly(planArgs(representatives)).phase).toBe("plan");
+  expect(()=>classifyContentOnly(planArgs(representatives.slice(0,1)))).toThrow();
+  expect(()=>classifyContentOnly(planArgs([{...representatives[0],after},...representatives.slice(1)]))).toThrow();
+  for(const path of ["src/start.ts","src/lib/seo.ts","src/lib/sitemap-shared.ts","src/routes/api.public.hooks.ingest-feeds.ts","src/lib/checkout.functions.ts",".github/workflows/deploy-cloudflare-after-verify.yml","scripts/news/postdeploy-content-smoke.mjs","package.json","src/routeTree.gen.ts","src/lib/unreviewed.ts"])expect(()=>classifyContentOnly(planArgs([{path,before,after}]))).toThrow();
+ });
+ it("future owner-backed static reader route and JSON data are exact prior-owner scoped, reject executable or unknown mutations",()=>{
+  const natural=readFileSync("scripts/news/smoke-live-newsroom.mjs","utf8"),readOnly=readFileSync("scripts/news/smoke-readonly-newsroom.mjs","utf8"),g={sourceSmokeBefore:natural,sourceSmokeAfter:natural,readOnlySmoke:readOnly};
+  const before="c".repeat(40),after="d".repeat(40),planSha="e".repeat(40),ownerPath="/find-representative",sourceOwners=[{path:ownerPath,reviewDays:30,sources:["https://wrm.capitol.texas.gov/"]}];
+  const route="src/routes/find-representative.tsx",data="src/data/find-representative.json",entries=[{path:route,before,after,ownerPath},{path:data,before:null,after,ownerPath}],manifest=JSON.stringify({schema:1,baseSha:old,entries});
+  const plan={...g,sourceOwners,sourceSha:old,targetSha:planSha,compare:{status:"ahead",behind_by:0,merge_base_commit:{sha:old},files:[{filename:CONTENT_PLAN_PATH,status:"added"}]},beforeBlobs:{[route]:before,[data]:null},targetPlan:manifest};
+  expect(classifyContentOnly(plan).phase).toBe("plan");
+  expect(()=>classifyContentOnly({...plan,sourceOwners:[]})).toThrow();
+  expect(()=>classifyContentOnly({...plan,sourceOwners:[{...sourceOwners[0],sources:["https://keeptxred.com/"]}]})).toThrow();
+  const patch="@@ -1,1 +1,1 @@\n-<p>Old factual prose</p>\n+<p>Current factual prose</p>";
+  const content={...g,sourceOwners,sourceSha:planSha,targetSha:target,compare:{status:"ahead",behind_by:0,merge_base_commit:{sha:planSha},files:[{filename:route,status:"modified",patch},{filename:data,status:"added"}]},beforeBlobs:plan.beforeBlobs,blobs:{[route]:after,[data]:after},targetStaticData:{[data]:'{"source":"official"}'},priorPlan:manifest,targetPlan:manifest,priorPlanBaseSha:old};
+  expect(classifyContentOnly(content).phase).toBe("content");
+  for(const p of ["@@ -1 +1 @@\n-fetch(url)\n+fetch(url,{method:'POST'})","@@ -1 +1 @@\n-<p>Old</p>\n+<p>{writeDb()}</p>","@@ -1 +1 @@\n-<p>Old</p>\n+<p onClick=\"run()\">New</p>", ""])expect(()=>classifyContentOnly({...content,compare:{...content.compare,files:[{filename:route,status:"modified",patch:p},{filename:data,status:"added"}]}})).toThrow();
+  expect(()=>classifyContentOnly({...content,targetStaticData:{[data]:"export const unsafe=fetch(url)"}})).toThrow();
+  for(const path of ["src/lib/find-representative.ts","src/routes/other.tsx","src/routes/api.public.tsx","src/start.ts"]){
+    const bad={...entries[0],path};
+    expect(()=>classifyContentOnly({...plan,targetPlan:JSON.stringify({schema:1,baseSha:old,entries:[bad]}),beforeBlobs:{[path]:before}})).toThrow();
+  }
+ });
  it("actual workflow source leaves natural ingestion, scheduled publisher and research unchanged; no content-only postdeploy writers or legacy fallback",()=>{
   const read=p=>readFileSync(p,"utf8"),ordinary=read(".github/workflows/deploy-cloudflare-after-verify.yml"),live=read(".github/workflows/live-newsroom-smoke.yml"),research=read(".github/workflows/research-newsroom-evidence.yml"),ensure=read(".github/workflows/ensure-cloudflare-production-current.yml"),publisher=read(".github/workflows/run-daily-news-now.yml"),smoke=read("scripts/news/smoke-live-newsroom.mjs");
   expect(ordinary).toContain('node scripts/news/postdeploy-content-smoke.mjs preflight "$VERIFIED_SHA"');
   expect(ordinary).toContain("needs.deploy.outputs.release_class == 'explicitly-authorized-newsroom-write'");
   expect(ordinary).toContain("keeptxred-content-only-source");
+  expect(ordinary.indexOf("name: Set up Node for exact pre-build source proof") < ordinary.indexOf("id: content_preflight")).toBe(true);
+  expect(ordinary.indexOf("id: content_preflight") < ordinary.indexOf("name: Install dependencies")).toBe(true);
+  expect(ordinary.indexOf("id: content_preflight") < ordinary.indexOf("name: Build and validate Worker package")).toBe(true);
+  expect(ordinary).toContain('test "$(git rev-parse HEAD)" = "$VERIFIED_SHA"');
+  expect(ordinary).toContain('test "$parent_count" = 1');
+  expect(ordinary).toContain('test "$(git hash-object "$protected")" = "$expected"');
+  expect(ordinary).toContain("Protected verifier drift");
+  expect(ordinary.indexOf("Protected verifier drift") < ordinary.indexOf('node scripts/news/postdeploy-content-smoke.mjs preflight "$VERIFIED_SHA"')).toBe(true);
   expect(live).toContain("id: strict_source\n        if: github.event_name != 'workflow_run'");
   expect(live).toContain("cron: '17 13 * * *'");
   expect(live).toContain('scripts/news/postdeploy-content-smoke.mjs postdeploy "$DEPLOY_SHA" "$DEPLOY_RUN"');

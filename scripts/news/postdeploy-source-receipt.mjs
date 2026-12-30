@@ -119,24 +119,69 @@ export const CONTENT_PLAN_PATH="ops/authority/content-only-release-plan.json";
 const STATIC_READER_PATHS=new Set([
   "src/lib/original-value-holds.ts","src/lib/original-value-holds.test.ts","src/lib/truncated-indexed-product-copy.ts","src/lib/truncated-indexed-product-copy.test.ts","src/routes/shop.$productId.tsx",
   "src/routes/laws_.constitutional-amendments.tsx","src/lib/constitutional-amendment-history.ts","src/lib/constitutional-amendment-history.test.ts",
-  "scripts/authority/indexed-reference-review.json",
+  "src/routes/laws.index.tsx","src/lib/texas-law-research-paths.ts","src/lib/texas-law-research-paths.test.ts",
+  "src/routes/shop.index.tsx","src/routes/shipping-policy.tsx","src/lib/shop-product-offers.test.ts",
+  "src/data/article-bodies.ts","src/data/texas-border-policy-authority.test.ts","scripts/authority/indexed-authority-content-evidence.json",
+  "src/routes/civic-tools.tsx","src/routes/civic-tools.bill-finder.tsx","src/routes/civic-tools.compare-legislators.tsx","src/lib/civic-tools-original-value.test.ts",
+  "src/routes/texas-legislature.committees.index.tsx","src/routes/texas-legislature.committees.$committeeSlug.tsx","src/lib/committee-directory-reader.ts","src/lib/committee-directory-reader.test.ts",
+  "src/components/authority/CitationCollectionTrustRouter.tsx",
+  "scripts/authority/indexed-reference-review.json","scripts/authority/review-indexed-reference.mjs","scripts/authority/main-section-refresh.json","scripts/authority/review-main-sections.mjs",
+  "scripts/ci/original-value-audit.mjs","scripts/ci/original-value-audit.test.mjs","scripts/authority/original-value-known-inventory.json","scripts/ci/audit-sitemap-page-indexability.mjs",
   "src/data/laws-outdoors-batch22.ts",
 ]);
-const forbiddenPath=path=>path.includes("..")||path.startsWith(".github/")||path.startsWith("src/routes/api/")||path.startsWith("scripts/news/")||/ingest|newsroom|publisher|research-rescue|supabase|worker|wrangler|package\.json|lockfile|routeTree\.gen/i.test(path);
-function allowedPlannedPath(path){
-  return !forbiddenPath(path)&&(STATIC_READER_PATHS.has(path)||/^src\/data\/laws-[a-z-]+-batch\d+\.ts$/.test(path)||/^src\/data\/law-guides\/[a-z0-9-]+\.mdx$/.test(path));
+const AUDIT_WORKFLOW=".github/workflows/audit-sitemap-page-indexability.yml";
+const AUDIT_WORKFLOW_BEFORE="8563d1e94b208bf26a1dcd3fbde04d2330676899",AUDIT_WORKFLOW_AFTER="e4d2b36d17e7cb40bfb3531791fcefb4f61b52ff";
+const REP_EXACT={
+  "src/lib/representative-quality-gates.ts":["8d7acc315b31b059d86c38f0d456dea5010237d5","deb57a7842cb33f5e7ba92180bda388997b33822"],
+  "src/lib/representative-profile-fact-reconciliation.ts":[null,"d184c7f9a0b5aea384965aa9c27ec4ecef7d8b01"],
+  "src/lib/representative-profile-fact-reconciliation.test.ts":[null,"4a1c7797cc9d1719626c5163f6069d38028f2da4"],
+};
+const forbiddenPath=path=>path.includes("..")||path.startsWith(".github/")||path.startsWith("src/routes/api/")||path.startsWith("scripts/news/")||/ingest|newsroom|publisher|research-rescue|supabase|worker|wrangler|package\.json|lockfile|routeTree\.gen|checkout|payment|webhook|authenticate|session|stripe|middleware|(?:^|[./_-])(?:api|admin|private|internal|auth|account|settings|server|root)(?:[./_-]|$)/i.test(path);
+function validOwner(owner,sourceOwners){
+  if(typeof owner!=="string"||!/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(owner)||forbiddenPath(owner)||/^\/(?:election|elections|preview|draft)(?:[/-]|$)/i.test(owner))return false;
+  return Array.isArray(sourceOwners)&&sourceOwners.some(r=>r?.path===owner&&Number.isInteger(r.reviewDays)&&r.reviewDays>0&&Array.isArray(r.sources)&&r.sources.some(u=>typeof u==="string"&&/^https:\/\//.test(u)&&!/^https:\/\/(?:www\.)?keeptxred\.com(?:\/|$)/i.test(u)));
 }
-function parsedPlan(raw){
+function allowedPlannedPath(e,sourceOwners){
+  const path=e.path;
+  if(path===AUDIT_WORKFLOW)return e.before===AUDIT_WORKFLOW_BEFORE&&e.after===AUDIT_WORKFLOW_AFTER&&!Object.hasOwn(e,"ownerPath");
+  // The reviewed representative edit changes only an editorial projection;
+  // all A–F and indexing gate bytes stay unchanged. Never generalize it.
+  if(Object.hasOwn(REP_EXACT,path))return e.before===REP_EXACT[path][0]&&e.after===REP_EXACT[path][1]&&!Object.hasOwn(e,"ownerPath");
+  if(forbiddenPath(path))return false;
+  if(STATIC_READER_PATHS.has(path)||/^src\/data\/laws-[a-z-]+-batch\d+\.ts$/.test(path)||/^src\/data\/law-guides\/[a-z0-9-]+\.mdx$/.test(path))return !Object.hasOwn(e,"ownerPath");
+  // Future reader families must bind a genuine existing source-owner record
+  // from the prior independently protected main, not from the candidate.
+  // Exact existing public route files or plain JSON data only; no broad
+  // executable library/component/workflow/server/module prefixes.
+  if(!validOwner(e.ownerPath,sourceOwners))return false;
+  const route=e.ownerPath.slice(1).replaceAll("/",".");
+  const data=e.ownerPath.slice(1).replaceAll("/","-");
+  return (e.before!==null&&[`src/routes/${route}.tsx`,`src/routes/${route}.index.tsx`].includes(path))||path===`src/data/${data}.json`;
+}
+export function proveStaticReaderPatch(patch){
+  fail(typeof patch==="string"&&patch.length>0&&patch.length<=50000,"future reader patch unavailable or unbounded");
+  const lines=patch.split(/\r?\n/).filter(x=>/^[+-]/.test(x)&&!/^\+\+\+|^---/.test(x));
+  fail(lines.length>0,"future reader route has no checked markup changes");
+  // Only complete static JSX reader markup lines are extensible under the
+  // generic owner-backed lane. Dynamic expressions, imported/server code,
+  // events, arbitrary attributes and partial/unavailable diff are rejected.
+  const staticMarkup=/^\s*<(p|h[1-6]|li|span|strong|em|small|summary|dt|dd)(?:\s+(?:className|id|aria-label|title)="[a-zA-Z0-9 _:#.;,!?/()&%+\-]*")*\s*>[^<>{}`]*<\/\1>\s*$/;
+  fail(lines.every(x=>staticMarkup.test(x.slice(1))&&!/javascript:|data:|<script|on[a-z]+\s*=|dangerouslySetInnerHTML/i.test(x)),"future reader route changes are not independently bounded static prose");
+  return true;
+}
+function parsedPlan(raw,sourceOwners){
   let plan;try{plan=JSON.parse(raw)}catch{throw Error("content-only release source proof: malformed release plan");}
   fail(plan&&Object.keys(plan).sort().join(",")==="baseSha,entries,schema"&&plan.schema===1&&SHA.test(plan.baseSha)&&Array.isArray(plan.entries)&&plan.entries.length>0&&plan.entries.length<=30,"invalid exact release plan");
   const seen=new Set();
   for(const e of plan.entries){
-    fail(e&&Object.keys(e).sort().join(",")==="after,before,path"&&typeof e.path==="string"&&allowedPlannedPath(e.path)&&!seen.has(e.path)&&(e.before===null||SHA.test(e.before))&&SHA.test(e.after)&&e.before!==e.after,"unapproved, duplicate or invalid planned path");
+    const keys=e&&Object.keys(e).sort().join(",");
+    fail(e&&["after,before,path","after,before,ownerPath,path"].includes(keys)&&typeof e.path==="string"&&allowedPlannedPath(e,sourceOwners)&&!seen.has(e.path)&&(e.before===null||SHA.test(e.before))&&SHA.test(e.after)&&e.before!==e.after,"unapproved, duplicate or invalid planned path");
     seen.add(e.path);
   }
+  if(plan.entries.some(e=>Object.hasOwn(REP_EXACT,e.path)))fail(Object.keys(REP_EXACT).every(path=>seen.has(path)),"representative exact reviewed projection requires the complete three-file cohort");
   return plan;
 }
-export function classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs={},sourceSmokeBefore,sourceSmokeAfter,readOnlySmoke,sourceWorkflowBefore,sourceWorkflowAfter,priorPlan=null,targetPlan=null,priorPlanBaseSha=null,bootstrapAllowed=false}){
+export function classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlobs={},sourceSmokeBefore,sourceSmokeAfter,readOnlySmoke,sourceWorkflowBefore,sourceWorkflowAfter,priorPlan=null,targetPlan=null,priorPlanBaseSha=null,bootstrapAllowed=false,sourceOwners=[],targetStaticData={}}){
   fail(SHA.test(sourceSha)&&SHA.test(targetSha)&&sourceSha!==targetSha,"invalid or identical source/target");
   fail(compare?.status==="ahead"&&compare.behind_by===0&&compare.merge_base_commit?.sha===sourceSha&&Array.isArray(compare.files)&&compare.files.length>0&&compare.files.length<=32,"not an exact bounded source-descendant diff");
   const names=compare.files.map(x=>x.filename);
@@ -149,14 +194,21 @@ export function classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlo
     for(const path of names)if(!BOOTSTRAP_PATHS.has(path))fail(Object.hasOwn(CATALOG_PINS,path)&&blobs[path]===CATALOG_PINS[path],"mixed or unapproved bootstrap catalog path "+path);
   }else if(hasPlan){
     fail(names.length===1&&typeof targetPlan==="string"&&priorPlan!==targetPlan,"release plan cannot authorize co-committed content or source changes");
-    const plan=parsedPlan(targetPlan);
+    const plan=parsedPlan(targetPlan,sourceOwners);
     fail(plan.baseSha===sourceSha,"release plan must bind exact preceding signed main");
     for(const e of plan.entries)fail(beforeBlobs[e.path]===e.before,"planned before pin differs for "+e.path);
   }else{
     fail(typeof priorPlan==="string"&&priorPlan===targetPlan&&SHA.test(priorPlanBaseSha),"prior independently committed exact release plan required");
-    const plan=parsedPlan(priorPlan);
+    const plan=parsedPlan(priorPlan,sourceOwners);
     fail(plan.baseSha===priorPlanBaseSha&&plan.entries.length===names.length,"plan does not bind immediately preceding plan-only release");
-    for(const e of plan.entries)fail(names.includes(e.path)&&beforeBlobs[e.path]===e.before&&blobs[e.path]===e.after,"exact approved path/pre/post pin mismatch "+e.path);
+    for(const e of plan.entries){
+      fail(names.includes(e.path)&&beforeBlobs[e.path]===e.before&&blobs[e.path]===e.after,"exact approved path/pre/post pin mismatch "+e.path);
+      if(e.ownerPath&&e.path.endsWith(".tsx"))proveStaticReaderPatch(compare.files.find(x=>x.filename===e.path)?.patch);
+      if(e.ownerPath&&e.path.endsWith(".json")){
+        let data;try{data=JSON.parse(targetStaticData[e.path]);}catch{throw Error("content-only release source proof: future static source file is not JSON");}
+        fail(data!==null&&typeof data==="object","future static source data must be a JSON object or array");
+      }
+    }
   }
   // The original strict source script is byte-identical on every recognized
   // content-only release. The read-only sibling must remain its exact derivative.

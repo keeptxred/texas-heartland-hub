@@ -140,16 +140,11 @@ jobs:
           print("Cloudflare deploy token and Workers access confirmed")
           PY
 
-      - name: Install dependencies
+      - name: Set up Node for exact pre-build source proof
         if: steps.revision.outputs.deploy == 'true'
-        run: bun install --frozen-lockfile
-
-      - name: Build and validate Worker package
-        if: steps.revision.outputs.deploy == 'true'
-        run: |
-          set -euo pipefail
-          bun run build
-          bunx wrangler deploy --dry-run
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
 
       - name: Verify exact content-only release and recent natural source proof
         id: content_preflight
@@ -161,8 +156,45 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e .github/reconcile-news-history-once
+          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA"
+          parent_count="$(gh api "repos/$GITHUB_REPOSITORY/commits/$VERIFIED_SHA" --jq '.parents | length')"
+          test "$parent_count" = 1
+          parent_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$VERIFIED_SHA" --jq '.parents[0].sha')"
+          # One independently reviewed bootstrap begins from the exact old main.
+          # All subsequent plans/content use byte-identical protected preflight
+          # and source proof code from their immediate protected parent.
+          if [[ "$parent_sha" != "bea059a391baea7e359ed533d9a0c348ba64f5da" ]]; then
+            for protected in \
+              .github/workflows/deploy-cloudflare-after-verify.yml \
+              .github/workflows/live-newsroom-smoke.yml \
+              .github/workflows/research-newsroom-evidence.yml \
+              .github/workflows/ensure-cloudflare-production-current.yml \
+              scripts/news/postdeploy-content-smoke.mjs \
+              scripts/news/postdeploy-source-receipt.mjs \
+              scripts/news/smoke-live-newsroom.mjs \
+              scripts/news/smoke-readonly-newsroom.mjs \
+              scripts/news/ingestion-selection-identity.mjs \
+              scripts/news/worker-origin-canonical-fetch.mjs; do
+              expected="$(gh api "repos/$GITHUB_REPOSITORY/contents/$protected?ref=$parent_sha" --jq '.sha')"
+              [[ "$expected" =~ ^[0-9a-f]{40}$ ]] && test "$(git hash-object "$protected")" = "$expected" || {
+                echo "::error title=Protected verifier drift::Exact previous verifier bytes differ for $protected"
+                exit 1
+              }
+            done
+          fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$VERIFIED_SHA" -f state=pending -f context=keeptxred-content-only-source -f description='Awaiting authenticated natural source and postdeploy read-only checks' -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
           node scripts/news/postdeploy-content-smoke.mjs preflight "$VERIFIED_SHA"
+
+      - name: Install dependencies
+        if: steps.revision.outputs.deploy == 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Build and validate Worker package
+        if: steps.revision.outputs.deploy == 'true'
+        run: |
+          set -euo pipefail
+          bun run build
+          bunx wrangler deploy --dry-run
 
       - name: Deploy verified revision
         if: steps.revision.outputs.deploy == 'true'
