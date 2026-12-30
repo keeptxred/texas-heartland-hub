@@ -40,6 +40,20 @@ function DataHub() {
       <h2 id="official-data-start" className="font-display text-3xl">Where to find Texas public data</h2>
       <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">Choose the record that answers your question. Statewide tables are useful for comparisons, while the responsible local office often holds the controlling record for an individual property, election or decision.</p>
       <div className="mt-6 grid gap-5 md:grid-cols-2">{SOURCE_PATHS.map(item => <article key={item.title} className="rounded-xl border bg-card p-6"><h3 className="font-display text-2xl">{item.title}</h3><p className="mt-3 leading-7">{item.answer}</p><a className="mt-4 block font-semibold text-primary underline" href={item.url}>{item.source}</a><a className="mt-2 block text-sm font-semibold text-primary underline" href={item.href}>{item.related}</a></article>)}</div>
+      <aside aria-labelledby="data-guide-in-review" className="mt-8 rounded-xl border bg-card p-6">
+        <h2 id="data-guide-in-review" className="font-display text-2xl">Research guides in review</h2>
+        <p className="mt-3 leading-7 text-muted-foreground">These source maps explain the records and calculations used in public-data research. They remain under editorial and reader verification, separate from the reviewed data-guide directory below.</p>
+        <ul className="mt-4 list-disc space-y-3 pl-6">
+          <li><a className="font-semibold text-primary underline" href="/data/property-tax">Texas property tax data and calculation method</a> — compare adopted rates, taxable values and estimated levies without mistaking them for collections.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/contracts">Texas Contract Watch and procurement evidence</a> — distinguish a bid, an awarded agreement, amendments, purchase orders and actual payments.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/state-budget-spending">Texas state budget and spending data</a> — compare appropriations, revenue certification and actual payments.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/population-demographics">Texas population and demographic data</a> — choose compatible census, estimate, survey and projection measures.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/energy-grid">Texas energy and ERCOT data</a> — use the correct power, energy, capacity, demand and production measures.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/water">Texas water, reservoir and drought data</a> — compare storage and supply needs using the correct denominator and planning scenario.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/elections-results">Historical Texas election data</a> — distinguish dated official returns, registration snapshots and turnout denominators.</li>
+          <li><a className="font-semibold text-primary underline" href="/data/rules">Texas administrative rule records</a> — trace proposed and adopted agency rules, effective dates and codified text.</li>
+        </ul>
+      </aside>
       <h2 className="mt-10 font-display text-3xl">Before comparing two figures</h2>
       <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7">
         <li>Record the publisher, report or table name, data year, release date and geographic unit.</li>

@@ -20,6 +20,7 @@ export function dataDetailWordCount(dataset: TexasDataSet) {
 
 export function isDataDetailIndexable(dataset: TexasDataSet | null | undefined): dataset is TexasDataSet {
   return Boolean(dataset)
+    && dataset!.editorialHold !== true
     && dataDetailWordCount(dataset!) >= MIN_DATA_DETAIL_WORDS
     && dataset!.sources.length >= 3
     && dataset!.whatAvailable.length >= 4
