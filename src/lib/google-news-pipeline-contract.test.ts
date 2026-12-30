@@ -59,7 +59,9 @@ describe("Google News pipeline contract", () => {
     expect(articleRoute).toContain("contentModifiedAt: ever.updated_at");
     expect(articleRoute).toContain("latestContentUpdate(body.updated, article.contentModifiedAt)");
     expect(articleRoute).toContain("author: personJsonLd");
-    expect(articleRoute).toContain("image: { ...articleImage");
+    expect(articleRoute).toContain("const articleImage = imageEvidence.representative && seo.image !== DEFAULT_OG_IMAGE ? imageObjectJsonLd({");
+    expect(articleRoute).toContain("...(articleImage ? { image: articleImage, thumbnailUrl: seo.image } : {})");
+    expect(articleRoute).toContain("scripts: article.noindex ? [] : [");
     expect(articleRoute).toContain("thumbnailUrl: seo.image");
   });
 });

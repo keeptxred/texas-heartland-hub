@@ -2,7 +2,12 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { ARTICLES, isPublished, type Article } from "@/data/articles";
 import type { ArticleBody } from "@/data/article-bodies";
 import { getNewsStaticMaterials } from "@/lib/news-static-materials.functions";
-import { authorSlug, getAuthor } from "@/data/authors";
+import { getAuthor } from "@/data/authors";
+import { isCompleteAuthorProfile } from "@/lib/author-indexability";
+import { articleSearchImage, articleSearchAuthor } from "@/lib/news-article-search-metadata";
+import gridImage from "@/assets/article-grid.jpg";
+import taxbillImage from "@/assets/article-taxbill.jpg";
+import rotundaImage from "@/assets/article-rotunda.jpg";
 import {
   getEvergreenBySlug,
   resolveArticleSlugByTail,
@@ -10,6 +15,7 @@ import {
   type EvergreenBody,
 } from "@/lib/evergreen.functions";
 import { getCloudArticleIndexability } from "@/lib/article-indexability.functions";
+import { reviewedNewsMetadata } from "@/lib/reviewed-news-metadata";
 import { isBadYearSlug, parseArticleSlug } from "@/lib/article-slug-integrity";
 import { normalizeCategoryName, type CategoryName } from "@/lib/articles-by-category";
 import { AdSlot } from "@/components/ad-slot";
@@ -19,6 +25,9 @@ import { GooglePreferredSourceCta } from "@/components/google-preferred-source-c
 import { lawAuthorityForArticle, shouldShowEditorialLawLibrary } from "@/lib/editorial-law-authority-links";
 import {
   buildSeo,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_ALT,
+  isUsableSeoImage,
   imageObjectJsonLd,
   ORGANIZATION_ID,
   personJsonLd,
@@ -230,11 +239,10 @@ export const Route = createFileRoute("/news/$slug")({
     const { article, body } = loaderData;
     const path = `/news/${article.slug}`;
     const { published, modified } = articleDates(article, body);
-    const authorPath = `/authors/${authorSlug(article.author)}`;
-    const authorUrl = `${SITE_URL}${authorPath}`;
+    const authorIdentity = articleSearchAuthor(article.author, isCompleteAuthorProfile(getAuthor(article.author)) ? getAuthor(article.author)?.slug : undefined);
+    const authorUrl = authorIdentity.profilePath ? `${SITE_URL}${authorIdentity.profilePath}` : undefined;
     const articleFaq = body.faq.filter(isSpecificFaq);
-    const articleImageWidth = 1280;
-    const articleImageHeight = article.slug === "texas-policing-agencies-compared" ? 672 : 720;
+    const imageEvidence = articleSearchImage(article.image, isUsableSeoImage(article.image), [gridImage, taxbillImage, rotundaImage]);
     const imageAlt = article.imageAlt ?? article.title;
     // Preserve full editorial headlines in the H1 and article schema, but use
     // complete, intentional search titles for these long indexed references.
@@ -245,14 +253,15 @@ export const Route = createFileRoute("/news/$slug")({
       "texas-school-finance-explained": "Texas School Finance: Recapture & Funding",
       "texas-energy-economy-overview": "Texas Energy Economy: Oil, Gas, Power & ERCOT",
     };
+    const reviewedMetadata = reviewedNewsMetadata(article);
     const seo = buildSeo({
-      title: article.legacyPublicNoindexArchive ? "Texas Soccer and the 2026 World Cup Archive" : indexedGuideTitle[article.slug] ?? article.title,
-      description: article.legacyPublicNoindexArchive ? "Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report." : article.dek,
+      title: article.legacyPublicNoindexArchive ? "Texas Soccer and the 2026 World Cup Archive" : reviewedMetadata?.title ?? indexedGuideTitle[article.slug] ?? article.title,
+      description: article.legacyPublicNoindexArchive ? "Archived 2026 World Cup coverage: Texas fan culture, FC Dallas youth participation and the original source links. Not a current news report." : reviewedMetadata?.description ?? article.dek,
       path,
-      image: article.image,
-      imageAlt,
-      imageWidth: articleImageWidth,
-      imageHeight: articleImageHeight,
+      image: imageEvidence.representative ? article.image : undefined,
+      imageAlt: imageEvidence.representative ? imageAlt : DEFAULT_OG_ALT,
+      imageWidth: imageEvidence.width,
+      imageHeight: imageEvidence.height,
       type: article.legacyPublicNoindexArchive ? "website" : "article",
       publishedTime: published,
       modifiedTime: modified,
@@ -260,14 +269,14 @@ export const Route = createFileRoute("/news/$slug")({
       author: article.author,
       noindex: article.noindex === true,
     });
-    const articleImage = imageObjectJsonLd({
+    const articleImage = imageEvidence.representative && seo.image !== DEFAULT_OG_IMAGE ? imageObjectJsonLd({
       url: seo.image,
-      width: articleImageWidth,
-      height: articleImageHeight,
+      width: imageEvidence.width,
+      height: imageEvidence.height,
       caption: article.title,
       alt: imageAlt,
       representativeOfPage: true,
-    });
+    }) : undefined;
     return {
       meta: seo.meta,
       links: seo.links,
@@ -284,15 +293,12 @@ export const Route = createFileRoute("/news/$slug")({
             url: seo.url,
             headline: article.title,
             description: seo.description,
-            image: { ...articleImage, "@type": "ImageObject" },
-            thumbnailUrl: seo.image,
+            ...(articleImage ? { image: articleImage, thumbnailUrl: seo.image } : {}),
             datePublished: published,
             dateModified: modified,
-            author: personJsonLd({
-              name: article.author,
-              url: authorUrl,
-              id: `${authorUrl}#person`,
-            }),
+            ...(authorUrl ? { author: personJsonLd({ name: article.author, url: authorUrl }) } : authorIdentity.fallbackOrganization ? {
+              author: { "@type": "Organization", name: article.author, parentOrganization: { "@id": ORGANIZATION_ID } },
+            } : {}),
             publisher: { "@id": ORGANIZATION_ID },
             isPartOf: { "@id": WEBSITE_ID },
             mainEntityOfPage: { "@type": "WebPage", "@id": `${seo.url}#webpage` },
@@ -401,7 +407,8 @@ function ArticlePage() {
   const publishedDisplay = formatArticleDate(visibleDates.publishedIso);
   const updatedDisplay = visibleDates.updatedIso ? formatArticleDate(visibleDates.updatedIso) : null;
   const author = getAuthor(article.author);
-  const authorHref = author ? `/authors/${author.slug}` : `/authors/${authorSlug(article.author)}`;
+  const authorIdentity = articleSearchAuthor(article.author, isCompleteAuthorProfile(author) ? author.slug : undefined);
+  const imageEvidence = articleSearchImage(article.image, isUsableSeoImage(article.image), [gridImage, taxbillImage, rotundaImage]);
   const imageAlt = article.imageAlt ?? article.title;
   const imageAttribution = getArticleImageAttribution(article.image);
   const generatedImageDisclosure = getGeneratedArticleImageDisclosure(article.image);
@@ -426,7 +433,7 @@ function ArticlePage() {
       {isLegacyArchive ? <aside className="mt-5 rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-foreground">Archived historical reporting. This article preserves the earlier source-backed record and its original dates for readers following historical links. It is not current sports coverage or a newly published report.</aside> : null}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-y border-border py-3">
-        {isLegacyArchive ? <span className="font-semibold text-foreground">By {article.author}</span> : <Link to={authorHref} className="font-semibold text-foreground hover:text-primary underline-offset-2 hover:underline">
+        {isLegacyArchive || !authorIdentity.profilePath ? <span className="font-semibold text-foreground">By {article.author}</span> : <Link to={authorIdentity.profilePath} className="font-semibold text-foreground hover:text-primary underline-offset-2 hover:underline">
           By {article.author}
         </Link>}
         <span>•</span>
@@ -480,8 +487,9 @@ function ArticlePage() {
       ) : null}
 
       <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground border-l-2 border-primary/40 pl-3 leading-5">
-        {isLegacyArchive ? "The preserved historical text retains its original source references and is not presented as a new update. See our " : "Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our "}<Link to="/editorial-standards" className="text-foreground underline decoration-2 underline-offset-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">editorial standards</Link>.
+        {isLegacyArchive ? "The preserved historical text retains its original source references and is not presented as a new update. See our " : "Reporting is based on the sources and public records cited or linked in this article. Opinion and analysis are labeled and follow our "}<Link to="/editorial-standards" className="text-foreground underline decoration-2 underline-offset-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">editorial standards</Link>. {!isLegacyArchive && article.noindex !== true ? <>Explore our <Link to="/sources" className="text-foreground underline decoration-2 underline-offset-2">sources and primary records</Link> or <Link to="/contact" className="text-foreground underline decoration-2 underline-offset-2">report a factual correction</Link>.</> : null}
       </p>
+      {!isLegacyArchive && article.noindex !== true && article.slug === "texas-border-policy-full-guide" ? <p className="mt-3 text-sm leading-6 text-muted-foreground">For the connected reference, compare the <Link to="/texas-border-security" className="font-semibold text-primary underline underline-offset-4">Texas border security hub: authority, enacted appropriations, court chronology and crossing records</Link>.</p> : null}
 
       {article.image !== "/og/default.jpg" ? <figure className="my-8 md:my-10">
         <div className={`${article.slug === "texas-policing-agencies-compared" ? "aspect-[40/21]" : "aspect-[16/9]"} overflow-hidden bg-muted border-2 border-foreground/10`}>
@@ -489,8 +497,8 @@ function ArticlePage() {
             src={article.image}
             alt={imageAlt}
             className={`size-full ${article.slug === "texas-policing-agencies-compared" || containHero ? "object-contain" : "object-cover"} ${containHero ? "bg-white p-6 sm:p-10" : ""}`}
-            width={1280}
-            height={article.slug === "texas-policing-agencies-compared" ? 672 : 720}
+            width={imageEvidence.width}
+            height={imageEvidence.height}
           />
         </div>
         {imageAlt.startsWith("Illustrative archival image") ? (

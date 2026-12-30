@@ -92,8 +92,25 @@ if (/selectHeadlineVariant|trackHeadlineImpression/.test(articleRoute)) {
 if (!/NewsArticle/.test(articleRoute) || !/BreadcrumbList/.test(articleRoute)) {
   fail("src/routes/news.$slug.tsx", "article schema must include NewsArticle and BreadcrumbList");
 }
-if (!/ImageObject/.test(articleRoute)) {
-  fail("src/routes/news.$slug.tsx", "article schema must include an ImageObject");
+// Follow the actual centralized ImageObject factory instead of treating a
+// route-local string literal as proof. A brand fallback must never be marked
+// as the representative image of a news report.
+const imageFactory = seo.match(/export function imageObjectJsonLd\([^]*?(?=\nexport function|$)/)?.[0] ?? "";
+const imageContract = [
+  "articleSearchImage(article.image, isUsableSeoImage(article.image), [gridImage, taxbillImage, rotundaImage])",
+  "image: imageEvidence.representative ? article.image : undefined",
+  "imageEvidence.representative && seo.image !== DEFAULT_OG_IMAGE ? imageObjectJsonLd({",
+  "width: imageEvidence.width",
+  "height: imageEvidence.height",
+  "representativeOfPage: true",
+  "...(articleImage ? { image: articleImage, thumbnailUrl: seo.image } : {})",
+  "scripts: article.noindex ? [] : [",
+].every((marker) => articleRoute.includes(marker));
+if (!imageContract || !imageFactory.includes('"@type": "ImageObject"') ||
+    !imageFactory.includes("contentUrl: url") ||
+    !imageFactory.includes("input.width ? { width: input.width }") ||
+    !imageFactory.includes("input.height ? { height: input.height }")) {
+  fail("src/routes/news.$slug.tsx", "article schema must include a verified representative ImageObject and exclude generic image fallbacks");
 }
 
 const homepage = contents.get("src/routes/index.tsx") ?? "";

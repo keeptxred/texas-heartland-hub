@@ -10,6 +10,7 @@ const SECTIONS = [
   { title: "Operation Lone Star", description: "Texas-led border enforcement, deployments, costs, and legal challenges.", href: OPERATION_LONE_STAR_SOURCE },
   { title: "State vs. Federal Role", description: "Where Texas authority ends and federal immigration authority begins.", href: "#border-powers" },
   { title: "Border Geography", description: "The places, crossings, counties, and terrain behind the policy debate.", href: "/news/texas-border-geography-101" },
+  { title: "Texas Border Policy Guide", description: "Follow Operation Lone Star, state and federal authority, and the dated SB 4 legal context in the reader guide.", href: "/news/texas-border-policy-full-guide" },
   { title: "Texas Laws", description: "Bills, statutes, court fights, and legislative action tied to border policy.", href: "/laws" },
 ];
 
