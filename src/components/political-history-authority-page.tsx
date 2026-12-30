@@ -98,6 +98,35 @@ function politicalHistoryAuthorityScripts(page: PoliticalHistoryPageData) {
   ];
 }
 
+const TEXT_SUMMARY_HISTORY_SLUGS = new Set([
+  "texas-constitutional-history",
+  "texas-election-history",
+  "voting-rights-history",
+  "texas-redistricting-history",
+  "republic-of-texas-government-history",
+  "presidents-of-republic-of-texas",
+  "congress-of-republic-of-texas",
+  "constitution-of-1836-republic-of-texas",
+  "republic-of-texas-capitals-government-seats",
+  "republic-of-texas-diplomacy-recognition",
+  "texas-annexation-statehood-history",
+  "republic-of-texas-debt-finance",
+  "republic-to-state-government-transition",
+  "texas-secession-convention-1861",
+  "constitution-of-1861-texas",
+  "texas-government-during-civil-war",
+  "texas-reconstruction-government",
+  "constitution-of-1866-texas",
+  "constitution-of-1869-texas",
+  "texas-constitutional-convention-1875",
+  "texas-democratic-dominance-1876-1952",
+  "texas-populist-progressive-era",
+  "ferguson-era-texas-politics",
+  "texas-white-primary-history",
+  "texas-new-deal-politics",
+  "texas-civil-rights-era-politics"
+]);
+
 export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
   const canonical = `${SITE_URL}/texas-politics/${page.slug}`;
   return {
@@ -110,7 +139,11 @@ export function politicalHistoryAuthorityHead(page: PoliticalHistoryPageData) {
       { property: "og:url", content: canonical },
       { property: "og:type", content: "article" },
       { property: "og:site_name", content: "Keep TX Red" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...(TEXT_SUMMARY_HISTORY_SLUGS.has(page.slug) ? [
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: page.seoTitle },
+        { name: "twitter:description", content: page.description },
+      ] : [{ name: "twitter:card", content: "summary_large_image" }]),
     ],
     links: [{ rel: "canonical", href: canonical }],
     ...(BODY_OWNED_POLITICAL_HISTORY.has(page.slug)

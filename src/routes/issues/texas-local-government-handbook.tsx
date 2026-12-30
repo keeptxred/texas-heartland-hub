@@ -102,10 +102,13 @@ const sourceStarts = [
 export const Route = createFileRoute("/issues/texas-local-government-handbook")({
   head: () => ({
     meta: [
-      { title: "Texas Local Government Handbook | Counties, Cities, MUDs, PIDs & Districts | Keep TX Red" },
-      { name: "description", content: "A source-first guide to Texas counties, home-rule and general-law cities, school districts, MUDs, PIDs, ESDs, appraisal districts and other special-purpose governments." },
+      { title: "Texas Local Government Handbook | Keep TX Red" },
+      { name: "description", content: "Explore Texas counties, cities, school districts, MUDs, PIDs, ESDs, appraisal districts and other special-purpose governments." },
       { property: "og:title", content: "Texas Local Government Handbook | Keep TX Red" },
-      { property: "og:description", content: "Who actually controls what in Texas local government—from counties and cities to school districts, MUDs, PIDs, ESDs and appraisal districts." },
+      { property: "og:description", content: "Explore Texas counties, cities, school districts, MUDs, PIDs, ESDs, appraisal districts and other special-purpose governments." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Local Government Handbook | Keep TX Red" },
+      { name: "twitter:description", content: "Explore Texas counties, cities, school districts, MUDs, PIDs, ESDs, appraisal districts and other special-purpose governments." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: PAGE_URL },
     ],

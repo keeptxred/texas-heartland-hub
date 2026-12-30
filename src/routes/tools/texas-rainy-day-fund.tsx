@@ -14,10 +14,13 @@ const ESF_METRIC = STATE_BUDGET_METRICS.find((item) => item.label.startsWith("Pr
 export const Route = createFileRoute("/tools/texas-rainy-day-fund")({
   head: () => ({
     meta: [
-      { title: "Texas Rainy Day Fund Explorer | Economic Stabilization Fund" },
-      { name: "description", content: "Test a hypothetical Texas Economic Stabilization Fund withdrawal against the latest official-source-backed projection in KTR's state-budget dataset." },
+      { title: "Texas Rainy Day Fund Explorer | Keep TX Red" },
+      { name: "description", content: "Test a hypothetical Texas Economic Stabilization Fund withdrawal against the reviewed official-source-backed state-budget projection." },
       { property: "og:title", content: "Texas Rainy Day Fund Explorer | Keep TX Red" },
-      { property: "og:description", content: "See how a proposed withdrawal would change the projected Texas Economic Stabilization Fund balance." },
+      { property: "og:description", content: "Test a hypothetical Texas Economic Stabilization Fund withdrawal against the reviewed official-source-backed state-budget projection." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Rainy Day Fund Explorer | Keep TX Red" },
+      { name: "twitter:description", content: "Test a hypothetical Texas Economic Stabilization Fund withdrawal against the reviewed official-source-backed state-budget projection." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
     ],

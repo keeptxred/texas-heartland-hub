@@ -16,10 +16,13 @@ const SPENDING_METRIC = STATE_BUDGET_METRICS.find((item) => item.label.startsWit
 export const Route = createFileRoute("/tools/texas-budget-headroom")({
   head: () => ({
     meta: [
-      { title: "Texas Budget Headroom Calculator | Revenue vs. Spending" },
-      { name: "description", content: "Model how changes in Texas certified GR-related revenue, general-purpose spending, and one-time appropriations would affect the projected ending balance." },
+      { title: "Texas Budget Headroom Calculator | Keep TX Red" },
+      { name: "description", content: "Model changes in certified Texas GR-related revenue, spending and one-time appropriations against the projected ending balance." },
       { property: "og:title", content: "Texas Budget Headroom Calculator | Keep TX Red" },
-      { property: "og:description", content: "Stress-test Texas General Revenue-related budget headroom using KTR's reviewed official-source fiscal dataset." },
+      { property: "og:description", content: "Model changes in certified Texas GR-related revenue, spending and one-time appropriations against the projected ending balance." },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Texas Budget Headroom Calculator | Keep TX Red" },
+      { name: "twitter:description", content: "Model changes in certified Texas GR-related revenue, spending and one-time appropriations against the projected ending balance." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
     ],

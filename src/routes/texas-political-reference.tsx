@@ -7,8 +7,8 @@ import {
 import { isPoliticalReferenceIndexable } from "@/lib/political-reference-indexability";
 import { buildSeo, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "Texas Political Reference | Races, Maps, Voter Trends & Policy";
-const DESCRIPTION = "Keep TX Red's permanent reference library for high-profile Texas races, redistricting, voter trends, policy questions, campaign finance, PACs, grassroots events, and political search topics.";
+const TITLE = "Texas Political Reference: Maps and Policy";
+const DESCRIPTION = "Explore Texas political reference guides on redistricting, voter trends, policy, campaign finance and civic institutions.";
 const CATEGORY_ORDER: PoliticalSearchGuideCategory[] = ["races", "redistricting", "demographics", "issues", "grassroots"];
 const EMPTY_BILLS_SEARCH = { q: "", status: "", legislature: 0, chamber: "", billType: "", page: 1 } as const;
 const INDEXABLE_POLITICAL_SEARCH_GUIDES = POLITICAL_SEARCH_GUIDES.filter(isPoliticalReferenceIndexable);

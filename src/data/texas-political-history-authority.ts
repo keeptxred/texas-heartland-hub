@@ -44,9 +44,8 @@ export type PoliticalHistoryAuthorityPage = {
 export const TEXAS_CONSTITUTIONAL_HISTORY: PoliticalHistoryAuthorityPage = {
   slug: "texas-constitutional-history",
   title: "Texas Constitutional History",
-  seoTitle: "Texas Constitutional History: 1836 to the Constitution of 1876 | KeepTXRed",
-  description:
-    "A source-backed guide to Texas constitutional history from the Republic through the constitutions of 1845, 1861, 1866, 1869 and 1876, including amendments, the plural executive and the failed 1974 rewrite.",
+  seoTitle: "Texas Constitutional History | Keep TX Red",
+  description: "Explore Texas constitutions from the Republic through 1876, later amendments, the plural executive and the unsuccessful 1974 rewrite.",
   eyebrow: "Texas constitutional history",
   intro:
     "Texas has repeatedly rewritten its basic charter as its political status changed from Mexican territory to independent republic, U.S. state, Confederate state, Reconstruction government and post-Reconstruction state. The Constitution of 1876 remains the governing charter today, but hundreds of amendments have changed its text and the institutions created under it. Understanding that sequence explains why Texas deliberately divides executive power, elects many statewide officials and judges, and sends unusually detailed policy questions to voters as constitutional amendments.",
@@ -176,9 +175,8 @@ export const TEXAS_CONSTITUTIONAL_HISTORY: PoliticalHistoryAuthorityPage = {
 export const TEXAS_ELECTION_HISTORY: PoliticalHistoryAuthorityPage = {
   slug: "texas-election-history",
   title: "Texas Election History",
-  seoTitle: "Texas Election History: Parties, Primaries, Turnout and Realignment | KeepTXRed",
-  description:
-    "A source-backed history of Texas elections from one-party Democratic dominance through primaries, runoffs, Republican realignment, early voting, turnout changes and contemporary political coalitions.",
+  seoTitle: "Texas Election History | Keep TX Red",
+  description: "Trace Texas election history, including primaries, runoffs, party realignment, early voting and changes in turnout.",
   eyebrow: "Texas election history",
   intro:
     "Texas election history is not a single red-versus-blue timeline. For decades after Reconstruction, the decisive contest was often the Democratic primary because general elections were not competitive statewide. The twentieth century gradually introduced Republican presidential strength, breakthrough statewide candidates, two-party legislative competition and eventually Republican control of statewide offices and both legislative chambers. At the same time, registration rules, early voting, runoff procedures and federal voting-rights law changed how Texans participated.",
@@ -259,9 +257,8 @@ export const TEXAS_ELECTION_HISTORY: PoliticalHistoryAuthorityPage = {
 export const TEXAS_VOTING_RIGHTS_HISTORY: PoliticalHistoryAuthorityPage = {
   slug: "voting-rights-history",
   title: "Texas Voting Rights History",
-  seoTitle: "Texas Voting Rights History: Poll Taxes, White Primaries and the Voting Rights Act | KeepTXRed",
-  description:
-    "A carefully sourced history of voting rights in Texas, including suffrage restrictions, poll taxes, white primaries, women's suffrage, federal court cases, the Voting Rights Act and modern election administration.",
+  seoTitle: "Texas Voting Rights History | Keep TX Red",
+  description: "Trace Texas suffrage history, poll taxes, white primaries, women's suffrage, court cases, the Voting Rights Act and election administration.",
   eyebrow: "Texas voting-rights history",
   intro:
     "The right to vote in Texas has changed through constitutional amendments, state statutes, party rules, federal constitutional law and landmark litigation. The history includes the expansion of women's suffrage, the long exclusion of Black Texans through devices such as poll taxes and white primaries, litigation over Latino political participation, the Voting Rights Act of 1965, changes to federal preclearance and continuing disputes over districting and election rules. This page separates that legal history from current partisan arguments and focuses on what changed, when, and through which institution.",
@@ -340,9 +337,8 @@ export const TEXAS_VOTING_RIGHTS_HISTORY: PoliticalHistoryAuthorityPage = {
 export const TEXAS_REDISTRICTING_HISTORY: PoliticalHistoryAuthorityPage = {
   slug: "texas-redistricting-history",
   title: "Texas Redistricting History",
-  seoTitle: "Texas Redistricting History: Census Maps, 2003 and Voting Rights | KeepTXRed",
-  description:
-    "A source-backed history of Texas congressional and legislative redistricting, including census cycles, one-person-one-vote, the Legislative Redistricting Board, Voting Rights Act litigation, 2003 mid-decade redistricting and modern map cycles.",
+  seoTitle: "Texas Redistricting History | Keep TX Red",
+  description: "Explore Texas congressional and legislative redistricting, census cycles, one-person-one-vote, map disputes and Voting Rights Act litigation.",
   eyebrow: "Texas redistricting history",
   intro:
     "Redistricting is where population change becomes political geography. Texas must periodically redraw congressional and state legislative districts as population shifts and the state gains or redistributes representation. The process is governed by the U.S. Constitution, federal voting-rights law and the Texas Constitution, but the political stakes are unavoidable: district lines determine which voters are grouped together, which incumbents face one another and where parties can realistically compete. Texas has produced some of the country's most consequential redistricting fights, including the 2003 mid-decade congressional redraw.",
