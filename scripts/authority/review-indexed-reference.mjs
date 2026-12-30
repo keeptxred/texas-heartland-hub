@@ -1,4 +1,5 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
 const { records } = JSON.parse(await readFile(new URL("./indexed-reference-review.json", import.meta.url), "utf8"));
 const now = new Date();
 const origin = "https://keeptxred.com";
@@ -41,16 +42,22 @@ for (const row of records) {
 const expectedPaths = new Set([...checks.map(check => new URL(check.url).pathname),...expanded.records.filter(r=>r.observedDisposition==="canonical-indexable").map(r=>new URL(r.url).pathname)]);
 if (paths.size !== expectedPaths.size || [...expectedPaths].some(path => !paths.has(path))) throw Error("Refresh inventory must cover every retained indexed authority destination exactly once.");
 if (process.argv.includes("--validate")) {
-  console.log("Review inventory validated: " + records.length + " destinations");
+  await validateProbeRetryPolicy();
+  console.log("Review inventory validated: " + records.length + " destinations; exact source retry policy passed");
   process.exit(0);
 }
 const results = new Map();
-async function probe(url) {
+async function probe(url, fetchImpl = fetch) {
   let last;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "user-agent": "KTR-Reference-Source-Review/1.0" } });
+      const response = await fetchImpl(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "user-agent": "KTR-Reference-Source-Review/1.0" } });
       const final = new URL(response.url);
+      // A client/access/rate-limit response is actionable, not permission to immediately
+      // repeat the same request. Retain the exact terminal status and source identity.
+      // The existing bounded second attempt remains for transient/network failures.
+      if (response.status >= 400 && response.status < 500)
+        return { url, final: response.url, status: response.status, valid: false };
       const body = await response.text();
       const valid = response.ok && isApprovedSource(final) && !(final.hostname === "www.sos.texas.gov" && final.pathname === "/redirect") && body.trim().length > 100 && !/just a moment|access denied|attention required/i.test(body.slice(0, 1000));
       // Exact existing public catalog records, not an upstream Printify mutation or price promise.
@@ -71,6 +78,51 @@ async function probe(url) {
   }
   return last;
 }
+async function validateProbeRetryPolicy() {
+  const url = "https://www.votetexas.gov/register-to-vote/";
+  const body = "Recognizable official source content ".repeat(10);
+  const response = (status, final = url, text = body) => ({ status, ok: status >= 200 && status < 300, url: final, text: async () => text });
+  for (let status = 400; status < 500; status++) {
+    let calls = 0;
+    const result = await probe(url, async () => {
+      calls++;
+      return { ...response(status), text: async () => { throw Error("No access-error body read expected"); } };
+    });
+    assert.equal(calls, 1, "4xx response must not be repeated");
+    assert.deepEqual(result, { url, final: url, status, valid: false });
+  }
+  for (const first of [response(503), new TypeError("synthetic transport error")]) {
+    let calls = 0;
+    const result = await probe(url, async () => {
+      calls++;
+      if (calls === 1) {
+        if (first instanceof Error) throw first;
+        return first;
+      }
+      return response(200);
+    });
+    assert.equal(calls, 2);
+    assert.equal(result.valid, true);
+  }
+  let calls = 0;
+  const stopped = await probe(url, async () => response(++calls === 1 ? 503 : 429));
+  assert.equal(calls, 2);
+  assert.equal(stopped.status, 429);
+  assert.equal(stopped.valid, false);
+  calls = 0;
+  const unavailable = await probe(url, async () => { calls++; return response(503); });
+  assert.equal(calls, 2);
+  assert.equal(unavailable.valid, false);
+  calls = 0;
+  const challenge = await probe(url, async () => { calls++; return response(200, url, "access denied " + body); });
+  assert.ok(calls <= 2);
+  assert.equal(challenge.valid, false);
+  calls = 0;
+  const unapproved = await probe(url, async () => { calls++; return response(200, "https://example.invalid/", body); });
+  assert.ok(calls <= 2);
+  assert.equal(unapproved.valid, false);
+}
+
 const queue = [...urls];
 while (queue.length) {
   const batch = queue.splice(0, 5);
