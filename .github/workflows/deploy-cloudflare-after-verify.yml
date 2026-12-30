@@ -15,6 +15,7 @@ on:
 permissions:
   contents: read
   statuses: write
+  actions: read
 
 concurrency:
   group: keeptxred-cloudflare-production
@@ -32,6 +33,7 @@ jobs:
     outputs:
       deployed: ${{ steps.revision.outputs.deploy }}
       deployed_sha: ${{ steps.revision.outputs.sha }}
+      release_class: ${{ steps.content_preflight.outputs.release_class }}
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
@@ -148,6 +150,19 @@ jobs:
           set -euo pipefail
           bun run build
           bunx wrangler deploy --dry-run
+
+      - name: Verify exact content-only release and recent natural source proof
+        id: content_preflight
+        if: steps.revision.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.revision.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e .github/reconcile-news-history-once
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$VERIFIED_SHA" -f state=pending -f context=keeptxred-content-only-source -f description='Awaiting authenticated natural source and postdeploy read-only checks' -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+          node scripts/news/postdeploy-content-smoke.mjs preflight "$VERIFIED_SHA"
 
       - name: Deploy verified revision
         if: steps.revision.outputs.deploy == 'true'
@@ -632,6 +647,14 @@ jobs:
             -f target_url="$RUN_URL" >/dev/null
           echo "Published verified production-current status for exact main $VERIFIED_SHA."
 
+      - name: Preserve failed content-only release proof
+        if: failure() && steps.revision.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.revision.outputs.sha }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$VERIFIED_SHA" -f state=failure -f context=keeptxred-content-only-source -f description='Protected content-only preflight or deployment failed' -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+
 
   newsroom-smoke:
     name: Post-deploy newsroom smoke
@@ -675,21 +698,43 @@ jobs:
           NODE
 
       - name: Run deployed newsroom smoke
-        run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          DEPLOYED_SHA: ${{ needs.deploy.outputs.deployed_sha }}
+          RELEASE_CLASS: ${{ needs.deploy.outputs.release_class }}
+        run: |
+          test "$RELEASE_CLASS" = verified-content-only
+          node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/postdeploy-content-smoke.mjs postdeploy "$DEPLOYED_SHA" "$GITHUB_RUN_ID"
+
+      - name: Publish exact content-only source and reader acceptance
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYED_SHA: ${{ needs.deploy.outputs.deployed_sha }}
+          SOURCE_RESULT: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          state=failure
+          if [[ "$SOURCE_RESULT" == success ]]; then state=success; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$DEPLOYED_SHA" -f state="$state" -f context=keeptxred-content-only-source -f description='Exact natural source and postdeploy reader acceptance' -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
 
 
   # GitHub does not reliably propagate a workflow_run event across deep
   # bot-authored verification/deployment chains. Explicit workflow_dispatch
   # is allowed by GitHub even from GITHUB_TOKEN, and avoids another missed
   # approved election-news run after a successfully verified deployment.
-  # Only dispatch after BOTH production deployment and post-deploy smoke pass.
+  # Extra dispatch requires an explicitly authorized newsroom-write release class.
+  # The content-only selector never emits that class; regular scheduled newsroom publication stays intact.
   guarded-newsroom-dispatch:
     name: Dispatch existing guarded newsroom after verified deployment
     needs: [deploy, newsroom-smoke]
     if: >-
       needs.deploy.result == 'success' &&
       needs.newsroom-smoke.result == 'success' &&
-      needs.deploy.outputs.deployed == 'true'
+      needs.deploy.outputs.deployed == 'true' &&
+      needs.deploy.outputs.release_class == 'explicitly-authorized-newsroom-write'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

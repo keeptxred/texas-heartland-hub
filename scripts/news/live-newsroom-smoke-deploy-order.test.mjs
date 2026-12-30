@@ -13,5 +13,9 @@ test('live newsroom smoke runs after verified Cloudflare deployment, not before 
   expect(deployWorkflow).toContain('newsroom-smoke:');
   expect(deployWorkflow).toContain("needs.deploy.outputs.deployed == 'true'");
   expect(deployWorkflow).toContain('ref: ${{ needs.deploy.outputs.deployed_sha }}');
-  expect(deployWorkflow).toContain('scripts/news/smoke-live-newsroom.mjs');
+  expect(deployWorkflow).toContain('scripts/news/postdeploy-content-smoke.mjs postdeploy');
+  expect(workflow).toContain('scripts/news/smoke-live-newsroom.mjs');
+  expect(workflow).toContain("id: strict_source\n        if: github.event_name != 'workflow_run'");
+  expect(workflow).toContain('scripts/news/postdeploy-content-smoke.mjs postdeploy');
+  expect(deployWorkflow).toContain('keeptxred-content-only-source');
 });
