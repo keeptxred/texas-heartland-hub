@@ -43,16 +43,18 @@ const criminalJustice: PolicyTracker = {
 const transportation: PolicyTracker = {
   ...transportationBase,
   updated: reviewed,
-  currentStatus:
-    "Texas transportation policy is dominated by growth, maintenance, freight, safety, and congestion, but project announcements are only the first step. KTR tracks planning, funding, environmental review, right-of-way, procurement, construction, opening, maintenance, and measurable performance separately so a large program dollar amount is not mistaken for completed capacity or proven congestion relief.",
+  currentStatus: "TxDOT's December 18, 2026 commission report distinguishes two authorized design-build procurement steps from contracts awarded at the same meeting. Projected delivery dates remain estimates, not openings; the report also identifies a distinct locally funded Hardy Toll Road extension and an actual highway designation.",
   keyFacts: [
     ...transportationBase.keyFacts,
+    "The December commission authorized procurement for North Houston Highway Improvement Project 3C-2, with an estimated $2.14 billion project cost, anticipated contract award in 2028 and projected completion in 2036; this is not an awarded construction contract.",
+    "The commission also authorized qualifications for US 290 and the US 290/SH 36 interchange in Brenham, with an anticipated 2027 proposal request, 2028 contract award and 2032 completion. Its separate December low-bid awards totaled $365 million across 47 highway-improvement projects.",
     "A project listed in a long-range plan, included in the Unified Transportation Program, environmentally cleared, funded, let for contract, under construction, substantially complete, and open to traffic has passed different milestones and should not be counted as completed at the planning stage.",
     "General-purpose highways, managed lanes, toll roads, local streets, transit, ports, rail, aviation, and freight projects can use different owners, funding sources, revenue models, and performance measures.",
     "Construction cost, total project cost, right-of-way cost, financing cost, maintenance obligation, toll revenue, and economic-impact estimates are different quantities and should not be combined without explaining the accounting basis.",
   ],
   context: [
     ...transportationBase.context,
+    "The same December 18 source records approval of Harris County's locally financed Hardy Toll Road extension on state right-of-way without state or federal funding obligations. The commission also designated a 20-mile US 77 segment in Nueces and Kleberg counties as I-69 East; designation alone does not demonstrate newly constructed mileage. Read the official report for each action and follow subsequent contract records and actual opening dates separately.",
     "Project status should be reported through a consistent delivery pipeline. A corridor study can identify a need years before a preferred alternative is selected; environmental clearance can precede final design; funding authorization can precede contract letting; and a construction contract can cover only one segment of a larger corridor. KTR will identify the project limits, responsible agency, phase, funding status, contract status, and expected opening rather than describing every programmed dollar as work already underway or every groundbreaking as completion of the full corridor.",
     "Funding comes from distinct sources with different restrictions. State highway funds, constitutional dedications, federal programs, local contributions, toll revenue, bonds, grants, and private participation can all support transportation infrastructure. A dollar in a ten-year program is not necessarily an immediately available construction dollar, and a federal grant can require state or local match. The tracker will separate programmed, obligated, contracted, and spent amounts and will identify repayment or toll obligations where financing extends beyond the construction period.",
     "Maintenance and expansion solve different problems. Resurfacing, bridge repair, safety work, drainage, and preservation can consume substantial budgets without adding a lane, while widening or a new facility can add capacity but also create future maintenance obligations. KTR will identify whether spending maintains existing assets, addresses safety, removes a bottleneck, or adds new capacity. That distinction prevents a large maintenance program from being sold as congestion expansion and prevents needed preservation work from being dismissed because it does not create visible new mileage.",
@@ -63,8 +65,13 @@ const transportation: PolicyTracker = {
   ],
   watchFor: [
     ...transportationBase.watchFor,
+    "North Houston 3C-2 and Brenham US 290 procurement, actual contract awards, revised cost and completion estimates, and subsequent opening evidence; do not treat the December authorizations as completed projects.",
     "Project-level movement through environmental clearance, right-of-way, funding, contract letting, construction, opening, and post-opening performance with revised cost and schedule data",
     "Comparable safety, congestion, freight, pavement, bridge, toll, and maintenance evidence showing whether major transportation investments delivered the claimed benefit",
+  ],
+  sources: [
+    ...transportationBase.sources,
+    { label: "Texas Department of Transportation — December 18, 2026 Transportation Commission report", url: "https://www.txdot.gov/about/newsroom/stories/inside-scoop-texas-transportation-commission-december-2026.html", primary: true },
   ],
 };
 

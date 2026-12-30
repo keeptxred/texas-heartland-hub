@@ -65,14 +65,17 @@ const publicSectorLabor: PolicyTracker = {
 const occupationalLicensingMobility: PolicyTracker = {
   ...licensingBase,
   updated: reviewed,
+  currentStatus: "TDLR's published out-of-state electrician transfer guidance provides an actual occupation-specific implementation example. It lists nine states for master-electrician reciprocity and ten for journeyman reciprocity, with license-type, examination, supervised experience and tenure conditions. The department's November 4, 2026 electrician newsletter identifies reciprocity as an update area. This is not automatic recognition for all occupations or a guarantee of a Texas license.",
   keyFacts: [
     ...licensingBase.keyFacts,
+    "TDLR's current electrician transfer page lists different state agreements by license class, including nine master and ten journeyman states; it identifies no reciprocity agreements for other electrician license types.",
     "HB 11 directs reciprocity work for licenses issued by TDLR; it should not be described as automatic recognition for professional licenses administered by unrelated Texas boards or agencies.",
     "Substantial equivalence is a standards comparison, so an out-of-state license can require review of education, training, examination, experience, scope, discipline, or other criteria before a reciprocity agreement is available.",
     "Reciprocity, interstate compacts, endorsement, temporary practice, and elimination of a license are different mobility reforms and can produce different obligations for workers and regulators.",
   ],
   context: [
     ...licensingBase.context,
+    "An out-of-state worker can check the agency's actual license-transfer page rather than assuming HB 11 itself authorizes work. The electrician guidance requires a reciprocal statewide exam, at least one year holding the reciprocal license, and supervised-experience documentation. Master applicants generally need 12,000 hours and prior journeyman tenure, with state-specific exceptions; journeyman applicants need 8,000 hours. The page describes separate application forms, documentation and state-specific conditions, including distinct eligible license types. A listed interstate agreement does not by itself authorize practice, establish approval or remove every Texas requirement. Applicants should check the exact class and current state-specific instructions directly with TDLR.",
     "HB 11 is a targeted reciprocity statute rather than universal license recognition. It instructs TDLR to maximize agreements for licenses the department issues when law and substantial-equivalence requirements permit. Texas has many occupational regulators outside TDLR, so a worker licensed by another state's medical, legal, education, or other professional board should not assume HB 11 alone creates Texas authorization. KTR will identify the Texas regulator and occupation before describing a mobility pathway.",
     "Substantial equivalence can be the practical bottleneck. States may regulate the same occupation with different education hours, examinations, experience requirements, continuing education, scopes of practice, insurance, background checks, or disciplinary systems. A reciprocity agreement must address enough of those differences to satisfy the Texas framework. The tracker will follow TDLR procedures and agreements so readers can see which occupations gained a usable route rather than treating the statutory directive itself as proof that all barriers disappeared immediately.",
     "Different reform models should remain distinct. Reciprocity generally involves mutual or qualifying recognition between jurisdictions. Endorsement can allow licensure based on an existing credential under state-defined conditions. Interstate compacts create multi-state legal frameworks for participating professions. Universal recognition proposals can accept out-of-state licenses more broadly, while deregulation can remove a licensing requirement entirely. KTR will identify which mechanism a bill actually uses because the worker mobility, consumer protection, and administrative consequences differ.",
@@ -82,8 +85,14 @@ const occupationalLicensingMobility: PolicyTracker = {
   ],
   watchFor: [
     ...licensingBase.watchFor,
+    "TDLR updates to actual occupation and license-class agreements, application conditions and the 2027 reciprocity report; track dates of new agreements separately from individual approval.",
     "Occupation-by-occupation reciprocity agreements with effective dates, eligibility standards, and actual processing procedures",
     "TDLR data or the 2027 statutory report identifying Texas requirements that prevent otherwise viable reciprocity agreements",
+  ],
+  sources: [
+    ...licensingBase.sources,
+    { label: "TDLR — Transfer an out-of-state electrician license", url: "https://www.tdlr.texas.gov/electricians/out-of-state.htm", primary: true },
+    { label: "TDLR — November 4, 2026 Texas Circuit reciprocity update", url: "https://www.tdlr.texas.gov/news/2026/11/04/the-texas-circuit-november-2026-edition/", primary: true },
   ],
 };
 

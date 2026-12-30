@@ -1,10 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getWave2PolicyTracker } from "@/data/policy-trackers-wave2";
+import { getAnyPolicyTracker } from "@/data/policy-trackers-all";
+import { isPolicyTrackerIndexable } from "@/lib/policy-tracker-indexability";
 import { PolicyTrackerPage, policyTrackerHead } from "@/components/policy-tracker-page";
 
-const tracker = getWave2PolicyTracker("parental-rights")!;
+const tracker = getAnyPolicyTracker("parental-rights")!;
 
 export const Route = createFileRoute("/policy/parental-rights")({
-  head: () => policyTrackerHead(tracker),
+  head: () => {
+    const head = policyTrackerHead(tracker);
+    const robots = isPolicyTrackerIndexable(tracker)
+      ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      : "noindex,follow";
+    return { ...head, meta: head.meta.map((item) => {
+      if (item.name === "robots") return { ...item, content: robots };
+      if (item.name === "description" || item.property === "og:description" || item.name === "twitter:description") return { ...item, content: "Texas parental rights: constitutional protections, public-school notices and consent, curriculum transparency and education-law implementation." };
+      return item;
+    }) };
+  },
   component: () => <PolicyTrackerPage tracker={tracker} />,
 });

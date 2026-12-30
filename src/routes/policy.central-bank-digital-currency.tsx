@@ -1,10 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getWave2PolicyTracker } from "@/data/policy-trackers-wave2";
+import { getAnyPolicyTracker } from "@/data/policy-trackers-all";
+import { isPolicyTrackerIndexable } from "@/lib/policy-tracker-indexability";
 import { PolicyTrackerPage, policyTrackerHead } from "@/components/policy-tracker-page";
 
-const tracker = getWave2PolicyTracker("central-bank-digital-currency")!;
+const tracker = getAnyPolicyTracker("central-bank-digital-currency")!;
 
 export const Route = createFileRoute("/policy/central-bank-digital-currency")({
-  head: () => policyTrackerHead(tracker),
+  head: () => {
+    const head = policyTrackerHead(tracker);
+    const robots = isPolicyTrackerIndexable(tracker)
+      ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      : "noindex,follow";
+    return { ...head, meta: head.meta.map((item) => item.name === "robots" ? { ...item, content: robots } : item) };
+  },
   component: () => <PolicyTrackerPage tracker={tracker} />,
 });

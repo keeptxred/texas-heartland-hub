@@ -66,14 +66,17 @@ const campusFreeSpeech: PolicyTracker = {
 const advancedNuclear: PolicyTracker = {
   ...advancedNuclearBase,
   updated: reviewed,
+  currentStatus: "TANEO's published Texas Advanced Nuclear Development Fund overview says the 2026 application requests are closed and distinguishes two funded reimbursement programs from a separate completion bonus program with no 89th Legislature appropriation. Its construction program lists a grant agreement template dated September 10, 2026. Application closure and a template do not demonstrate that an individual project received a grant, secured federal approval, or produced electricity.",
   keyFacts: [
     ...advancedNuclearBase.keyFacts,
+    "TANEO's program overview lists $69 million for the project development/supply-chain program, $276 million for reactor construction, and no appropriated funds for the interconnected-reactor completion bonus under the 89th Legislature. It lists reimbursement caps of $12.5 million and $120 million respectively, each limited to 50% of qualifying expenses.",
     "Texas economic-development support cannot substitute for a required federal NRC license. State grants, coordination, workforce programs, and site support are distinct from federal reactor-safety authorization.",
     "A project announcement, memorandum of understanding, grant award, construction commitment, NRC application, accepted docket, license, and operating reactor are different milestones and should be reported separately.",
     "Grid value depends on more than reactor nameplate capacity: project timing, interconnection, transmission, outage assumptions, fuel availability, financing, construction risk, and actual commercial operation all affect reliability and customer cost.",
   ],
   context: [
     ...advancedNuclearBase.context,
+    "The state programs serve different development stages. An early project can involve planning or research; the construction reimbursement program instead requires an applicant to have, or reasonably expect, a docketed NRC construction permit or license application and describes eligible construction-related expenses. The 2026 construction request set December 1, 2026 as the docketing deadline for applicants relying on an expectation; the request specified that no grant would be awarded without the actual docketed application by that date. The current official program overview says its application requests are closed and lists a September 10, 2026 construction grant agreement template. Neither an application nor a template is evidence of an awarded grant or money disbursed. The program overview also identifies a separate completion bonus intended for interconnected reactors but reports no 89th Legislature appropriation for it. For tracking actual project progress, keep awarded funds, qualified reimbursements, NRC licensing, construction and grid delivery distinct. No particular reactor's status or grant outcome is established by this update.",
     "HB 14 gives Texas a state-level framework for developing an advanced nuclear industry, but it does not transfer federal reactor-safety licensing to Austin. The NRC remains the central federal licensing authority for covered nuclear facilities. Texas can coordinate economic development, workforce, infrastructure, state permitting, grants, and agency support while a developer separately works through federal licensing. KTR will keep those tracks visible so a state announcement is not mistaken for federal approval and a federal pre-application meeting is not described as a construction authorization.",
     "Project maturity should be reported through milestones. Advanced-nuclear announcements can occur years before commercial operation, and the word 'project' can describe anything from an early feasibility study to a licensed facility under construction. The tracker will identify whether a proposal has a named site, developer, reactor technology, customer or offtake arrangement, financing plan, interconnection request, NRC interaction, state support, construction schedule, and binding investment decision. That framework helps separate a serious project pipeline from aspirational announcements without dismissing early-stage development that may later mature.",
     "Cost comparisons require equally careful definitions. Overnight construction cost, financed project cost, federal tax support, state grants, fuel cost, operating cost, transmission upgrades, decommissioning obligations, and the price paid by an electricity customer are different measures. A reactor can offer high capacity-factor or reliability value while still facing financing and construction risks. KTR will avoid comparing one technology's unsubsidized operating cost with another technology's all-in financed project cost and calling the result a complete consumer-price comparison.",
@@ -83,8 +86,15 @@ const advancedNuclear: PolicyTracker = {
   ],
   watchFor: [
     ...advancedNuclearBase.watchFor,
+    "Published recipient awards and actual reimbursed expenditures, independent NRC docket milestones and grid delivery; distinguish each from the closed application cycle and any future funding decisions.",
     "NRC pre-application, application, docketing, licensing, construction, and operating milestones for named Texas projects",
     "State-office reports showing grant recipients, program spending, workforce initiatives, and measurable project-development outcomes",
+  ],
+  sources: [
+    ...advancedNuclearBase.sources,
+    { label: "TANEO — Texas Advanced Nuclear Development Fund program overview", url: "https://gov.texas.gov/taneo/page/tandf", primary: true },
+    { label: "TANEO — Advanced Nuclear Construction Reimbursement Program", url: "https://gov.texas.gov/taneo/page/advanced-nuclear-construction", primary: true },
+    { label: "TANEO — 2026 Advanced Nuclear Construction request for applications", url: "https://gov.texas.gov/uploads/files/general/TANEO_ANCRP_Request_For_Application_FINAL_CHECKED.pdf#page=5", primary: true },
   ],
 };
 

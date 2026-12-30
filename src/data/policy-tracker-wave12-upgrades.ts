@@ -65,14 +65,17 @@ const faithBasedChildWelfare: PolicyTracker = {
 const tanfWorkParticipation: PolicyTracker = {
   ...tanfBase,
   updated: reviewed,
+  currentStatus: "Texas HHSC's November 1, 2026 Texas Works Handbook revision distinguishes full-service and minimum-service Choices counties. The handbook describes employment services and cooperation requirements for nonexempt participants in full-service counties, while residents of minimum-service counties are exempt from the Choices requirements and may participate voluntarily. Separate October 1, 2026 cash-assistance budget tables establish grant limits by household category, not an automatic benefit or work-participation determination.",
   keyFacts: [
     ...tanfBase.keyFacts,
+    "HHSC Handbook A-1832.1 revision 26-5, effective November 1, 2026, says people in minimum-service Choices counties are exempt from Choices requirements, may participate voluntarily, and are not penalized for ending voluntary participation.",
     "Applicant orientation, eligibility determination, exemption status, employment planning, assigned participation activities, good-cause findings, support services, sanctions, and employment outcomes are separate stages in the TANF/Choices process.",
     "Participation-hour standards can vary with family composition and program rules, so a statewide shorthand such as 'everyone must work 30 hours' can be inaccurate for exempt recipients, two-parent families, good-cause situations, or other rule-specific circumstances.",
     "A sanction count measures enforcement activity, not by itself successful movement into work; program performance should also track employment, earnings, retention, case closure, recurrence, and use of child-care or transportation supports.",
   ],
   context: [
     ...tanfBase.context,
+    "For a household trying to understand a Choices notice, distinguish the county service category, exemption determination and actual employment-plan obligations. Under the handbook's November revision, full-service county staff explain the program, available support such as child care and transportation, and consequences of noncooperation for a nonexempt person; the referral section distinguishes initial workforce orientation from later participation. Minimum-service county residents have a different rule under A-1832.1: participation is voluntary and ending it does not produce a noncompliance penalty. Cash assistance is calculated separately. HHSC's C-111 table effective October 1, 2026 lists three-person maximum grants of $267 for non-caretaker cases, $388 for caretaker cases without a second parent and $425 for caretaker cases with a second parent. These are category maximums, not guaranteed monthly payments or an individualized eligibility result. Confirm actual county designation, household classification, exemptions and notices with HHSC or Workforce Solutions.",
     "Texas TANF employment policy operates through multiple agencies and local workforce boards, which makes the sequence important. HHSC handles major eligibility and exemption functions, while TWC and Workforce Solutions administer Choices employment services for many applicants and recipients. Orientation can occur before final approval, and an approved recipient can then receive an individualized employment plan. KTR will identify where a person is in that process instead of describing every TANF applicant as already subject to the same final work assignment.",
     "Exemptions and good cause are different concepts. An exemption can remove or alter the ordinary participation requirement because the person or family meets a defined rule, while good cause can address a barrier affecting a person who would otherwise be expected to participate. Child care, transportation, health, family circumstances, domestic violence, local service availability, or other recognized factors may affect administration under applicable rules. The tracker will rely on current program materials for the actual standard rather than assuming any hardship automatically excuses participation or that no exceptions exist.",
     "Allowable activities are broader than immediate unsubsidized employment. Job search, education, vocational training, work experience, on-the-job training, community service, and other approved activities can be part of the employment plan. The policy goal is movement toward self-sufficiency, so the page should distinguish activity hours from outcomes. A participant can satisfy an assigned activity without securing durable employment, while another participant may move rapidly into a job and need less time in a training program. Both should be measured against the program's actual objectives.",
@@ -82,8 +85,14 @@ const tanfWorkParticipation: PolicyTracker = {
   ],
   watchFor: [
     ...tanfBase.watchFor,
+    "HHSC's current county-service and exemption instructions, annual cash-grant table updates, actual individual notices and TWC employment outcomes; never infer eligibility from the example maximums.",
     "Outcome reporting that connects Choices participation and support services with employment, earnings, retention, case closure, and repeat assistance",
     "Changes to exemption, good-cause, sanction, participation-hour, or allowable-activity rules in Texas or federal TANF policy",
+  ],
+  sources: [
+    ...tanfBase.sources,
+    { label: "HHSC — Texas Works Handbook A-1830 employment-service actions", url: "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1830-esp-actions", primary: true },
+    { label: "HHSC — Texas Works Handbook C-110 TANF budgetary allowances", url: "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf", primary: true },
   ],
 };
 

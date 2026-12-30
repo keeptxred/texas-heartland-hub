@@ -40,14 +40,17 @@ const higherEducationDei: PolicyTracker = {
 const foreignAdversaryProperty: PolicyTracker = {
   ...foreignPropertyBase,
   updated: reviewed,
+  currentStatus: "The existing SB 17 statutory restrictions apply subject to their defined coverage and exemptions. On October 9, 2026 the Attorney General announced a strengthened implementation-rule proposal, including plans for a covered-property registry and reporting mechanism involving earlier acquisitions. These are dated proposals, not established adoption or evidence that a registry is operating. Any actual enforcement or divestiture still requires the applicable legal authority and case-specific facts.",
   keyFacts: [
     ...foreignPropertyBase.keyFacts,
+    "The Attorney General's October 9, 2026 announcement describes a proposed registry that would include covered property acquired before the statute's effective date and a proposed reporting mechanism. It does not establish a blanket retroactive ownership prohibition.",
     "Citizenship, lawful permanent residence, entity ownership, control, domicile, designated-country status, and the type of property interest can affect coverage; nationality shorthand is not a reliable substitute for the statutory definitions.",
     "An Attorney General investigation, notice, filed enforcement action, trial-court finding, and completed divestiture are distinct stages and should not be reported as if a prohibited acquisition has been finally established at the first step.",
     "The Texas statute concerns acquisition of covered real-property interests and is analytically separate from federal national-security review, sanctions, immigration status, or Texas investment-divestment laws aimed at securities holdings.",
   ],
   context: [
     ...foreignPropertyBase.context,
+    "The October 9 announcement adds a reader-relevant distinction from the original framework. The proposed administrative rules would develop a plan for a searchable registry of property held by entities meeting SB 17 definitions, including earlier acquisitions, and would provide a way to report those earlier transactions. The office separately announced that it was developing plans for an enforcement task force. Those statements concern contemplated transparency and administration; they do not establish that the portal or task force is operational, that a reported transaction is unlawful, or that lawfully acquired property has been ordered sold. The March 2026 Texas Register proposal separately stated its transaction applicability as acquisitions on or after September 1, 2025. Follow the final rule text, effective date and court record before drawing legal conclusions about either proposal. This reference is informational, not legal advice.",
     "SB 17 should be read through its categories and exceptions rather than through ethnic or nationality labels. The statute identifies governments, entities, and individuals connected to designated countries while expressly exempting U.S. citizens and lawful permanent residents and creating other defined exceptions. A person's birthplace or surname is therefore not evidence that a transaction is prohibited. KTR will identify the statutory category, ownership or control relationship, residency or immigration status when legally relevant, and property interest before describing a transaction as covered.",
     "Property type matters because the law's definition reaches more than a conventional house or farm. Agricultural, commercial, industrial, residential, mineral, groundwater, timber, and water-right interests can fall within the framework. That breadth makes title records, entity structures, lease terms, mineral interests, and transaction documents important evidence. The tracker will state what interest was actually acquired rather than treating every connection to Texas land as fee-simple ownership of acreage.",
     "Enforcement also has a process. Attorney General investigative authority can lead to civil proceedings, and a court can order divestiture after the legal requirements are met. An investigation is not a final adjudication. Likewise, a lawsuit may raise constitutional, federal-preemption, due-process, equal-protection, property-rights, or statutory-interpretation defenses that remain unresolved while the case proceeds. KTR will preserve the procedural posture so a press release announcing enforcement does not become a claim that a court has already found a violation.",
@@ -57,8 +60,14 @@ const foreignAdversaryProperty: PolicyTracker = {
   ],
   watchFor: [
     ...foreignPropertyBase.watchFor,
+    "Actual adopted Chapter 67 rule text and effective date, operational registry or task-force records, and case-specific judicial determinations; preserve distinctions between date of ownership, reporting, prohibited acquisition and divestiture.",
     "Dated designation records that alter which countries, governments, organizations, or entities fall within the statutory framework",
     "Final court orders or appellate decisions defining coverage, exceptions, constitutional limits, or the divestiture remedy",
+  ],
+  sources: [
+    ...foreignPropertyBase.sources,
+    { label: "Texas Attorney General — October 9, 2026 proposed SB 17 enforcement-rule changes", url: "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-proposes-stronger-rules-protect-texas-land-foreign-adversaries-including", primary: true },
+    { label: "Texas Register — March 27, 2026 proposed Chapter 67", url: "https://www.sos.state.tx.us/texreg/pdf/backview/0327/0327is.pdf#page=14", primary: true },
   ],
 };
 

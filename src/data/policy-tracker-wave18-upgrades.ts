@@ -67,14 +67,18 @@ const schoolChoice: PolicyTracker = {
 const water: PolicyTracker = {
   ...waterBase,
   updated: reviewed,
+  currentStatus: "TWDB's one-time Texas Water Supply Corporations grant opportunity provides up to $50 million from the Texas Water Fund through two existing assistance funds. The agency lists January 13, 2027 at 11:59 p.m. Central as the application deadline. This targeted opportunity is separate from long-term statewide financing, construction and delivery of water.",
   keyFacts: [
     ...waterBase.keyFacts,
+    "TWDB limits this grant opportunity to water supply corporations with existing residential customers; organizations primarily serving industrial or commercial customers are excluded. It covers eligible infrastructure projects at 100 percent grant funding under its implementation plan.",
+    "The January 13, 2027 deadline is for submission through TWDB's online application system; a complete application does not guarantee selection, payment, completed infrastructure, or additional water supply.",
     "A water right, groundwater authorization, regional-plan strategy, state-plan listing, financing commitment, environmental permit, construction contract, completed facility, and delivered firm supply are separate project milestones.",
     "Surface water and groundwater operate under different Texas legal frameworks, and local groundwater districts can have materially different rules; a statewide statement about 'Texas water rights' can therefore be misleading without identifying the source and jurisdiction.",
     "Reservoir storage, permitted diversion, modeled yield, contracted supply, treatment capacity, conveyance capacity, and actual customer demand are different quantities and should not be compared as though they measure the same available water.",
   ],
   context: [
     ...waterBase.context,
+    "The December 7, 2026 final-review webinar and the agency's application page supply the practical starting point for applicants: complete the opportunity-specific household-income worksheet and online materials in the order TWDB lists. Eligible water infrastructure can address conservation and water losses as well as supply. The up-to-$50-million program allocation is not an amount guaranteed to each corporation and should not be combined with separate grant programs as if their eligibility and financing terms were identical.",
     "Texas water policy starts with the source. Surface water is generally administered through state water-right and permitting systems, while groundwater has historically reflected the rule of capture subject to statutory limits and groundwater-conservation-district regulation. Cities, river authorities, utilities, irrigation districts, industries, landowners, and rural systems can therefore operate under different legal authorities. KTR will identify the source, permit or local rule, basin or aquifer, and responsible entity before describing a dispute as a statewide shortage or property-rights conflict.",
     "Planning is also a staged process. Regional planning groups develop strategies and needs assessments that feed into the State Water Plan, but inclusion in a plan does not mean a project is financed, permitted, constructed, or delivering water. Some strategies depend on conservation, reuse, groundwater, new reservoirs, aquifer storage, desalination, transfers, or other infrastructure. The tracker will show whether a proposal is merely modeled, selected as a strategy, funded for planning, under design, permitted, under construction, or operating.",
     "Project capacity needs consistent units and assumptions. A reservoir's physical storage is not the same as dependable yield during drought, and a treatment plant's nameplate capacity is not the same as firm raw-water supply or distribution capacity. Population projections, drought-of-record assumptions, evaporation, conveyance losses, contractual rights, and operating constraints can change the amount available to customers. KTR will preserve the metric and planning horizon so large acre-foot or gallon figures are not used without explaining what they actually represent.",
@@ -85,8 +89,13 @@ const water: PolicyTracker = {
   ],
   watchFor: [
     ...waterBase.watchFor,
+    "TWDB's January 13, 2027 application deadline, any official change, subsequent decisions, agreements, disbursements and project completion for the separate water supply corporations opportunity.",
     "Project-level movement from planning and financing through permits, land acquisition, construction, commissioning, and dependable delivered supply",
     "Regional and statewide evidence comparing projected demand, firm supply, drought performance, financing costs, and customer-rate impacts using consistent units",
+  ],
+  sources: [
+    ...waterBase.sources,
+    { label: "Texas Water Development Board — Texas Water Supply Corporations grant, December 2026 final-review materials and application deadline", url: "https://www.twdb.texas.gov/financial/programs/TWSCG/index.asp", primary: true },
   ],
 };
 

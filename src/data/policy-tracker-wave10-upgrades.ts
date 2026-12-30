@@ -15,14 +15,17 @@ const violentBailBase = requireWave10Tracker("violent-offense-bail");
 const schoolLibraryMaterials: PolicyTracker = {
   ...schoolLibraryBase,
   updated: reviewed,
+  currentStatus: "TEA's October 7, 2026 Senate Education Committee briefing reports that the State Board of Education approved revised TSLAC collection standards January 30, 2026, effective March 10. It also reports publication of the library challenge form and district guidance under SB 13. A challenge, an individual parental restriction, and a districtwide removal remain separate decisions; this limited update does not certify any district's compliance or later court disposition.",
   keyFacts: [
     ...schoolLibraryBase.keyFacts,
+    "TEA's October 7, 2026 monitoring report records that amended statewide library collection-development standards took effect March 10, 2026, and identifies the published challenge form required for district use.",
     "Library acquisition, a parent's restriction for that parent's child, a formal challenge to a title, board approval of proposed acquisitions, and classroom assignment are different actions governed by different procedures and should not be collapsed into a single claim that a book was 'banned.'",
     "TEA model policies and guidance assist districts with implementation, but the enacted Education Code controls when guidance, a local policy, or a public statement uses broader or narrower language than the statute.",
     "A district's compliance record can include catalog access, notices, board agendas, acquisition lists, challenge decisions, advisory-council records, and parental-control tools; the presence of one of those items does not establish compliance with every statutory requirement.",
   ],
   context: [
     ...schoolLibraryBase.context,
+    "The October briefing provides a practical distinction for readers following a local dispute. Its challenge-form instructions require district receipt followed by transmission to an established advisory council within five days and a council recommendation within 90 days of council receipt. If no council exists, the form instead specifies action at the first open board meeting after day 90. The instructions require restricting student access to the challenged item until district action; that interim restriction is not a final removal. The board's disposition and any subsequent appeal are separate from the form's filing. The briefing also reports that retained material cannot be challenged again for two years; check the controlling statute and applicable court orders before relying on a deadline in an individual case. This is informational, not legal advice.",
     "SB 13 creates a process-heavy framework, so the first reporting task is to identify what action actually occurred. A district can consider a proposed purchase, approve an acquisition list, let an individual parent restrict a child's access, receive a challenge to an existing title, or remove material after review. Those events have different legal and practical meanings. KTR will name the stage, decision maker, title or category involved, and governing policy instead of using 'ban' or 'censorship' as a substitute for the administrative record.",
     "Board approval is another point where chronology matters. The statute requires public-board involvement in proposed library acquisitions under defined procedures, while districts also operate catalogs and existing collections accumulated under older rules. A board vote on a proposed acquisition should not be described as a statewide judgment on a title, and a title already in a collection may enter a separate challenge or review process. The tracker will preserve meeting dates, agenda materials, vote results, and whether a decision concerns a new purchase or material already owned.",
     "Parental controls are individualized in important ways. A parent's ability to identify material that the parent's own child may not check out is different from a districtwide removal available to no students. KTR's editorial support for parental authority is strongest when the mechanism is described accurately: what information parents can see, how they submit restrictions, whether the system records them reliably, and what happens if a restricted item is nevertheless checked out. Those implementation details are more useful than assuming every parental objection must produce the same districtwide result.",
@@ -32,8 +35,13 @@ const schoolLibraryMaterials: PolicyTracker = {
   ],
   watchFor: [
     ...schoolLibraryBase.watchFor,
+    "District challenge-form, receipt, council recommendation, board action and appeal records under the October 2026 TEA briefing; check any subsequent statutory or court change.",
     "District implementation records showing whether catalog access, individualized parental restrictions, acquisition approval, challenges, and appeals function as separate statutory processes",
     "Final court decisions distinguishing school-library acquisition or access rules from classroom instruction and clarifying any First Amendment or due-process limits",
+  ],
+  sources: [
+    ...schoolLibraryBase.sources,
+    { label: "TEA — October 7, 2026 Senate Education Committee SB 13 monitoring report", url: "https://tea.texas.gov/about-tea/government-relations-and-legal/government-relations/2026-sen-ed-tea-monitoring-sb-13-final.pdf", primary: true },
   ],
 };
 

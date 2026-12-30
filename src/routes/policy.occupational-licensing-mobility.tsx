@@ -1,10 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { POLICY_TRACKERS_WAVE7 } from "@/data/policy-trackers-wave7";
+import { getAnyPolicyTracker } from "@/data/policy-trackers-all";
+import { isPolicyTrackerIndexable } from "@/lib/policy-tracker-indexability";
 import { PolicyTrackerPage, policyTrackerHead } from "@/components/policy-tracker-page";
 
-const tracker = POLICY_TRACKERS_WAVE7.find((item) => item.slug === "occupational-licensing-mobility")!;
+const tracker = getAnyPolicyTracker("occupational-licensing-mobility")!;
 
 export const Route = createFileRoute("/policy/occupational-licensing-mobility")({
-  head: () => policyTrackerHead(tracker),
+  head: () => {
+    const head = policyTrackerHead(tracker);
+    const robots = isPolicyTrackerIndexable(tracker)
+      ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      : "noindex,follow";
+    return { ...head, meta: head.meta.map((item) => {
+      if (item.name === "robots") return { ...item, content: robots };
+      return item;
+    }) };
+  },
   component: () => <PolicyTrackerPage tracker={tracker} />,
 });

@@ -10,12 +10,12 @@ export const POLICY_TRACKERS_WAVE16: PolicyTracker[] = [
     description: "Track the Texas SCOPE Act, digital-service duties involving minors, parental controls, harmful-content provisions, advertising restrictions, age requirements, Attorney General enforcement, and current federal litigation.",
     updated: reviewed,
     quickAnswer: "Texas HB 18, the Securing Children Online through Parental Empowerment (SCOPE) Act, took effect September 1, 2024 except for its school-device article, which took effect earlier. Current Business & Commerce Code Chapter 509 regulates covered digital services used by minors, but multiple provisions have been litigated and the law cannot accurately be described as either fully blocked or fully upheld.",
-    currentStatus: "On July 24, 2026, the Fifth Circuit issued a consolidated decision in challenges to HB 18. The court affirmed the preliminary injunction against the monitoring-and-filtering requirement in the CCIA/NetChoice case on federal Section 230 preemption grounds. In the separate SEAT case, it vacated and remanded portions of the preliminary injunction because the plaintiffs had not established standing for several challenged provisions, while describing the age-verification challenge as foreclosed by subsequent Supreme Court precedent. Other unchallenged or non-enjoined portions of Chapter 509 remain a separate question from those specific rulings.",
+    currentStatus: "The Fifth Circuit granted rehearing en banc on October 28, 2026 in Nos. 24-50721 and 25-50096 and expressly vacated its July 24 panel opinion. The earlier panel ruling is historical, not current appellate authority; the federal appeal remains a distinct unresolved proceeding. A separate Travis County order signed December 20, 2026 and filed December 21 found a violation of the SCOPE Act's parental-verification and supervision requirements in the TikTok case, but left the number of violations and claims involving minors' identifying information unresolved. Neither ruling establishes a final outcome for every Chapter 509 provision.",
     keyFacts: [
       "HB 18 created the SCOPE Act and current Business & Commerce Code Chapter 509 governing use of certain digital services by minors.",
       "The statute includes parental-management duties, restrictions involving known minors and advertising, and provisions addressing harmful material and specified age verification.",
-      "The Fifth Circuit's July 24, 2026 decision left a preliminary injunction in place against the CCIA plaintiffs' challenged monitoring-and-filtering requirement because the panel majority held it preempted by 47 U.S.C. Section 230.",
-      "The same appellate decision vacated and remanded the SEAT plaintiffs' preliminary injunction in part for standing deficiencies and said their age-verification challenge was foreclosed by later Supreme Court precedent; that procedural result is not a blanket merits ruling on every SCOPE Act provision.",
+      "Historically, the July 24, 2026 panel opinion addressed monitoring-and-filtering, Section 230 preemption, standing and age-related issues. The October 28 en banc order vacated that panel opinion; its conclusions cannot be treated as the current appellate holding.",
+      "The consolidated federal rehearing is separate from the Texas district-court TikTok proceeding. The December 20 state order granted part of the State's requested summary judgment on parental supervision and verification, while leaving factual disputes about minors' identifying information and the number of violations for later resolution.",
     ],
     context: [
       "KTR's editorial position favors meaningful parental authority and child-safety protections online while recognizing that state mandates must comply with the First Amendment, federal preemption rules, and privacy constraints. The factual tracker therefore separates enacted text from provisions affected by specific court orders.",
@@ -23,14 +23,16 @@ export const POLICY_TRACKERS_WAVE16: PolicyTracker[] = [
     ],
     watchFor: [
       "Further Fifth Circuit or U.S. Supreme Court proceedings in the HB 18 challenges",
-      "District-court proceedings on remand following the July 24, 2026 appellate decision",
+      "En banc proceedings following the October 28, 2026 order and any later operative district or appellate orders",
       "Attorney General enforcement of provisions not subject to an operative injunction",
       "Legislation amending Chapter 509 in response to litigation, technology changes, or federal law",
     ],
     sources: [
       { label: "Texas Legislature Online — HB 18 enrolled text", url: "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB00018F.htm", primary: true },
       { label: "Texas Legislature Online — HB 18 bill stages", url: "https://capitol.texas.gov/billlookup/BillStages.aspx?Bill=HB18&LegSess=88R", primary: true },
-      { label: "Fifth Circuit — CCIA / SEAT v. Paxton, July 24, 2026 (opinion mirror)", url: "https://law.justia.com/cases/federal/appellate-courts/ca5/24-50721/24-50721-2026-07-24.html" },
+      { label: "Historical July 24, 2026 panel opinion (vacated October 28)", url: "https://law.justia.com/cases/federal/appellate-courts/ca5/24-50721/24-50721-2026-07-24.html" },
+      { label: "Fifth Circuit — October 28, 2026 en banc rehearing and vacatur order", url: "https://www.ca5.uscourts.gov/opinions/pub/25/25-50096-CV1.pdf", primary: true },
+      { label: "Travis County 250th District Court — December 20, 2026 partial SCOPE Act judgment order", url: "https://www.texasattorneygeneral.gov/sites/default/files/images/press/TikTok%20MSJ.pdf", primary: true },
       { label: "Texas Business & Commerce Code", url: "https://statutes.capitol.texas.gov/?link=BC", primary: true },
     ],
     related: [

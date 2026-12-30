@@ -65,14 +65,17 @@ const charterSchools: PolicyTracker = {
 const consumableHempCannabis: PolicyTracker = {
   ...hempBase,
   updated: reviewed,
+  currentStatus: "The 2025 SB 3 veto did not repeal Texas' existing hemp rules. On December 10, 2026, DSHS and TABC jointly told licensees that they would continue applying Texas law despite federal definition changes then scheduled for December 11. The notice does not determine federal enforcement or establish that every product permitted under state law is federally lawful. The agencies may change their position in response to legislation or court orders.",
   keyFacts: [
     ...hempBase.keyFacts,
+    "The December 10, 2026 joint DSHS/TABC notice separates continuing Texas regulatory enforcement from potential federal changes. It identifies interstate shipment and financing as separate federal compliance concerns.",
     "A vetoed bill, existing Chapter 443 statute, DSHS consumable-hemp rule, controlled-substance scheduling action, court injunction, retailer license, and Compassionate-Use authorization are separate legal authorities and should be reported separately.",
     "Delta-9 concentration rules, treatment of delta-8 or other cannabinoids, product manufacturing standards, retail licensing, age or marketing restrictions, and controlled-substance scheduling can change through different legal processes.",
     "The legal status of a product should be tied to its actual composition, source, regulatory category, current court orders, and effective rules rather than inferred from broad labels such as hemp, THC, CBD, cannabis, or marijuana.",
   ],
   context: [
     ...hempBase.context,
+    "A Texas license or registration is not proof of federal permission. In its December 10, 2026 notice, the state told businesses that a change in the federal definition was scheduled for the next day. It also explained that state regulators would continue applying Texas law and could not determine federal enforcement. For readers comparing a Texas retail product, shipping it across state lines, or evaluating a business's license, distinguish the relevant state product rules from the federal rule applicable to the transaction. That notice does not establish the final federal effective date, any subsequent federal court action, or the legality of an individual product. This reference is informational, not legal advice.",
     "Texas hemp coverage needs strict version control because statutes, agency rules, scheduling actions, and court orders can operate at the same time. The veto of SB 3 means that bill's proposed restrictions did not become law, but the veto did not erase Chapter 443 or existing agency authority. KTR will identify the legal source for each claim—enacted statute, current DSHS rule, controlled-substance schedule, or court order—so readers are not told that a failed proposal governs the market or that existing regulation disappeared with the veto.",
     "Product categories require equally careful language. Delta-9 THC concentration, delta-8 or other cannabinoid content, intoxicating effect, manufacturing method, food or beverage format, inhalable products, and medical cannabis can trigger different questions. A package marketed as 'hemp' is not by itself proof of compliance, and the word 'cannabis' is too broad to establish which Texas program applies. The tracker will describe the product characteristic or regulatory classification actually used by the controlling source.",
     "Agency rulemaking and scheduling are different mechanisms. DSHS can administer the Consumable Hemp Program under statutory authority, while controlled-substance scheduling has its own legal consequences and procedures. A rule about manufacturing, testing, labeling, or retail practice does not necessarily answer whether a cannabinoid is scheduled, and a scheduling action does not automatically create the same licensing rules as Chapter 443. KTR will preserve effective dates and link the specific agency action so later changes can be compared against the correct baseline.",
@@ -82,8 +85,13 @@ const consumableHempCannabis: PolicyTracker = {
   ],
   watchFor: [
     ...hempBase.watchFor,
+    "Federal implementation or court action after the December 10, 2026 notice, and any resulting changes to Texas DSHS/TABC guidance; do not infer federal permission from state licensing.",
     "Effective DSHS rules, controlled-substance scheduling changes, and final court orders that alter the legal treatment of specific cannabinoids or product categories",
     "Enacted legislation that replaces the vetoed SB 3 approach and clearly defines licensing, age, product, testing, marketing, possession, or enforcement rules",
+  ],
+  sources: [
+    ...hempBase.sources,
+    { label: "DSHS/TABC — December 10, 2026 joint federal hemp-definition notice", url: "https://www.dshs.texas.gov/sites/default/files/CP-Hemp/docs/pdf/dshs-tabc-hemp-notice.pdf", primary: true },
   ],
 };
 
