@@ -163,10 +163,22 @@ jobs:
           ' /tmp/newsroom-generation-diagnostics.json
       - name: Check live ingestion and both publication sites
         id: strict_source
+        if: github.event_name != 'workflow_run'
         env:
           KTR_BASE_URL: ${{ env.AUTOMATION_ORIGIN }}
           TEXASDEFINED_BASE_URL: https://texasdefined.com
         run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/smoke-live-newsroom.mjs
+      - name: Verify exact deployed content-only source receipt without ingestion
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          KTR_BASE_URL: ${{ env.AUTOMATION_ORIGIN }}
+          TEXASDEFINED_BASE_URL: https://texasdefined.com
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+        run: node --import ./scripts/news/worker-origin-canonical-fetch.mjs scripts/news/postdeploy-content-smoke.mjs postdeploy "$DEPLOY_SHA" "$DEPLOY_RUN"
       - name: Close exact scheduled composite source receipt
         id: composite_close
         if: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && steps.composite_open.outcome == 'success' && steps.composite_open.outputs.eligible == 'true' && steps.strict_source.outcome == 'success' }}

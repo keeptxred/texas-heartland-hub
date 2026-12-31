@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   id-token: write
 
 concurrency:
@@ -24,7 +25,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - name: Verify content-only upstream release is not a research write trigger
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100")"
+          job="$(jq -er '[.jobs[] | select(.name=="Post-deploy newsroom smoke" and .conclusion=="success")] | if length==1 then .[0].id else error("missing exact smoke job") end' <<< "$jobs")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" | node -e '
+            let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>{
+              const m=s.split(/\r?\n/).filter(x=>/Z CONTENT_ONLY_POSTDEPLOY_SOURCE_RECEIPT \{/.test(x));
+              if(m.length!==1)throw Error("No exact content-only upstream proof");
+              const p=JSON.parse(m[0].split("CONTENT_ONLY_POSTDEPLOY_SOURCE_RECEIPT ")[1]);
+              if(p.class!=="verified-content-only"||p.targetSha!==process.env.HEAD_SHA||String(p.targetOrdinaryRun)!==process.env.RUN_ID)throw Error("Unverified upstream release class");
+              console.log("Content-only release: natural scheduled research remains unchanged; no postdeploy research POST.");
+            });
+          '
       - name: Collect event-specific primary evidence without publishing
+        if: github.event_name != 'workflow_run'
         shell: bash
         run: |
           set -euo pipefail

@@ -105,6 +105,13 @@ jobs:
 
           echo "production_state=${production_state:-none}"
           if [[ "$production_state" == 'success' ]]; then
+            source_state="$(gh api "repos/$REPOSITORY/commits/$main_sha/status" --jq '[.statuses[] | select(.context == "keeptxred-content-only-source")][0].state // ""')"
+            if [[ "$source_state" != 'success' ]]; then
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              echo "Production Worker has a health receipt but content-only source proof is ${source_state:-missing}; no full certification and no legacy replay."
+              if [[ "$source_state" == pending ]]; then exit 0; fi
+              exit 1
+            fi
             court_html="$(curl --retry 8 --retry-delay 2 --retry-all-errors --connect-timeout 10 --max-time 60 --fail-with-body --silent --show-error \
               -H 'x-keeptxred-deployment-smoke: canonical' \
               -H 'cache-control: no-cache' \
@@ -149,8 +156,15 @@ jobs:
             exit 0
           fi
 
+          # Never fall back around a failed exact-main protected source/class gate.
+          failed_verified_run_id="$(gh api "repos/$REPOSITORY/actions/workflows/deploy-cloudflare-after-verify.yml/runs?branch=main&per_page=100" --jq '.workflow_runs[] | select(.status=="completed" and .conclusion!="success") | [.id,.head_sha] | @tsv' | awk -v expected="$main_sha" '$2==expected{print $1;exit}')"
+          if [[ -n "$failed_verified_run_id" ]]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Protected ordinary release $failed_verified_run_id failed for exact main; no legacy bypass or unbounded automatic retry. Review its source/class proof."
+            exit 0
+          fi
           echo "deploy=true" >> "$GITHUB_OUTPUT"
-          echo "Verified main $main_sha is not recorded as current in production; deployment is required."
+          echo "Verified main $main_sha is not recorded as current in production; protected ordinary deployment is required."
 
       - name: Dispatch exact verified main to production custom domain
         id: dispatch
@@ -169,20 +183,19 @@ jobs:
             exit 0
           fi
 
-          before_id="$(gh api "repos/$REPOSITORY/actions/workflows/deploy-cloudflare-production.yml/runs?event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].id // 0')"
+          before_id="$(gh api "repos/$REPOSITORY/actions/workflows/deploy-cloudflare-after-verify.yml/runs?event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].id // 0')"
 
-          gh workflow run deploy-cloudflare-production.yml \
+          gh workflow run deploy-cloudflare-after-verify.yml \
             --repo "$REPOSITORY" \
             --ref main \
-            -f activate_custom_domain=true \
-            -f production_hostname=keeptxred.com
+            -f verified_sha="$MAIN_SHA"
 
           run_id=''
           run_sha=''
           run_url=''
           for attempt in $(seq 1 30); do
             run_record="$(gh api \
-              "repos/$REPOSITORY/actions/workflows/deploy-cloudflare-production.yml/runs?event=workflow_dispatch&per_page=10" \
+              "repos/$REPOSITORY/actions/workflows/deploy-cloudflare-after-verify.yml/runs?event=workflow_dispatch&per_page=10" \
               --jq ".workflow_runs[] | select(.id > $before_id) | [.id, .head_sha, .html_url] | @tsv" \
               | head -n 1)"
             if [[ -n "$run_record" ]]; then
@@ -415,24 +428,18 @@ jobs:
           run_json="$(gh api "repos/$REPOSITORY/actions/runs/$DEPLOY_RUN_ID")"
           jq -e --arg sha "$MAIN_SHA" --arg repo "$REPOSITORY" --arg id "$DEPLOY_RUN_ID" '
             (.id|tostring)==$id and .head_sha==$sha and .head_branch=="main" and .head_repository.full_name==$repo
-            and .path==".github/workflows/deploy-cloudflare-production.yml" and .event=="workflow_dispatch"
+            and .path==".github/workflows/deploy-cloudflare-after-verify.yml" and .event=="workflow_dispatch"
             and .status=="completed" and .conclusion=="success"
           ' <<< "$run_json" >/dev/null
           status_json="$(gh api "repos/$REPOSITORY/commits/$MAIN_SHA/status")"
           if ! jq -e --arg url "$DEPLOY_RUN_URL" '
             [.statuses[] | select(.context=="keeptxred-production-current")] as $rows |
-            ($rows|length)==1 and ($rows[0].target_url==$url) and ($rows[0].state=="pending" or $rows[0].state=="success")
+            ($rows|length)==1 and ($rows[0].target_url==$url) and ($rows[0].state=="success")
           ' <<< "$status_json" >/dev/null; then
             echo "Production-current status no longer belongs to this fallback dispatch; preserve the latest receipt."
             exit 0
           fi
-          gh api --method POST \
-            "repos/$REPOSITORY/statuses/$MAIN_SHA" \
-            -f state='success' \
-            -f context='keeptxred-production-current' \
-            -f description='Verified fallback deployment and authority smoke are current' \
-            -f target_url="$DEPLOY_RUN_URL" >/dev/null
-          echo "Published keeptxred-production-current=success for $MAIN_SHA with the actual fallback deployment target."
+          echo "Protected ordinary deployment $DEPLOY_RUN_ID already holds the exact successful production-current receipt for $MAIN_SHA; preserve it."
 
       - name: Publish production-current failure
         if: ${{ failure() && steps.gate.outputs.main_sha != '' && (steps.dispatch.outputs.run_id != '' || steps.gate.outputs.production_current == 'true') }}

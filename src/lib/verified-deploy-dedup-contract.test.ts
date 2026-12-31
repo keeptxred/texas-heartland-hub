@@ -37,13 +37,15 @@ describe("verified Cloudflare deployment reconciliation", () => {
     expect(revalidate).not.toContain("target_url=");
   });
 
-  it("only publishes success for an actual exact fallback deploy target and preserves concurrent status", () => {
+  it("only trusts the actual protected ordinary fallback receipt and preserves concurrent status", () => {
     const publish = ensure.slice(ensure.indexOf("- name: Publish production-current success"), ensure.indexOf("- name: Publish production-current failure"));
     expect(publish).toContain("if: ${{ success() && steps.deployment.outputs.success == 'true' }}");
     expect(publish).toContain("DEPLOY_RUN_URL: ${{ steps.dispatch.outputs.run_url }}");
-    expect(publish).toContain('.path==".github/workflows/deploy-cloudflare-production.yml"');
+    expect(publish).toContain('.path==".github/workflows/deploy-cloudflare-after-verify.yml"');
     expect(publish).toContain('($rows|length)==1 and ($rows[0].target_url==$url)');
-    expect(publish).toContain('-f target_url="$DEPLOY_RUN_URL"');
+    expect(publish).toContain('($rows[0].state=="success")');
+    expect(publish).toContain('preserve it.');
+    expect(publish).not.toContain('gh api --method POST');
     expect(publish).not.toContain("ENSURE_RUN_URL");
   });
 
@@ -64,9 +66,14 @@ describe("verified Cloudflare deployment reconciliation", () => {
     expect(ensure).toContain('expected="$main_sha"');
     expect(ensure).toContain('if [[ -n "$active_verified_run_id" ]]');
     const guard = ensure.indexOf('active_verified_run_id="$(gh api');
-    const fallback = ensure.indexOf('echo "Verified main $main_sha is not recorded as current in production; deployment is required."');
+    const fallback = ensure.indexOf('echo "Verified main $main_sha is not recorded as current in production; protected ordinary deployment is required."');
     expect(guard).toBeGreaterThan(0);
     expect(fallback).toBeGreaterThan(guard);
+    expect(ensure).toContain('gh workflow run deploy-cloudflare-after-verify.yml');
+    expect(ensure).toContain('-f verified_sha="$MAIN_SHA"');
+    expect(ensure).not.toContain('gh workflow run deploy-cloudflare-production.yml');
+    expect(ensure).toContain('no legacy bypass or unbounded automatic retry');
+    expect(ensure).toContain('keeptxred-content-only-source');
   });
 
   it("keeps strict deployment gates and serializes both production entrypoints", () => {
