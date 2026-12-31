@@ -126,6 +126,7 @@ function CommitteePage() {
       <header className="mt-6 rounded-2xl border bg-card p-8">
         <p className="text-sm font-bold uppercase text-primary">{committee.chamber} committee</p>
         <h1 className="mt-2 text-4xl font-bold">{committee.committee_name}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Selected stored record: Legislature {committee.legislature_number}, session {committee.session_code}. This profile URL selects one synchronized record; check the official committee source for the intended chamber and session.</p>
         {committee.description ? <p className="mt-4 text-lg text-muted-foreground">{committee.description}</p> : null}
         {committee.source_url ? <a className="mt-5 inline-block font-semibold text-primary hover:underline" href={committee.source_url} target="_blank" rel="noreferrer">Official committee source →</a> : null}
       </header>

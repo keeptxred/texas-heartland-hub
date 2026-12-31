@@ -42,8 +42,11 @@ const TRUST_BY_PATH: Record<string, TrustConfig> = {
     title: 'Legislative committee directory sources',
     sources: [
       { name: 'Texas Legislature Online', url: TLO, note: 'Official Texas legislative committees, members, meetings and bill history.' },
+      { name: 'Official committee menu', url: 'https://capitol.texas.gov/mnucommittees.aspx' },
+      { name: 'Official House committee meetings', url: 'https://capitol.texas.gov/Committees/MeetingsHouse.aspx' },
+      { name: 'Official Senate committee meetings', url: 'https://capitol.texas.gov/Committees/MeetingsSenate.aspx' },
     ],
-    methodology: 'Committee records are normalized into canonical committee pages and linked to referred bills and legislative activity. Committee names or relationships are not inferred when the source record is missing; official Legislature records control if synchronized data lags.',
+    methodology: 'Synchronized records are grouped by chamber and committee identifier. Shared or uncertain profile identifiers are not linked as though they uniquely represent a chamber or session. The historical worked example reconciles notice, minutes, public-comment compilation and subsequent recorded committee vote. Official Legislature records control if synchronized data lags.',
     lastVerified: 'Committee directory source hierarchy reviewed August 11, 2026. Individual committee and bill records carry their own newer action or source dates when available.',
   },
   '/citation-guide': {
