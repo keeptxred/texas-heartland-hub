@@ -181,3 +181,11 @@ export function reviewedKissCutBuyerOptions(productId: string, offers: readonly 
         typeof o.size === "string" && nominalSizes.includes(o.size) && Number.isFinite(o.price) && o.price > 0)) return null;
   return [...offers].sort((a,b) => nominalSizes.indexOf(a.size!) - nominalSizes.indexOf(b.size!));
 }
+
+/** Identify supplier-hosted mockup URLs, not copyright or license entitlement.
+ * Do not infer actual pixel dimensions or a physical product photograph. */
+export function isReviewedPrintifyMockup(productId: string, image: string): boolean {
+  if (!(REVIEWED_KISS_CUT_BUYER_IDS as readonly string[]).includes(productId)) return false;
+  const prefix = "https://images.printify.com/mockup/" + productId + "/";
+  return image.startsWith(prefix) && /^[0-9]+\/[0-9]+\/[a-z0-9-]+\.(?:jpe?g|png|webp)(?:\?[^#\s]*)?$/i.test(image.slice(prefix.length));
+}
