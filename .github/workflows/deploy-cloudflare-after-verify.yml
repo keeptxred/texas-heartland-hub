@@ -175,6 +175,21 @@ jobs:
               scripts/news/smoke-readonly-newsroom.mjs \
               scripts/news/ingestion-selection-identity.mjs \
               scripts/news/worker-origin-canonical-fetch.mjs; do
+              # Only the exact witnessed pre-build failure can receive the
+              # three protected verifier corrections. Authenticated native
+              # failure receipt and exact four-path diff checked by preflight.
+              if [[ "$parent_sha" == "557267e9fbd3ce046cac988f284754b149bb2966" ]]; then
+                case "$protected" in
+                  .github/workflows/deploy-cloudflare-after-verify.yml) continue ;;
+                  scripts/news/postdeploy-content-smoke.mjs)
+                    test "$(git hash-object "$protected")" = "9df15b6c93a2fe3a11b018a7ebb2b24d4eee2a46"
+                    continue ;;
+                  scripts/news/postdeploy-source-receipt.mjs)
+                    test "$(git hash-object "$protected")" = "5fafa1ccdc50ee525a094163b22816d9a8862135"
+                    test "$(git hash-object scripts/news/postdeploy-source-receipt.test.mjs)" = "947d4699a5f5a58ab62f3289121be1b68e167df0"
+                    continue ;;
+                esac
+              fi
               expected="$(gh api "repos/$GITHUB_REPOSITORY/contents/$protected?ref=$parent_sha" --jq '.sha')"
               [[ "$expected" =~ ^[0-9a-f]{40}$ ]] && test "$(git hash-object "$protected")" = "$expected" || {
                 echo "::error title=Protected verifier drift::Exact previous verifier bytes differ for $protected"

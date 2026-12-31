@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {selectRotatedSourceWindow} from "../../src/lib/ingest-source-window.ts";
 import {buildIngestionSelectionIdentity} from "../../src/lib/ingest-selection-identity.ts";
 import {buildLoggedSelectionIdentity} from "./ingestion-selection-identity.mjs";
-import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,proveSignedContentReceipt,classifyContentOnly,CONTENT_PLAN_PATH,expectedReadOnlySmoke,REPOSITORY,NATURAL_WORKFLOW,ORDINARY_WORKFLOW} from "./postdeploy-source-receipt.mjs";
+import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,proveSignedContentReceipt,classifyContentOnly,CONTENT_PLAN_PATH,expectedReadOnlySmoke,REPOSITORY,NATURAL_WORKFLOW,ORDINARY_WORKFLOW,FAILED_BOOTSTRAP_SHA,BOOTSTRAP_SOURCE_SHA,FAILED_BOOTSTRAP_RUN,FAILED_BOOTSTRAP_JOB,safeJobLogArgs,proveUndeployedBootstrap} from "./postdeploy-source-receipt.mjs";
 
 const old="a".repeat(40),target="b".repeat(40),worker="11111111-1111-1111-1111-111111111111",next="22222222-2222-2222-2222-222222222222";
 const time=Date.UTC(2026,11,30,13,17,0),iso=t=>new Date(t).toISOString();
@@ -178,11 +178,32 @@ describe("authenticated natural source receipt and exact release class",()=>{
   expect(read("scripts/news/postdeploy-source-receipt.mjs")).toContain("preflight natural proof does not match independently verified original");
   expect(cli).toContain("previous main is not an independent plan-only commit");
   expect(cli).toContain("proveSignedContentReceipt");
-  expect(cli).toContain("parent(targetSha)===sourceSha");
+  expect(cli).toContain("deploymentParent(targetSha)===sourceSha");
+  expect(cli).toContain("if(direct!==FAILED_BOOTSTRAP_SHA)return direct;");
+  expect(cli).toContain("return proveUndeployedBootstrap({failedParent:parent(direct),failedStatuses,run,job,log:jobLog(job),compare:api(gh(");
+  expect(cli).toContain("cursor=deploymentParent(cursor)");
+  expect(cli).not.toContain("cursor=parent(cursor)");
   expect(cli).toContain("release_class=verified-content-only");
   expect(cli).not.toContain("release_class=explicitly-authorized-newsroom-write");
   expect(ordinary).toContain("test \"$RELEASE_CLASS\" = verified-content-only");
   expect(cli).not.toContain("SKIP_INGEST");
   expect(readOnly).toContain('no ingestion was invoked.');
  });
+});
+
+describe("exact pre-build bootstrap transport correction",()=>{
+  it("allows escaped raw log bytes only for numeric authenticated job endpoint",()=>{
+    expect(safeJobLogArgs(163543017197)).toEqual(["api","--allow-escape-sequences","repos/"+REPOSITORY+"/actions/jobs/163543017197/logs"]);
+    for(const bad of [0,-1,1.5,NaN,"163543017197","../statuses"])expect(()=>safeJobLogArgs(bad)).toThrow();
+  });
+  it("permits only the witnessed pre-build failure and exact corrective diff",()=>{
+    const run={id:FAILED_BOOTSTRAP_RUN,workflow_id:ORDINARY_WORKFLOW,repository:repo,head_repository:repo,path:".github/workflows/deploy-cloudflare-after-verify.yml",head_sha:FAILED_BOOTSTRAP_SHA,head_branch:"main",event:"workflow_run",run_attempt:1,status:"completed",conclusion:"failure"};
+    const job={id:FAILED_BOOTSTRAP_JOB,run_id:run.id,run_attempt:1,head_sha:FAILED_BOOTSTRAP_SHA,name:"deploy",status:"completed",conclusion:"failure",steps:[{name:"Verify exact content-only release and recent natural source proof",conclusion:"failure"},...["Install dependencies","Build and validate Worker package","Deploy verified revision","Record verified production-current status for deployment reconciliation"].map(name=>({name,conclusion:"skipped"}))]};
+    const failedStatuses=[{context:"keeptxred-content-only-source",state:"failure",target_url:"https://github.com/"+REPOSITORY+"/actions/runs/"+run.id}];
+    const log=iso(time)+" Error: Command failed: gh api repos/"+REPOSITORY+"/actions/jobs/163543017197/logs\n"+iso(time)+" the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway";
+    const compare={status:"ahead",behind_by:0,merge_base_commit:{sha:FAILED_BOOTSTRAP_SHA},files:[".github/workflows/deploy-cloudflare-after-verify.yml","scripts/news/postdeploy-content-smoke.mjs","scripts/news/postdeploy-source-receipt.mjs","scripts/news/postdeploy-source-receipt.test.mjs"].map(filename=>({filename,status:"modified"}))};
+    const args={failedParent:BOOTSTRAP_SOURCE_SHA,failedStatuses,run,job,log,compare};
+    expect(proveUndeployedBootstrap(args)).toBe(BOOTSTRAP_SOURCE_SHA);
+    for(const bad of [{failedParent:old},{run:{...run,run_attempt:2}},{run:{...run,head_sha:old}},{failedStatuses:[...failedStatuses,{context:"keeptxred-production-current",state:"success"}]},{job:{...job,steps:job.steps.map(s=>s.name==="Deploy verified revision"?{...s,conclusion:"success"}:s)}},{log:log+"\n"+iso(time)+" Current Version ID: "+worker},{log:"transport failed"},{compare:{...compare,files:[...compare.files,{filename:"scripts/news/smoke-live-newsroom.mjs",status:"modified"}]}},{compare:{...compare,files:compare.files.slice(1)}}])expect(()=>proveUndeployedBootstrap({...args,...bad})).toThrow();
+  });
 });

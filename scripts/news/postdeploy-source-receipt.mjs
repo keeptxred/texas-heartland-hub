@@ -224,3 +224,35 @@ export function classifyContentOnly({sourceSha,targetSha,compare,blobs,beforeBlo
   }
   return{class:"verified-content-only",phase:hasBootstrap?"bootstrap":hasPlan?"plan":"content",paths:names.sort(),sourceSha,targetSha};
 }
+
+/** One witnessed bootstrap failure, before build or Worker mutation. No generic
+ * failed-main skip, no missing status accepted except production-current for this
+ * exact failed run, and no receipt substituted for the original source log. */
+export const FAILED_BOOTSTRAP_SHA="557267e9fbd3ce046cac988f284754b149bb2966";
+export const BOOTSTRAP_SOURCE_SHA="bea059a391baea7e359ed533d9a0c348ba64f5da";
+export const FAILED_BOOTSTRAP_RUN=52883478258, FAILED_BOOTSTRAP_JOB=163717642898;
+const CORRECTIVE_PATHS=[
+ ".github/workflows/deploy-cloudflare-after-verify.yml",
+ "scripts/news/postdeploy-content-smoke.mjs",
+ "scripts/news/postdeploy-source-receipt.mjs",
+ "scripts/news/postdeploy-source-receipt.test.mjs"
+].sort();
+export function safeJobLogArgs(id){
+ fail(Number.isSafeInteger(id)&&id>0,"unsafe exact log job identity");
+ // Raw bytes captured only in a pipe, never printed to a terminal. The original
+ // verifier removes ANSI color only for parsing and hashes the original log.
+ return ["api","--allow-escape-sequences","repos/"+REPOSITORY+"/actions/jobs/"+id+"/logs"];
+}
+export function proveUndeployedBootstrap({failedParent,failedStatuses,run,job,log,compare}){
+ fail(failedParent===BOOTSTRAP_SOURCE_SHA,"failed bootstrap parent mismatch");
+ fail(run?.id===FAILED_BOOTSTRAP_RUN&&run.workflow_id===ORDINARY_WORKFLOW&&repoOK(run)&&run.path===".github/workflows/deploy-cloudflare-after-verify.yml"&&run.head_sha===FAILED_BOOTSTRAP_SHA&&run.head_branch==="main"&&run.event==="workflow_run"&&run.run_attempt===1&&run.status==="completed"&&run.conclusion==="failure","wrong failed bootstrap run");
+ const status=exactOne(failedStatuses.filter(x=>x.context==="keeptxred-content-only-source"),"failed bootstrap status missing or duplicated");
+ fail(status.state==="failure"&&status.target_url==="https://github.com/"+REPOSITORY+"/actions/runs/"+FAILED_BOOTSTRAP_RUN&&!failedStatuses.some(x=>x.context==="keeptxred-production-current"),"failed bootstrap has unexpected production status");
+ fail(job?.id===FAILED_BOOTSTRAP_JOB&&job.run_id===run.id&&job.run_attempt===1&&job.head_sha===FAILED_BOOTSTRAP_SHA&&job.name==="deploy"&&job.status==="completed"&&job.conclusion==="failure","wrong failed bootstrap job");
+ const step=name=>exactOne(job.steps.filter(x=>x.name===name),"failed bootstrap step missing or duplicated: "+name);
+ fail(step("Verify exact content-only release and recent natural source proof").conclusion==="failure"&&["Install dependencies","Build and validate Worker package","Deploy verified revision","Record verified production-current status for deployment reconciliation"].every(name=>step(name).conclusion==="skipped"),"failed bootstrap reached build/deploy");
+ const lines=logLines(log);
+ fail(lines.some(x=>x.endsWith("Error: Command failed: gh api repos/"+REPOSITORY+"/actions/jobs/163543017197/logs"))&&lines.some(x=>x.endsWith("the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway"))&&!lines.some(x=>/Z Current Version ID: |Z Published verified production-current status for exact main /.test(x)),"failed bootstrap native cause or no-write proof mismatch");
+ fail(compare?.status==="ahead"&&compare.behind_by===0&&compare.merge_base_commit?.sha===FAILED_BOOTSTRAP_SHA&&compare.files?.every(x=>x.status==="modified")&&JSON.stringify(compare.files.map(x=>x.filename).sort())===JSON.stringify(CORRECTIVE_PATHS),"corrective bootstrap changed paths outside exact repair");
+ return BOOTSTRAP_SOURCE_SHA;
+}

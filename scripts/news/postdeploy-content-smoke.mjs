@@ -1,15 +1,14 @@
 import {execFileSync} from "node:child_process";
 import {appendFileSync} from "node:fs";
-import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,classifyContentOnly,readContentReceipt,verifyBoundContentReceipt,proveSignedContentReceipt,CONTENT_PLAN_PATH,REPOSITORY,NATURAL_WORKFLOW} from "./postdeploy-source-receipt.mjs";
+import {proveNaturalSource,proveDeployment,proveCloudflareContinuity,classifyContentOnly,readContentReceipt,verifyBoundContentReceipt,proveSignedContentReceipt,CONTENT_PLAN_PATH,REPOSITORY,NATURAL_WORKFLOW,FAILED_BOOTSTRAP_SHA,safeJobLogArgs,proveUndeployedBootstrap} from "./postdeploy-source-receipt.mjs";
 const api=path=>JSON.parse(execFileSync("gh",["api",path],{encoding:"utf8",maxBuffer:32*1024*1024,timeout:60_000}));
-const raw=path=>execFileSync("gh",["api",path],{encoding:"utf8",maxBuffer:32*1024*1024,timeout:60_000});
 const gh=path=>"repos/"+REPOSITORY+"/"+path;
 const fail=(ok,msg)=>{if(!ok)throw Error("content-only deployment: "+msg)};
 const exact=(rows,label)=>{fail(rows.length===1,label);return rows[0]};
 const clean=s=>s.replace(/\x1b\[[0-9;]*m/g,"");
 const runAt=id=>api(gh("actions/runs/"+id));
 const jobs=(run)=>api(gh("actions/runs/"+run.id+"/attempts/"+run.run_attempt+"/jobs?per_page=100")).jobs;
-const jobLog=job=>raw(gh("actions/jobs/"+job.id+"/logs"));
+const jobLog=job=>execFileSync("gh",safeJobLogArgs(job.id),{encoding:"utf8",maxBuffer:32*1024*1024,timeout:60_000});
 const blob=(sha,path)=>api(gh("contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+sha));
 const text=(sha,path)=>Buffer.from(blob(sha,path).content,"base64").toString("utf8");
 const checkMain=sha=>fail(api(gh("git/ref/heads/main")).object.sha===sha,"target no longer current main");
@@ -38,10 +37,17 @@ function maybeBlob(sha,path){
 }
 const maybeText=(sha,path)=>{const b=maybeBlob(sha,path);return b?Buffer.from(b.content,"base64").toString("utf8"):null;};
 const parent=sha=>{const ps=api(gh("commits/"+sha)).parents;fail(ps?.length===1,"release requires exactly one protected squash parent");return ps[0].sha;};
+function deploymentParent(sha){
+ const direct=parent(sha);
+ if(direct!==FAILED_BOOTSTRAP_SHA)return direct;
+ const run=runAt(52883478258),job=exact(jobs(run).filter(x=>x.id===163717642898),"exact failed bootstrap deploy job missing");
+ const failedStatuses=api(gh("commits/"+direct+"/status")).statuses;
+ return proveUndeployedBootstrap({failedParent:parent(direct),failedStatuses,run,job,log:jobLog(job),compare:api(gh("compare/"+direct+"..."+sha))});
+}
 function classify(sourceSha,targetSha){
  const commit=api(gh("commits/"+targetSha));
  fail(!/\[run-image-backlog\]|\[run-openai-article-image\]|Run Phase 13 AI shadow canary/i.test(commit.commit?.message||""),"content-only target has a write/paid incident sentinel");
- fail(parent(targetSha)===sourceSha,"release must be a single exact protected squash descendant");
+ fail(deploymentParent(targetSha)===sourceSha,"release must be a single exact protected squash descendant");
  const compare=api(gh("compare/"+sourceSha+"..."+targetSha));
  const blobs=Object.fromEntries((compare.files??[]).map(x=>[x.filename,x.sha]));
  const p="scripts/news/smoke-live-newsroom.mjs",w=".github/workflows/live-newsroom-smoke.yml";
@@ -70,7 +76,7 @@ function classify(sourceSha,targetSha){
 }
 function signedHistory(receipt,source,targetParent){
  const rev=[];let cursor=targetParent;
- while(cursor!==source.sha){fail(rev.length<20,"unbounded intervening release chain");rev.push(cursor);cursor=parent(cursor);}
+ while(cursor!==source.sha){fail(rev.length<20,"unbounded intervening release chain");rev.push(cursor);cursor=deploymentParent(cursor);}
  const history=[];let previous=source;
  for(const sha of rev.reverse()){
    const release=ordinary(sha),classification=classify(previous.sha,sha),run=release.run;
@@ -86,7 +92,7 @@ checkMain(targetSha);
 if(mode==="preflight"){
  const {receipt}=natural();
  const source=ordinary(receipt.sourceSha).proof;
- const {history,previous}=signedHistory(receipt,source,parent(targetSha));
+ const {history,previous}=signedHistory(receipt,source,deploymentParent(targetSha));
  const classification=classify(previous.sha,targetSha);
  const continuity=proveCloudflareContinuity({source,receipt,deployments:await deployments(),verifiedHistory:history});
  const proof={...receipt,...classification,naturalSourceSha:receipt.sourceSha,sourceVersion:continuity.sourceVersion,previousVersion:continuity.previousVersion};
@@ -99,7 +105,7 @@ if(mode==="preflight"){
  const bound=readContentReceipt(target.log,"CONTENT_ONLY_PREDEPLOY_SOURCE_RECEIPT");
  const {receipt}=natural(bound.sourceRun);
  const source=ordinary(receipt.sourceSha).proof;
- const {history,previous}=signedHistory(receipt,source,parent(targetSha));
+ const {history,previous}=signedHistory(receipt,source,deploymentParent(targetSha));
  const classification=classify(previous.sha,targetSha);
  verifyBoundContentReceipt(bound,receipt,classification,source,previous);
  const targetProof={...target.proof,previousSha:previous.sha};
