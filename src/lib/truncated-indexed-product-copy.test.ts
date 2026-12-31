@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TRUNCATED_INDEXED_PRODUCTS, REVIEWED_KISS_CUT_BUYER_IDS, reviewedKissCutBuyerOptions, PRINTIFY_KISS_CUT_GUIDE } from "./truncated-indexed-product-copy";
+import { TRUNCATED_INDEXED_PRODUCTS, REVIEWED_KISS_CUT_BUYER_IDS, reviewedKissCutBuyerOptions, PRINTIFY_KISS_CUT_GUIDE, isReviewedPrintifyMockup } from "./truncated-indexed-product-copy";
 import { parseProductVariantOptions } from "./product-variant-options";
 import { INDEXED_PRODUCT_COPY, INDEXED_PRODUCT_BUYING_GUIDES } from "./indexed-product-copy";
 import { seoTitle, seoDescription, seoSnippetDescription, reviewedBuyingGuide } from "./shop-seo";
@@ -64,5 +64,15 @@ describe("exact six stickers: current price-per-size and cut dimensions", () => 
       offers.map(o=>({...o,id:1})),offers.map(o=>({...o,size:'2" × 2"'})),offers.map(o=>({...o,price:0})),offers.map(o=>({...o,price:NaN}))]) {
       expect(reviewedKissCutBuyerOptions(id,bad)).toBeNull();
     }
+  });
+});
+
+describe("exact reviewed sticker mockup provenance", () => {
+  const id = REVIEWED_KISS_CUT_BUYER_IDS[0];
+  const mock = "https://images.printify.com/mockup/" + id + "/45748/16655/view.jpg?camera_label=front";
+  it("labels exact supplier hosting without inferring rights or dimensions", () => {
+    expect(isReviewedPrintifyMockup(id,mock)).toBe(true);
+    for (const url of [mock.replace("https:","http:"),mock.replace("images.printify.com","images.printify.com.example"),mock.replace("https://","https://name@"),mock.replace(id,REVIEWED_KISS_CUT_BUYER_IDS[1]),mock.replace("view.jpg","view.svg"),"not a URL",mock.replace("/mockup/","/other/")]) expect(isReviewedPrintifyMockup(id,url)).toBe(false);
+    expect(isReviewedPrintifyMockup("other",mock)).toBe(false);
   });
 });

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { queryOptions } from "@tanstack/react-query";
 import { SITE_URL } from "@/lib/seo";
 import { isOriginalValueHeld } from "@/lib/original-value-holds";
-import { PRINTIFY_KISS_CUT_GUIDE, reviewedKissCutBuyerOptions } from "@/lib/truncated-indexed-product-copy";
+import { PRINTIFY_KISS_CUT_GUIDE, reviewedKissCutBuyerOptions, isReviewedPrintifyMockup } from "@/lib/truncated-indexed-product-copy";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { buildAddPayload, useCart } from "@/lib/cart-context";
 import { availableProductVariants, initialProductVariant, variantPrice, variantOptions, chooseVariant, productOfferImage } from "@/lib/shop-product-offers";
@@ -148,6 +148,7 @@ function ProductDetails({ product }: { product: Product }) {
   const galleryImages = Array.from(new Set([displayImage, ...(selectedVariant?.images ?? [])].filter(Boolean)));
   const activeImage = selectedGalleryImage && galleryImages.includes(selectedGalleryImage) ? selectedGalleryImage : displayImage;
   const unitPrice = selectedVariant ? variantPrice(product, selectedVariant) : null;
+  const isSupplierMockup = Boolean(buyingGuide && isReviewedPrintifyMockup(product.id, activeImage));
 
   const handleAdd = () => {
     if (!selectedVariant || unitPrice === null) return;
@@ -177,10 +178,11 @@ function ProductDetails({ product }: { product: Product }) {
             <img
               key={`${selectedColor ?? "default"}-${activeImage}`}
               src={activeImage}
-              alt={seoAlt(product, selectedColor)}
+              alt={isSupplierMockup ? `${seoAlt(product, selectedColor)} — supplier mockup view ${galleryImages.indexOf(activeImage) + 1}` : seoAlt(product, selectedColor)}
               className="h-full w-full object-cover"
             />
           </div>
+          {isSupplierMockup && <p className="text-xs text-muted-foreground">Supplier-hosted Printify product mockup. Illustrative preview, not an independently photographed or tested delivered sticker.</p>}
           {galleryImages.length > 1 && (
             <div className="grid grid-cols-5 gap-2" role="group" aria-label="Product image gallery">
               {galleryImages.map((image, index) => (
@@ -324,7 +326,7 @@ function ProductDetails({ product }: { product: Product }) {
             <p>{buyingGuide.choice}</p>
             <p>{buyingGuide.check}</p>
             <p>Compare: <Link to="/shop/$productId" params={{ productId: buyingGuide.comparison.id }} className="font-semibold text-primary underline">{buyingGuide.comparison.label}</Link>.</p>
-            {exactStickerPrices && <p>Check the printed design against the mockup, not just the nominal selected dimensions. The supplier describes a cut buffer around the artwork; the listed size is not a measurement of every printed detail. Read the <a href={PRINTIFY_KISS_CUT_GUIDE} className="underline">Printify kiss-cut design guidance</a>.</p>}
+            {exactStickerPrices && <div><h3 className="font-semibold">Is the listed size the exact artwork size?</h3><p>No. Check the printed design against the mockup, not just the nominal selected dimensions. The supplier describes a cut buffer around the artwork; the listed size is not a measurement of every printed detail. Read the <a href={PRINTIFY_KISS_CUT_GUIDE} className="underline">Printify kiss-cut design guidance</a>.</p></div>}
           </div>
           {variants.length > 0 && (
             <div className="mt-6">
