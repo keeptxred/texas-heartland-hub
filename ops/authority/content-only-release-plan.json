@@ -1,41 +1,31 @@
 {
   "schema": 1,
-  "baseSha": "531e77ba406ebcfad39ff0925c4eaebf27ff2092",
+  "baseSha": "500cde626bedffc55625e429c46201e2f97d0059",
   "entries": [
     {
-      "path": "src/routes/texas-legislature.committees.index.tsx",
-      "before": "2076a6ee0a4b1b913300a9dad6ac947aa45523cd",
-      "after": "eb414e1d040e5db8354426d386ab45230bac1a00"
+      "path": "src/lib/truncated-indexed-product-copy.ts",
+      "before": "c2e03511399a85799502a63b706759725a9efe01",
+      "after": "b9550f98686e4cb2ba088a9221279054635e9a8b"
     },
     {
-      "path": "src/lib/committee-directory-reader.ts",
-      "before": null,
-      "after": "f88084c6c39390cd4e5c60322e22cb896feb6fbd"
+      "path": "src/routes/shop.$productId.tsx",
+      "before": "12d5e7de7839192d2dbb3d71c3720d04d6719ef2",
+      "after": "320b5172e3af4e127eee32b2c6e80bd5595c38b7"
     },
     {
-      "path": "src/routes/texas-legislature.committees.$committeeSlug.tsx",
-      "before": "102131da149229dcb1f7098ac8ad5fd0893dd9fe",
-      "after": "95fa97253cc098f35a279defbb1ca75f6a699562"
+      "path": "src/lib/truncated-indexed-product-copy.test.ts",
+      "before": "4ec0d4e2fc6814533ee4794c1ab3b32d01f5ab95",
+      "after": "5e6705873fe45042dda85167315efcdd576e9506"
     },
     {
-      "path": "src/lib/committee-directory-reader.test.ts",
-      "before": null,
-      "after": "c5d85ea00885286e93680718a71d5fe21e035b53"
+      "path": "scripts/authority/indexed-reference-review.json",
+      "before": "960cff5ad5424123897e0aa93fc75fd37cd8a9cd",
+      "after": "d00fd339f3e003239e7c9f889844663f20334da7"
     },
     {
-      "path": "src/components/authority/CitationCollectionTrustRouter.tsx",
-      "before": "32a244edd723dc02a8a6dc8e393fe48fa6f67b9c",
-      "after": "ad542af6812dd69f06e5f9d835892139f0c00568"
-    },
-    {
-      "path": "scripts/authority/main-section-refresh.json",
-      "before": "82faa89f2f682b1aa9aedc0c1b798124e46b6dbd",
-      "after": "5175970ce53867fde8de522e93258b60c7fe6273"
-    },
-    {
-      "path": "scripts/authority/review-main-sections.mjs",
-      "before": "5b6f027446d9c31fb7747aaa7ee68fde83fdfee1",
-      "after": "4631889a5881e40638567f22ec8f8daf7b084cad"
+      "path": "scripts/authority/review-indexed-reference.mjs",
+      "before": "6589a7dd1cdf7758aa0ad0fb57c36ad818e03e55",
+      "after": "dc61fdb197e2b6ff95ec93e56b3392e39b6e3030"
     }
   ]
 }
