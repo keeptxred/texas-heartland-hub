@@ -1,16 +1,41 @@
 {
   "schema": 1,
-  "baseSha": "eb271fefa6aa68378877e90425d1d69fc11beb13",
+  "baseSha": "531e77ba406ebcfad39ff0925c4eaebf27ff2092",
   "entries": [
     {
-      "path": "src/lib/original-value-holds.ts",
-      "before": "e9a12e2f0c41707fb2baf82b84e74307c0cdd06d",
-      "after": "c1789af4670f500a9aec1aae0bbfb213c454b75b"
+      "path": "src/routes/texas-legislature.committees.index.tsx",
+      "before": "2076a6ee0a4b1b913300a9dad6ac947aa45523cd",
+      "after": "eb414e1d040e5db8354426d386ab45230bac1a00"
     },
     {
-      "path": "src/lib/original-value-holds.test.ts",
-      "before": "b972339a4cb7c25f93e45b49f98f07aac19ef982",
-      "after": "30c7dbca960f1c592bbb58c4111b1f704fd3cbf3"
+      "path": "src/lib/committee-directory-reader.ts",
+      "before": null,
+      "after": "f88084c6c39390cd4e5c60322e22cb896feb6fbd"
+    },
+    {
+      "path": "src/routes/texas-legislature.committees.$committeeSlug.tsx",
+      "before": "102131da149229dcb1f7098ac8ad5fd0893dd9fe",
+      "after": "95fa97253cc098f35a279defbb1ca75f6a699562"
+    },
+    {
+      "path": "src/lib/committee-directory-reader.test.ts",
+      "before": null,
+      "after": "c5d85ea00885286e93680718a71d5fe21e035b53"
+    },
+    {
+      "path": "src/components/authority/CitationCollectionTrustRouter.tsx",
+      "before": "32a244edd723dc02a8a6dc8e393fe48fa6f67b9c",
+      "after": "ad542af6812dd69f06e5f9d835892139f0c00568"
+    },
+    {
+      "path": "scripts/authority/main-section-refresh.json",
+      "before": "82faa89f2f682b1aa9aedc0c1b798124e46b6dbd",
+      "after": "5175970ce53867fde8de522e93258b60c7fe6273"
+    },
+    {
+      "path": "scripts/authority/review-main-sections.mjs",
+      "before": "5b6f027446d9c31fb7747aaa7ee68fde83fdfee1",
+      "after": "4631889a5881e40638567f22ec8f8daf7b084cad"
     }
   ]
 }
