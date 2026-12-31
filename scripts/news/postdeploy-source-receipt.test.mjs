@@ -178,7 +178,11 @@ describe("authenticated natural source receipt and exact release class",()=>{
   expect(read("scripts/news/postdeploy-source-receipt.mjs")).toContain("preflight natural proof does not match independently verified original");
   expect(cli).toContain("previous main is not an independent plan-only commit");
   expect(cli).toContain("proveSignedContentReceipt");
-  expect(cli).toContain("parent(targetSha)===sourceSha");
+  expect(cli).toContain("deploymentParent(targetSha)===sourceSha");
+  expect(cli).toContain("if(direct!==FAILED_BOOTSTRAP_SHA)return direct;");
+  expect(cli).toContain("return proveUndeployedBootstrap({failedParent:parent(direct),failedStatuses,run,job,log:jobLog(job),compare:api(gh(");
+  expect(cli).toContain("cursor=deploymentParent(cursor)");
+  expect(cli).not.toContain("cursor=parent(cursor)");
   expect(cli).toContain("release_class=verified-content-only");
   expect(cli).not.toContain("release_class=explicitly-authorized-newsroom-write");
   expect(ordinary).toContain("test \"$RELEASE_CLASS\" = verified-content-only");

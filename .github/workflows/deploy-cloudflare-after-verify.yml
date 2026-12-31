@@ -186,7 +186,7 @@ jobs:
                     continue ;;
                   scripts/news/postdeploy-source-receipt.mjs)
                     test "$(git hash-object "$protected")" = "5fafa1ccdc50ee525a094163b22816d9a8862135"
-                    test "$(git hash-object scripts/news/postdeploy-source-receipt.test.mjs)" = "eca63f3a7fc446dda89d59ded46b7a8a4a08d63e"
+                    test "$(git hash-object scripts/news/postdeploy-source-receipt.test.mjs)" = "947d4699a5f5a58ab62f3289121be1b68e167df0"
                     continue ;;
                 esac
               fi
