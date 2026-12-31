@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baseSha": "500cde626bedffc55625e429c46201e2f97d0059",
+  "baseSha": "89e4e522dea19023f1827c379023fc7b70751e31",
   "entries": [
     {
       "path": "src/lib/truncated-indexed-product-copy.ts",
@@ -25,7 +25,7 @@
     {
       "path": "scripts/authority/review-indexed-reference.mjs",
       "before": "6589a7dd1cdf7758aa0ad0fb57c36ad818e03e55",
-      "after": "dc61fdb197e2b6ff95ec93e56b3392e39b6e3030"
+      "after": "393f98ab2d97b22fb55a3ed1735891d52bb2556b"
     }
   ]
 }
