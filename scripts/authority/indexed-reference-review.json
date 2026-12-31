@@ -1103,5 +1103,79 @@
         "https://comptroller.texas.gov/taxes/property-tax/exemptions/"
       ]
     }
+  ],
+  "priorityStoreProducts": [
+    {
+      "path": "/shop/6a7729579c124578e70819ed",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a7729579c124578e70819ed",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    },
+    {
+      "path": "/shop/6a77289532d12112860f3a75",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a77289532d12112860f3a75",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    },
+    {
+      "path": "/shop/6a772a363a11d8b5280612e0",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a772a363a11d8b5280612e0",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    },
+    {
+      "path": "/shop/6a772a079c124578e7081a6b",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a772a079c124578e7081a6b",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    },
+    {
+      "path": "/shop/6a772a29b6791b0a710d9826",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a772a29b6791b0a710d9826",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    },
+    {
+      "path": "/shop/6a7729e34c9ec38c7d0f6f86",
+      "reviewed": null,
+      "reviewDays": 30,
+      "group": "store-availability",
+      "sources": [
+        "https://keeptxred.com/shipping-policy",
+        "https://keeptxred.com/return-refund-policy",
+        "https://keeptxred.com/api/public/store-products?site=keeptxred&id=6a7729e34c9ec38c7d0f6f86",
+        "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers"
+      ]
+    }
   ]
 }

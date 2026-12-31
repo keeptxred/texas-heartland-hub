@@ -3,6 +3,7 @@ import { useState } from "react";
 import { queryOptions } from "@tanstack/react-query";
 import { SITE_URL } from "@/lib/seo";
 import { isOriginalValueHeld } from "@/lib/original-value-holds";
+import { PRINTIFY_KISS_CUT_GUIDE, reviewedKissCutBuyerOptions } from "@/lib/truncated-indexed-product-copy";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { buildAddPayload, useCart } from "@/lib/cart-context";
 import { availableProductVariants, initialProductVariant, variantPrice, variantOptions, chooseVariant, productOfferImage } from "@/lib/shop-product-offers";
@@ -124,6 +125,7 @@ function ProductDetails({ product }: { product: Product }) {
   const displayTitle = seoTitle(product);
   const variants = availableProductVariants(product);
   const buyingGuide = reviewedBuyingGuide(product);
+  const exactStickerPrices = buyingGuide ? reviewedKissCutBuyerOptions(product.id, variants.map(v => ({id:v.id, ...variantOptions(v), price:variantPrice(product,v)}))) : null;
   const initial = initialProductVariant(product);
   const [variantId, setVariantId] = useState<number | null>(initial?.id ?? null);
   const [qty, setQty] = useState(1);
@@ -322,16 +324,17 @@ function ProductDetails({ product }: { product: Product }) {
             <p>{buyingGuide.choice}</p>
             <p>{buyingGuide.check}</p>
             <p>Compare: <Link to="/shop/$productId" params={{ productId: buyingGuide.comparison.id }} className="font-semibold text-primary underline">{buyingGuide.comparison.label}</Link>.</p>
+            {exactStickerPrices && <p>Check the printed design against the mockup, not just the nominal selected dimensions. The supplier describes a cut buffer around the artwork; the listed size is not a measurement of every printed detail. Read the <a href={PRINTIFY_KISS_CUT_GUIDE} className="underline">Printify kiss-cut design guidance</a>.</p>}
           </div>
           {variants.length > 0 && (
             <div className="mt-6">
               <h3 className="font-semibold">Available options and prices</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Based on current enabled catalog options; select an option above to see its exact price before checkout.</p>
+              <p className="mt-1 text-sm text-muted-foreground">{exactStickerPrices ? "Unit price for each currently enabled White backing and size. Shipping and any applicable sales tax are separate; check the final amount at checkout." : "Based on current enabled catalog options; select an option above to see its exact price before checkout."}</p>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead><tr className="border-b"><th scope="col" className="p-2">Color / option</th><th scope="col" className="p-2">Sizes</th><th scope="col" className="p-2">Price</th></tr></thead>
                   <tbody>
-                    {[...new Set(variants.map(v => variantOptions(v).color))].map(color => {
+                    {exactStickerPrices ? exactStickerPrices.map(option => <tr key={option.id} className="border-b"><th scope="row" className="p-2 font-medium">{option.color}</th><td className="p-2">{option.size}</td><td className="p-2">{formatPrice(option.price, product.currency)}</td></tr>) : [...new Set(variants.map(v => variantOptions(v).color))].map(color => {
                       const choices = variants.filter(v => variantOptions(v).color === color);
                       const sizes = [...new Set(choices.map(v => variantOptions(v).size ?? v.title))];
                       const prices = choices.map(v => variantPrice(product, v));

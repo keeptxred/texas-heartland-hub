@@ -165,3 +165,19 @@ export const TRUNCATED_INDEXED_PRODUCTS = {
     }
   }
 } as const;
+
+/** Exact reviewed sticker family only; never assume disabled backing or a price
+ * from the other variant. If the enabled catalog shape drifts, use the existing
+ * generic table and request a source review rather than asserting a match. */
+export const REVIEWED_KISS_CUT_BUYER_IDS = ["6a7729579c124578e70819ed","6a77289532d12112860f3a75","6a772a363a11d8b5280612e0","6a772a079c124578e7081a6b","6a772a29b6791b0a710d9826","6a7729e34c9ec38c7d0f6f86"] as const;
+export const PRINTIFY_KISS_CUT_GUIDE = "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers";
+type StickerOffer = { id: number; color: string | null; size: string | null; price: number };
+export function reviewedKissCutBuyerOptions(productId: string, offers: readonly StickerOffer[]): StickerOffer[] | null {
+  if (!(REVIEWED_KISS_CUT_BUYER_IDS as readonly string[]).includes(productId) || offers.length !== 4) return null;
+  const nominalSizes = ['2" × 2"', '3" × 3"', '4" × 4"', '6" × 6"'];
+  if (new Set(offers.map(o => o.id)).size !== 4 ||
+      new Set(offers.map(o => o.size)).size !== 4 ||
+      !offers.every(o => Number.isInteger(o.id) && o.id > 0 && o.color === "White" &&
+        typeof o.size === "string" && nominalSizes.includes(o.size) && Number.isFinite(o.price) && o.price > 0)) return null;
+  return [...offers].sort((a,b) => nominalSizes.indexOf(a.size!) - nominalSizes.indexOf(b.size!));
+}

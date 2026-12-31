@@ -1,5 +1,8 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
-const { records } = JSON.parse(await readFile(new URL("./indexed-reference-review.json", import.meta.url), "utf8"));
+const { records, priorityStoreProducts } = JSON.parse(await readFile(new URL("./indexed-reference-review.json", import.meta.url), "utf8"));
+const allReviewRecords = [...records,...(priorityStoreProducts ?? [])];
+const priorityStoreIds = ["6a7729579c124578e70819ed","6a77289532d12112860f3a75","6a772a363a11d8b5280612e0","6a772a079c124578e7081a6b","6a772a29b6791b0a710d9826","6a7729e34c9ec38c7d0f6f86"];
+const approvedPrintifyKissCutGuide = "https://help.printify.com/hc/en-us/articles/4483637274257-What-are-the-recommended-guidelines-for-stickers";
 const now = new Date();
 const origin = "https://keeptxred.com";
 const allowed = new Set(["www.rrc.texas.gov","www.glo.texas.gov","www.cbp.gov","www.txdot.gov","www.dps.texas.gov","www.txdmv.gov","www.yourtexasbenefits.com","www.hhs.texas.gov","oig.hhs.texas.gov","agenda.harriscountytx.gov","budget.harriscountytx.gov","capitol.texas.gov","comptroller.texas.gov","dev-search.txcourts.gov","educationfreedom.texas.gov","geocoding.geo.census.gov","lbb.texas.gov","www.lbb.texas.gov","porthouston.com","statutes.capitol.texas.gov","tcss.legis.texas.gov","tea.texas.gov","tigerweb.geo.census.gov","wrm.capitol.texas.gov","www.ercot.com","www.ferc.gov","www.harrisvotes.com","www.house.gov","www.senate.gov","www.houstontx.gov","www.myspi.org","www.ibwc.gov","www.lrl.texas.gov","www.puc.texas.gov","www.sos.state.tx.us","www.sos.texas.gov","www.tceq.texas.gov","permit-search.tceq.texas.gov","www.texasattorneygeneral.gov","www.twdb.texas.gov","www.votetexas.gov","www.txenergyfund.texas.gov"]);
@@ -23,11 +26,12 @@ const approvedDistrictCourt = "https://www.supremecourt.gov/docket/docketfiles/h
 const approvedUntCv = "https://class.unt.edu/images/class.unt.edu/files/albert_bimper_cv.pdf";
 function isApprovedSource(url) {
   return url.protocol === "https:" && (allowed.has(url.hostname) ||
-    (!url.username && !url.password && [approvedBoardPacket, approvedUntCv, approvedDistrictMap, approvedDistrictCourt].includes(`${url.origin}${url.pathname}${url.search}`)));
+    (!url.username && !url.password && ([approvedBoardPacket, approvedUntCv, approvedDistrictMap, approvedDistrictCourt].includes(`${url.origin}${url.pathname}${url.search}`) ||
+      `${url.origin}${url.pathname}${url.search}` === approvedPrintifyKissCutGuide)));
 }
 const urls = new Set();
 const paths = new Set();
-for (const row of records) {
+for (const row of allReviewRecords) {
   if (!/^\/[a-z0-9/-]*$/.test(row.path) || paths.has(row.path) || ![30, 60, 90, 180, 365].includes(row.reviewDays)) throw Error("Invalid or duplicate review record: " + row.path);
   paths.add(row.path);
   if (row.reviewed !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(row.reviewed) || !Number.isFinite(Date.parse(row.reviewed)) || Date.parse(row.reviewed) > now.getTime())) throw Error("Invalid review date: " + row.path);
@@ -39,9 +43,20 @@ for (const row of records) {
   }
 }
 const expectedPaths = new Set([...checks.map(check => new URL(check.url).pathname),...expanded.records.filter(r=>r.observedDisposition==="canonical-indexable").map(r=>new URL(r.url).pathname)]);
-if (paths.size !== expectedPaths.size || [...expectedPaths].some(path => !paths.has(path))) throw Error("Refresh inventory must cover every retained indexed authority destination exactly once.");
+const corePaths = new Set(records.map(row => row.path));
+if (corePaths.size !== expectedPaths.size || [...expectedPaths].some(path => !corePaths.has(path))) throw Error("Refresh inventory must cover every retained indexed authority destination exactly once.");
+// Keep the signed historical indexed inventory exact; these six independent
+// priority-store reader/source checks apply regardless of held/recovered state.
+const expectedPriorityPaths = new Set(priorityStoreIds.map(id=>"/shop/"+id));
+if (!Array.isArray(priorityStoreProducts) || priorityStoreProducts.length !== expectedPriorityPaths.size ||
+    priorityStoreProducts.some(row => !expectedPriorityPaths.has(row.path) || corePaths.has(row.path) ||
+      row.reviewDays !== 30 || row.group !== "store-availability" ||
+      JSON.stringify(row.sources) !== JSON.stringify([origin+"/shipping-policy",origin+"/return-refund-policy",
+        origin+"/api/public/store-products?site=keeptxred&id="+row.path.slice("/shop/".length),approvedPrintifyKissCutGuide]))) {
+  throw Error("Exact priority store product review registry mismatch");
+}
 if (process.argv.includes("--validate")) {
-  console.log("Review inventory validated: " + records.length + " destinations");
+  console.log("Review inventory validated: " + records.length + " destinations; " + priorityStoreProducts.length + " exact priority store products");
   process.exit(0);
 }
 const results = new Map();
@@ -76,7 +91,7 @@ while (queue.length) {
   const batch = queue.splice(0, 5);
   await Promise.all(batch.map(async url => results.set(url, await probe(url))));
 }
-const items = records.map(row => {
+const items = allReviewRecords.map(row => {
   const dueAt = row.reviewed ? new Date(Date.parse(row.reviewed) + row.reviewDays * 86400000).toISOString().slice(0,10) : null;
   return { ...row, dueAt, overdue: !dueAt || now.toISOString().slice(0,10) >= dueAt, sourceFailures: row.sources.filter(url => !results.get(url)?.valid) };
 });
