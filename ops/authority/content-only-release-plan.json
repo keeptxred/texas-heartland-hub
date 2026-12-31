@@ -1,31 +1,21 @@
 {
   "schema": 1,
-  "baseSha": "89e4e522dea19023f1827c379023fc7b70751e31",
+  "baseSha": "bf9e331d6cccbbbbcd404041e6edabd31063e20a",
   "entries": [
     {
       "path": "src/lib/truncated-indexed-product-copy.ts",
-      "before": "c2e03511399a85799502a63b706759725a9efe01",
-      "after": "b9550f98686e4cb2ba088a9221279054635e9a8b"
+      "before": "b9550f98686e4cb2ba088a9221279054635e9a8b",
+      "after": "723de3832778107cf81b32be326c48ab0679f302"
     },
     {
       "path": "src/routes/shop.$productId.tsx",
-      "before": "12d5e7de7839192d2dbb3d71c3720d04d6719ef2",
-      "after": "320b5172e3af4e127eee32b2c6e80bd5595c38b7"
+      "before": "320b5172e3af4e127eee32b2c6e80bd5595c38b7",
+      "after": "d89b3e9e7b8b5a2f88273b00d9c0bff3e0de9bf1"
     },
     {
       "path": "src/lib/truncated-indexed-product-copy.test.ts",
-      "before": "4ec0d4e2fc6814533ee4794c1ab3b32d01f5ab95",
-      "after": "5e6705873fe45042dda85167315efcdd576e9506"
-    },
-    {
-      "path": "scripts/authority/indexed-reference-review.json",
-      "before": "960cff5ad5424123897e0aa93fc75fd37cd8a9cd",
-      "after": "d00fd339f3e003239e7c9f889844663f20334da7"
-    },
-    {
-      "path": "scripts/authority/review-indexed-reference.mjs",
-      "before": "6589a7dd1cdf7758aa0ad0fb57c36ad818e03e55",
-      "after": "393f98ab2d97b22fb55a3ed1735891d52bb2556b"
+      "before": "5e6705873fe45042dda85167315efcdd576e9506",
+      "after": "d16a8c3c8bede84b4d34fac05a95a0ab69759167"
     }
   ]
 }
