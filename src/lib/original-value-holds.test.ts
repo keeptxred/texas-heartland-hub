@@ -15,11 +15,24 @@ const products = [
 ] as const;
 const noHold = [products[0],products[4]];
 describe("exact reader-value repair and temporary hold", () => {
-  it("holds exactly six individually witnessed paths, not the whole shop, eagle or skeleton designs", () => {
-    expect(ORIGINAL_VALUE_DISPOSITIONS).toHaveLength(6);
-    expect(new Set(ORIGINAL_VALUE_DISPOSITIONS.map(x=>x.path)).size).toBe(6);
+  it("holds exactly six witnessed product paths and the witnessed committee directory, not other sections", () => {
+    expect(ORIGINAL_VALUE_DISPOSITIONS).toHaveLength(7);
+    expect(new Set(ORIGINAL_VALUE_DISPOSITIONS.map(x=>x.path)).size).toBe(7);
     for (const id of products) expect(isOriginalValueHeld("/shop/"+id)).toBe(!noHold.includes(id as typeof noHold[number]));
     for (const path of ["/shop","/shop/checkout","/news","/elections","/shop/"+products[1]+"/extra","/SHOP/"+products[1],"/shop/"+products[1]+"?q=1"]) expect(isOriginalValueHeld(path)).toBe(false);
+  });
+  it("holds only the exact committee directory and leaves all committee details and legislative routes eligible under their existing policies", () => {
+    const directory="/texas-legislature/committees";
+    const detail=directory+"/natural-resources";
+    expect(isOriginalValueHeld(directory)).toBe(true);
+    for(const path of [detail,"/texas-legislature","/bills",directory+"/",directory+"?q=1"]) expect(isOriginalValueHeld(path)).toBe(false);
+    const raw=new Response("<main>Committee directory</main>",{headers:{"content-type":"text/html"}});
+    expect(applyOriginalValueHoldResponse(directory,raw,true).headers.get("x-robots-tag")).toBe("noindex, follow");
+    expect(applyOriginalValueHoldResponse(detail,raw,true)).toBe(raw);
+    const xml=renderUrlset([{loc:"https://keeptxred.com"+directory},{loc:"https://keeptxred.com"+detail},{loc:"https://keeptxred.com/texas-legislature"}]);
+    expect(xml).not.toContain("<loc>https://keeptxred.com"+directory+"</loc>");
+    expect(xml).toContain("<loc>https://keeptxred.com"+detail+"</loc>");
+    expect(xml).toContain("<loc>https://keeptxred.com/texas-legislature</loc>");
   });
   it("preserves existing robots restrictions and does not convert nofollow into follow", () => {
     expect(originalValueRobotsHeader(null)).toBe("noindex, follow");

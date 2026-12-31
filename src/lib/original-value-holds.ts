@@ -63,6 +63,16 @@ export const ORIGINAL_VALUE_DISPOSITIONS: readonly OriginalValueRecord[] = [
     "reason": "Generic repeated sticker marketing with no distinct buyer selection guidance; unsupported water-resistant case/window suggestions and transparent backing not enabled; incomplete feature list terminates at 'bubble-free'.",
     "preservedValue": "Original distinct sticker artwork, enabled purchasing options and checkout remain available.",
     "repair": "Replace exact truncated source with original decision guidance and current source limitations; independently verify rendered copy, source match, contextual comparison, accessibility/SEO and eligibility before restoring."
+  },
+  {
+    "path": "/texas-legislature/committees",
+    "state": "hold",
+    "observedAt": "2026-12-30",
+    "sourceRevision": "bea059a391baea7e359ed533d9a0c348ba64f5da",
+    "observedHtmlSha256": "acb1aecf48c83204b490baa35ce2fc16a04f0443de0d26f77f5d6c7e16117983",
+    "reason": "Actual 200 self-canonical reader produced 134 committee links to 43 unique destinations; 91 repetitions and four misleading cross-chamber shared slug destinations. Official synchronization identity includes legislature/session/chamber/slug, but detail route selects a single record by slug. Directory provides virtually no useful session or hearing research aid beyond the repeated menu.",
+    "preservedValue": "Public directory, all existing committee detail profiles, legislative hub and official-source links remain crawlable and readable.",
+    "repair": "Group records by chamber and committee, retain session counts and selected profile context, suppress misleading shared local links with official chamber handoffs, and add primary-source hearing-to-action comparison. Restore only after protected signed native and live five-gate regrade."
   }
 ];
 export function validOriginalValueRecovery(row: OriginalValueRecord): boolean {
