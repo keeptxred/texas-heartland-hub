@@ -215,7 +215,20 @@
     {
       "path": "/texas-legislature/committees",
       "disposition": "active",
-      "reviewDays": 30
+      "reviewDays": 30,
+      "sourceReview": {
+        "reviewed": null,
+        "sources": [
+          "https://capitol.texas.gov/mnucommittees.aspx",
+          "https://capitol.texas.gov/Committees/MeetingsHouse.aspx",
+          "https://capitol.texas.gov/Committees/MeetingsSenate.aspx",
+          "https://capitol.texas.gov/tlodocs/89R/schedules/pdf/C3952025031710001.PDF#page=1",
+          "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3952025031710001.PDF#page=2",
+          "https://capitol.texas.gov/tlodocs/89R/publiccomments/meetings/C3952025031710001/C3952025031710001.pdf#page=1",
+          "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3952025032410001.PDF#page=2",
+          "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB00272F.pdf#page=3"
+        ]
+      }
     },
     {
       "path": "/texas-legislature/current-session",

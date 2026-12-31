@@ -9,6 +9,9 @@ const getJSON = async name => JSON.parse(await readFile(new URL(name, import.met
 const { routes } = await getJSON("./main-section-refresh.json");
 const { records: sourceRecords } = await getJSON("./indexed-reference-review.json");
 const sourceByPath = new Map(sourceRecords.map(r => [r.path, r]));
+// Exact non-cohort main-section source owner; the independent 78-row indexed registry remains unchanged.
+const COMMITTEE_SOURCE_PATH = "/texas-legislature/committees";
+const COMMITTEE_SOURCE_URLS = new Set(["https://capitol.texas.gov/mnucommittees.aspx","https://capitol.texas.gov/Committees/MeetingsHouse.aspx","https://capitol.texas.gov/Committees/MeetingsSenate.aspx","https://capitol.texas.gov/tlodocs/89R/schedules/pdf/C3952025031710001.PDF#page=1","https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3952025031710001.PDF#page=2","https://capitol.texas.gov/tlodocs/89R/publiccomments/meetings/C3952025031710001/C3952025031710001.pdf#page=1","https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3952025032410001.PDF#page=2","https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB00272F.pdf#page=3"]);
 const origin = "https://keeptxred.com";
 const validDisposition = new Set(["active", "redirect", "suppressed"]);
 const validCadence = new Set([1, 7, 30, 90]);
@@ -18,6 +21,15 @@ for (const row of routes) {
   if (!/^\/[a-z0-9/-]*$/.test(row.path) || paths.has(row.path) ||
       !validDisposition.has(row.disposition) || !validCadence.has(row.reviewDays)) {
     throw Error("Invalid main-section registration: " + JSON.stringify(row));
+  }
+  if (row.path === COMMITTEE_SOURCE_PATH && !row.sourceReview) throw Error("Missing committee source review owner");
+  if (row.sourceReview) {
+    const sr = row.sourceReview;
+    if (row.path !== COMMITTEE_SOURCE_PATH || sourceByPath.has(row.path) || row.reviewDays !== 30 ||
+        (sr.reviewed !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(sr.reviewed) || !Number.isFinite(Date.parse(sr.reviewed)) || Date.parse(sr.reviewed) > Date.now())) ||
+        !Array.isArray(sr.sources) || sr.sources.length !== COMMITTEE_SOURCE_URLS.size || new Set(sr.sources).size !== sr.sources.length ||
+        sr.sources.some(url => !COMMITTEE_SOURCE_URLS.has(url))) throw Error("Invalid exact main-section source review: " + row.path);
+    sourceByPath.set(row.path, sr);
   }
   paths.add(row.path);
 }
@@ -50,7 +62,7 @@ async function inspect(route) {
     else if (!sourceRecord.reviewed) issues.push("unverified-editorial-review-date");
     if (nextSourceReview && today >= nextSourceReview) issues.push("editorial-source-review-due");
   }
-  const item = { ...route, sourceMapped: Boolean(sourceRecord), lastSubstantiatedReview: sourceRecord?.reviewed ?? null, nextSourceReview, issues };
+  const item = { ...route, sourceReferences: route.sourceReview?.sources ?? [], sourceMapped: Boolean(sourceRecord), lastSubstantiatedReview: sourceRecord?.reviewed ?? null, nextSourceReview, issues };
   try {
     const response = await fetch(origin + route.path, {
       redirect: "manual",
@@ -111,7 +123,7 @@ const markdown = [
   "Source-backed registry coverage: " + sourceMapped + "/42 active candidate paths; missing entries require verified primary sources, per-route review, and protected updates.",
   "Next action: verify affected primary records, correct material facts/links, run protected CI and live acceptance, then record honest review dates and per-dimension >=95 scores. Never revive intentionally retired routes.",
   "",
-  ...actionable.map(r => "- " + origin + r.path + " [" + r.disposition + ", cadence " + r.reviewDays + "d]: " + r.issues.join(", "))
+  ...actionable.map(r => "- " + origin + r.path + " [" + r.disposition + ", cadence " + r.reviewDays + "d]: " + r.issues.join(", ") + (r.sourceReferences.length ? " — exact sources: " + r.sourceReferences.join(", ") : ""))
 ].join("\n") + "\n";
 await writeFile("artifacts/main-section-refresh.md", markdown);
 console.log("Main-section refresh audit: " + JSON.stringify(output.totals));
