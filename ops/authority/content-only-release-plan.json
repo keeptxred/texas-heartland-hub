@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "baseSha": "eb271fefa6aa68378877e90425d1d69fc11beb13",
+  "entries": [
+    {
+      "path": "src/lib/original-value-holds.ts",
+      "before": "e9a12e2f0c41707fb2baf82b84e74307c0cdd06d",
+      "after": "c1789af4670f500a9aec1aae0bbfb213c454b75b"
+    },
+    {
+      "path": "src/lib/original-value-holds.test.ts",
+      "before": "b972339a4cb7c25f93e45b49f98f07aac19ef982",
+      "after": "30c7dbca960f1c592bbb58c4111b1f704fd3cbf3"
+    }
+  ]
+}
