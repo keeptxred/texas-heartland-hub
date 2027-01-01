@@ -35,17 +35,25 @@ jobs:
       - name: Validate county coverage
         run: |
           python - <<'PY'
+          import json, re
           from pathlib import Path
           text = Path('src/data/counties.ts').read_text()
-          assert 'countyCount:254' in text, 'Generated metadata does not report 254 counties'
-          assert text.count('"dataSource":"Texas Comptroller PTAD"') == 254, 'Not all counties were generated'
-          print('Validated all 254 counties')
+          meta = json.loads(re.search(r'export const TAX_RATE_DATASET=(\\{.*\\}) as const;', text).group(1))
+          rows = json.loads(re.search(r'export const COUNTIES:County\\[\\]=(.*);', text).group(1))
+          assert meta['taxYear'] == 2026 and meta['sourceStatus'] == 'Working'
+          assert len(rows) == len({r['slug'] for r in rows}) == meta['countyCount'] == 254
+          assert all(r['taxYear'] == 2026 and r['schoolDistricts'] for r in rows)
+          assert len(meta['sourceWorkbookSHA256']) == 4 and all(re.fullmatch(r'[0-9a-f]{64}', h) for h in meta['sourceWorkbookSHA256'].values())
+          assert sum(len(r['schoolDistricts']) for r in rows) == meta['sourceRows']['school']['rows']
+          assert sum(len(r['specialDistricts']) for r in rows) == meta['sourceRows']['special']['rows']
+          assert sum(r['countyRate'] == 0 for r in rows) == meta['sourceRows']['county']['reportedZeros']
+          print('Validated identities, source version, workbook hashes, county and district row coverage; working data still requires source/reader review')
           PY
-      - name: Publish changed rates as protected PR
+      - name: Open changed rates as review-required protected draft
         env:
           GH_TOKEN: ${{ github.token }}
           PR_TITLE: Refresh Texas property tax rates
-          PR_BODY: Automated Texas Comptroller PTAD refresh. All 254 counties were validated before this PR was opened; protected verify still gates merge and deployment.
+          PR_BODY: Automated Texas Comptroller PTAD refresh. All 254 counties were validated before this PR was opened; protected source and reader review is required before merge; no automated merge.
           COMMIT_MESSAGE: "chore: refresh Texas property tax rates"
         shell: bash
         run: |

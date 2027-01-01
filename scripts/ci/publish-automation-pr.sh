@@ -67,7 +67,11 @@ fi
 
 git commit -m "$COMMIT_MESSAGE"
 git push origin "$branch"
-pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" --title "$PR_TITLE" --body "$PR_BODY")"
+review_flags=()
+if [[ "$branch_prefix" == "texas-tax-rates" ]]; then
+  review_flags+=(--draft)
+fi
+pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" --title "$PR_TITLE" --body "$PR_BODY" "${review_flags[@]}")"
 echo "Opened $pr_url"
 
 for cycle in 1 2 3; do
@@ -105,6 +109,11 @@ for cycle in 1 2 3; do
   git rebase origin/main
   git push --force-with-lease origin "$branch"
 done
+
+if [[ "$branch_prefix" == "texas-tax-rates" ]]; then
+  echo "Protected tax-data draft $pr_url requires independent source and reader approval; auto-merge is disabled for this branch only."
+  exit 0
+fi
 
 gh pr merge "$pr_url" --repo "$repo" --auto --squash --delete-branch
 pr_state="$(gh pr view "$pr_url" --repo "$repo" --json state --jq '.state')"

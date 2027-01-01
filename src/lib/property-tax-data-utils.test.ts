@@ -11,6 +11,19 @@ describe("property tax Data Center dataset", () => {
     expect(COUNTIES.every((county) => county.countyRate >= 0)).toBe(true);
   });
 
+  it("uses exact official county total rather than the NNR rate and actual district name", () => {
+    expect(TAX_RATE_DATASET.taxYear).toBe(2026);
+    expect(TAX_RATE_DATASET.sourceStatus).toBe("Working");
+    expect(TAX_RATE_DATASET.sourceRows.county.rows).toBe(254);
+    expect(COUNTIES.find((county) => county.slug === "anderson")?.countyRate).toBe(0.821795);
+    expect(COUNTIES.find((county) => county.slug === "anderson")?.specialDistricts).toContainEqual(expect.objectContaining({ name: "Henderson County LID #3", rate: 1.846557 }));
+    expect(buildCountyRateCsv(COUNTIES)).toContain("Reagan County,2026,0.000000,Not estimated: reported working zero");
+    const csvRows = buildCountyRateCsv(COUNTIES).trim().split("\n");
+    expect(csvRows[0]).toContain("Source version date,Source status,Interpretation");
+    expect(csvRows.slice(1).every((row) => row.endsWith(",2026-12-30,Working,Provisional working data; not finalized or a parcel bill"))).toBe(true);
+    expect(PROPERTY_TAX_OFFICIAL_FILES.every((file) => file.year === 2026)).toBe(true);
+  });
+
   it("calculates rates as dollars per $100 of taxable value", () => {
     expect(estimateTaxFromRate(100_000, 0.5)).toBe(500);
     expect(estimateTaxFromRate(250_000, 0.4)).toBe(1_000);
