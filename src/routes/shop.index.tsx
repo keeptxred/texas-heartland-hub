@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { SITE_URL } from "@/lib/seo";
+import { brandedShirtCopy } from "@/lib/branded-shirt-presentation";
 import { getProducts, type Product } from "@/lib/products.functions";
 import { useCart } from "@/lib/cart-context";
 import { availableProductVariants, productPriceRange } from "@/lib/shop-product-offers";
@@ -115,6 +116,7 @@ function formatPrice(product: Product) {
 
 export function ProductCard({ product }: { product: Product }) {
   const displayTitle = seoTitle(product);
+  const brandCopy = brandedShirtCopy(product.id);
   const colorToImage = new Map<string, string>();
   for (const variant of availableProductVariants(product)) {
     const color = (variant.color || "").trim();
@@ -150,6 +152,7 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="line-clamp-2 font-display text-base leading-tight transition-colors group-hover:text-primary">
             {displayTitle}
           </h3>
+          {brandCopy && <p className="mt-1 text-xs text-muted-foreground">{brandCopy}</p>}
           <div className="mt-2 flex items-center justify-between">
             <span className="font-semibold">{formatPrice(product)}</span>
             <span className="text-[11px] uppercase tracking-wider text-muted-foreground">View</span>

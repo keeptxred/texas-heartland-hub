@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { queryOptions } from "@tanstack/react-query";
 import { SITE_URL } from "@/lib/seo";
+import { appendBrandedShirtMockups, brandedShirtCopy, brandedShirtMockupAlt } from "@/lib/branded-shirt-presentation";
 import { isOriginalValueHeld } from "@/lib/original-value-holds";
 import { PRINTIFY_KISS_CUT_GUIDE, reviewedKissCutBuyerOptions, isReviewedPrintifyMockup } from "@/lib/truncated-indexed-product-copy";
 import { getProducts, type Product } from "@/lib/products.functions";
@@ -21,7 +22,7 @@ const productsQuery = queryOptions({
  * the same product gallery rather than only the selected variant's hero.
  */
 function productImageUrls(product: Product): string[] {
-  return Array.from(
+  const originalImages = Array.from(
     new Set(
       [
         product.image,
@@ -32,6 +33,7 @@ function productImageUrls(product: Product): string[] {
       ].filter((image): image is string => Boolean(image?.trim())),
     ),
   ).slice(0, 10);
+  return appendBrandedShirtMockups(product.id, originalImages, SITE_URL);
 }
 
 export const Route = createFileRoute("/shop/$productId")({
@@ -145,10 +147,12 @@ function ProductDetails({ product }: { product: Product }) {
     setSelectedGalleryImage(null);
   };
   const displayImage = selectedVariant ? productOfferImage(product, selectedVariant) : product.image;
-  const galleryImages = Array.from(new Set([displayImage, ...(selectedVariant?.images ?? [])].filter(Boolean)));
+  const galleryImages = appendBrandedShirtMockups(product.id, Array.from(new Set([displayImage, ...(selectedVariant?.images ?? [])].filter(Boolean))));
   const activeImage = selectedGalleryImage && galleryImages.includes(selectedGalleryImage) ? selectedGalleryImage : displayImage;
   const unitPrice = selectedVariant ? variantPrice(product, selectedVariant) : null;
   const isSupplierMockup = Boolean(buyingGuide && isReviewedPrintifyMockup(product.id, activeImage));
+  const collarMockupAlt = brandedShirtMockupAlt(product.id, activeImage);
+  const brandCopy = brandedShirtCopy(product.id);
 
   const handleAdd = () => {
     if (!selectedVariant || unitPrice === null) return;
@@ -178,10 +182,11 @@ function ProductDetails({ product }: { product: Product }) {
             <img
               key={`${selectedColor ?? "default"}-${activeImage}`}
               src={activeImage}
-              alt={isSupplierMockup ? `${seoAlt(product, selectedColor)} — supplier mockup view ${galleryImages.indexOf(activeImage) + 1}` : seoAlt(product, selectedColor)}
+              alt={collarMockupAlt ?? (isSupplierMockup ? `${seoAlt(product, selectedColor)} — supplier mockup view ${galleryImages.indexOf(activeImage) + 1}` : seoAlt(product, selectedColor))}
               className="h-full w-full object-cover"
             />
           </div>
+          {collarMockupAlt && <p className="text-xs text-muted-foreground">Printify inside-neck label mockup. Illustrative preview of the pictured color, not a photograph of a delivered shirt.</p>}
           {isSupplierMockup && <p className="text-xs text-muted-foreground">Supplier-hosted Printify product mockup. Illustrative preview, not an independently photographed or tested delivered sticker.</p>}
           {galleryImages.length > 1 && (
             <div className="grid grid-cols-5 gap-2" role="group" aria-label="Product image gallery">
@@ -190,7 +195,7 @@ function ProductDetails({ product }: { product: Product }) {
                   key={image}
                   type="button"
                   onClick={() => setSelectedGalleryImage(image)}
-                  aria-label={`View product image ${index + 1}`}
+                  aria-label={brandedShirtMockupAlt(product.id, image) ?? `View product image ${index + 1}`}
                   aria-pressed={activeImage === image}
                   className={`aspect-square overflow-hidden rounded-lg border-2 bg-muted ${activeImage === image ? "border-primary" : "border-transparent hover:border-primary/50"}`}
                 >
@@ -291,6 +296,7 @@ function ProductDetails({ product }: { product: Product }) {
           <p className="mt-6 text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
             {seoDescription(product)}
           </p>
+          {brandCopy && <p className="mt-2 text-sm text-muted-foreground">{brandCopy}</p>}
 
           <button
             type="button"
