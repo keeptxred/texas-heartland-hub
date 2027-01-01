@@ -1,21 +1,26 @@
 {
   "schema": 1,
-  "baseSha": "bf9e331d6cccbbbbcd404041e6edabd31063e20a",
+  "baseSha": "b8fc9c0a4ad5b2b0a8ddc57edc756ff71b94c710",
   "entries": [
     {
-      "path": "src/lib/truncated-indexed-product-copy.ts",
-      "before": "b9550f98686e4cb2ba088a9221279054635e9a8b",
-      "after": "723de3832778107cf81b32be326c48ab0679f302"
+      "path": "src/routes/laws_.constitutional-amendments.tsx",
+      "before": "4f8ee7da162d6d9e7a774b645912ab56f1e1933a",
+      "after": "288bfeadc25356a7f7a0d7ce38f8d1d5b8a706f2"
     },
     {
-      "path": "src/routes/shop.$productId.tsx",
-      "before": "320b5172e3af4e127eee32b2c6e80bd5595c38b7",
-      "after": "d89b3e9e7b8b5a2f88273b00d9c0bff3e0de9bf1"
+      "path": "src/lib/constitutional-amendment-history.ts",
+      "before": null,
+      "after": "851a4d102dba22d95590dfe9a9a3e9cbf84b665e"
     },
     {
-      "path": "src/lib/truncated-indexed-product-copy.test.ts",
-      "before": "5e6705873fe45042dda85167315efcdd576e9506",
-      "after": "d16a8c3c8bede84b4d34fac05a95a0ab69759167"
+      "path": "scripts/authority/indexed-reference-review.json",
+      "before": "d00fd339f3e003239e7c9f889844663f20334da7",
+      "after": "d092b2d695ed4a4b64858de1861a37f99b04fde0"
+    },
+    {
+      "path": "src/lib/constitutional-amendment-history.test.ts",
+      "before": null,
+      "after": "dd864a1f444967afa83c56b981328c54868d0c20"
     }
   ]
 }
