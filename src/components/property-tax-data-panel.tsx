@@ -41,24 +41,24 @@ export function PropertyTaxDataPanel() {
   return (
     <section className="mt-10 space-y-8">
       <div className="rounded-xl border-2 border-primary/30 bg-primary/5 p-6">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Usable statewide dataset</p>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Provisional statewide dataset</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl tracking-tight">{TAX_RATE_DATASET.taxYear} county property-tax rates</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-              KTR's normalized county table is generated from the Texas Comptroller's statewide rate-and-levy workbooks. Rates are per $100 of taxable value. County rates are only one layer of a Texas property-tax bill; school districts, cities and special districts can add separate rates.
+              KTR's normalized county table is generated from the Texas Comptroller's statewide rate-and-levy workbooks. Rates are per $100 of taxable value. This is the Comptroller’s working snapshot dated {TAX_RATE_DATASET.sourceVersionDate}, not a finalized levy or current parcel bill. The accompanying CSV labels every record as provisional working data. Reported zero county rates are listed as unconfirmed and excluded from county statistics rather than treated as tax-free. County rates are only one layer of a Texas property-tax bill; school districts, cities and special districts can add separate rates.
             </p>
           </div>
           <button type="button" onClick={downloadCountyCsv} className="rounded-md border bg-background px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary">
-            Download county CSV
+            Download provisional county CSV
           </button>
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <DataStat label="Counties" value={summary.countyCount.toLocaleString("en-US")} />
-          <DataStat label="Median county rate" value={formatRate(summary.medianCountyRate)} />
-          <DataStat label="Average county rate" value={formatRate(summary.averageCountyRate)} />
-          <DataStat label="County-rate range" value={`${formatRate(summary.lowestCountyRate)}–${formatRate(summary.highestCountyRate)}`} />
+          <DataStat label="Median positive county rate" value={formatRate(summary.medianCountyRate)} />
+          <DataStat label="Average positive county rate" value={formatRate(summary.averageCountyRate)} />
+          <DataStat label="Positive county-rate range" value={`${formatRate(summary.lowestCountyRate)}–${formatRate(summary.highestCountyRate)}`} />
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr]">
@@ -120,20 +120,20 @@ export function PropertyTaxDataPanel() {
               {visibleCounties.map((county) => (
                 <tr key={county.slug}>
                   <td className="px-4 py-3 font-semibold">{county.name}</td>
-                  <td className="px-4 py-3 tabular-nums">{formatRate(county.countyRate)}</td>
-                  <td className="px-4 py-3 tabular-nums">{formatMoney(estimateTaxFromRate(100_000, county.countyRate))}</td>
+                  <td className="px-4 py-3 tabular-nums">{county.countyRate === 0 ? "0 (reported; unconfirmed)" : formatRate(county.countyRate)}</td>
+                  <td className="px-4 py-3 tabular-nums">{county.countyRate === 0 ? "Not estimated" : formatMoney(estimateTaxFromRate(100_000, county.countyRate))}</td>
                   <td className="px-4 py-3 tabular-nums">{county.taxYear}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">Showing {visibleCounties.length} of {COUNTIES.length} counties. Source: {TAX_RATE_DATASET.sourceUrl}. Dataset refreshed {TAX_RATE_DATASET.lastUpdated}.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Showing {visibleCounties.length} of {COUNTIES.length} counties. Source: {TAX_RATE_DATASET.sourceUrl}. Source version {TAX_RATE_DATASET.sourceVersionDate} ({TAX_RATE_DATASET.sourceStatus}); normalized rates last changed {TAX_RATE_DATASET.lastUpdated}.</p>
       </div>
 
       <div className="rounded-xl border bg-card p-6">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Current official files</p>
-        <h2 className="mt-2 font-display text-3xl tracking-tight">2025 Texas tax rates and levies</h2>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">Latest available official files</p>
+        <h2 className="mt-2 font-display text-3xl tracking-tight">2026 Texas tax rates and levies — working data</h2>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">The Comptroller states that these calculated levies are not actual collections and can change when appraisal districts submit updated information.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {PROPERTY_TAX_OFFICIAL_FILES.map((file) => (

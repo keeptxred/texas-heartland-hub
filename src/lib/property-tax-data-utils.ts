@@ -1,4 +1,4 @@
-import type { County } from "@/data/counties";
+import { TAX_RATE_DATASET, type County } from "@/data/counties";
 
 export type PropertyTaxRateSummary = {
   countyCount: number;
@@ -52,15 +52,18 @@ function csvCell(value: string | number): string {
 }
 
 export function buildCountyRateCsv(counties: County[]): string {
-  const header = ["County", "Tax year", "County tax rate per $100", "Estimated county levy per $100,000 taxable value", "Source"];
+  const header = ["County", "Tax year", "County tax rate per $100", "Estimated county levy per $100,000 taxable value", "Source", "Source version date", "Source status", "Interpretation"];
   const rows = [...counties]
     .sort((left, right) => left.name.localeCompare(right.name))
     .map((county) => [
       county.name,
       county.taxYear,
       county.countyRate.toFixed(6),
-      estimateTaxFromRate(100_000, county.countyRate).toFixed(2),
+      county.countyRate === 0 ? "Not estimated: reported working zero" : estimateTaxFromRate(100_000, county.countyRate).toFixed(2),
       county.dataSource,
+      TAX_RATE_DATASET.sourceVersionDate,
+      TAX_RATE_DATASET.sourceStatus,
+      "Provisional working data; not finalized or a parcel bill",
     ]);
 
   return [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
