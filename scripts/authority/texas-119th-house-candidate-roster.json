@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "congress": 119,
+  "source": "KTR verified 2026 serving U.S. House directory; candidate identities only. Each member must be matched against the official U.S. House Clerk MemberData.xml before using records or asserting office.",
+  "officialMemberDataset": "https://clerk.house.gov/xml/lists/MemberData.xml",
+  "recordedAt": "2027-01-02",
+  "members": [
+    {
+      "name": "Nathaniel Moran",
+      "district": 1,
+      "party": "R",
+      "officialOfficeUrl": "https://moran.house.gov"
+    },
+    {
+      "name": "Dan Crenshaw",
+      "district": 2,
+      "party": "R",
+      "officialOfficeUrl": "https://crenshaw.house.gov"
+    },
+    {
+      "name": "Keith Self",
+      "district": 3,
+      "party": "R",
+      "officialOfficeUrl": "https://keithself.house.gov"
+    },
+    {
+      "name": "Pat Fallon",
+      "district": 4,
+      "party": "R",
+      "officialOfficeUrl": "https://fallon.house.gov"
+    },
+    {
+      "name": "Lance Gooden",
+      "district": 5,
+      "party": "R",
+      "officialOfficeUrl": "https://gooden.house.gov"
+    },
+    {
+      "name": "Jake Ellzey",
+      "district": 6,
+      "party": "R",
+      "officialOfficeUrl": "https://ellzey.house.gov"
+    },
+    {
+      "name": "Lizzie Fletcher",
+      "district": 7,
+      "party": "D",
+      "officialOfficeUrl": "https://fletcher.house.gov"
+    },
+    {
+      "name": "Morgan Luttrell",
+      "district": 8,
+      "party": "R",
+      "officialOfficeUrl": "https://luttrell.house.gov"
+    },
+    {
+      "name": "Al Green",
+      "district": 9,
+      "party": "D",
+      "officialOfficeUrl": "https://algreen.house.gov"
+    },
+    {
+      "name": "Michael McCaul",
+      "district": 10,
+      "party": "R",
+      "officialOfficeUrl": "https://mccaul.house.gov"
+    },
+    {
+      "name": "August Pfluger",
+      "district": 11,
+      "party": "R",
+      "officialOfficeUrl": "https://pfluger.house.gov"
+    },
+    {
+      "name": "Craig Goldman",
+      "district": 12,
+      "party": "R",
+      "officialOfficeUrl": "https://craiggoldman.house.gov"
+    },
+    {
+      "name": "Ronny Jackson",
+      "district": 13,
+      "party": "R",
+      "officialOfficeUrl": "https://jackson.house.gov"
+    },
+    {
+      "name": "Randy Weber",
+      "district": 14,
+      "party": "R",
+      "officialOfficeUrl": "https://weber.house.gov"
+    },
+    {
+      "name": "Monica De La Cruz",
+      "district": 15,
+      "party": "R",
+      "officialOfficeUrl": "https://delacruz.house.gov"
+    },
+    {
+      "name": "Veronica Escobar",
+      "district": 16,
+      "party": "D",
+      "officialOfficeUrl": "https://escobar.house.gov"
+    },
+    {
+      "name": "Pete Sessions",
+      "district": 17,
+      "party": "R",
+      "officialOfficeUrl": "https://sessions.house.gov"
+    },
+    {
+      "name": "Christian Menefee",
+      "district": 18,
+      "party": "D",
+      "officialOfficeUrl": "https://menefee.house.gov"
+    },
+    {
+      "name": "Jodey Arrington",
+      "district": 19,
+      "party": "R",
+      "officialOfficeUrl": "https://arrington.house.gov"
+    },
+    {
+      "name": "Joaquin Castro",
+      "district": 20,
+      "party": "D",
+      "officialOfficeUrl": "https://castro.house.gov"
+    },
+    {
+      "name": "Chip Roy",
+      "district": 21,
+      "party": "R",
+      "officialOfficeUrl": "https://roy.house.gov"
+    },
+    {
+      "name": "Troy Nehls",
+      "district": 22,
+      "party": "R",
+      "officialOfficeUrl": "https://nehls.house.gov"
+    },
+    {
+      "name": "Beth Van Duyne",
+      "district": 24,
+      "party": "R",
+      "officialOfficeUrl": "https://vanduyne.house.gov"
+    },
+    {
+      "name": "Roger Williams",
+      "district": 25,
+      "party": "R",
+      "officialOfficeUrl": "https://williams.house.gov"
+    },
+    {
+      "name": "Brandon Gill",
+      "district": 26,
+      "party": "R",
+      "officialOfficeUrl": "https://gill.house.gov"
+    },
+    {
+      "name": "Michael Cloud",
+      "district": 27,
+      "party": "R",
+      "officialOfficeUrl": "https://cloud.house.gov"
+    },
+    {
+      "name": "Henry Cuellar",
+      "district": 28,
+      "party": "D",
+      "officialOfficeUrl": "https://cuellar.house.gov"
+    },
+    {
+      "name": "Sylvia Garcia",
+      "district": 29,
+      "party": "D",
+      "officialOfficeUrl": "https://sylviagarcia.house.gov"
+    },
+    {
+      "name": "Jasmine Crockett",
+      "district": 30,
+      "party": "D",
+      "officialOfficeUrl": "https://crockett.house.gov"
+    },
+    {
+      "name": "John Carter",
+      "district": 31,
+      "party": "R",
+      "officialOfficeUrl": "https://carter.house.gov"
+    },
+    {
+      "name": "Julie Johnson",
+      "district": 32,
+      "party": "D",
+      "officialOfficeUrl": "https://juliejohnson.house.gov"
+    },
+    {
+      "name": "Marc Veasey",
+      "district": 33,
+      "party": "D",
+      "officialOfficeUrl": "https://veasey.house.gov"
+    },
+    {
+      "name": "Vicente Gonzalez",
+      "district": 34,
+      "party": "D",
+      "officialOfficeUrl": "https://gonzalez.house.gov"
+    },
+    {
+      "name": "Greg Casar",
+      "district": 35,
+      "party": "D",
+      "officialOfficeUrl": "https://casar.house.gov"
+    },
+    {
+      "name": "Brian Babin",
+      "district": 36,
+      "party": "R",
+      "officialOfficeUrl": "https://babin.house.gov"
+    },
+    {
+      "name": "Lloyd Doggett",
+      "district": 37,
+      "party": "D",
+      "officialOfficeUrl": "https://doggett.house.gov"
+    },
+    {
+      "name": "Wesley Hunt",
+      "district": 38,
+      "party": "R",
+      "officialOfficeUrl": "https://hunt.house.gov"
+    }
+  ]
+}
