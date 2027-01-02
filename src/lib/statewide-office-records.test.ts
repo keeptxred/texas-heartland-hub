@@ -7,7 +7,7 @@ describe("indexed statewide office records", () => {
     expect(guide.examples.length).toBeGreaterThanOrEqual(5);
     expect(guide.examples.every(record => record.url.startsWith("https://"))).toBe(true);
     expect(guide.related.length).toBeGreaterThanOrEqual(2);
-    expect(governmentReviewedAt(getGovernmentEntity(slug)!)).toBe(slug === "secretary-of-state" ? "2026-11-30" : "2026-12-17");
+    expect(governmentReviewedAt(getGovernmentEntity(slug)!)).toBe(slug === "secretary-of-state" ? "2026-11-30" : "2027-01-02");
   });
   it("separates an SOS Certificate of Fact from a Comptroller termination status certificate", () => {
     const examples = getStatewideOfficeRecords("secretary-of-state")!.examples;
@@ -20,13 +20,13 @@ describe("indexed statewide office records", () => {
     expect(getStatewideOfficeRecords("comptroller")!.distinction).toContain("does not set local property tax rates");
     expect(getStatewideOfficeRecords("secretary-of-state")!.examples.some(record => record.description.includes("September 29, 2026"))).toBe(true);
   });
-  it("does not replace current officeholder records with certified winners before taking office", () => {
+  it("updates current officeholder records only after the verified January 1 transition", () => {
     const land = getGovernmentEntity("land-commissioner")!;
     const comptroller = getGovernmentEntity("comptroller")!;
-    expect(land.currentOfficeholder).toBe("Dawn Buckingham");
-    expect(comptroller.currentOfficeholder).toBe("Don Huffines");
-    expect(land.officeholderNote).toContain("Benjamin Flores won the election for the next term");
-    expect(comptroller.officeholderNote).toContain("Sarah Eckhardt won the election for the next term");
+    expect(land.currentOfficeholder).toBe("Benjamin Flores");
+    expect(comptroller.currentOfficeholder).toBe("Sarah Eckhardt");
+    expect(land.officeholderNote).toContain("January 2027");
+    expect(comptroller.officeholderNote).toContain("January 1, 2027");
     expect(getStatewideOfficeRecords("land-commissioner")!.examples.find(x => x.url === "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=11")?.description).toContain("5,034,502");
     expect(getStatewideOfficeRecords("comptroller")!.examples.find(x => x.url === "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=10")?.description).toContain("5,034,423");
   });
