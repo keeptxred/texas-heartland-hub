@@ -422,7 +422,7 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     biography:
       "Sid Miller served as Texas commissioner of agriculture from 2015 through December 2026. He previously served six terms in the Texas House and has worked as an agricultural producer, nurseryman, educator and rodeo participant.",
     career: [
-      "Texas commissioner of agriculture since January 2015.",
+      "Texas commissioner of agriculture from January 2015 through December 2026.",
       "Texas representative for District 59 from 2001 through 2013.",
       "Previously worked in agriculture, education and business.",
     ],
@@ -461,9 +461,9 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     slug: "dawn-buckingham",
     reviewedAt: "2026-07-30",
     biography:
-      "Dawn Buckingham is the commissioner of the Texas General Land Office. She previously represented Senate District 24 and practiced medicine as an ophthalmologist.",
+      "Dawn Buckingham served as commissioner of the Texas General Land Office from January 2023 through December 2026. She previously represented Senate District 24 and practiced medicine as an ophthalmologist.",
     career: [
-      "Commissioner of the Texas General Land Office since January 2023.",
+      "Commissioner of the Texas General Land Office from January 2023 through December 2026.",
       "Texas senator for District 24 from 2017 through 2023.",
       "Previously practiced medicine as an ophthalmologist.",
     ],
