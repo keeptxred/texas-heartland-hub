@@ -4,12 +4,12 @@
 
 Official Texas roster last source review: 2026-12-28.
 
-- Current profiles: **221**
-- Authority-ready source candidates: **147**
+- Current profiles: **220**
+- Authority-ready source candidates: **146**
 - Not ready, public noindex: **74**
 - Verification failed, public noindex: **0**
 - Named owner exceptions (within not-ready): **2**
-- Separate historical, public noindex: **3**
+- Separate historical, public noindex: **8**
 
 Every current profile has a canonical URL, identity/source coverage, six gate booleans, individual failure reasons, and its sitemap/robots disposition in [the complete JSON ledger](./representative-authority-inventory.json).
 

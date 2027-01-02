@@ -33,6 +33,113 @@ const TEXAS_ETHICS = "https://www.ethics.state.tx.us/search/cf/";
 
 export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
   {
+    slug: "sarah-eckhardt",
+    reviewedAt: "2027-01-02",
+    biography: "Sarah Eckhardt became Texas comptroller of public accounts on January 1, 2027, following her November 2026 election. The comptroller manages tax collection, state accounts, revenue estimates and treasury functions. Eckhardt previously represented Texas Senate District 14 from 2020 until her December 2026 resignation. Before state legislative service she was Travis County judge and a county commissioner. Senate sponsorship examples from the 89th Legislature are historical, not actions taken as comptroller.",
+    career: [
+      "Sworn in as Texas comptroller on January 1, 2027.",
+      "Represented Texas Senate District 14 from 2020 to 2026; the seat became vacant after her resignation.",
+      "Travis County judge from 2015 to 2020, after serving as a county commissioner and assistant Travis County attorney.",
+    ],
+    education: [
+      "Master of Public Affairs, LBJ School of Public Affairs, University of Texas at Austin.",
+      "Law degree, University of Texas at Austin (1998).",
+    ],
+    committees: [],
+    electionHistory: [
+      { year: "2020", result: "Elected to Texas Senate District 14." },
+      { year: "2026", result: "Elected comptroller in the November statewide general election; subsequently resigned her Senate seat." },
+      { year: "2027", result: "Sworn in January 1 as comptroller; the prior Senate district is not a current office assignment." },
+    ],
+    districtOverview: "The comptroller serves Texas statewide; Senate District 14 was Eckhardt's former legislative district, not her present statewide jurisdiction.",
+    financeUrl: TEXAS_ETHICS,
+    financeLabel: "Texas Ethics Commission campaign-finance disclosures",
+    newsKeywords: ["Sarah Eckhardt", "Texas comptroller", "Senate District 14"],
+    sources: [
+      { label: "Comptroller January 1, 2027 swearing-in release", url: "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737" },
+      { label: "Official Texas Comptroller biography", url: "https://comptroller.texas.gov/about/bio.php" },
+      { label: "Texas legislative service archive", url: "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5858" },
+    ],
+  },
+  {
+    slug: "nathan-johnson",
+    reviewedAt: "2027-01-02",
+    biography: "Nathan Johnson was sworn in as Texas attorney general on January 1, 2027, following his November 2026 election. He previously represented Texas Senate District 16 from 2019 to 2026 and practiced commercial litigation in Dallas. The attorney general represents the state, issues authorized legal opinions and administers legal programs defined by statute. Prior Senate legislation and committee assignments are historical records, not current assignments of the attorney general.",
+    career: [
+      "Sworn in as Texas attorney general on January 1, 2027.",
+      "Served as Texas senator for District 16 from 2019 to 2026.",
+      "Practiced business and commercial litigation in Dallas before statewide office.",
+    ],
+    education: [
+      "B.S. in physics, magna cum laude, University of Arizona.",
+      "J.D., University of Texas School of Law.",
+    ],
+    committees: [],
+    electionHistory: [
+      { year: "2018", result: "Elected to Texas Senate District 16." },
+      { year: "2022", result: "Reelected to Texas Senate District 16." },
+      { year: "2026", result: "Elected Texas attorney general in the November statewide election." },
+      { year: "2027", result: "Sworn in January 1 as attorney general." },
+    ],
+    districtOverview: "The attorney general has statewide responsibilities. Senate District 16 identifies Johnson's former legislative seat, not a present district-based executive office.",
+    financeUrl: TEXAS_ETHICS,
+    financeLabel: "Texas Ethics Commission campaign-finance disclosures",
+    newsKeywords: ["Nathan Johnson", "Texas attorney general", "Senate District 16"],
+    sources: [
+      { label: "Official Texas Attorney General biography and January 1 start date", url: "https://www.texasattorneygeneral.gov/about-office?id=823" },
+      { label: "Official former Texas Senate district record", url: "https://senate.texas.gov/member.php?d=16" },
+      { label: "Texas Legislature member service records", url: "https://lrl.texas.gov/legeLeaders/members/" },
+    ],
+  },
+  {
+    slug: "clayton-tucker",
+    reviewedAt: "2027-01-02",
+    biography: "Clayton Tucker took office as Texas agriculture commissioner on January 1, 2027, after winning the November 2026 general election. His background includes ranching in Lampasas County and work with the Texas Farmers Union. The statewide department administers agricultural marketing, weights and measures, consumer-protection and nutrition programs under law. These duties are those of an executive agency; they should not be confused with legislative bill sponsorship or promises made during the campaign.",
+    career: [
+      "Became Texas commissioner of agriculture January 1, 2027.",
+      "Worked on his family's ranch near Lampasas and served in Texas Farmers Union leadership before taking office.",
+    ],
+    education: [],
+    committees: [],
+    electionHistory: [
+      { year: "2026", result: "Won the November 3 general election for agriculture commissioner." },
+      { year: "2027", result: "Entered the office January 1, succeeding Sid Miller." },
+    ],
+    districtOverview: "The commissioner of agriculture serves statewide; the Texas Department of Agriculture regulates and administers programs within legislatively defined jurisdiction.",
+    financeUrl: TEXAS_ETHICS,
+    financeLabel: "Texas Ethics Commission campaign-finance disclosures",
+    newsKeywords: ["Clayton Tucker", "Texas agriculture commissioner", "Texas Department of Agriculture"],
+    sources: [
+      { label: "Texas Department of Agriculture agency portal", url: "https://texasagriculture.gov/" },
+      { label: "Texas state directory current office entry and term date", url: "https://www.txdirectory.com/online/person/?id=74872&office=18914" },
+      { label: "Secretary of State certified November 2026 election canvass", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
+    ],
+  },
+  {
+    slug: "benjamin-flores",
+    reviewedAt: "2027-01-02",
+    biography: "Benjamin Flores became commissioner of the Texas General Land Office in January 2027 after winning the November 2026 election. The General Land Office oversees state land and mineral records, public-education land interests, coastal programs, veteran services and assigned disaster recovery. Flores previously worked in cybersecurity and compliance and served in Bay City local government. Official election results confirm his election; claims about future policies and outcomes require separate records.",
+    career: [
+      "Entered office as Texas land commissioner in January 2027.",
+      "Previously worked in cybersecurity and compliance and served in Bay City local government.",
+    ],
+    education: [],
+    committees: [],
+    electionHistory: [
+      { year: "2026", result: "Won the November 3 general election for Texas land commissioner." },
+      { year: "2027", result: "Began statewide land-commissioner service in January, succeeding Dawn Buckingham." },
+    ],
+    districtOverview: "The General Land Office is a statewide executive agency, not a legislative district. The commissioner has responsibilities involving public lands, the Permanent School Fund, veterans, coastal work and disaster programs.",
+    financeUrl: TEXAS_ETHICS,
+    financeLabel: "Texas Ethics Commission campaign-finance disclosures",
+    newsKeywords: ["Benjamin Flores", "Texas land commissioner", "Texas General Land Office"],
+    sources: [
+      { label: "Official General Land Office current commissioner overview", url: "https://www.glo.texas.gov/about-glo" },
+      { label: "Texas state directory incumbent and background", url: "https://www.txdirectory.com/online/person/?id=74908&office=29849" },
+      { label: "Secretary of State certified November 2026 election canvass", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
+    ],
+  },
+  {
     slug: "john-cornyn",
     reviewedAt: "2026-07-30",
     biography:
@@ -197,9 +304,9 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     slug: "ken-paxton",
     reviewedAt: "2026-07-30",
     biography:
-      "Ken Paxton is the attorney general of Texas. Before winning statewide office, he represented Collin County-area districts in both chambers of the Texas Legislature.",
+      "Ken Paxton served as the attorney general of Texas from January 2015 through December 2026. Before winning statewide office, he represented Collin County-area districts in both chambers of the Texas Legislature.",
     career: [
-      "Attorney general of Texas since January 2015.",
+      "Served as attorney general of Texas from January 2015 through December 2026.",
       "Texas senator for District 8 from 2013 through 2015.",
       "Texas representative for District 70 from 2003 through 2013.",
       "Previously practiced law and worked in business.",
@@ -276,9 +383,9 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     slug: "don-huffines",
     reviewedAt: "2026-10-13",
     biography:
-      "Don Huffines is the Texas comptroller of public accounts. Governor Greg Abbott appointed him in July 2026, and Huffines was sworn in on August 1, 2026. He previously represented Senate District 16 in the Texas Senate and worked in business.",
+      "Don Huffines served as Texas comptroller of public accounts from August through December 2026. Governor Greg Abbott appointed him in July 2026, and Huffines was sworn in on August 1. He previously represented Senate District 16 in the Texas Senate and worked in business.",
     career: [
-      "Texas comptroller of public accounts since August 1, 2026.",
+      "Served as Texas comptroller of public accounts from August 1 through December 2026.",
       "Represented Texas Senate District 16 from 2015 through 2019.",
       "Worked in automotive and real-estate businesses.",
     ],
@@ -313,9 +420,9 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     slug: "sid-miller",
     reviewedAt: "2026-07-30",
     biography:
-      "Sid Miller is the Texas commissioner of agriculture. He previously served six terms in the Texas House and has worked as an agricultural producer, nurseryman, educator and rodeo participant.",
+      "Sid Miller served as Texas commissioner of agriculture from 2015 through December 2026. He previously served six terms in the Texas House and has worked as an agricultural producer, nurseryman, educator and rodeo participant.",
     career: [
-      "Texas commissioner of agriculture since January 2015.",
+      "Texas commissioner of agriculture from January 2015 through December 2026.",
       "Texas representative for District 59 from 2001 through 2013.",
       "Previously worked in agriculture, education and business.",
     ],
@@ -354,9 +461,9 @@ export const REPRESENTATIVE_AUTHORITY: RepresentativeAuthority[] = [
     slug: "dawn-buckingham",
     reviewedAt: "2026-07-30",
     biography:
-      "Dawn Buckingham is the commissioner of the Texas General Land Office. She previously represented Senate District 24 and practiced medicine as an ophthalmologist.",
+      "Dawn Buckingham served as commissioner of the Texas General Land Office from January 2023 through December 2026. She previously represented Senate District 24 and practiced medicine as an ophthalmologist.",
     career: [
-      "Commissioner of the Texas General Land Office since January 2023.",
+      "Commissioner of the Texas General Land Office from January 2023 through December 2026.",
       "Texas senator for District 24 from 2017 through 2023.",
       "Previously practiced medicine as an ophthalmologist.",
     ],
@@ -1599,9 +1706,13 @@ const reviewedTexasAuthority = TEXAS_LEGISLATOR_AUTHORITY.map((profile) => {
       seat.website !== "https://house.texas.gov/members/3535") return profile;
   return HD130_REVIEWED_AUTHORITY;
 });
+// A person has one canonical profile even when they move from the Legislature
+// into a statewide executive office. The current officeholder's individually
+// sourced entry wins; historical Senate bill evidence remains in the archive.
+const curatedRepresentativeSlugs = new Set(REPRESENTATIVE_AUTHORITY.map(item => item.slug));
 export const ALL_REPRESENTATIVE_AUTHORITY = [
   ...REPRESENTATIVE_AUTHORITY,
-  ...reviewedTexasAuthority,
+  ...reviewedTexasAuthority.filter(item => !curatedRepresentativeSlugs.has(item.slug)),
 ];
 
 export function getRepresentativeAuthority(slug: string) {

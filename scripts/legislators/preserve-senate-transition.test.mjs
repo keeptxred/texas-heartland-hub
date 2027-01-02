@@ -16,6 +16,23 @@ const official = {
 };
 
 describe("official Senate transition continuity", () => {
+  it("retires only the exact old District 16 senator after his verified statewide oath", () => {
+    const stale = {
+      slug: "nathan-johnson", name: "Nathan Johnson", chamber: "senate",
+      district: 16, party: "D", website: "https://senate.texas.gov/member.php?d=16",
+      imageUrl: null, officialCode: null, home: null, phone: null,
+      capitolAddress: null, districtAddress: null, vacant: false,
+      authority: { biography: "Historical Senate authority is preserved separately." },
+    };
+    expect(preserveSenateTransition(stale, official, []).vacant).toBe(true);
+    expect(preserveSenateTransition(stale, official, []).authority).toBeNull();
+    expect(preserveSenateTransition(stale, official, []).slug).toBe("texas-senate-district-16-vacant");
+    const successor = { ...stale, slug: "future-successor", name: "Future Successor" };
+    expect(preserveSenateTransition(successor, official, [])).toBe(successor);
+    const differentDistrict = { ...stale, district: 17 };
+    expect(preserveSenateTransition(differentDistrict, official, [])).toBe(differentDistrict);
+  });
+
   it("uses the Senate start rather than the earlier House term", () => {
     expect(officialSenateStartYear(official.legislativeExperience)).toBe(2026);
     expect(officialSenateStartYear("Senate Member: 2007 - present")).toBe(2007);

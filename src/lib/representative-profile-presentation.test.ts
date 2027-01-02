@@ -60,7 +60,7 @@ it("certifies exact shared HD130 original authority only after signed staged acc
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
   expect(raw.reviewedAt).toBe(TEXAS_ROSTER_REVIEWED_AT);
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="mano-deayala"&&x.slug!=="alma-allen")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="mano-deayala"&&x.slug!=="alma-allen"&&x.slug!=="sarah-eckhardt"&&x.slug!=="nathan-johnson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   const editorial=applyPilotEditorial(slug,authority);
   const p=presentRepresentativeAuthority(slug,rep,editorial);
   expect(editorial).toBe(authority);
@@ -88,7 +88,7 @@ it("certifies the exact HD133 reviewed identity only after independently signed 
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
   expect(raw.reviewedAt).toBe(TEXAS_ROSTER_REVIEWED_AT);
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson"&&x.slug!=="alma-allen")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson"&&x.slug!=="alma-allen"&&x.slug!=="sarah-eckhardt"&&x.slug!=="nathan-johnson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   expect(getRepresentativeAuthority("tom-oliverson")).toBe(HD130_REVIEWED_AUTHORITY);
   expect(getRepresentativeAuthority("alma-allen")).toBe(HD131_REVIEWED_AUTHORITY);
   expect(rep.district).toBe("House District 133");

@@ -638,7 +638,7 @@ async function main() {
   if (duplicateSlugs.length)
     throw new Error(`Duplicate legislator slugs: ${duplicateSlugs.join(", ")}`);
   if (seats.length !== 181 || houseVacancies.length > 10 ||
-      seated.length !== 181 - houseVacancies.length - senateSeats.filter((seat) => seat.vacant).length)
+      seated.length !== 181 - houseVacancies.length - senateProfiles.filter((seat) => seat.vacant).length)
     throw new Error("Roster integrity check failed: expected all 181 seats, including verified vacancies");
   const missingAuthority = seated.flatMap((seat) => {
     const missing = [

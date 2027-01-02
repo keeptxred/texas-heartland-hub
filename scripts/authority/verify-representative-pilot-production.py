@@ -31,7 +31,7 @@ READY = (
     "joanne-shofner", "lois-kolkhorst", "richard-hayes", "cesar-blanco",
     "bob-hall", "robert-nichols", "charles-schwertner", "carol-alvarado",
     "paul-bettencourt", "angela-paxton", "phil-king", "mayes-middleton",
-    "borris-miles", "sarah-eckhardt", "molly-cook", "nathan-johnson",
+    "borris-miles", "molly-cook",
     "joan-huffman", "roland-gutierrez", "chuy-hinojosa", "pete-flores",
     "donna-campbell", "jose-menendez", "adam-hinojosa", "charles-perry",
     "brent-hagenbuch", "kevin-sparks",
@@ -68,7 +68,7 @@ READY = (
     "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain",
     "dennis-paul", "tom-oliverson", "mano-deayala", "alma-allen",
 )
-NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry")
+NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry", "sarah-eckhardt", "nathan-johnson")
 # LRL member 5750 records resignation effective 2026-11-19. The
 # historical source work remains accessible; current certification does not.
 HISTORICAL = ("giovanni-capriglione",)
