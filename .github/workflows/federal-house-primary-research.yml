@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Validate House Clerk XML identities and conservative vote parsing offline
@@ -70,7 +70,7 @@ jobs:
           ref: main
           fetch-depth: 0
           token: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Import historical individual 2025 and 2026 recorded votes (no paid APIs)
