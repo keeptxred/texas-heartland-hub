@@ -12,6 +12,33 @@ const additionalStaged = [
   { slug: "wes-virdell", district: 53, member: "https://house.texas.gov/members/4775", bill: "HB164", outcome: "In committee" },
 ] as const;
 
+const furtherVerified = [{"slug":"ana-hernandez","district":143,"member":"https://house.texas.gov/members/3155","bill":"HB1445","session":"89R","outcome":"Effective"},{"slug":"christian-manuel","district":22,"member":"https://house.texas.gov/members/4255","bill":"HB1193","session":"89R","outcome":"Effective"},{"slug":"christina-morales","district":145,"member":"https://house.texas.gov/members/3910","bill":"HB2492","session":"89R","outcome":"Effective"},{"slug":"dade-phelan","district":21,"member":"https://house.texas.gov/members/2905","bill":"HB2854","session":"89R","outcome":"Effective"},{"slug":"harold-dutton","district":142,"member":"https://house.texas.gov/members/2650","bill":"HB100","session":"89R","outcome":"Effective"},{"slug":"helen-kerwin","district":58,"member":"https://house.texas.gov/members/4575","bill":"HB160","session":"892","outcome":"Filed"},{"slug":"hubert-vo","district":149,"member":"https://house.texas.gov/members/4900","bill":"HB1052","session":"89R","outcome":"Effective"},{"slug":"j-m-lozano","district":43,"member":"https://house.texas.gov/members/2065","bill":"HB2193","session":"89R","outcome":"Effective"},{"slug":"jo-jones","district":147,"member":"https://house.texas.gov/members/4105","bill":"HB109","session":"89R","outcome":"Effective"},{"slug":"lauren-simmons","district":146,"member":"https://house.texas.gov/members/4765","bill":"HB107","session":"89R","outcome":"Effective"},{"slug":"mary-ann-perez","district":144,"member":"https://house.texas.gov/members/2535","bill":"HB201","session":"89R","outcome":"Effective"},{"slug":"penny-morales-shaw","district":148,"member":"https://house.texas.gov/members/4035","bill":"HB1875","session":"89R","outcome":"Effective"},{"slug":"senfronia-thompson","district":141,"member":"https://house.texas.gov/members/4630","bill":"HB109","session":"89R","outcome":"Effective"},{"slug":"valoree-swanson","district":150,"member":"https://house.texas.gov/members/3425","bill":"HB18","session":"892","outcome":"Effective"}];
+describe("remaining 14 Texas House official research previews, strict noindex until individual A–F certification", () => {
+  it("includes unique current member biographies, exact 89th bill-session URLs, author roles and cited outcomes", () => {
+    const textUniqueness = new Set<string>();
+    for (const entry of furtherVerified) {
+      const member = findRepresentativeBySlug(entry.slug);
+      expect(member).toMatchObject({office:"Texas House",district:"House District " + entry.district,website:entry.member});
+      expect(EDITORIAL_REVIEWS[entry.slug]).toBeUndefined();
+      const base = getRepresentativeAuthority(entry.slug)!;
+      const preview = applyPilotEditorial(entry.slug,base)!;
+      expect(preview.biography.length, entry.slug).toBeGreaterThan(380);
+      expect(preview.biography, entry.slug).not.toBe(base.biography);
+      expect(preview.sources.some(src => src.url === entry.member),entry.slug).toBe(true);
+      const history = "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=" + entry.session + "&Bill=" + entry.bill;
+      expect(preview.sources.some(src => src.url === history && src.label.includes("author")),entry.slug).toBe(true);
+      const exact = pilotResearchFor(entry.slug).find(row => row.source_url === history && row.sponsor_role === "author");
+      expect(exact,entry.slug + " official bill source role").toBeDefined();
+      expect(exact?.current_status_label,entry.slug).toBe(entry.outcome);
+      const cert = certifyRepresentative({slug:entry.slug,representative:member,authority:preview});
+      expect(cert.state,entry.slug).toBe("NOT_READY");
+      expect(cert.gates.A,entry.slug).toBe(false);
+      expect(textUniqueness.has(preview.biography),entry.slug).toBe(false);
+      textUniqueness.add(preview.biography);
+    }
+  });
+});
+
 describe("five additional individually source-checked House special-session records, held noindex", () => {
   it("shows official member-specific research and distinguishes 89(2) outcomes without certifying readiness", () => {
     for (const item of additionalStaged) {
