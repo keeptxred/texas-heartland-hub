@@ -186,7 +186,15 @@ describe("representative authority pages", () => {
     );
 
     for (const seat of TEXAS_LEGISLATORS) {
-      expect(findRepresentativeBySlug(seat.slug)?.district).toContain(String(seat.district));
+      const currentIdentity = findRepresentativeBySlug(seat.slug);
+      if (currentIdentity?.office !== "Texas Senate" && currentIdentity?.office !== "Texas House") {
+        // Historical Senate identity cannot displace a verified new statewide
+        // office. The newly refreshed roster will correctly mark the seat vacant.
+        expect(["sarah-eckhardt", "nathan-johnson"]).toContain(seat.slug);
+        expect(["Comptroller", "Attorney General"]).toContain(currentIdentity?.office);
+        continue;
+      }
+      expect(currentIdentity?.district).toContain(String(seat.district));
       const authority = getRepresentativeAuthority(seat.slug);
       expect(authority?.biography).toBeTruthy();
       expect(authority?.career.length).toBeGreaterThan(0);
