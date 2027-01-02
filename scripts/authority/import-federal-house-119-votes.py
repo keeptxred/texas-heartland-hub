@@ -221,6 +221,8 @@ def get_official(url: str, attempts: int = 3) -> bytes | None:
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(req, timeout=22) as response:
+                if response.url != url:
+                    raise SourceError(f"Unexpected redirect from official Clerk XML source: {url}")
                 blob = response.read(MAX_BYTES + 1)
                 if len(blob) > MAX_BYTES:
                     raise SourceError(f"Oversized official XML response: {url}")
@@ -270,8 +272,14 @@ def import_batch(previous: dict, candidate: dict, member_blob: bytes | None,
         } != {k: v["bioguideId"] for k, v in old_members.items()}:
             raise SourceError("Official 119th district/bioguide identity drift")
         members = fresh_members
-        provenance = {"sourceUrl": MEMBER_URL, "sha256": hashlib.sha256(member_blob).hexdigest(),
-                      "capturedAt": today, "congress": 119}
+        current_hash = hashlib.sha256(member_blob).hexdigest()
+        prior_provenance = previous.get("memberDataProvenance", {})
+        provenance = (
+            prior_provenance
+            if old_members and prior_provenance.get("sha256") == current_hash
+            else {"sourceUrl": MEMBER_URL, "sha256": current_hash,
+                  "capturedAt": today, "congress": 119}
+        )
     elif old_members:
         members, provenance = old_members, previous["memberDataProvenance"]
     else:
