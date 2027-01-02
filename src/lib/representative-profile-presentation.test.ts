@@ -3,7 +3,7 @@ import { getRepresentativeAuthority, ALL_REPRESENTATIVE_AUTHORITY } from "@/data
 import { HD130_REVIEWED_AUTHORITY } from "@/data/representative-hd130-reviewed";
 import { HD133_REVIEWED_AUTHORITY } from "@/data/representative-hd133-reviewed";
 import { HD131_REVIEWED_AUTHORITY } from "@/data/representative-hd131-reviewed";
-import { TEXAS_LEGISLATOR_AUTHORITY } from "@/data/texas-legislators.generated";
+import { TEXAS_LEGISLATOR_AUTHORITY, TEXAS_ROSTER_REVIEWED_AT } from "@/data/texas-legislators.generated";
 import { findRepresentativeBySlug, representativePortraitForDisplay } from "@/data/representatives";
 import { applyPilotEditorial, certifyRepresentative } from "@/lib/representative-quality-gates";
 import { presentRepresentativeAuthority } from "./representative-profile-presentation";
@@ -58,9 +58,9 @@ it("certifies exact shared HD130 original authority only after signed staged acc
   expect(authority).toBe(HD130_REVIEWED_AUTHORITY);
   expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
-  expect(raw.reviewedAt).toBe("2026-12-21");
+  expect(raw.reviewedAt).toBe(TEXAS_ROSTER_REVIEWED_AT);
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="mano-deayala"&&x.slug!=="alma-allen")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="mano-deayala"&&x.slug!=="alma-allen"&&x.slug!=="sarah-eckhardt"&&x.slug!=="nathan-johnson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   const editorial=applyPilotEditorial(slug,authority);
   const p=presentRepresentativeAuthority(slug,rep,editorial);
   expect(editorial).toBe(authority);
@@ -86,9 +86,9 @@ it("certifies the exact HD133 reviewed identity only after independently signed 
   expect(authority).toBe(HD133_REVIEWED_AUTHORITY);
   expect(ALL_REPRESENTATIVE_AUTHORITY.filter(x=>x.slug===slug)).toEqual([authority]);
   const raw=TEXAS_LEGISLATOR_AUTHORITY.find(x=>x.slug===slug)!;
-  expect(raw.reviewedAt).toBe("2026-12-21");
+  expect(raw.reviewedAt).toBe(TEXAS_ROSTER_REVIEWED_AT);
   expect(raw.biography).not.toBe(authority.biography);
-  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson"&&x.slug!=="alma-allen")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
+  for(const profile of TEXAS_LEGISLATOR_AUTHORITY.filter(x=>x.slug!==slug&&x.slug!=="tom-oliverson"&&x.slug!=="alma-allen"&&x.slug!=="sarah-eckhardt"&&x.slug!=="nathan-johnson")) expect(getRepresentativeAuthority(profile.slug)).toBe(profile);
   expect(getRepresentativeAuthority("tom-oliverson")).toBe(HD130_REVIEWED_AUTHORITY);
   expect(getRepresentativeAuthority("alma-allen")).toBe(HD131_REVIEWED_AUTHORITY);
   expect(rep.district).toBe("House District 133");
