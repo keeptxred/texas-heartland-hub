@@ -24,3 +24,28 @@ The original House 132–140 source-stage stays unchanged. Five additional `NOT_
 Distinct House records and verified roles also support careful comparisons: HB1 emergency camp plans (coauthors Louderback, Barry and Curry) became effective; Olcott's HJR31 remains a filed proposed amendment, not law; Virdell's HCR2 memorial is a signed resolution, not a statute. All five retain server-rendered noindex and sitemap exclusion until separately accepted by the unchanged six A–F gates. The existing official member bios may be incomplete; no invented life history or new committee positions are added.
 
 **Production hold:** Current main signed deployment remains blocked at the strict inherited source release receipt. Preserve that security gate and do not certify staged changes as live merely because native CI passes.
+
+## Additional 14 independent source-record and outcome reviews — all held noindex
+
+Original prose in the route is rewritten to explain particular enacted, filed, in-committee, and resolution outcomes without extending generic biographies. Representative membership and House sources were originally recorded in the official Dec. 28 roster sync; official 89R and 89(2) histories below distinguish the session. These are sample actions, not total activity or voting histories.
+
+| Member / district | Government member record | Selected author-role bill | Recorded outcome and subject |
+| --- | --- | --- | --- |
+| Ana Hernandez / HD143 | [Official House](https://house.texas.gov/members/3155) | [HB1445 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1445) | Effective: indigent-defense counsel compensation |
+| Christian Manuel / HD22 | [Official House](https://house.texas.gov/members/4255) | [HB1193 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1193) | Effective: informal-marriage privacy |
+| Christina Morales / HD145 | [Official House](https://house.texas.gov/members/3910) | [HB2492 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2492) | Effective: family-violence post-bond detention |
+| Dade Phelan / HD21 | [Official House](https://house.texas.gov/members/2905) | [HB2854 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2854) | Effective: parole/supervision release conditions |
+| Harold Dutton / HD142 | [Official House](https://house.texas.gov/members/2650) | [HB100 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB100) | Effective: public-school instructional materials |
+| Helen Kerwin / HD58 | [Official House](https://house.texas.gov/members/4575) | [HB160 / 892](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB160) | Filed: biosolids application proposal |
+| Hubert Vo / HD149 | [Official House](https://house.texas.gov/members/4900) | [HB1052 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1052) | Effective: telehealth benefit coverage |
+| J. M. Lozano / HD43 | [Official House](https://house.texas.gov/members/2065) | [HB2193 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2193) | Effective: veterans benefits study |
+| Jolanda Jo Jones / HD147 | [Official House](https://house.texas.gov/members/4105) | [HB109 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB109) | Effective: inpatient mental health capacity |
+| Lauren Simmons / HD146 | [Official House](https://house.texas.gov/members/4765) | [HB107 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB107) | Effective: sickle-cell registry |
+| Mary Ann Perez / HD144 | [Official House](https://house.texas.gov/members/2535) | [HB201 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB201) | Effective: financial crimes intelligence |
+| Penny Morales Shaw / HD148 | [Official House](https://house.texas.gov/members/4035) | [HB1875 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1875) | Effective: veterans cemeteries study |
+| Senfronia Thompson / HD141 | [Official House](https://house.texas.gov/members/4630) | [HB109 / 89R](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB109) | Effective: inpatient mental health capacity |
+| Valoree Swanson / HD150 | [Official House](https://house.texas.gov/members/3425) | [HB18 / 892](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=HB18) | Effective: political-contribution restrictions |
+
+Supplementary office-specific comparisons in the published-stage prose cite a second example, often a contrasting unfinished proposal or nonstatutory memorial. In the shared source model, an "enrolled" or "adopted" House resolution is never treated as a statute; a proposed constitutional amendment is not a constitutional change unless adopted. Membership/office status is not inferred from press coverage. Each of these 14 remains in NOT_READY with the same six A–F rules and excluded from the representative sitemap.
+
+**Total source-staged but not yet certified: 27 current Texas House biographies.** No Google quality classification, indexing approval, publication in production, or completed personal A–F graduation is asserted. The signed production-release source-proof blocker must be corrected through the existing protected safety workflow before any staged claims can be considered deployed.
