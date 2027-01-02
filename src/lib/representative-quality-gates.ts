@@ -1082,7 +1082,18 @@ export function certifyRepresentative(input: {
   temporaryDataOutage?: boolean;
 }): RepresentativeCertification {
   const { slug, representative, authority } = input;
-  const review = EDITORIAL_REVIEWS[slug];
+  // Historical Texas Senate research cannot certify a newly verified STATEWIDE
+  // official. Keep the 89th session source record accessible, but treat the
+  // new office as NOT_READY until office-specific A–F research is independently
+  // reviewed. An arbitrary office/identity drift still VERIFICATION_FAILED.
+  const verifiedExecutiveTransition =
+    (slug === "sarah-eckhardt" && representative?.name === "Sarah Eckhardt" &&
+      representative.office === "Comptroller" && representative.party === "D" &&
+      representative.website === "https://comptroller.texas.gov/about/bio.php") ||
+    (slug === "nathan-johnson" && representative?.name === "Nathan Johnson" &&
+      representative.office === "Attorney General" && representative.party === "D" &&
+      representative.website === "https://www.texasattorneygeneral.gov/about-office?id=823");
+  const review = verifiedExecutiveTransition ? undefined : EDITORIAL_REVIEWS[slug];
   const records = pilotResearchFor(slug);
   const speakerRecords = speakerActivityFor(slug);
   const speakerEvidence = slug === "dustin-burrows" && speakerRecords.length >= 16 &&
