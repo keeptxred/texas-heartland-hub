@@ -12054,71 +12054,24 @@ export const TEXAS_LEGISLATIVE_SEATS: TexasLegislativeSeat[] = [
       ]
     }
   },
+  // Dated January 2, 2027 fact override: the AG's Jan 1 official swearing-in
+  // confirms former Senator Nathan Johnson entered incompatible statewide office.
+  // Preserve the official 2026-12-28 roster snapshot date for all other members.
   {
-    slug: "nathan-johnson",
-    name: "Nathan Johnson",
+    slug: "texas-senate-district-16-vacant",
+    name: null,
     chamber: "senate",
     district: 16,
-    party: "D",
+    party: null,
     website: "https://senate.texas.gov/member.php?d=16",
-    imageUrl: "https://senate.texas.gov/members/d16/img/SNJ-Headshot-2023-web.jpg",
+    imageUrl: null,
     officialCode: null,
-    home: "Dallas, Dallas",
+    home: null,
     phone: null,
     capitolAddress: null,
     districtAddress: null,
-    vacant: false,
-    authority: {
-      slug: "nathan-johnson",
-      reviewedAt: "2026-12-28",
-      biography: "Senator Nathan Johnson represents almost a million people in Senate District 16, a rapidly growing and diversifying area in Dallas County. First elected in 2018 with bipartisan support, he has become a leading voice in healthcare, the electrical grid, government transparency, criminal justice, and state infrastructure. Johnson knows that policymakers must meet the changing demands of Texas’s rapid growth and profound economic, social, and technological advances.",
-      career: [
-        "Nathan Johnson currently represents Texas Senate District 16.",
-        "Legislative experience: Senate Member: 2019 - present.",
-        "And so Johnson has played a central role in strengthening the Texas grid; his work in healthcare resulted in hundreds of thousands of newly insured Texans; his work on economic policy promoted opportunity in overlooked regions and made it more difficult to abuse tax incentives; and he has made state agencies more accountable while helping them better meet the needs of the public."
-      ],
-      education: [
-        "University of Arizona, B.S.",
-        "University of Texas, J.D."
-      ],
-      committees: [
-        "Jurisprudence ** &mdash; Vice-Chair",
-        "Business and Commerce",
-        "Transportation"
-      ],
-      electionHistory: [
-        {
-          year: "2019",
-          result: "Began service in the Texas Senate."
-        },
-        {
-          year: "2025–2027",
-          result: "Serving during the 89th Texas Legislature."
-        }
-      ],
-      districtOverview: "Texas Senate District 16 is represented from Dallas, Dallas. District boundaries and address-level representation should be verified through the official Texas Legislature lookup.",
-      financeUrl: "https://www.ethics.texas.gov/data-reports/campaign-finance/search/",
-      financeLabel: "Texas Ethics Commission campaign-finance search",
-      newsKeywords: [
-        "Nathan Johnson",
-        "Senator Nathan Johnson",
-        "Senate District 16"
-      ],
-      sources: [
-        {
-          label: "Official Texas Senate member page and biography",
-          url: "https://senate.texas.gov/member.php?d=16"
-        },
-        {
-          label: "Texas Legislature Online Senate directory",
-          url: "https://capitol.texas.gov/Members/Members.aspx?Chamber=S"
-        },
-        {
-          label: "Legislative Reference Library service history",
-          url: "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5842"
-        }
-      ]
-    }
+    vacant: true,
+    authority: null
   },
   {
     slug: "joan-huffman",
