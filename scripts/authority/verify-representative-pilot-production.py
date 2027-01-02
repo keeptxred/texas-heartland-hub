@@ -67,7 +67,6 @@ READY = (
     "marc-lahood", "mark-dorazio", "diego-bernal", "josey-garcia",
     "ray-lopez", "sam-harless", "charles-cunningham", "briscoe-cain",
     "dennis-paul", "tom-oliverson", "mano-deayala", "alma-allen",
-    "mike-schofield", "ann-johnson", "jon-rosenthal", "john-bucy", "gene-wu", "lacey-hull", "charlene-ward-johnson", "armando-walle",
 )
 NOT_READY = ("dan-crenshaw", "john-cornyn", "greg-abbott", "jeff-barry", "sarah-eckhardt")
 # LRL member 5750 records resignation effective 2026-11-19. The

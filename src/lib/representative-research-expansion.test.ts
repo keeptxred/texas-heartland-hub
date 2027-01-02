@@ -27,8 +27,8 @@ describe("representative Script 2 source-first certification", () => {
     }
   });
 
-  it("requires all six genuine quality gates for 153 individually reviewed expansion profiles", () => {
-    expect(SCRIPT2_REVIEWED_SLUGS).toHaveLength(153);
+  it("requires all six genuine quality gates for 145 individually reviewed expansion profiles", () => {
+    expect(SCRIPT2_REVIEWED_SLUGS).toHaveLength(145);
     for (const slug of SCRIPT2_REVIEWED_SLUGS) {
       const records = pilotResearchFor(slug);
       if (slug === "dustin-burrows") {
@@ -63,22 +63,6 @@ describe("representative Script 2 source-first certification", () => {
         expect(report.state, slug + ": " + report.reasons.join("; ")).toBe("AUTHORITY_READY");
         expect(Object.values(report.gates).every(Boolean), slug).toBe(true);
       }
-    }
-  });
-
-  it("enforces current identity, distinct historical roles, and six gates for House 132, 134–140", () => {
-    const reviewed = [{"slug":"mike-schofield","name":"Mike Schofield","district":132,"website":"https://house.texas.gov/members/3095","bill":"HB1445","role":"author"},{"slug":"ann-johnson","name":"Ann Johnson","district":134,"website":"https://house.texas.gov/members/3985","bill":"HB1481","role":"author"},{"slug":"jon-rosenthal","name":"Jon Rosenthal","district":135,"website":"https://house.texas.gov/members/3635","bill":"HB367","role":"author"},{"slug":"john-bucy","name":"John Bucy","district":136,"website":"https://house.texas.gov/members/3595","bill":"HB2421","role":"author"},{"slug":"gene-wu","name":"Gene Wu","district":137,"website":"https://house.texas.gov/members/2865","bill":"HB107","role":"coauthor"},{"slug":"lacey-hull","name":"Lacey Hull","district":138,"website":"https://house.texas.gov/members/3975","bill":"HB138","role":"author"},{"slug":"charlene-ward-johnson","name":"Charlene Ward Johnson","district":139,"website":"https://house.texas.gov/members/4785","bill":"HB1105","role":"author"},{"slug":"armando-walle","name":"Armando Walle","district":140,"website":"https://house.texas.gov/members/4930","bill":"HB1532","role":"author"}];
-    for (const expected of reviewed) {
-      const member = findRepresentativeBySlug(expected.slug);
-      expect(member).toMatchObject({ name: expected.name, office: "Texas House", district: "House District " + expected.district, website: expected.website });
-      const records = pilotResearchFor(expected.slug);
-      expect(records.length).toBeGreaterThanOrEqual(16);
-      expect(records.some(row => row.bill_identifier.replace(/\s+/g, "") === expected.bill.replace(/\s+/g, "") && row.sponsor_role === expected.role && row.source_url.startsWith("https://capitol.texas.gov/")), expected.slug + " official bill role").toBe(true);
-      const certificate = certificationFor(expected.slug);
-      expect(certificate.state, expected.slug + ": " + certificate.reasons.join("; ")).toBe("AUTHORITY_READY");
-      expect(Object.values(certificate.gates).every(Boolean)).toBe(true);
-      expect(certificate.evaluatedAt).toBe("2027-01-02");
-      expect(getRepresentativeAuthority(expected.slug)?.sources.some(link => link.url === expected.website)).toBe(true);
     }
   });
 
