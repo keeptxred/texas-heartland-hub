@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "purpose": "Exhaustive internal KTR representative authority and indexability disposition, not Google's indexing verdict.",
-  "officialTexasRosterReviewedAt": "2026-12-21",
+  "officialTexasRosterReviewedAt": "2026-12-28",
   "policy": "Six independent evidence/identity/editorial gates A-F; excluded pages remain available with SSR noindex,follow and outside the representative XML sitemap.",
   "productionVerification": "NOT ASSERTED: verify the exact main release, dual-host server HTML, actual sitemap and Chromium in GitHub Actions before counting deployed certification.",
   "googleSearchConsole": "NOT ASSERTED: a technical readiness state is not a GSC coverage/ranking signal.",
   "counts": {
-    "totalCurrentProfiles": 222,
-    "authorityReady": 148,
+    "totalCurrentProfiles": 220,
+    "authorityReady": 146,
     "notReady": 74,
     "verificationFailed": 0,
     "limitedOwnerExceptions": 2,
-    "historicalPublicNoindex": 3
+    "historicalPublicNoindex": 8
   },
   "currentProfiles": [
     {
@@ -513,6 +513,40 @@
       "officialResearchRecords": 32,
       "qualifiedForRepresentativeSitemap": true,
       "serverRobotsPolicy": "index,follow",
+      "ownerApprovedException": false
+    },
+    {
+      "slug": "benjamin-flores",
+      "name": "Benjamin Flores",
+      "office": "Land Commissioner",
+      "district": null,
+      "party": "D",
+      "canonicalUrl": "https://keeptxred.com/representatives/benjamin-flores",
+      "officialWebsite": "https://www.glo.texas.gov/about-glo",
+      "group": "current",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
       "ownerApprovedException": false
     },
     {
@@ -1524,6 +1558,40 @@
       "ownerApprovedException": false
     },
     {
+      "slug": "clayton-tucker",
+      "name": "Clayton Tucker",
+      "office": "Agriculture Commissioner",
+      "district": null,
+      "party": "D",
+      "canonicalUrl": "https://keeptxred.com/representatives/clayton-tucker",
+      "officialWebsite": "https://texasagriculture.gov",
+      "group": "current",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
       "slug": "cody-harris",
       "name": "Cody Harris",
       "office": "Texas House",
@@ -1849,40 +1917,6 @@
       "ownerApprovedException": false
     },
     {
-      "slug": "dawn-buckingham",
-      "name": "Dawn Buckingham",
-      "office": "Land Commissioner",
-      "district": null,
-      "party": "R",
-      "canonicalUrl": "https://keeptxred.com/representatives/dawn-buckingham",
-      "officialWebsite": "https://www.glo.texas.gov/open-government/glo-agency-directory",
-      "group": "current",
-      "certification": "NOT_READY",
-      "gates": {
-        "A": false,
-        "B": false,
-        "C": false,
-        "D": false,
-        "E": false,
-        "F": false
-      },
-      "failureReasons": [
-        "A: individual official identity and office verification is incomplete",
-        "B: distinctive, profile-specific official legislative role/outcome research not certified",
-        "C: official bill histories, timestamps, or member source traceability incomplete",
-        "D: generic profile copy or independent editorial review remains",
-        "E: canonical office/source and research record linkage incomplete",
-        "F: profile-specific factual distinctiveness unverified"
-      ],
-      "officialSource": null,
-      "lastIdentityReview": "2026-11-04",
-      "researchCapture": null,
-      "officialResearchRecords": 0,
-      "qualifiedForRepresentativeSitemap": false,
-      "serverRobotsPolicy": "noindex,follow",
-      "ownerApprovedException": false
-    },
-    {
       "slug": "denise-villalobos",
       "name": "Denise Villalobos",
       "office": "Texas House",
@@ -1961,40 +1995,6 @@
       "officialResearchRecords": 25,
       "qualifiedForRepresentativeSitemap": true,
       "serverRobotsPolicy": "index,follow",
-      "ownerApprovedException": false
-    },
-    {
-      "slug": "don-huffines",
-      "name": "Don Huffines",
-      "office": "Comptroller",
-      "district": null,
-      "party": "R",
-      "canonicalUrl": "https://keeptxred.com/representatives/don-huffines",
-      "officialWebsite": "https://comptroller.texas.gov/about/contact/",
-      "group": "current",
-      "certification": "NOT_READY",
-      "gates": {
-        "A": false,
-        "B": false,
-        "C": false,
-        "D": false,
-        "E": false,
-        "F": false
-      },
-      "failureReasons": [
-        "A: individual official identity and office verification is incomplete",
-        "B: distinctive, profile-specific official legislative role/outcome research not certified",
-        "C: official bill histories, timestamps, or member source traceability incomplete",
-        "D: generic profile copy or independent editorial review remains",
-        "E: canonical office/source and research record linkage incomplete",
-        "F: profile-specific factual distinctiveness unverified"
-      ],
-      "officialSource": null,
-      "lastIdentityReview": "2026-11-04",
-      "researchCapture": null,
-      "officialResearchRecords": 0,
-      "qualifiedForRepresentativeSitemap": false,
-      "serverRobotsPolicy": "noindex,follow",
       "ownerApprovedException": false
     },
     {
@@ -3596,40 +3596,6 @@
       "ownerApprovedException": false
     },
     {
-      "slug": "ken-paxton",
-      "name": "Ken Paxton",
-      "office": "Attorney General",
-      "district": null,
-      "party": "R",
-      "canonicalUrl": "https://keeptxred.com/representatives/ken-paxton",
-      "officialWebsite": "https://www.texasattorneygeneral.gov",
-      "group": "current",
-      "certification": "NOT_READY",
-      "gates": {
-        "A": false,
-        "B": false,
-        "C": false,
-        "D": false,
-        "E": false,
-        "F": false
-      },
-      "failureReasons": [
-        "A: individual official identity and office verification is incomplete",
-        "B: distinctive, profile-specific official legislative role/outcome research not certified",
-        "C: official bill histories, timestamps, or member source traceability incomplete",
-        "D: generic profile copy or independent editorial review remains",
-        "E: canonical office/source and research record linkage incomplete",
-        "F: profile-specific factual distinctiveness unverified"
-      ],
-      "officialSource": null,
-      "lastIdentityReview": "2026-11-04",
-      "researchCapture": null,
-      "officialResearchRecords": 0,
-      "qualifiedForRepresentativeSitemap": false,
-      "serverRobotsPolicy": "noindex,follow",
-      "ownerApprovedException": false
-    },
-    {
       "slug": "keresa-richardson",
       "name": "Keresa Richardson",
       "office": "Texas House",
@@ -4560,28 +4526,35 @@
     {
       "slug": "nathan-johnson",
       "name": "Nathan Johnson",
-      "office": "Texas Senate",
-      "district": "Senate District 16",
+      "office": "Attorney General",
+      "district": null,
       "party": "D",
       "canonicalUrl": "https://keeptxred.com/representatives/nathan-johnson",
-      "officialWebsite": "https://senate.texas.gov/member.php?d=16",
+      "officialWebsite": "https://www.texasattorneygeneral.gov/about-office?id=823",
       "group": "current",
-      "certification": "AUTHORITY_READY",
+      "certification": "NOT_READY",
       "gates": {
-        "A": true,
-        "B": true,
-        "C": true,
-        "D": true,
-        "E": true,
-        "F": true
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
       },
-      "failureReasons": [],
-      "officialSource": "https://senate.texas.gov/member.php?d=16",
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
       "lastIdentityReview": "2026-11-04",
-      "researchCapture": "2026-11-04",
+      "researchCapture": null,
       "officialResearchRecords": 32,
-      "qualifiedForRepresentativeSitemap": true,
-      "serverRobotsPolicy": "index,follow",
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
       "ownerApprovedException": false
     },
     {
@@ -5399,28 +5372,35 @@
     {
       "slug": "sarah-eckhardt",
       "name": "Sarah Eckhardt",
-      "office": "Texas Senate",
-      "district": "Senate District 14",
+      "office": "Comptroller",
+      "district": null,
       "party": "D",
       "canonicalUrl": "https://keeptxred.com/representatives/sarah-eckhardt",
-      "officialWebsite": "https://senate.texas.gov/member.php?d=14",
+      "officialWebsite": "https://comptroller.texas.gov/about/bio.php",
       "group": "current",
-      "certification": "AUTHORITY_READY",
+      "certification": "NOT_READY",
       "gates": {
-        "A": true,
-        "B": true,
-        "C": true,
-        "D": true,
-        "E": true,
-        "F": true
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
       },
-      "failureReasons": [],
-      "officialSource": "https://senate.texas.gov/member.php?d=14",
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
       "lastIdentityReview": "2026-11-04",
-      "researchCapture": "2026-11-04",
+      "researchCapture": null,
       "officialResearchRecords": 28,
-      "qualifiedForRepresentativeSitemap": true,
-      "serverRobotsPolicy": "index,follow",
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
       "ownerApprovedException": false
     },
     {
@@ -5563,40 +5543,6 @@
       "officialResearchRecords": 30,
       "qualifiedForRepresentativeSitemap": true,
       "serverRobotsPolicy": "index,follow",
-      "ownerApprovedException": false
-    },
-    {
-      "slug": "sid-miller",
-      "name": "Sid Miller",
-      "office": "Agriculture Commissioner",
-      "district": null,
-      "party": "R",
-      "canonicalUrl": "https://keeptxred.com/representatives/sid-miller",
-      "officialWebsite": "https://www.texasagriculture.gov",
-      "group": "current",
-      "certification": "NOT_READY",
-      "gates": {
-        "A": false,
-        "B": false,
-        "C": false,
-        "D": false,
-        "E": false,
-        "F": false
-      },
-      "failureReasons": [
-        "A: individual official identity and office verification is incomplete",
-        "B: distinctive, profile-specific official legislative role/outcome research not certified",
-        "C: official bill histories, timestamps, or member source traceability incomplete",
-        "D: generic profile copy or independent editorial review remains",
-        "E: canonical office/source and research record linkage incomplete",
-        "F: profile-specific factual distinctiveness unverified"
-      ],
-      "officialSource": null,
-      "lastIdentityReview": "2026-11-04",
-      "researchCapture": null,
-      "officialResearchRecords": 0,
-      "qualifiedForRepresentativeSitemap": false,
-      "serverRobotsPolicy": "noindex,follow",
       "ownerApprovedException": false
     },
     {
@@ -6529,6 +6475,74 @@
   ],
   "historicalRetainedProfiles": [
     {
+      "slug": "dawn-buckingham",
+      "name": "Dawn Buckingham",
+      "office": "Former Land Commissioner",
+      "district": null,
+      "party": "R",
+      "canonicalUrl": "https://keeptxred.com/representatives/dawn-buckingham",
+      "officialWebsite": "https://www.glo.texas.gov",
+      "group": "historical",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
+      "slug": "don-huffines",
+      "name": "Don Huffines",
+      "office": "Former Comptroller",
+      "district": null,
+      "party": "R",
+      "canonicalUrl": "https://keeptxred.com/representatives/don-huffines",
+      "officialWebsite": "https://comptroller.texas.gov",
+      "group": "historical",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
       "slug": "gary-vandeaver",
       "name": "Gary VanDeaver",
       "office": "Former Texas House representative",
@@ -6596,6 +6610,74 @@
       "ownerApprovedException": false
     },
     {
+      "slug": "kelly-hancock",
+      "name": "Kelly Hancock",
+      "office": "Former Acting Comptroller",
+      "district": null,
+      "party": "R",
+      "canonicalUrl": "https://keeptxred.com/representatives/kelly-hancock",
+      "officialWebsite": "https://comptroller.texas.gov",
+      "group": "historical",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
+      "slug": "ken-paxton",
+      "name": "Ken Paxton",
+      "office": "Former Attorney General",
+      "district": null,
+      "party": "R",
+      "canonicalUrl": "https://keeptxred.com/representatives/ken-paxton",
+      "officialWebsite": "https://www.texasattorneygeneral.gov",
+      "group": "historical",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
       "slug": "nate-schatzline",
       "name": "Nate Schatzline",
       "office": "Former Texas House representative",
@@ -6603,6 +6685,40 @@
       "party": "R",
       "canonicalUrl": "https://keeptxred.com/representatives/nate-schatzline",
       "officialWebsite": "https://house.texas.gov/members",
+      "group": "historical",
+      "certification": "NOT_READY",
+      "gates": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false
+      },
+      "failureReasons": [
+        "A: individual official identity and office verification is incomplete",
+        "B: distinctive, profile-specific official legislative role/outcome research not certified",
+        "C: official bill histories, timestamps, or member source traceability incomplete",
+        "D: generic profile copy or independent editorial review remains",
+        "E: canonical office/source and research record linkage incomplete",
+        "F: profile-specific factual distinctiveness unverified"
+      ],
+      "officialSource": null,
+      "lastIdentityReview": "2026-11-04",
+      "researchCapture": null,
+      "officialResearchRecords": 0,
+      "qualifiedForRepresentativeSitemap": false,
+      "serverRobotsPolicy": "noindex,follow",
+      "ownerApprovedException": false
+    },
+    {
+      "slug": "sid-miller",
+      "name": "Sid Miller",
+      "office": "Former Agriculture Commissioner",
+      "district": null,
+      "party": "R",
+      "canonicalUrl": "https://keeptxred.com/representatives/sid-miller",
+      "officialWebsite": "https://texasagriculture.gov",
       "group": "historical",
       "certification": "NOT_READY",
       "gates": {
