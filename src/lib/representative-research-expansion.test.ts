@@ -45,7 +45,13 @@ describe("representative Script 2 source-first certification", () => {
         "https://capitol.texas.gov/BillLookup/History.aspx?"
       )), slug + " official source links").toBe(true);
       const report = certificationFor(slug);
-      if (slug === "giovanni-capriglione") {
+      if (slug === "sarah-eckhardt" || slug === "nathan-johnson") {
+        // Current statewide officials may retain historical 89th Legislature
+        // research, but the old Senate identity must not earn current Senate
+        // certification or be counted as legislative representation.
+        expect(["Comptroller", "Attorney General"]).toContain(findRepresentativeBySlug(slug)?.office);
+        expect(report.state).not.toBe("AUTHORITY_READY");
+      } else if (slug === "giovanni-capriglione") {
         expect(findRepresentativeBySlug(slug)?.status).toBe("former");
         expect(report.gates.A).toBe(false);
         expect(report.state).not.toBe("AUTHORITY_READY");
