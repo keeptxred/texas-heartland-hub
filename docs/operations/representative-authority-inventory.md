@@ -2,14 +2,14 @@
 
 > This inventory is generated from the same six-gate calculation as the site. It is a source-level disposition, **not** a production deployment certificate or a Google indexing decision.
 
-Official Texas roster last source review: 2026-12-21.
+Official Texas roster last source review: 2026-12-28.
 
-- Current profiles: **222**
-- Authority-ready source candidates: **148**
+- Current profiles: **220**
+- Authority-ready source candidates: **146**
 - Not ready, public noindex: **74**
 - Verification failed, public noindex: **0**
 - Named owner exceptions (within not-ready): **2**
-- Separate historical, public noindex: **3**
+- Separate historical, public noindex: **8**
 
 Every current profile has a canonical URL, identity/source coverage, six gate booleans, individual failure reasons, and its sitemap/robots disposition in [the complete JSON ledger](./representative-authority-inventory.json).
 
