@@ -4,6 +4,19 @@ export function officialSenateStartYear(experience) {
   return Number(/\bSenate\s+Member\s*[:,]?\s*((?:19|20)\d{2})\b/i.exec(experience)?.[1] ?? 0);
 }
 
+const JOHNSON_SENATE_SITE = "https://senate.texas.gov/member.php?d=16";
+const JOHNSON_STATEWIDE_OATH = Date.UTC(2027, 0, 1);
+// Official AG office confirms Johnson's January 1, 2027 swearing-in:
+// https://www.texasattorneygeneral.gov/about-office?id=823
+// Do not allow a stale Senate directory to republish him as the sitting
+// District 16 senator; the real eventual successor always passes through.
+function retiredJohnsonSenateSeat(seat) {
+  return Date.now() >= JOHNSON_STATEWIDE_OATH &&
+    seat?.chamber === "senate" && seat.district === 16 && !seat.vacant &&
+    seat.slug === "nathan-johnson" && seat.name === "Nathan Johnson" &&
+    seat.website === JOHNSON_SENATE_SITE;
+}
+
 const COOK_SITE = "https://senate.texas.gov/member.php?d=22";
 const isCookSenateSeat = (seat) =>
   seat?.chamber === "senate" && seat.district === 22 && !seat.vacant &&
@@ -16,6 +29,14 @@ const noPublishedCommittee = (items) =>
 // official contact and historical House evidence. A routine roster scrape
 // is not a new editorial review. Keep it only for the exact same member.
 export function preserveSenateTransition(seat, official, previousSeats) {
+  if (retiredJohnsonSenateSeat(seat)) {
+    return {
+      slug: "texas-senate-district-16-vacant", name: null, chamber: "senate",
+      district: 16, party: null, website: JOHNSON_SENATE_SITE, imageUrl: null,
+      officialCode: null, home: null, phone: null, capitolAddress: null,
+      districtAddress: null, vacant: true, authority: null,
+    };
+  }
   if (!isCookSenateSeat(seat)) return seat;
   if (officialSenateStartYear(official.legislativeExperience) !== 2026)
     throw new Error("Unable to confirm David Cook's Senate start in the official District 22 experience");
