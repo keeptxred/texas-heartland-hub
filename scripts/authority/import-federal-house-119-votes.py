@@ -100,8 +100,18 @@ def parse_members(blob: bytes) -> dict:
             path_text(info, "firstname") + " " + path_text(info, "lastname")
         ).strip()
         party = path_text(info, "party")
-        if not re.fullmatch(r"[A-Z]\d{6}", bioguide):
-            raise SourceError(f"Invalid bioguide ID in TX district {district}")
+        if not re.fullmatch(r"[A-Z]\\d{6}", bioguide):
+            # The 119th TX-23 seat is vacant in the Jan 2 source roster. A
+            # legitimate vacant-seat row has no Bioguide ID, party or named
+            # legislator. Never assign its recorded votes to a placeholder.
+            if district == 23 and not bioguide and not party and (
+                not name or normalized(name) in ("vacant", "vacancy")
+            ):
+                continue
+            raise SourceError(
+                f"Invalid bioguide ID in TX district {district}: "
+                f"name={name!r}, party={party!r}, id={bioguide!r}"
+            )
         if party not in ("R", "D", "I") or not name:
             raise SourceError(f"Missing name/party in TX district {district}")
         if district in rows or bioguide in ids:
