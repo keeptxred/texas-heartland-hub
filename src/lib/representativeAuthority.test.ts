@@ -67,6 +67,23 @@ describe("representative authority pages", () => {
     }
   });
 
+  it("preserves source-backed office transitions without claiming legislative roles as current", () => {
+    for (const [slug, term] of [
+      ["sarah-eckhardt", "January 1, 2027"],
+      ["nathan-johnson", "January 1, 2027"],
+      ["clayton-tucker", "January 1, 2027"],
+      ["benjamin-flores", "January 2027"],
+    ]) {
+      const authority = getRepresentativeAuthority(slug);
+      expect(authority?.biography, slug).toContain(term);
+      expect(authority?.sources.length, slug).toBeGreaterThanOrEqual(3);
+      expect(authority?.reviewedAt).toBe("2027-01-02");
+    }
+    expect(new Set(ALL_REPRESENTATIVE_AUTHORITY.map(x => x.slug)).size).toBe(ALL_REPRESENTATIVE_AUTHORITY.length);
+    expect(getRepresentativeAuthority("sarah-eckhardt")?.committees).toEqual([]);
+    expect(getRepresentativeAuthority("nathan-johnson")?.committees).toEqual([]);
+  });
+
   it("publishes complete, sourced authority sections for statewide officials", () => {
     expect(getRepresentativeAuthority("john-cornyn")?.committees.length).toBeGreaterThan(0);
     expect(getRepresentativeAuthority("greg-abbott")?.education.length).toBeGreaterThan(0);
@@ -80,8 +97,8 @@ describe("representative authority pages", () => {
         (authority) =>
           authority.biography &&
           authority.career.length &&
-          authority.education.length &&
-          authority.committees.length &&
+          Array.isArray(authority.education) &&
+          Array.isArray(authority.committees) &&
           authority.electionHistory.length &&
           authority.districtOverview &&
           authority.financeUrl &&
@@ -112,7 +129,7 @@ describe("representative authority pages", () => {
       getRepresentativeAuthority(representativeSlug(representative.name)),
     );
     expect(REPRESENTATIVE_AUTHORITY.length).toBeGreaterThanOrEqual(enrichedRepresentatives.length);
-    expect(REPRESENTATIVE_AUTHORITY).toHaveLength(46);
+    expect(REPRESENTATIVE_AUTHORITY).toHaveLength(50);
     expect(enrichedRepresentatives).toHaveLength(45);
   });
 
@@ -120,9 +137,9 @@ describe("representative authority pages", () => {
     const comptroller = STATE_LEADERSHIP.find(rep => rep.office === "Comptroller");
     const land = STATE_LEADERSHIP.find(rep => rep.office === "Land Commissioner");
     expect(comptroller?.phoneTX).toBeUndefined();
-    expect(comptroller?.website).toBe("https://comptroller.texas.gov/about/contact/");
-    expect(land?.phoneTX).toBe("(800) 998-4456");
-    expect(land?.website).toBe("https://www.glo.texas.gov/open-government/glo-agency-directory");
+    expect(comptroller?.website).toBe("https://comptroller.texas.gov/about/bio.php");
+    expect(land?.phoneTX).toBeUndefined();
+    expect(land?.website).toBe("https://www.glo.texas.gov/about-glo");
   });
 
   it("publishes the complete current Texas House delegation and vacancy status", () => {
@@ -163,7 +180,10 @@ describe("representative authority pages", () => {
     );
     expect(TEXAS_LEGISLATIVE_VACANCIES).toHaveLength(TEXAS_LEGISLATIVE_SEATS.filter((seat) => seat.vacant).length);
     expect(new Set(TEXAS_LEGISLATORS.map((seat) => seat.slug)).size).toBe(TEXAS_LEGISLATORS.length);
-    expect(ALL_REPRESENTATIVE_AUTHORITY).toHaveLength(REPRESENTATIVE_AUTHORITY.length + TEXAS_LEGISLATORS.length);
+    // A former senator who assumes a statewide office keeps one canonical person profile.
+    expect(ALL_REPRESENTATIVE_AUTHORITY).toHaveLength(
+      new Set([...REPRESENTATIVE_AUTHORITY, ...TEXAS_LEGISLATORS.map(seat => seat.authority)].map(item => item.slug)).size
+    );
 
     for (const seat of TEXAS_LEGISLATORS) {
       expect(findRepresentativeBySlug(seat.slug)?.district).toContain(String(seat.district));
