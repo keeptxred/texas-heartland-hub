@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { TEXAS_LEGISLATIVE_SEATS } from "@/data/texas-legislators.generated";
 import { findRepresentativeBySlug } from "@/data/representatives";
 import { getRepresentativeAuthority } from "@/data/representative-authority";
 import { speakerActivityFor } from "@/data/representative-speaker-activity";
@@ -45,7 +46,16 @@ describe("representative Script 2 source-first certification", () => {
         "https://capitol.texas.gov/BillLookup/History.aspx?"
       )), slug + " official source links").toBe(true);
       const report = certificationFor(slug);
-      if (slug === "giovanni-capriglione") {
+      if (slug === "sarah-eckhardt") {
+        // Her December 2026 resignation makes Senate District 14 vacant. The
+        // prior 89th Senate research remains historical and MUST NOT certify
+        // an active Senator or transfer to a later statewide office.
+        const district14 = TEXAS_LEGISLATIVE_SEATS.find(seat => seat.chamber === "senate" && seat.district === 14);
+        expect(district14?.vacant).toBe(true);
+        expect(district14?.name).toBeNull();
+        expect(findRepresentativeBySlug(slug)?.office).not.toBe("Texas Senate");
+        expect(report.state).not.toBe("AUTHORITY_READY");
+      } else if (slug === "giovanni-capriglione") {
         expect(findRepresentativeBySlug(slug)?.status).toBe("former");
         expect(report.gates.A).toBe(false);
         expect(report.state).not.toBe("AUTHORITY_READY");
