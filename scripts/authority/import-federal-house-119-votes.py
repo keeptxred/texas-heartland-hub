@@ -100,7 +100,7 @@ def parse_members(blob: bytes) -> dict:
             path_text(info, "firstname") + " " + path_text(info, "lastname")
         ).strip()
         party = path_text(info, "party")
-        if not re.fullmatch(r"[A-Z]\\d{6}", bioguide):
+        if not re.fullmatch(r"[A-Z]\d{6}", bioguide):
             # The 119th TX-23 seat is vacant in the Jan 2 source roster. A
             # legitimate vacant-seat row has no Bioguide ID, party or named
             # legislator. Never assign its recorded votes to a placeholder.
