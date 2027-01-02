@@ -28,7 +28,7 @@ describe('statewide office authority adapter', () => {
     expect(comptroller).toBeDefined();
 
     const authority = statewideOfficeToAuthorityEntity(comptroller!);
-    expect(authority.lastVerified).toBe('2026-12-17');
+    expect(authority.lastVerified).toBe('2027-01-02');
   });
 
   it('only exports government entities classified as offices', () => {

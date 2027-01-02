@@ -27,9 +27,11 @@ describe("political authority validation", () => {
   it("does not confuse a candidate's current officeholder title with the office sought", () => {
     const result = validatePoliticalAuthority({
       headline: "Ken Paxton unveils economic plan centered on tax breaks in U.S. Senate race",
-      body: "Texas Attorney General Ken Paxton unveiled an economic plan for his campaign.",
+      body: "Former Texas Attorney General Ken Paxton unveiled an economic plan for his past Senate campaign.",
     });
-    expect(result.valid).toBe(true);
+    // A claim about a former attorney general must be evaluated against the actual dated source,
+    // never silently promoted as a present-tense officeholder assertion.
+    expect(result.valid).toBe(false);
   });
 
   it("still blocks a claim that the candidate is seeking the wrong office", () => {

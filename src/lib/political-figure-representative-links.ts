@@ -1,17 +1,15 @@
 import { findRepresentativeBySlug, representativeSlug, type Rep } from "@/data/representatives";
 
-// Explicit canonical identity pairs: no alias guessing or duplicate biography routes.
+// Explicit CURRENT canonical identity pairs: no alias guessing or duplicate biography routes.
+// Outgoing 2026 state officeholders retain their historical profiles but are not
+// advertised as current officeholder identity pairs.
 // The regression test checks each against the current directory and canonical figure registry.
 export const POLITICAL_FIGURE_REPRESENTATIVE_LINKS = [
   ["ted-cruz", "ted-cruz-texas-senator-profile"],
   ["john-cornyn", "john-cornyn-texas-senator-profile"],
   ["greg-abbott", "greg-abbott-texas-governor-profile"],
   ["dan-patrick", "dan-patrick-texas-lieutenant-governor-profile"],
-  ["ken-paxton", "ken-paxton-texas-attorney-general-profile"],
   ["tom-craddick", "tom-craddick-texas-house-speaker"],
-  ["don-huffines", "don-huffines-texas-comptroller-profile"],
-  ["sid-miller", "sid-miller-texas-agriculture-commissioner-profile"],
-  ["dawn-buckingham", "dawn-buckingham-texas-land-commissioner-profile"],
   ["chip-roy", "chip-roy-texas-congressman-profile"],
   ["dan-crenshaw", "dan-crenshaw-texas-congressman-profile"],
   ["michael-mccaul", "michael-mccaul-texas-congressman-profile"],

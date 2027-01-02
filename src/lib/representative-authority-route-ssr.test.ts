@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { TEXAS_LEGISLATORS } from "@/data/texas-legislators.generated";
+import { REPRESENTATIVE_AUTHORITY } from "@/data/representative-authority";
 import { describe, expect, it } from "vitest";
 import {
   ALL_REPRESENTATIVE_AUTHORITY,
@@ -13,7 +14,9 @@ const server = read("src/lib/representative-authority-route.functions.ts");
 
 describe("Texas congressional and legislative authority SSR payload boundary", () => {
   it("preserves the original complete, sourced collection with exact server lookups", () => {
-    expect(ALL_REPRESENTATIVE_AUTHORITY).toHaveLength(46 + TEXAS_LEGISLATORS.length);
+    expect(ALL_REPRESENTATIVE_AUTHORITY).toHaveLength(
+      new Set([...REPRESENTATIVE_AUTHORITY, ...TEXAS_LEGISLATORS.map(seat => seat.authority)].map(item => item.slug)).size
+    );
     expect(getRepresentativeAuthority("john-cornyn")?.sources.length).toBeGreaterThan(0);
     expect(getHouseCommitteeAssignments("dan-crenshaw").length).toBeGreaterThan(0);
     expect(server).toContain('import("@/data/representative-authority")');

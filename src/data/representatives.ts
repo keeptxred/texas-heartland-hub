@@ -84,22 +84,22 @@ export const US_SENATORS: Rep[] = [
   },
 ];
 
-// Verified August 1 swearing-in, rechecked November 30. Keep the incumbent
-// deterministic across pre-rendering, build clocks and request runtimes.
+// The Comptroller formally announced the January 1, 2027 swearing-in.
+// Keep the verified incumbent deterministic; never infer office from build time.
 const CURRENT_COMPTROLLER: Rep = {
-  name: "Don Huffines",
+  name: "Sarah Eckhardt",
   office: "Comptroller",
-  party: "R",
-  website: "https://comptroller.texas.gov/about/contact/",
+  party: "D",
+  website: "https://comptroller.texas.gov/about/bio.php",
 };
 
-export const FORMER_STATE_LEADERSHIP: Rep[] = [{
-  name: "Kelly Hancock",
-  office: "Former Acting Comptroller",
-  party: "R",
-  website: "https://comptroller.texas.gov",
-  status: "former",
-}];
+export const FORMER_STATE_LEADERSHIP: Rep[] = [
+  { name: "Kelly Hancock", office: "Former Acting Comptroller", party: "R", website: "https://comptroller.texas.gov", status: "former" },
+  { name: "Don Huffines", office: "Former Comptroller", party: "R", website: "https://comptroller.texas.gov", status: "former" },
+  { name: "Ken Paxton", office: "Former Attorney General", party: "R", website: "https://www.texasattorneygeneral.gov", status: "former" },
+  { name: "Sid Miller", office: "Former Agriculture Commissioner", party: "R", website: "https://texasagriculture.gov", status: "former" },
+  { name: "Dawn Buckingham", office: "Former Land Commissioner", party: "R", website: "https://www.glo.texas.gov", status: "former" },
+];
 
 export const STATE_LEADERSHIP: Rep[] = [
   {
@@ -117,26 +117,23 @@ export const STATE_LEADERSHIP: Rep[] = [
     website: "https://www.ltgov.texas.gov",
   },
   {
-    name: "Ken Paxton",
+    name: "Nathan Johnson",
     office: "Attorney General",
-    party: "R",
-    phoneTX: "(512) 463-2100",
-    website: "https://www.texasattorneygeneral.gov",
+    party: "D",
+    website: "https://www.texasattorneygeneral.gov/about-office?id=823",
   },
   CURRENT_COMPTROLLER,
   {
-    name: "Sid Miller",
+    name: "Clayton Tucker",
     office: "Agriculture Commissioner",
-    party: "R",
-    phoneTX: "(512) 463-7476",
-    website: "https://www.texasagriculture.gov",
+    party: "D",
+    website: "https://texasagriculture.gov",
   },
   {
-    name: "Dawn Buckingham",
+    name: "Benjamin Flores",
     office: "Land Commissioner",
-    party: "R",
-    phoneTX: "(800) 998-4456",
-    website: "https://www.glo.texas.gov/open-government/glo-agency-directory",
+    party: "D",
+    website: "https://www.glo.texas.gov/about-glo",
   },
 ];
 

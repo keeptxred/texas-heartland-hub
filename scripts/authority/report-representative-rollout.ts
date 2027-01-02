@@ -12,7 +12,7 @@ import { dirname } from "node:path";
 import {
   US_SENATORS, STATE_LEADERSHIP, US_HOUSE_DELEGATION,
   TEXAS_SENATE_MEMBERS, TEXAS_HOUSE_MEMBERS,
-  FORMER_TEXAS_HOUSE_MEMBERS, TEXAS_ROSTER_REVIEWED_AT,
+  FORMER_TEXAS_HOUSE_MEMBERS, FORMER_STATE_LEADERSHIP, TEXAS_ROSTER_REVIEWED_AT,
   representativeSlug, type Rep,
 } from "../../src/data/representatives";
 import { getRepresentativeAuthority } from "../../src/data/representative-authority";
@@ -32,7 +32,7 @@ const current: Rep[] = [
   ...US_SENATORS, ...STATE_LEADERSHIP, ...US_HOUSE_DELEGATION,
   ...TEXAS_SENATE_MEMBERS, ...TEXAS_HOUSE_MEMBERS,
 ];
-const former: Rep[] = [...FORMER_TEXAS_HOUSE_MEMBERS];
+const former: Rep[] = [...FORMER_TEXAS_HOUSE_MEMBERS, ...FORMER_STATE_LEADERSHIP];
 
 function inventory(representatives: Rep[], group: "current" | "historical") {
   const seen = new Set<string>();
