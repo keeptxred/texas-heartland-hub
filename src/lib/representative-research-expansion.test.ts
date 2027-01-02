@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findRepresentativeBySlug } from "@/data/representatives";
+import { TEXAS_LEGISLATIVE_SEATS } from "@/data/texas-legislators.generated";
 import { getRepresentativeAuthority } from "@/data/representative-authority";
 import { speakerActivityFor } from "@/data/representative-speaker-activity";
 import {
@@ -50,6 +51,11 @@ describe("representative Script 2 source-first certification", () => {
         // research, but the old Senate identity must not earn current Senate
         // certification or be counted as legislative representation.
         expect(["Comptroller", "Attorney General"]).toContain(findRepresentativeBySlug(slug)?.office);
+        if (slug === "sarah-eckhardt") {
+          const formerSeat = TEXAS_LEGISLATIVE_SEATS.find(seat => seat.chamber === "senate" && seat.district === 14);
+          expect(formerSeat?.vacant).toBe(true);
+          expect(formerSeat?.name).toBeNull();
+        }
         expect(report.state).not.toBe("AUTHORITY_READY");
       } else if (slug === "giovanni-capriglione") {
         expect(findRepresentativeBySlug(slug)?.status).toBe("former");
