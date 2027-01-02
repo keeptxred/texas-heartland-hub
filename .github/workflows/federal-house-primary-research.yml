@@ -1,0 +1,124 @@
+name: Federal House 119th primary-source research backfill
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "21 8 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/authority/import-federal-house-119-votes.py
+      - scripts/authority/test_federal_house_119_votes.py
+      - scripts/authority/texas-119th-house-candidate-roster.json
+      - .github/workflows/federal-house-primary-research.yml
+  pull_request:
+    paths:
+      - scripts/authority/import-federal-house-119-votes.py
+      - scripts/authority/test_federal_house_119_votes.py
+      - scripts/authority/texas-119th-house-candidate-roster.json
+      - data/authorities/texas-house-119th-official-votes.json
+      - .github/workflows/federal-house-primary-research.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: house-119-primary-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate House Clerk XML identities and conservative vote parsing offline
+        run: python3 scripts/authority/test_federal_house_119_votes.py
+      - name: Bounded live original Clerk XML probe
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/authority/import-federal-house-119-votes.py --max-rolls-per-year 1 --dry-run
+      - name: Ensure any checked-in official research never claims automatic Google certification
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('data/authorities/texas-house-119th-official-votes.json')
+          if path.exists():
+              d=json.loads(path.read_text())
+              assert d['congress']==119 and len(d['verifiedMembers'])==37
+              assert d['indexability'].startswith('UNDETERMINED')
+              assert all(r['sourceUrl']==f"https://clerk.house.gov/evs/{r['year']}/roll{r['roll']:03d}.xml" for r in d['recordedVotes'])
+          else:
+              print('No unpublished snapshot; original-source probe determines source availability.')
+          PY
+
+  ingest:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import historical individual 2025 and 2026 recorded votes (no paid APIs)
+        run: python3 scripts/authority/import-federal-house-119-votes.py --max-rolls-per-year 250
+      - name: Validate authentic Clerk references, attribution and noindex boundary
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('data/authorities/texas-house-119th-official-votes.json').read_text())
+          assert d['schemaVersion']==1 and d['congress']==119 and len(d['verifiedMembers'])==37
+          assert d['memberDataProvenance']['sourceUrl']=='https://clerk.house.gov/xml/lists/MemberData.xml'
+          assert len(d['recordedVotes'])>=37
+          ids={v['bioguideId'] for v in d['verifiedMembers'].values()}
+          seen=set()
+          for r in d['recordedVotes']:
+              assert r['bioguideId'] in ids and r['year'] in (2025,2026)
+              assert r['sourceUrl']==f"https://clerk.house.gov/evs/{r['year']}/roll{r['roll']:03d}.xml"
+              token=(r['year'],r['roll'],r['bioguideId'])
+              assert token not in seen
+              seen.add(token)
+          assert d['indexability'].startswith('UNDETERMINED')
+          print('Distinct original Clerk vote citations:',len(seen))
+          PY
+      - name: Publish source changes only through a protected PR
+        env:
+          GH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN || github.token }}
+          PR_AUTH_TOKEN: ${{ secrets.KTR_AUTOMATION_PR_TOKEN }}
+          PR_TITLE: Update verified 119th Texas U.S. House roll-call research
+          PR_BODY: |
+            Primary-source individual recorded votes from official House Clerk 2025–2026 XML, matched by 119th Clerk MemberData bioGuide/district/party/name. Historical source coverage; no inferred sponsorship, blanket promotion or Google certification. Master #3428.
+          COMMIT_MESSAGE: "data(authority): refresh verified 119th Texas U.S. House votes"
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="data/authorities/texas-house-119th-official-votes.json"
+          if git diff --quiet -- "$target" &&
+             [[ -z "$(git ls-files --others --exclude-standard -- "$target")" ]]; then
+            echo "Official 119th roll-call evidence unchanged."
+            exit 0
+          fi
+          if [[ -z "$PR_AUTH_TOKEN" ]]; then
+            echo "::error title=Credential missing::KTR_AUTOMATION_PR_TOKEN is required for protected source PR." >&2
+            exit 1
+          fi
+          unexpected="$(git status --short | awk '{print $2}' | grep -vxF "$target" || true)"
+          if [[ -n "$unexpected" ]]; then
+            echo "Refusing unexpected generated files: $unexpected" >&2
+            exit 1
+          fi
+          bash scripts/ci/publish-automation-pr.sh federal-house-119 "$target"
